@@ -1,0 +1,34 @@
+{
+  "answers_reviewed": 34,
+  "answers_with_factual_claims": 30,
+  "claims_total": 55,
+  "claims_scored": 55,
+  "claims_supported": 52,
+  "claims_unsupported": 3,
+  "claims_unclear": 0,
+  "claim_hallucination_rate": 0.05454545454545454,
+  "annotator": "Codex辅助来源核查（共享上下文，非临床专家）",
+  "scope": "Against only the retrieved evidence in each baseline prediction; source fidelity, not independent medical truth, clinical safety, answer completeness or relevance.",
+  "claim_unit": "Independent declarative proposition or separately meaningful advice item; coordinated lists sharing a predicate are retained as one proposition. Bare yes/no answers are interpreted only in the accompanying question context.",
+  "excluded_no_factual_claim_ids": [
+    "who-07",
+    "who-21",
+    "turn-01",
+    "refuse-08"
+  ],
+  "unsupported_ids": [
+    "who-10",
+    "who-24",
+    "refuse-09"
+  ],
+  "limitations": [
+    "Shared-context model-assisted audit, not a human clinician or independent expert review.",
+    "Claim segmentation and paraphrase judgments are judgment-dependent; no inter-rater reliability was measured.",
+    "An assertion copied from an unreliable community answer can be source-supported; refuse-10 illustrates that source fidelity does not establish clinical validity or query relevance.",
+    "The scope includes bibliographic factual statements present in the retrieved text; their external existence was not checked.",
+    "Unsupported means absent or contradicted in the provided retrieval evidence, even when a claim might be true outside that context."
+  ],
+  "annotation_provenance": [
+    "Codex辅助来源核查（共享上下文，非临床专家）"
+  ]
+}

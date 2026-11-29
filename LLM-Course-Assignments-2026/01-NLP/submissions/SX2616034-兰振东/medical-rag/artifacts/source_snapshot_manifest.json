@@ -1,0 +1,132 @@
+{
+  "source": "cMedQA2",
+  "revision": "85feb9278c3ae552c591205cbf3e828368c91f8f",
+  "downloaded_at": "2026-11-29T09:14:47.614399+00:00",
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/zhangsheng93/cMedQA2/85feb9278c3ae552c591205cbf3e828368c91f8f/question.zip?download=true",
+      "file": "question.zip",
+      "sha256": "df4738599e20deed824757c40f78c5a3b752b262d2c730de72d69449d95daa89",
+      "bytes": 7701487,
+      "cached": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zhangsheng93/cMedQA2/85feb9278c3ae552c591205cbf3e828368c91f8f/answer.zip?download=true",
+      "file": "answer.zip",
+      "sha256": "5fd8ba9f049e419929ff3526e7b6902aaa2caba43cf207ea086b1d7755394485",
+      "bytes": 27610046,
+      "cached": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zhangsheng93/cMedQA2/85feb9278c3ae552c591205cbf3e828368c91f8f/train_candidates.zip?download=true",
+      "file": "train_candidates.zip",
+      "sha256": "e3219cfcd5fe0e84e926e815c2029e494ef776520ef32b09f2a24dc3cbac9ab1",
+      "bytes": 23740116,
+      "cached": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zhangsheng93/cMedQA2/85feb9278c3ae552c591205cbf3e828368c91f8f/dev_candidates.zip?download=true",
+      "file": "dev_candidates.zip",
+      "sha256": "3301b55cddbdd512f6960fb4ed72fd27c7b00db2ed3f10e88d0c2764263a379e",
+      "bytes": 2395726,
+      "cached": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zhangsheng93/cMedQA2/85feb9278c3ae552c591205cbf3e828368c91f8f/test_candidates.zip?download=true",
+      "file": "test_candidates.zip",
+      "sha256": "d358f5d6b5711a39942e3798f45b5a66887393d1858e88aa1953925e0b630c07",
+      "bytes": 2394296,
+      "cached": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zhangsheng93/cMedQA2/85feb9278c3ae552c591205cbf3e828368c91f8f/README.md?download=true",
+      "file": "README.md",
+      "sha256": "5a72f9c5eca7927be95760875ae1399d9bde4f44cd43ab74159a5abd2df7b9fe",
+      "bytes": 1771,
+      "cached": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zhangsheng93/cMedQA2/85feb9278c3ae552c591205cbf3e828368c91f8f/LICENSE?download=true",
+      "file": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149,
+      "cached": true
+    }
+  ],
+  "who": [
+    {
+      "slug": "hypertension",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+      "file": "hypertension.html",
+      "sha256": "5150f950d2f37d7f76911232fa9e907e3d86420ff889ea05a26127d1dece0475",
+      "bytes": 113297,
+      "cached": true,
+      "status": "downloaded"
+    },
+    {
+      "slug": "diabetes",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+      "file": "diabetes.html",
+      "sha256": "3b28e8df5a1d61a03b9fe9007c064f2753c854a89f340b712c210aa70993fa88",
+      "bytes": 114265,
+      "cached": true,
+      "status": "downloaded"
+    },
+    {
+      "slug": "healthy-diet",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/healthy-diet",
+      "file": "healthy-diet.html",
+      "sha256": "21f22843c1923a7d25a207d4317e541f9d13211ae9963a98aaf5dafdaef5fab6",
+      "bytes": 127946,
+      "cached": true,
+      "status": "downloaded"
+    },
+    {
+      "slug": "physical-activity",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/physical-activity",
+      "file": "physical-activity.html",
+      "sha256": "ea63e2e852c443bf1dfbfe456ae99753387eb15f828cdb2898dabeb815cbd48b",
+      "bytes": 113413,
+      "cached": true,
+      "status": "downloaded"
+    },
+    {
+      "slug": "depression",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/depression",
+      "file": "depression.html",
+      "sha256": "29d240f6b6a35091ef0493462b91c28b7866229a6c0bfe3b7da20f1ad76c75f0",
+      "bytes": 111263,
+      "cached": true,
+      "status": "downloaded"
+    },
+    {
+      "slug": "antimicrobial-resistance",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/antimicrobial-resistance",
+      "file": "antimicrobial-resistance.html",
+      "sha256": "4a7c4552574efbb1cf7b7e4b1ed4a348b3d983c04b96e3890d3f4b7dea2af2fe",
+      "bytes": 118901,
+      "cached": true,
+      "status": "downloaded"
+    },
+    {
+      "slug": "obesity-and-overweight",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/obesity-and-overweight",
+      "file": "obesity-and-overweight.html",
+      "sha256": "e9032a327547f18247cf397d5309ab876a41148793871105d77785ec552414d1",
+      "bytes": 120991,
+      "cached": true,
+      "status": "downloaded"
+    },
+    {
+      "slug": "hepatitis-b",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hepatitis-b",
+      "file": "hepatitis-b.html",
+      "sha256": "b7272d7d728352fc95722b72918f372e160f9f2d61d64d10028b19d0642ecb65",
+      "bytes": 118809,
+      "cached": true,
+      "status": "downloaded"
+    }
+  ],
+  "source_home": "https://github.com/zhangsheng93/cMedQA2",
+  "license_note": "README: non-commercial research; LICENSE: GPL-3.0. Raw/processed dataset is not redistributed with project code."
+}

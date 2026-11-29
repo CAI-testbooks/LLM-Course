@@ -1,0 +1,114 @@
+{
+  "n": 40,
+  "n_answerable": 30,
+  "n_unanswerable": 10,
+  "accuracy": 0.55,
+  "accuracy_wilson_95ci": [
+    0.39828829888440775,
+    0.6929492471905531
+  ],
+  "answerable_key_fact_accuracy": 0.4,
+  "refusal_accuracy": 1.0,
+  "answer_coverage": 0.35,
+  "citation_f1_answerable": 0.3777777777777778,
+  "unsupported_by_gold_answer_rate_proxy": 0.14285714285714285,
+  "claim_hallucination_rate": null,
+  "hallucination_measurement_status": "requires source-bound claim annotations; proxy above is NOT semantic hallucination rate",
+  "mean_latency_seconds": 7.510842659999616,
+  "abstention_reasons": {
+    "model_abstention": 16,
+    "individual_treatment_boundary": 6,
+    "requested_fact_not_in_snapshot": 2,
+    "insufficient_retrieval_evidence": 2
+  },
+  "executed_at": "2026-11-29T10:36:02.474180+00:00",
+  "config": {
+    "name": "qa-bge-qwen-source-v2",
+    "index_path": "indexes/bge",
+    "embedding": {
+      "kind": "onnx",
+      "model_path": "models/bge-small-zh",
+      "model_revision": null,
+      "dimension": 512,
+      "batch_size": 32,
+      "token_limit": 512,
+      "fit_sample_size": 12000,
+      "query_instruction": "为这个句子生成表示以用于检索相关文章："
+    },
+    "retrieval": {
+      "mode": "hybrid",
+      "candidate_k": 40,
+      "top_k": 5,
+      "rrf_k": 10,
+      "dense_weight": 1.0,
+      "bm25_weight": 0.0,
+      "rerank_lexical": true,
+      "diversity_lambda": 0.8,
+      "rewrite_history": true,
+      "min_dense_score": 0.55,
+      "min_lexical_coverage": 0.06,
+      "abstention_enabled": true
+    },
+    "generation": {
+      "backend": "llama_cpp",
+      "model": "Qwen2.5-0.5B-Instruct",
+      "base_url": "http://127.0.0.1:8080",
+      "tokenizer_path": null,
+      "max_context_tokens": 65536,
+      "max_output_tokens": 384,
+      "request_timeout": 900,
+      "temperature": 0.0,
+      "strict_citations": true,
+      "prompt_version": "source_selection_v2"
+    }
+  },
+  "benchmark_sha256": "cb92be9ea1185c3532e94946c7a1f118c55216dc1bfc664731a8da4669b42ba3",
+  "chunks_sha256": "11dbfbabefaaa3f955b94b44daba0a17570ab1a332f70ef4ffdfa6aae8e2dd81",
+  "embedding_state": {
+    "kind": "onnx",
+    "dimension": 512,
+    "model_sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+    "tokenizer_sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+    "provenance": {
+      "model_id": "Xenova/bge-small-zh-v1.5",
+      "upstream_model": "BAAI/bge-small-zh-v1.5",
+      "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+      "quantization": "ONNX int8 conversion",
+      "pooling": "CLS",
+      "normalization": "L2",
+      "files": [
+        {
+          "url": "https://hf-mirror.com/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/onnx/model_quantized.onnx?download=true",
+          "file": "model_quantized.onnx",
+          "sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+          "bytes": 24010842,
+          "cached": false
+        },
+        {
+          "url": "https://hf-mirror.com/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/tokenizer.json?download=true",
+          "file": "tokenizer.json",
+          "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+          "bytes": 439125,
+          "cached": false
+        },
+        {
+          "url": "https://hf-mirror.com/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/tokenizer_config.json?download=true",
+          "file": "tokenizer_config.json",
+          "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+          "bytes": 367,
+          "cached": false
+        },
+        {
+          "url": "https://hf-mirror.com/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/config.json?download=true",
+          "file": "config.json",
+          "sha256": "d4193ead3a810fd694fa8a31d7fc72fbaebc0668b603e398734bf2f6538ff42f",
+          "bytes": 716,
+          "cached": false
+        }
+      ]
+    },
+    "neural": true,
+    "token_limit": 512
+  },
+  "task": "Author-constructed WHO knowledge and boundary functional suite; not an independent clinical benchmark"
+}

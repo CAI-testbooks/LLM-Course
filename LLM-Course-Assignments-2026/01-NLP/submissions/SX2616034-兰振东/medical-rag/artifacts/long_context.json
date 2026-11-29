@@ -1,0 +1,31 @@
+{
+  "executed_at": "2026-11-29T09:35:42.333974+00:00",
+  "model": "Qwen2.5-0.5B-Instruct",
+  "backend": "llama_cpp",
+  "configured_context_tokens": 65536,
+  "token_counter": "llama.cpp /apply-template + /tokenize",
+  "counted_prompt_tokens": 33796,
+  "observed_usage_prompt_tokens": 33796,
+  "actual_input_over_32k": true,
+  "needle_position": 0.5,
+  "needle_success": true,
+  "response": "ZX684219",
+  "finish_reason": "stop",
+  "seconds": 1257.5537004000507,
+  "prompt_sha256": "ca021805a0b79cadb8f69927166944fa8a61780d4f2ddf555b24fb6118c2a541",
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.13.1",
+      "scikit-learn": "1.5.1",
+      "sqlite-vec": "0.1.6",
+      "onnxruntime": "1.20.1",
+      "tokenizers": "0.21.4",
+      "fastapi": "0.121.0"
+    }
+  },
+  "verification_status": "PASSED",
+  "scope": "One synthetic input and memory probe; not a medical accuracy or comprehensive long-context benchmark. The 0.5B model uses experimental YaRN extension beyond its native 32768 tokens."
+}

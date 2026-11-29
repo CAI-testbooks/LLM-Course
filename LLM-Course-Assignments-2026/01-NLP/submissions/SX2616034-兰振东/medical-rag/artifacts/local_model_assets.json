@@ -1,0 +1,26 @@
+{
+  "recorded_at": "2026-11-29T11:21:23.082122+00:00",
+  "basis": "observed files used in local experiments; digest verification, not a new download",
+  "files": [
+    {
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "bytes": 491400032,
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+    },
+    {
+      "file": "llama-server.exe",
+      "bytes": 10240,
+      "sha256": "30abb7b698d7adf6d7f881a6ab04e1925507b9c8ece231ec045ea106073acecd"
+    },
+    {
+      "file": "model_quantized.onnx",
+      "bytes": 24010842,
+      "sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc"
+    },
+    {
+      "file": "tokenizer.json",
+      "bytes": 439125,
+      "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+    }
+  ]
+}
