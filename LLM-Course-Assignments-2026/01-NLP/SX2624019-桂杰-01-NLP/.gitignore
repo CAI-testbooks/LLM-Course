@@ -5,3 +5,8 @@ __pycache__/
 chroma_db/
 .idea/
 .streamlit/secrets.toml
+
+# 论文原文与本地索引不入版本控制（版权与体积原因）
+documents/**/*.pdf
+documents/**/*.docx
+

@@ -1,22 +1,43 @@
-import hashlib
+"""轻量向量存储：sqlite 保存文本与向量，numpy 做余弦相似度检索。
 
-import chromadb
+为什么不用 ChromaDB：
+1. ChromaDB 1.x 的 Rust 后端在 Windows 上 HNSW 索引无法持久化——写入成功，
+   但进程退出后索引丢失，下次打开报 "Error loading hnsw index"。
+2. 降到 0.5.x（hnswlib）后，与 pyarrow / pypdf 的 C 扩展在同一进程内组合
+   会触发段错误（0xC0000005）。
+在几千到几万条数据规模下，sqlite + numpy 暴力检索更稳定，延迟同样是毫秒级。
+"""
+
+import hashlib
+import json
+import os
+import sqlite3
+
+import numpy as np
 
 from .config import CHROMA_PATH, COLLECTION_NAME, GENERAL_LABEL
 from .ollama_client import embed_texts
 
-_collection = None
+DB_FILE = os.path.join(CHROMA_PATH, f"{COLLECTION_NAME}.sqlite3")
+
+_conn = None
+_cache = {"ids": None, "matrix": None, "docs": None, "metas": None}
 
 
-def get_collection():
-    global _collection
-    if _collection is None:
-        client = chromadb.PersistentClient(path=CHROMA_PATH)
-        _collection = client.get_or_create_collection(
-            name=COLLECTION_NAME,
-            metadata={"hnsw:space": "cosine"},
+def _connect():
+    global _conn
+    if _conn is None:
+        os.makedirs(CHROMA_PATH, exist_ok=True)
+        _conn = sqlite3.connect(DB_FILE, check_same_thread=False)
+        _conn.execute(
+            "CREATE TABLE IF NOT EXISTS items ("
+            "id TEXT PRIMARY KEY, "
+            "document TEXT NOT NULL, "
+            "metadata TEXT, "
+            "vector BLOB NOT NULL)"
         )
-    return _collection
+        _conn.commit()
+    return _conn
 
 
 def stable_id(source, text):
@@ -24,28 +45,69 @@ def stable_id(source, text):
     return hashlib.sha256(raw).hexdigest()
 
 
-def add_documents(records, batch_size=24):
-    """
-    records: [{text, source, metadata}, ...]
-    显式传入 embeddings，避免 Chroma 再去下载自己的向量模型。
-    """
-    collection = get_collection()
+def _normalize(vec):
+    arr = np.asarray(vec, dtype=np.float32)
+    norm = float(np.linalg.norm(arr))
+    return arr / norm if norm else arr
+
+
+def add_documents(records, batch_size=48):
+    """records: [{text, source, metadata}]，按内容哈希去重后 upsert。"""
+    conn = _connect()
     added = 0
     for start in range(0, len(records), batch_size):
         batch = records[start:start + batch_size]
         texts = [x["text"][:12000] for x in batch]
         vectors = embed_texts(texts)
-        ids, metadatas = [], []
-        for item, txt in zip(batch, texts):
-            ids.append(stable_id(item.get("source", "unknown"), txt))
+
+        rows = []
+        for item, txt, vec in zip(batch, texts, vectors):
             md = {k: str(v) for k, v in item.get("metadata", {}).items() if v is not None}
             md["source"] = str(item.get("source", "unknown"))
             md.setdefault("process", GENERAL_LABEL)
             md.setdefault("process_all", md["process"])
-            metadatas.append(md)
-        collection.upsert(ids=ids, documents=texts, embeddings=vectors, metadatas=metadatas)
-        added += len(batch)
+            rows.append((
+                stable_id(item.get("source", "unknown"), txt),
+                txt,
+                json.dumps(md, ensure_ascii=False),
+                _normalize(vec).tobytes(),
+            ))
+
+        conn.executemany(
+            "INSERT INTO items (id, document, metadata, vector) VALUES (?, ?, ?, ?) "
+            "ON CONFLICT(id) DO UPDATE SET "
+            "document=excluded.document, metadata=excluded.metadata, vector=excluded.vector",
+            rows,
+        )
+        conn.commit()
+        added += len(rows)
+        _cache["ids"] = None  # 写入后失效缓存
     return added
+
+
+def _load():
+    if _cache["ids"] is not None:
+        return _cache
+
+    ids, docs, metas, vecs = [], [], [], []
+    for row in _connect().execute("SELECT id, document, metadata, vector FROM items"):
+        ids.append(row[0])
+        docs.append(row[1])
+        metas.append(json.loads(row[2]) if row[2] else {})
+        vecs.append(np.frombuffer(row[3], dtype=np.float32))
+
+    matrix = np.vstack(vecs) if vecs else np.zeros((0, 0), dtype=np.float32)
+    _cache.update(ids=ids, matrix=matrix, docs=docs, metas=metas)
+    return _cache
+
+
+class _Store:
+    def count(self):
+        return _connect().execute("SELECT COUNT(*) FROM items").fetchone()[0]
+
+
+def get_collection():
+    return _Store()
 
 
 def _tags_of(meta):
@@ -54,31 +116,26 @@ def _tags_of(meta):
 
 
 def search_documents(query, n_results=5, process="全部"):
-    collection = get_collection()
-    total = collection.count()
-    if total == 0:
+    data = _load()
+    if not data["ids"]:
         return []
 
-    qvec = embed_texts([query])[0]
-    # 先多取候选，再按工艺过滤，避免过滤后结果不足 top_k。
-    candidates = min(max(n_results * 4, 20), total)
-    result = collection.query(
-        query_embeddings=[qvec],
-        n_results=candidates,
-        include=["documents", "metadatas", "distances"],
-    )
-    docs = result.get("documents", [[]])[0]
-    metas = result.get("metadatas", [[]])[0]
-    distances = result.get("distances", [[]])[0]
+    q = _normalize(embed_texts([query])[0])
+    scores = data["matrix"] @ q  # 向量已归一化，点积即余弦相似度
+    order = np.argsort(-scores)
 
     rows, fallback = [], []
-    for doc, meta, distance in zip(docs, metas, distances):
-        meta = meta or {}
+    for idx in order:
+        meta = data["metas"][idx]
         tags = _tags_of(meta)
-        item = {"text": doc, "metadata": meta, "distance": distance}
+        item = {
+            "text": data["docs"][idx],
+            "metadata": meta,
+            "distance": float(1.0 - scores[idx]),
+        }
         if process == "全部" or process in tags:
             rows.append(item)
-            if process == "全部" and len(rows) >= n_results:
+            if len(rows) >= n_results:
                 break
         elif GENERAL_LABEL in tags:
             fallback.append(item)

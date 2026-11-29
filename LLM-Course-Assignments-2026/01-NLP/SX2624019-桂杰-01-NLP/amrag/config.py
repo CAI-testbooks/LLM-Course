@@ -18,6 +18,11 @@ HF_SKIP_CONFIGS = os.getenv("HF_SKIP_CONFIGS", "fdm_3d_printing_defect,machines"
 OPENALEX_PER_QUERY = int(os.getenv("OPENALEX_PER_QUERY", "30"))
 OPENALEX_MAILTO = os.getenv("OPENALEX_MAILTO", "").strip()
 
+_docs_dir = os.getenv("DOCUMENTS_DIR", "documents")
+DOCUMENTS_DIR = _docs_dir if os.path.isabs(_docs_dir) else os.path.join(BASE_DIR, _docs_dir)
+CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "900"))
+CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
+
 _chroma_path = os.getenv("CHROMA_PATH", "./chroma_db")
 CHROMA_PATH = _chroma_path if os.path.isabs(_chroma_path) else os.path.join(BASE_DIR, _chroma_path)
 COLLECTION_NAME = os.getenv("COLLECTION_NAME", "am_knowledge")
