@@ -125,4 +125,4 @@ artifacts/      已执行指标、来源核查、数据指纹、图表及 Demo �
 
 原始数据、完整逐题输出、模型权重和向量索引不提交到 GitHub，运行脚本可重新获取和构建。数据及模型权利说明见 [DATA_CARD.md](DATA_CARD.md)；AI 辅助说明见 [AI_DISCLOSURE.md](AI_DISCLOSURE.md)。
 
-课程提交和 PR 草稿见 [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md) 与 [PR_DESCRIPTION.md](PR_DESCRIPTION.md)。目前只有本地材料，GitHub 提交尚待有效登录授权。
+课程提交状态和 PR 描述见 [SUBMISSION_STATUS.md](SUBMISSION_STATUS.md) 与 [PR_DESCRIPTION.md](PR_DESCRIPTION.md)。提交代码仓库为 [RichardLanCode/LLM-Course](https://github.com/RichardLanCode/LLM-Course)，作业分支为 `assignment/01-nlp-sx2616034`。

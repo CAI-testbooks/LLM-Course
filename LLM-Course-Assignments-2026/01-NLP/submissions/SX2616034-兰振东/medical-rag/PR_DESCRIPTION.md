@@ -10,13 +10,14 @@
 ## 代码与 Demo
 
 - 目标代码仓库：https://github.com/CAI-testbooks/LLM-Course
+- 提交代码仓库：https://github.com/RichardLanCode/LLM-Course ，分支 `assignment/01-nlp-sx2616034`。
 - 本次代码目录：`LLM-Course-Assignments-2026/01-NLP/submissions/SX2616034-兰振东/medical-rag/`
 - Demo：http://127.0.0.1:8000 （需按 README 在本机启动；没有已发布的公网 Demo，不能供异地直接访问。）
 - Demo 截图：作业目录 `artifacts/demo/knowledge.jpg`、`multiturn.jpg`、`multiturn_boundary.jpg`、`refusal.jpg`。
 - 报告：`SX2616034-兰振东-01-NLP.md`。
 - 附录：`notebooks/SX2616034-兰振东-01-NLP-附录.ipynb`，免费 Colab T4 流程，本次输出为空。
 
-本描述为待提交草稿。课程仓库固定提交 `dba9b6e576c91f330885aea359832194c2c7ae1d` 未包含 `.github/pull_request_template.md`，按题目逐项填写，并提供作业目录内模板。推送与实际 PR 链接见 `SUBMISSION_STATUS.md`。
+本次通过个人 fork 向课程仓库提交。课程仓库固定提交 `dba9b6e576c91f330885aea359832194c2c7ae1d` 未包含 `.github/pull_request_template.md`，按题目逐项填写，并提供作业目录内模板。实际 PR 链接见 `SUBMISSION_STATUS.md`。
 
 ## 数据、方法与评估
 
