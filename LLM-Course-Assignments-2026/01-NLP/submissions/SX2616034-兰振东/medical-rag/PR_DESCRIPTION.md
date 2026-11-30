@@ -11,6 +11,7 @@
 
 - 目标代码仓库：https://github.com/CAI-testbooks/LLM-Course
 - 提交代码仓库：https://github.com/RichardLanCode/LLM-Course ，分支 `assignment/01-nlp-sx2616034`。
+- 课程 PR：https://github.com/CAI-testbooks/LLM-Course/pull/105
 - 本次代码目录：`LLM-Course-Assignments-2026/01-NLP/submissions/SX2616034-兰振东/medical-rag/`
 - Demo：http://127.0.0.1:8000 （需按 README 在本机启动；没有已发布的公网 Demo，不能供异地直接访问。）
 - Demo 截图：作业目录 `artifacts/demo/knowledge.jpg`、`multiturn.jpg`、`multiturn_boundary.jpg`、`refusal.jpg`。
