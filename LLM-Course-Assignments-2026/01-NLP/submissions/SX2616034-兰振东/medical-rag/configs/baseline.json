@@ -1,0 +1,7 @@
+{
+  "name": "v0-lsa-dense",
+  "index_path": "indexes/lsa",
+  "embedding": {"kind": "lsa", "dimension": 128, "batch_size": 128},
+  "retrieval": {"mode": "dense", "candidate_k": 40, "top_k": 5, "rerank_lexical": false, "diversity_lambda": 1.0, "rewrite_history": false, "abstention_enabled": false},
+  "generation": {"backend": "extractive", "prompt_version": "baseline", "strict_citations": false, "max_context_tokens": 65536}
+}

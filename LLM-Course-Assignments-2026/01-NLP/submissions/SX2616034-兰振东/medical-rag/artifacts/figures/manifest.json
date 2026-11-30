@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-11-29T11:11:29.682600+00:00",
+  "inputs": {
+    "retrieval_lsa": "579340150ac7cc65b56f5d5f64083f9871d81cd913bbda3c1e0028252c359396",
+    "retrieval_bge_dense": "bb229db3f8524bfa29b78973a04e20f5a98550fff35cd26f002534d2b3715ab8",
+    "retrieval_bge_tuned": "fe2b392eadb8292323e1163fe4b5ed16ecf98e9a909090361db8faa463f34f3a",
+    "qa_baseline": "beb029ce7054c7155b626f5d8df99fdb02c2e9d6d7f61f8df37b21354238711a",
+    "qa_optimized": "73f74176decc8177a5abed6361dc343689517fc5b9c029552e732449ebe2b778",
+    "qa_source_v2": "5f991b45392f347e233b8be4ba42c023a63c23f1c4fbe81d4a538c5b25b20517",
+    "qa_source_v3": "8f3bd08bb31980274dc1fcf7d35e3c1e642f1f14e2e29fefe7f998842d6ef86a"
+  },
+  "scope": "Measured retrieval and functional-suite curves only; iteration curves are development results, not a blind test or training loss."
+}

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-29T11:21:07.806329+00:00",
+  "pytest": {
+    "status": "passed",
+    "tests": 9,
+    "warning": "Starlette anyio BlockingPortal deprecated alias; non-failing"
+  },
+  "ruff": "All checks passed",
+  "config_count": 11,
+  "notebook_code_cells": 8,
+  "notebook_syntax": "passed after removing Colab magic",
+  "notebook_executed": false,
+  "local_report_links": "all resolved",
+  "data_validation": "6000 train pairs, official split isolation and candidates/gold sources verified",
+  "web_personal_treatment_check": true,
+  "test_source_sha256": "961ac055a24de681a618a6156da02b0fe0420a31fc30409b9fe4cdec258b41a9"
+}

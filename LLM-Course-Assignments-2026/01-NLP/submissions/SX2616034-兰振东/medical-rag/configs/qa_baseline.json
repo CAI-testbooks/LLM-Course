@@ -1,0 +1,30 @@
+{
+  "name": "qa-bge-qwen-dense",
+  "index_path": "indexes/bge",
+  "embedding": {
+    "kind": "onnx",
+    "model_path": "models/bge-small-zh",
+    "dimension": 512,
+    "batch_size": 32,
+    "token_limit": 512
+  },
+  "retrieval": {
+    "mode": "dense",
+    "candidate_k": 40,
+    "top_k": 5,
+    "rerank_lexical": false,
+    "diversity_lambda": 1.0,
+    "rewrite_history": false,
+    "abstention_enabled": false
+  },
+  "generation": {
+    "backend": "llama_cpp",
+    "model": "Qwen2.5-0.5B-Instruct",
+    "base_url": "http://127.0.0.1:8080",
+    "max_context_tokens": 65536,
+    "max_output_tokens": 384,
+    "request_timeout": 900,
+    "strict_citations": false,
+    "prompt_version": "baseline"
+  }
+}
