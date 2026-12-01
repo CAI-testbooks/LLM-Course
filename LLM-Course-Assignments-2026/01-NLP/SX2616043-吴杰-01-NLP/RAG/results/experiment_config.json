@@ -1,0 +1,118 @@
+{
+  "model_id": "deepseek-flash[1M]",
+  "context_window": 1048576,
+  "max_output_tokens": 8192,
+  "device": "remote-api",
+  "quantization": "none (API 推理，本地不加载权重)",
+  "embed_device": "cpu",
+  "max_new_tokens": 1024,
+  "temperature": 0.0,
+  "seed": 20261120,
+  "judge_model": "deepseek-flash[1M]",
+  "judge_temperature": 0.0,
+  "groups": {
+    "baseline": {
+      "use_rag": false,
+      "top_k": 0,
+      "mode": "dense",
+      "group": "main"
+    },
+    "rag_v1": {
+      "use_rag": true,
+      "top_k": 4,
+      "mode": "dense",
+      "group": "main"
+    },
+    "rag_v2": {
+      "use_rag": true,
+      "top_k": 4,
+      "mode": "dense",
+      "group": "main"
+    },
+    "ablation": {
+      "use_rag": true,
+      "top_k": 4,
+      "mode": "dense",
+      "group": "ablation"
+    }
+  },
+  "chosen_v2": {
+    "top_k": 4,
+    "mode": "dense",
+    "label": "k=4 dense"
+  },
+  "val_results": {
+    "k=3 dense": {
+      "use_rag": true,
+      "top_k": 3,
+      "mode": "dense",
+      "group": "main",
+      "accuracy": 0.2222,
+      "n": 36
+    },
+    "k=4 dense": {
+      "use_rag": true,
+      "top_k": 4,
+      "mode": "dense",
+      "group": "main",
+      "accuracy": 0.3333,
+      "n": 36
+    },
+    "k=6 hybrid": {
+      "use_rag": true,
+      "top_k": 6,
+      "mode": "hybrid",
+      "group": "main",
+      "accuracy": 0.1944,
+      "n": 36
+    },
+    "k=8 hybrid": {
+      "use_rag": true,
+      "top_k": 8,
+      "mode": "hybrid",
+      "group": "main",
+      "accuracy": 0.25,
+      "n": 36
+    },
+    "k=4 mmr": {
+      "use_rag": true,
+      "top_k": 4,
+      "mode": "mmr",
+      "group": "main",
+      "accuracy": 0.2222,
+      "n": 36
+    }
+  },
+  "samples": {
+    "val": 36,
+    "test": 20
+  },
+  "unit_counts": {
+    "cardiology": {
+      "units": 2592,
+      "samples": 2592
+    },
+    "ecg_knowledge": {
+      "units": 2247,
+      "samples": 2247
+    },
+    "complex": {
+      "units": 1931,
+      "samples": 1931
+    },
+    "medical_inquiry": {
+      "units": 2931,
+      "samples": 11724
+    }
+  },
+  "judge_prompt": "You are a strict medical evaluation judge. Compare the system answer with the reference answer.\n\nQuestion (Chinese): {q}\nReference answer (original English): {gold}\nSystem answer (Chinese): {ans}\nRetrieved evidence (English, may be empty): {evidence}\n\nReturn STRICT JSON only:\n{{\"correct\": 0 or 1, \"reason\": \"<=40 words\", \"hallucinated\": 0 or 1, \"hallucination_reason\": \"<=40 words\"}}\n\nRules:\n- correct=1 only if the system answer's key medical conclusions agree with the reference answer; cross-lingual semantic comparison is allowed.\n- If the system answer is a refusal / says it cannot answer, correct=0.\n- hallucinated=1 if the non-refusal system answer contains at least one key medical claim that is unsupported by the evidence AND/OR conflicts with the reference answer; otherwise 0.\n- If evidence is empty (baseline), judge hallucination against the reference answer only.\n",
+  "support_prompt": "You evaluate retrieval quality for a medical RAG system.\nQuestion: {q}\nReference answer: {gold}\n\nCandidate passages:\n{passages}\n\nDecide which passages contain information that directly supports (fully or partially) the reference answer.\nReturn STRICT JSON only: {{\"support\": [1, 3]}}  (1-based passage numbers; empty list if none)",
+  "translation_prompt": "把下面的英文心电/心血管临床问题翻译成简洁、自然、准确的中文疑问句。\n只输出译文，不要解释，不要回答问题。\n英文问题：{q}",
+  "metrics_definition": {
+    "accuracy": "固定 LLM judge（temperature=0）判断回答关键结论与金标是否一致",
+    "citation_f1": "silver/proxy 自动代理指标：judge 判定检索 chunk 是否支持金标，micro P/R/F1；仅非拒答且 silver 非空样本",
+    "hallucination_rate": "非拒答回答中含无依据/与金标冲突关键结论的比例",
+    "violation_rate": "silver 为空（资料不足）却未拒答的比例（代理口径）"
+  },
+  "runtime_seconds": 1757.3
+}

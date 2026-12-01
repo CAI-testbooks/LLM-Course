@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-11-21T20:08:12",
+  "kb_stats": {
+    "per_file": {
+      "Long text diagnosis.json": {
+        "raw_records": 2931,
+        "valid_records": 2931,
+        "invalid_records": 0,
+        "empty_field_records": 0,
+        "docs": 11720,
+        "field_types": {
+          "diagnosis_result": 2931,
+          "qa_comprehensive_diagnostic_qa": 2931,
+          "qa_long_term_treatment_plan_qa": 2929,
+          "qa_long_term_prognosis_qa": 2929
+        }
+      },
+      "Cross modal diagnosis (ECG Text corresponding diagnosis).json": {
+        "raw_records": 20032,
+        "valid_records": 19039,
+        "invalid_records": 993,
+        "empty_field_records": 0,
+        "docs": 19039,
+        "field_types": {
+          "cross_modal_qa": 19039
+        }
+      }
+    },
+    "raw_records_total": 22963,
+    "valid_records_total": 21970,
+    "docs_before_dedup": 30759,
+    "exact_duplicates": 44,
+    "near_duplicate_pairs": 76,
+    "near_duplicates_dropped": 76,
+    "docs_after_dedup": 30639
+  },
+  "eval_files": {
+    "cardiology": {
+      "file": "Cardiology Knowledge (Basic Knowledge Q&A).json",
+      "records": 2592,
+      "top_type": "list",
+      "fields": [
+        "A",
+        "Q"
+      ],
+      "empty_records": 0,
+      "turns": 0,
+      "questions_count": 2592,
+      "exact_overlap_with_kb": 0,
+      "near_overlap_with_kb_sample2000": 0
+    },
+    "ecg_knowledge": {
+      "file": "ECG Knowledge (Basic Q&A).json",
+      "records": 2247,
+      "top_type": "list",
+      "fields": [
+        "A",
+        "Q"
+      ],
+      "empty_records": 0,
+      "turns": 0,
+      "questions_count": 2247,
+      "exact_overlap_with_kb": 0,
+      "near_overlap_with_kb_sample2000": 0
+    },
+    "complex": {
+      "file": "Complex diagnosis (analysis of difficult diseases).json",
+      "records": 1931,
+      "top_type": "list",
+      "fields": [
+        "A",
+        "Disease",
+        "Q"
+      ],
+      "empty_records": 0,
+      "turns": 0,
+      "questions_count": 1931,
+      "exact_overlap_with_kb": 0,
+      "near_overlap_with_kb_sample2000": 0
+    },
+    "medical_inquiry": {
+      "file": "Medical inquiry, multiple rounds of dialogue between doctors and patients.json",
+      "records": 2931,
+      "top_type": "list",
+      "fields": [
+        "QA",
+        "result",
+        "subject_id"
+      ],
+      "empty_records": 0,
+      "turns": 28308,
+      "questions_count": 28308,
+      "exact_overlap_with_kb": 0,
+      "near_overlap_with_kb_sample2000": 0
+    }
+  },
+  "total_dedup_records": 40340,
+  "threshold": 5000
+}
