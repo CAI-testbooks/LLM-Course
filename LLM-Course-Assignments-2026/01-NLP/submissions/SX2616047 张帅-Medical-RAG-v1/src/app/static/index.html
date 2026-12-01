@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>循证 · 析疑 — 中文医疗领域特定 RAG 问答系统</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="is-landing">
+  <canvas id="bgFieldCanvas" aria-hidden="true"></canvas>
+
+  <main class="workspace-grid">
+    <section class="left-column">
+      <header class="hero-brand" id="heroBrand">
+        <div class="hero-title-wrap" id="heroTitleWrap">
+          <div class="hero-kicker" id="heroKicker">CMEDQA-2026 // 70MM DIAGNOSTIC ARCHIVE</div>
+          <h1 class="hero-title">
+            <span class="t-ink">循证</span><span class="t-dot">·</span><span class="t-teal">析疑</span>
+          </h1>
+          <p class="hero-subtitle">中文医疗领域特定 RAG 问答系统</p>
+        </div>
+
+        <div class="telemetry-chip" id="telemetryChip">
+          <span class="chip-dot" id="statusDot"></span>
+          <span id="versionBadge">HYBRID + RERANK</span>
+          <span class="chip-sep">/</span>
+          <span id="fovText">FOV 0 / 65.5K</span>
+        </div>
+      </header>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="composer-dock" id="composerDock">
+        <div class="composer-shell">
+          <textarea
+            id="queryInput"
+            rows="1"
+            placeholder="输入你的医疗健康问题（Enter 发送，Shift+Enter 换行）"
+          ></textarea>
+          <div class="composer-actions">
+            <button id="clearBtn" type="button" title="清空对话并返回首页">清空</button>
+            <button id="sendBtn" type="button">发送</button>
+          </div>
+        </div>
+
+        <div class="examples-row">
+          <button type="button" class="example-pill" data-query="怀孕25周昨晚着凉了，早上拉肚子怎么办？">孕期着凉腹泻</button>
+          <button type="button" class="example-pill" data-query="饮食上需要注意什么？">多轮追问：饮食注意</button>
+          <button type="button" class="example-pill" data-query="Python 中如何使用 asyncio 实现并发请求？">域外拒答测试</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="cartridge-zone" id="cartridgeZone">
+      <div class="film-stage-header">
+        <div class="stage-meta">
+          <span class="cartridge-label">EVIDENCE DECK // 70MM</span>
+          <span class="cartridge-state" id="hudState">STANDING BY</span>
+        </div>
+        <button type="button" class="stack-toggle-btn" id="stackToggleBtn" hidden>铺开视图</button>
+      </div>
+
+      <div class="film-lightbox" id="filmLightbox">
+        <div class="film-placeholder" id="filmPlaceholder">
+          胶片暗盒待命中——提问后将从下方出片口吐出并显影循证胶片
+        </div>
+        <div class="film-tray is-stacked" id="filmTray"></div>
+      </div>
+
+      <div class="cartridge-dock" id="cartridgeDock">
+        <div class="cartridge-lip-mask" id="cartridgeLipMask" aria-hidden="true"></div>
+        <canvas id="cartridgeCanvas"></canvas>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="disclaimer-foot" id="disclaimerBar">
+    【医疗免责声明】本系统回答仅供健康科普参考，不构成临床诊疗依据。如有身体不适，请及时前往正规医院就诊。
+  </footer>
+
+  <div id="linkOverlay" aria-hidden="true"></div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
