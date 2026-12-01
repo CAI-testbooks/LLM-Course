@@ -1,0 +1,66 @@
+# 中文医疗领域 RAG 问答系统全局配置
+
+project:
+  name: "medical-rag-qa"
+  version: "v2-retrieval"
+  seed: 42
+
+data:
+  dataset_name: "cMedQA2"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  samples_dir: "data/samples"
+  kb_size: 5000                # MVP 知识库最小条目数（>= 5000）
+  eval_size: 300               # 独立领域评测集条数
+  ood_size: 80                 # 拒答/域外测试集条数
+  chunk_size: 400              # 单块最大字符数
+  chunk_overlap: 50            # 分块重叠字符数
+
+embedding:
+  provider: "local"            # local | dashscope
+  local_model: "BAAI/bge-base-zh-v1.5"
+  onnx_model: "Xenova/bge-base-zh-v1.5"
+  onnx_file: "onnx/model_quantized.onnx"
+  device: "auto"               # auto | cpu | mps | cuda
+  batch_size: 64
+  # 云端对比选项（provider=dashscope 时生效）
+  dashscope_model: "text-embedding-v3"
+
+retrieval:
+  vectorstore_dir: "data/vectorstore"
+  collection_name: "cmedqa_kb"
+  bm25_index_file: "bm25_index.json"
+  mode: "hybrid"               # dense | hybrid
+  top_k: 5
+  candidate_k: 15
+  dense_weight: 0.65
+  bm25_weight: 0.35
+  rerank_enabled: true         # V2 开启 Cross-Encoder 重排
+  rerank_model: "Xenova/bge-reranker-base"
+  rerank_onnx_file: "onnx/model_quantized.onnx"
+  rerank_batch_size: 16
+  rerank_top_k: 5
+
+llm:
+  provider: "deepseek"         # deepseek | local
+  model: "deepseek-chat"
+  max_context_tokens: 65536    # >32k 长上下文支持（64k 预算）
+  max_output_tokens: 1536
+  temperature: 0.2
+  timeout: 120
+
+rag:
+  max_history_turns: 6
+  query_rewrite_enabled: true  # V1 开启多轮 Query 改写
+  min_similarity_score: 0.20   # V2 Reranker Sigmoid 概率阈值（0.20 拦截 95% OOD 且领域内 100% 通过）
+  min_chunk_score: 0.15        # 过滤重排后低相关性噪声片段（至少保留 Top-1）
+  require_citation: true       # 要求非拒答回答必须附带至少一条有效引用
+  disclaimer: "【医疗免责声明】本系统回答仅供健康科普参考，不构成临床诊疗依据。如有身体不适，请及时前往正规医院就诊。"
+
+app:
+  framework: "fastapi"         # fastapi (V4) | gradio (MVP)
+  host: "127.0.0.1"
+  port: 8000
+
+eval:
+  results_dir: "results"
