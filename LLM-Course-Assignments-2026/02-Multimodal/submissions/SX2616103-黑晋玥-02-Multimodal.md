@@ -3,7 +3,7 @@
 - 已完成选题，确定方向为 02-Multimodal。
 - 独立代码仓库正在搭建中。
 ## 20261203进度报告
-**独立代码仓库链接**：https://github.com/Moony0517/Multimodal-FakeNews-Assistant
+**独立代码仓库链接**：https://github.com/Moony0517/FakeNewsCheck-Assistant
 ### 1. 工程规范与目录结构搭建
 为了确保项目的可复现性，本周完成了独立代码仓库的初始化。编写了依赖清单 `requirements.txt`。
 ### 2. 数据管道的双线推进
