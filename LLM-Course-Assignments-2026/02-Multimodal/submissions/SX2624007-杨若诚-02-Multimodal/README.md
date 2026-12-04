@@ -1,11 +1,9 @@
 # 基于PathCoT的病理视觉推理系统
 
-《大模型原理与技术》2026 年课程综合作业 · 02-Multimodal
+- 学号与姓名：SX2624007 杨若诚
+- 课程方向：02-Multimodal
+- [课程报告 PDF](SX2624007-杨若诚-02-Multimodal.pdf)
+- [公开代码与运行说明](https://github.com/MasterAlphZero/PathCoT_Platform)
+- [Demo 操作录像](https://github.com/MasterAlphZero/PathCoT_Platform/blob/main/docs/demo/pathcot-demo.webm)
 
-本项目使用公开的 LLaVA-1.5-7B 权重，针对单张病理图像实现图像描述、视觉问答和 PathCoT 分阶段推理。思考模式依次展示任务规划、专家观察、证据聚合与答案复核。原生网页支持图像浏览、局部区域分析和多轮对话。
-
-- [公开代码仓库](https://github.com/MasterAlphZero/PathCoT_Platform)
-- [Demo 启动步骤和演示说明](https://github.com/MasterAlphZero/PathCoT_Platform#demo)
-- [模型架构图](https://github.com/MasterAlphZero/PathCoT_Platform/blob/main/docs/figures/pathcot-architecture-v2.png)
-
-课程报告将在后续提交。
+项目基于 LLaVA-1.5-7B，实现单张病理图像的区域浏览、直接问答和 PathCoT 分阶段分析。演示素材为 PathOPEN 的真实 H&E 组织切片与开放式视觉问答，样本署名与展示边界见代码仓库。
