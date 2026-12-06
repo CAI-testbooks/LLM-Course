@@ -29,7 +29,11 @@
 
 ## V0.2 阶段更新（2026 年 12 月 6 日）
 
-本阶段完成 ROS 2 导航底座和真实 STM32 双轮硬件在环闭环。运行环境为 WSL2 Ubuntu 24.04、ROS 2 Jazzy 和 Gazebo Sim。项目链接指向已公开的 V0.1 基线。V0.2 验收代码位于本地 ROS 2 工作空间的双轮 HIL 分支，提交为 `9ce58e0`。
+本阶段完成 ROS 2 导航底座和真实 STM32 双轮硬件在环闭环。运行环境为 WSL2 Ubuntu 24.04、ROS 2 Jazzy 和 Gazebo Sim。V0.2 源码已在原项目仓库发布。相比 V0.1，累计变更包括固件与主机双向通信、底盘仿真和运动学校准、AMCL、Nav2、巡检、单轮 HIL、双轮台架、双轮 Gazebo HIL 与独立撤力保护。
+
+- [V0.2 完整项目源码](https://github.com/Atelas-loyce/Embodied-Robot-HIL/tree/75183e9)
+- [V0.1 到 V0.2 的全部差异](https://github.com/Atelas-loyce/Embodied-Robot-HIL/compare/2016d43...75183e9)
+- [复现说明、验收报告和测量数据](https://github.com/Atelas-loyce/Embodied-Robot-HIL/tree/75183e9/ros2_ws/docs)
 
 | 环节 | 本阶段结果 |
 | --- | --- |
