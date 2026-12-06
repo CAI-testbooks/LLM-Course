@@ -2,11 +2,11 @@
 
 **叶俊泽 · SZ2616052 · 方向 03 智能体及具身智能 · 2026 年 12 月 6 日**
 
-- **独立公开代码仓库**：[https://github.com/MasterToycode/ScanHarness](https://github.com/MasterToycode/ScanHarness)（里程碑固定快照：[`v0.1.0` / `ba1087a`](https://github.com/MasterToycode/ScanHarness/tree/v0.1.0)）
+- **独立公开代码仓库**：[https://github.com/MasterToycode/ScanHarness](https://github.com/MasterToycode/ScanHarness)（代码快照固定：[`d921d0e`](https://github.com/MasterToycode/ScanHarness/tree/d921d0e)）
 - **版本发布页（GitHub Release）**：[https://github.com/MasterToycode/ScanHarness/releases/tag/v0.1.0](https://github.com/MasterToycode/ScanHarness/releases/tag/v0.1.0)
-- **真实物理仿真与 5 mm 稀疏 TSDF 点云实时重建演示视频**：[demo_m5_floor_fix_tsdf.mp4 (16.77 MB)](https://github.com/MasterToycode/ScanHarness/releases/download/v0.1.0/demo_m5_floor_fix_tsdf.mp4)
+- **真实物理仿真与 5 mm 稀疏 TSDF 点云实时重建演示视频**：[demo_m5_floor_fix_tsdf.mp4 (14.31 MB, H.264 Main@L4.0 1080p 30fps)](https://github.com/MasterToycode/ScanHarness/releases/download/v0.1.0/demo_m5_floor_fix_tsdf.mp4)
 
-> **版本说明**：本报告对应项目首个公开发布里程碑 **`v0.1.0`**（commit `ba1087a`），聚焦 2026 年 12 月 5 日最新完成的**零穿模（Zero-Clipping）具身扫描 Harness 基准测试与 5 mm 稀疏 TSDF 点云重建结果**。项目处于持续迭代中，后续多随机种子复现、跨物体泛化与 `v0.2.0` 改进将继续在独立仓库与课程后续进度中更新。
+> **版本说明**：本报告对应项目首个公开发布里程碑 **`v0.1.0`**（最新代码快照 `d921d0e`），聚焦 2026 年 12 月 5 日最新完成的**零穿模（Zero-Clipping）具身扫描 Harness 基准测试与 5 mm 稀疏 TSDF 点云重建结果**。项目处于持续迭代中，后续多随机种子复现、跨物体泛化与 `v0.2.0` 改进将继续在独立仓库与课程后续进度中更新。
 
 ---
 
@@ -29,26 +29,11 @@
 
 ## 2. 系统架构与核心技术创新
 
-Direct VLM 在真实 3D 物理仿真中直接输出连续 6-DoF 位姿或底层运动指令时，极易因空间尺度失真、机械臂奇异/自碰撞、遮挡视角估算偏差而连续触发运动规划失败。为此，ScanHarness 设计了**五层解耦的具身智能体架构**：
+Direct VLM 在真实 3D 物理仿真中直接输出连续 6-DoF 位姿或底层运动指令时，极易因空间尺度失真、机械臂奇异/自碰撞、遮挡视角估算偏差而连续触发运动规划失败。为此，ScanHarness 设计了**闭环解耦的具身智能体架构**：
 
-```text
-┌───────────────────────────────────────────────────────────────────────────┐
-│ Layer 5: 隔离式离线评测与安全审计 (offline_eval)                             │
-│  · 100k 确定性 GT 采样 (seed=0) · 400k 点整机净空只写审计 · 5mm 稀疏 TSDF 指标 │
-├───────────────────────────────────────────────────────────────────────────┤
-│ Layer 4: 强约束 VLM 决策层 & 防早停门控 (Strict 5-Action + CompletionGateV2)│
-│  · 严格 5 动作契约 · 多模态摘要输入 · Fail-Closed 门控阻断早停/判定收敛        │
-├───────────────────────────────────────────────────────────────────────────┤
-│ Layer 3: 结构化具身 Harness 策略层 (GenericSpatial + CoarseToFinePolicy)    │
-│  · 无物体语义先验空间表征 · 四象限宏观环绕 -> 局部空洞/底面精细补扫            │
-├───────────────────────────────────────────────────────────────────────────┤
-│ Layer 2: 具身感知、空间记忆与安全运动规划                                     │
-│  · 在线 2cm VoxelMap · 实时 5mm 稀疏 TSDF 融合 · 2D A* 避障 + 整机碰撞校验    │
-├───────────────────────────────────────────────────────────────────────────┤
-│ Layer 1: 真实物理仿真底座 (NVIDIA Isaac Sim 6.2.0)                          │
-│  · Carter 移动底盘 + UR10e 机械臂 + 腕部 RGB-D 相机 · NASA X-57 物理场景      │
-└───────────────────────────────────────────────────────────────────────────┘
-```
+![ScanHarness 闭环系统架构图](https://raw.githubusercontent.com/MasterToycode/ScanHarness/d921d0e/docs/assets/fig1_architecture.png)
+
+*图 1：ScanHarness 闭环系统架构。左侧为 Isaac Sim 6.2 真实物理平台与纯 NumPy 双层体素感知；中间为无物体语义先验的 VLM Harness（`GenericSpatial`、`CoarseToFinePolicy` + 严格 5 动作契约、Fail-Closed `CompletionGateV2`）；右侧虚线框为严格隔离的离线 GT 评测与 400k 点整机净空审计层（零在线 GT 泄露）。*
 
 ### 四项核心技术亮点
 
@@ -70,6 +55,10 @@ Direct VLM 在真实 3D 物理仿真中直接输出连续 6-DoF 位姿或底层�
 ## 3. 2026-12-05 最新 Harness 与 5 mm TSDF 实验结果
 
 以下仅展示 **2026 年 12 月 5 日最新更新的零穿模具身 Harness 基准测试与 5 mm 稀疏 TSDF 点云重建结果**。全部实验在全尺寸 **NASA X-57 Maxwell** 物理场景（`2.10 × 2.71 × 0.76 m`，表面积 `4.744 m²`）下运行，采用统一 100k 确定性 GT 采样（`seed=0`）与 400k 点整机净空审计。
+
+![2026-12-05 零穿模基准与 5 mm 稀疏 TSDF 定量评测结果](https://raw.githubusercontent.com/MasterToycode/ScanHarness/d921d0e/docs/assets/fig2_benchmark.png)
+
+*图 2：2026-12-05 零穿模基准定量结果总览。(a) `lift = 0.45 m` 下 ScanHarness 与配对 Direct VLM 基线对比（`+71.0 pp` / 4.9× Voxel、`+72.3 pp` / 6.2× TSDF，0 次整机穿模）；(b) `H·GPT-6Astra` 夹具高度受控消融（`0.45 m` vs `0.65 m`，底面 `-Z` 覆盖率跃升 `+14.0 pp`）；(c) `H·DeepSeek` 5 mm 稀疏 TSDF 全维精度剖面（Chamfer L1 = `5.32 mm`，`bwd p50 = 2.20 mm`）。*
 
 ### 3.1 主基准测试结果（`lift = 0.45 m`，全回合 0 次整机 GT 穿模）
 
@@ -102,29 +91,19 @@ Direct VLM 在真实 3D 物理仿真中直接输出连续 6-DoF 位姿或底层�
 
 ## 4. 真实物理仿真与 5 mm 稀疏 TSDF 点云可视化展示
 
-### 4.1 真实物理仿真与 5 mm 稀疏 TSDF 同屏演示（`H·DeepSeek`，2026-12-05）
+### 4.1 真实物理仿真与 5 mm 稀疏 TSDF 动态预览（`H·DeepSeek`，2026-12-05）
 
-> 完整 1080p 真实物理仿真与点云实时生长视频请点击：[`demo_m5_floor_fix_tsdf.mp4` (Release `v0.1.0`)](https://github.com/MasterToycode/ScanHarness/releases/download/v0.1.0/demo_m5_floor_fix_tsdf.mp4)
+> 完整 1080p 30fps 无闪烁高清演示视频（H.264 `Main@L4.0`，`14.31 MB`）请点击：[`demo_m5_floor_fix_tsdf.mp4` (Release `v0.1.0`)](https://github.com/MasterToycode/ScanHarness/releases/download/v0.1.0/demo_m5_floor_fix_tsdf.mp4)
 
-![Isaac Sim 6.2 真实物理仿真与 Open3D 5mm 稀疏 TSDF 实时同屏重建](https://raw.githubusercontent.com/MasterToycode/ScanHarness/v0.1.0/docs/assets/demo_splitscreen_hero.png)
+![Isaac Sim 6.2 真实物理仿真与 Open3D 5mm 稀疏 TSDF 实时同屏重建动态预览](https://raw.githubusercontent.com/MasterToycode/ScanHarness/d921d0e/docs/assets/demo_preview.gif)
 
-*图 1：左屏为 Isaac Sim 6.2.0 中 Carter+UR10e 围绕 NASA X-57 执行 A\* 避障与零穿模扫描的 100% 真实物理回放；右屏为同步生长的 Open3D 5 mm 稀疏 TSDF 点云与相机轨迹（53/53 有效视角、92.1% R@2cm、165,763 点、0 次穿模、自主 `STOP_NO_PROGRESS`）。*
+*图 3：真实物理仿真与 5 mm 稀疏 TSDF 实时生长同屏动态预览。左屏为 Isaac Sim 6.2.0 中 Carter+UR10e 围绕 NASA X-57 执行 A\* 避障与零穿模扫描的 100% 真实物理回放；右屏为同步生长的 Open3D 5 mm 稀疏 TSDF 点云与相机轨迹（53/53 有效视角、92.1% R@2cm、165,763 点、0 次穿模、自主 `STOP_NO_PROGRESS`）。*
 
-### 4.2 5 mm 稀疏 TSDF 多视角重建效果（等轴测 / 侧视图 / 底面仰视图）
+### 4.2 5 mm 稀疏 TSDF 多视角点云重建与 Direct VLM 对比图版
 
-| 等轴测全局视图（Isometric） | 机身与尾翼侧视图（Side Profile） | 机身与机翼底面视图（Bottom `-Z`） |
-| :---: | :---: | :---: |
-| ![5mm TSDF Isometric](https://raw.githubusercontent.com/MasterToycode/ScanHarness/v0.1.0/docs/assets/tsdf_iso.png) | ![5mm TSDF Side](https://raw.githubusercontent.com/MasterToycode/ScanHarness/v0.1.0/docs/assets/tsdf_side.png) | ![5mm TSDF Bottom](https://raw.githubusercontent.com/MasterToycode/ScanHarness/v0.1.0/docs/assets/tsdf_bottom.png) |
+![5 mm 稀疏 TSDF 多视角重建与 Direct VLM 对比图版](https://raw.githubusercontent.com/MasterToycode/ScanHarness/d921d0e/docs/assets/fig3_pointcloud_plate.png)
 
-*图 2：5 mm 稀疏 TSDF 点云多视角渲染（按 GT 表面误差着色），完整还原了 NASA X-57 的主翼、分布式推进吊舱、翼尖螺旋桨、机身流线轮廓、尾翼以及底部（`-Z`）结构。*
-
-### 4.3 结构化 Harness vs. Direct VLM 重建结果对比
-
-| ScanHarness 完整 5 mm TSDF 重建 | 无 Harness Direct VLM 重建（大量缺失） |
-| :---: | :---: |
-| ![ScanHarness TSDF](https://raw.githubusercontent.com/MasterToycode/ScanHarness/v0.1.0/docs/assets/compare_harness_tsdf.png) | ![Direct VLM TSDF](https://raw.githubusercontent.com/MasterToycode/ScanHarness/v0.1.0/docs/assets/compare_direct_tsdf.png) |
-
-*图 3：同环境对比可见，无 Harness 的 Direct VLM 无法稳定规划绕飞与机械臂观测位姿，导致翼尖、尾翼与大面积机身区域缺失；ScanHarness 实现完整 360° 几何闭合。*
+*图 4：5 mm 稀疏 TSDF 点云多视角科研图版（按 GT 表面误差着色）。(a) 等轴测全局视图，完整还原主翼、分布式推进吊舱、翼尖螺旋桨与尾翼；(b) 机身与尾翼侧视图；(c) 机身与机翼底面（`-Z`）仰视图；(d) 同尺度 `ScanHarness` 与无 Harness `Direct VLM` 并排对比，清晰呈现 Direct VLM 在翼尖、螺旋桨与尾翼区域的大面积缺失。*
 
 ---
 
@@ -132,7 +111,7 @@ Direct VLM 在真实 3D 物理仿真中直接输出连续 6-DoF 位姿或底层�
 
 - **本地硬件平台**：单卡 **NVIDIA GeForce RTX 5070 Ti（16 GB VRAM）**（Windows 工作站，本地全物理仿真 + 实时 TSDF 融合）
 - **仿真与运行环境**：**NVIDIA Isaac Sim 6.2.0** + **Python 3.12** + Open3D（依赖清单见仓库 [`requirements.txt`](https://github.com/MasterToycode/ScanHarness/blob/v0.1.0/requirements.txt)）
-- **工程质量与离线可复现性**：仓库 `v0.1.0`（`main` @ `ba1087a`）内置 **2,057 项无 Isaac Sim 依赖的单元测试**（`python -m unittest discover -s tests -q` 全量通过，耗时约 133 秒，0 失败 / 0 错误），无需 GPU 仿真器即可完整验证空间记忆、规划策略、动作契约与门控逻辑。
+- **工程质量与离线可复现性**：仓库 `v0.1.0`（`main` @ `d921d0e`）内置 **2,057 项无 Isaac Sim 依赖的单元测试**（`python -m unittest discover -s tests -q` 全量通过，耗时约 133 秒，0 失败 / 0 错误），无需 GPU 仿真器即可完整验证空间记忆、规划策略、动作契约与门控逻辑。
 - **单回合实测耗时与 Token 消耗**：
   - `H·GPT-6Astra`（`lift = 0.45 m`，`n=2`）：单回合 `53.0–57.7 min`，`30–32` 次 VLM 调用，`0.91M–0.97M` tokens（获得 20–22 个高质量有效视角）。
   - `H·DeepSeek`（`lift = 0.45 m`）：单回合 `113.7 min`，`71` 次 VLM 调用，`1.93M` tokens（获得 53 个有效视角并自主收敛终止）。
@@ -145,11 +124,11 @@ Direct VLM 在真实 3D 物理仿真中直接输出连续 6-DoF 位姿或底层�
 
 | 评分维度（满分） | 自评核心亮点与支撑证据 |
 | :--- | :--- |
-| **过程性迭代（30 分）** | 完成从基线原型到零穿模具身 Harness 的完整工程演进；以规范的语义化版本发布首个里程碑 **`v0.1.0`**（commit `ba1087a`），配套 2,057 项全量通过的单元测试，并在独立开发分支 `feat/m5-nav-guard-tsdf` 持续推进下一阶段优化。 |
+| **过程性迭代（30 分）** | 完成从基线原型到零穿模具身 Harness 的完整工程演进；以规范的语义化版本发布首个里程碑 **`v0.1.0`**（最新代码快照 `d921d0e`），配套 2,057 项全量通过的单元测试，并在独立开发分支 `feat/m5-nav-guard-tsdf` 持续推进下一阶段优化。 |
 | **技术深度与创新（30 分）** | 提出五层解耦的具身扫描 Harness：无物体语义先验的 `GenericSpatial` + `CoarseToFinePolicy`、严格 5 动作 VLM 工具契约、Fail-Closed 防早停门控 `CompletionGateV2` 以及零泄露 `offline_eval`；配对消融验证相对 Direct VLM 提升 **`+71.0 pp`（4.9×）Voxel / `+72.3 pp`（6.2×）TSDF**，且实现跨模型（`GPT-6Astra` & `DeepSeek`）高完整度重建。 |
 | **项目完整性与复现性（20 分）** | 独立公开 GitHub 仓库 [`MasterToycode/ScanHarness`](https://github.com/MasterToycode/ScanHarness)，MIT 开源协议，提供 `requirements.txt`、清晰运行脚本、可离线一键运行的 2,057 项单元测试、以及带确定性随机种子（`seed=0`）的 100k GT 评测与 400k 整机净空审计流水线。 |
-| **报告质量（15 分）** | 结构清晰、数据全部来自 2026-12-05 实测审计报告，包含课程 6 项要求完整映射表、定量对比与受控消融表、6 张高分辨率点云与同屏对比图、完整算力/Token 消耗统计，并诚实披露 `lift = 0.65 m` 消融中的保守包络擦碰问题。 |
-| **Demo 与展示效果（5 分）** | GitHub Release `v0.1.0` 附带 100% 真实物理回放的 1080p 分屏视频 [`demo_m5_floor_fix_tsdf.mp4`](https://github.com/MasterToycode/ScanHarness/releases/download/v0.1.0/demo_m5_floor_fix_tsdf.mp4)，同步呈现机器人避障扫描全过程、5 mm 稀疏 TSDF 实时生长曲线与最终收敛指标。 |
+| **报告质量（15 分）** | 结构清晰、数据全部来自 2026-12-05 实测审计报告，包含课程 6 项要求完整映射表、定量对比与受控消融表、3 张 300 DPI 出版级科研图表（系统架构、基准对比、多视角点云图版）、无闪烁内嵌动态预览、完整算力/Token 消耗统计，并诚实披露 `lift = 0.65 m` 消融中的保守包络擦碰问题。 |
+| **Demo 与展示效果（5 分）** | 报告与仓库主页均内嵌无闪烁实时扫描动态预览 GIF，GitHub Release `v0.1.0` 附带 100% 真实物理回放的 1080p 30fps H.264 `Main@L4.0` 分屏视频 [`demo_m5_floor_fix_tsdf.mp4`](https://github.com/MasterToycode/ScanHarness/releases/download/v0.1.0/demo_m5_floor_fix_tsdf.mp4)，同步呈现机器人避障扫描全过程、5 mm 稀疏 TSDF 实时生长曲线与最终收敛指标。 |
 
 ---
 
