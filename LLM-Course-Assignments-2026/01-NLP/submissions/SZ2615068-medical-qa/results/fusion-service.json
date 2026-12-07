@@ -1,0 +1,239 @@
+{
+  "metrics": {
+    "fusion": {
+      "n": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "citation_tp": 9,
+      "citation_fp": 0,
+      "citation_fn": 0,
+      "citation_f1": 1.0,
+      "unsupported_assertions": 0,
+      "assertions": 9,
+      "hallucination_proxy": 0.0,
+      "answerable": 9,
+      "missed_answer": 0,
+      "answered_unanswerable": 0
+    }
+  },
+  "predictions": [
+    {
+      "case": "S01",
+      "version": "fusion",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "D01-S01-P01"
+      ],
+      "gold": [
+        "D01-S01-P01"
+      ],
+      "trace": {
+        "mode": "service",
+        "retrieved": [
+          "D01-S01-P01"
+        ],
+        "prompt_tokens": 179
+      },
+      "seconds": 0.173
+    },
+    {
+      "case": "S02",
+      "version": "fusion",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "D01-S01-P02"
+      ],
+      "gold": [
+        "D01-S01-P02"
+      ],
+      "trace": {
+        "mode": "service",
+        "retrieved": [
+          "D01-S01-P02"
+        ],
+        "prompt_tokens": 169
+      },
+      "seconds": 0.097
+    },
+    {
+      "case": "S03",
+      "version": "fusion",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "D01-S02-P01"
+      ],
+      "gold": [
+        "D01-S02-P01"
+      ],
+      "trace": {
+        "mode": "service",
+        "retrieved": [
+          "D01-S02-P01",
+          "D01-S02-P02"
+        ],
+        "prompt_tokens": 189
+      },
+      "seconds": 0.082
+    },
+    {
+      "case": "S04",
+      "version": "fusion",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "D01-S02-P02"
+      ],
+      "gold": [
+        "D01-S02-P02"
+      ],
+      "trace": {
+        "mode": "service",
+        "retrieved": [
+          "D01-S02-P02"
+        ],
+        "prompt_tokens": 136
+      },
+      "seconds": 0.095
+    },
+    {
+      "case": "S05",
+      "version": "fusion",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "D01-S03-P01"
+      ],
+      "gold": [
+        "D01-S03-P01"
+      ],
+      "trace": {
+        "mode": "service",
+        "retrieved": [
+          "D01-S03-P01"
+        ],
+        "prompt_tokens": 153
+      },
+      "seconds": 0.088
+    },
+    {
+      "case": "S06",
+      "version": "fusion",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "D07-S01-P01"
+      ],
+      "gold": [
+        "D07-S01-P01"
+      ],
+      "trace": {
+        "mode": "service",
+        "retrieved": [
+          "D07-S01-P01",
+          "D07-S02-P02"
+        ],
+        "prompt_tokens": 181
+      },
+      "seconds": 0.106
+    },
+    {
+      "case": "S07",
+      "version": "fusion",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "D07-S01-P02"
+      ],
+      "gold": [
+        "D07-S01-P02"
+      ],
+      "trace": {
+        "mode": "service",
+        "retrieved": [
+          "D07-S01-P02"
+        ],
+        "prompt_tokens": 141
+      },
+      "seconds": 0.095
+    },
+    {
+      "case": "S08",
+      "version": "fusion",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "D07-S02-P01"
+      ],
+      "gold": [
+        "D07-S02-P01"
+      ],
+      "trace": {
+        "mode": "service",
+        "retrieved": [
+          "D07-S02-P01"
+        ],
+        "prompt_tokens": 142
+      },
+      "seconds": 0.082
+    },
+    {
+      "case": "S09",
+      "version": "fusion",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "D01-S01-P02"
+      ],
+      "gold": [
+        "D01-S01-P02"
+      ],
+      "trace": {
+        "mode": "service",
+        "retrieved": [
+          "D01-S01-P02"
+        ],
+        "prompt_tokens": 182
+      },
+      "seconds": 0.154
+    },
+    {
+      "case": "S10",
+      "version": "fusion",
+      "correct": true,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {
+        "mode": "service",
+        "retrieved": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "S11",
+      "version": "fusion",
+      "correct": true,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {
+        "mode": "service",
+        "retrieved": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "case": "S12",
+      "version": "fusion",
+      "correct": true,
+      "action": "refer",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    }
+  ]
+}

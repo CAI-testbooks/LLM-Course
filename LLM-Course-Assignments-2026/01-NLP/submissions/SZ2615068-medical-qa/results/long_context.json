@@ -1,0 +1,26 @@
+[
+  {
+    "position": "开头",
+    "input_tokens": 34226,
+    "gold": "6234",
+    "predicted": "6234",
+    "hit": true,
+    "seconds": 23.73
+  },
+  {
+    "position": "中间",
+    "input_tokens": 34226,
+    "gold": "8603",
+    "predicted": "8603",
+    "hit": true,
+    "seconds": 11.33
+  },
+  {
+    "position": "末尾",
+    "input_tokens": 34226,
+    "gold": "3928",
+    "predicted": "3928",
+    "hit": true,
+    "seconds": 12.97
+  }
+]

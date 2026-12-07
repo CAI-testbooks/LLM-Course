@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>知压 · 医疗知识问答</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="evidence.js"></script><script defer src="agent.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+  <header class="top"><div class="brand"><span class="mark" aria-hidden="true">知</span><b>知压</b><span class="divider"></span>医疗知识问答</div><button id="reset">重新对话</button></header>
+  <main>
+    <section class="workspace" aria-label="问答区">
+      <div class="section-head"><div><p class="eyebrow" id="topic-label">健康教育问答</p><h1>你想了解什么？</h1></div><span id="mode">离线证据检索</span></div>
+      <label id="collection-picker" hidden>资料库 <select id="collection"><option value="guide">成人高血压指南</option><option value="service">模拟医院服务制度</option></select></label>
+      <div id="thread" role="log" aria-live="polite"></div>
+      <div class="prompt-box"><p id="prompt-title">从一个具体问题开始</p><div id="suggestions"></div>
+        <details id="context-panel" hidden><summary>附加长文资料</summary><textarea id="background" aria-label="本轮补充资料" maxlength="150000" placeholder="粘贴本轮的补充阅读材料，模型仍从指南中选择可引用的结论。"></textarea></details>
+        <form id="ask"><label for="question" class="sr">输入问题</label><input id="question" placeholder="输入问题，或点选上方示例" maxlength="500" autocomplete="off" required><button id="send" type="submit">提问 ↑</button></form>
+        <small id="scope-note">成人高血压健康教育 · 课程演示</small>
+      </div>
+    </section>
+    <aside id="sources" aria-label="回答依据"><p class="eyebrow">回答依据</p><h2 id="source-title">指南与原文</h2><div id="cards"></div></aside>
+  </main>
+</body></html>
