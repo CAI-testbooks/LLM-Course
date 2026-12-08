@@ -33,7 +33,7 @@ from evaluate import (  # noqa: E402
 )
 from rag_chat import ECGRAGChat  # noqa: E402
 
-ORDER = ["baseline", "rag_v1", "rag_v2", "ablation"]
+ORDER = ["baseline", "rag_v1", "rag_v2", "rag_qe", "ablation"]
 
 
 def main() -> int:
@@ -118,7 +118,8 @@ def main() -> int:
         f.write("# 评估结果\n\n")
         f.write(f"- 生成时间：{datetime.now().isoformat(timespec='seconds')}\n")
         f.write(f"- 模型：{engine.llm.model_id}（device={engine.llm.device}）\n")
-        f.write(f"- top_k：RAG-v1=4 dense；RAG-v2={chosen['label']}；Ablation=4 dense\n")
+        f.write(f"- 检索：RAG-v1=4 dense；RAG-v2={chosen['label']}；"
+                f"RAG-QE=4 dense + 中英术语扩展；Ablation=4 dense\n")
         f.write(f"- max_new_tokens={MAX_NEW_TOKENS}，temperature={TEMPERATURE}，seed={SEED}\n")
         f.write(f"- 测试样本={len(test_samples)}，验证样本=36\n\n")
         f.write(md_table + "\n")

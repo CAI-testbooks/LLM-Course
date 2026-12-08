@@ -41,12 +41,14 @@ from config import (
     LLM_PROVIDER,
     MAX_NEW_TOKENS,
     PROMPT_TOKEN_BUDGET,
+    QUERY_EXPANSION,
     REASONING_EFFORT,
     REFUSAL_SENTENCE,
     REFUSAL_TEXT,
     TEMPERATURE,
     model_path,
 )
+from query_expand import expand_query
 
 # --------------------------------------------------------------------------- 固定 Prompt
 RAG_PROMPT_TEMPLATE = """你是心电专科问答助手。
@@ -317,16 +319,26 @@ class Retriever:
             )
 
         import chromadb
-        from sentence_transformers import SentenceTransformer
 
-        self.client = chromadb.PersistentClient(path=str(self.persist_dir))
+        # Chroma 为主索引；若当前 chromadb 版本无法打开已持久化的 HNSW 段
+        # （例如换机器后索引文件与运行时版本不匹配），自动回退到分片向量矩阵。
+        self.backend = "chroma"
+        self.client = None
+        self.collection = None
         try:
+            self.client = chromadb.PersistentClient(path=str(self.persist_dir))
             self.collection = self.client.get_collection(self.cfg["collection"])
+            self.collection_count = self.collection.count()
         except Exception as exc:  # noqa: BLE001
-            raise IndexMissingError(
-                f"Chroma 集合 {self.cfg['collection']} 不存在（{exc}）。\n"
-                f"修复：python data_preprocess.py --group {group} --rebuild"
-            ) from exc
+            self.backend = "shards"
+            self._shard_error = str(exc)
+            try:
+                if self.client is not None:
+                    self.client.close()
+            except Exception:  # noqa: BLE001
+                pass
+
+        from sentence_transformers import SentenceTransformer
 
         self.embed_model_name = self.cfg["model"]
         self.model = SentenceTransformer(model_path(self.embed_model_name), device="cpu")
@@ -334,9 +346,67 @@ class Retriever:
         self.device = "cpu"
         self._bm25 = None
         self._bm25_meta = None
+        self._shard_emb = None
+        self._shard_chunks = None
+        if self.backend == "shards":
+            self._load_shards()
         if verbose:
             print(f"[检索] group={group} model={self.embed_model_name} device=cpu "
-                  f"chunks={self.collection.count()} path={self.persist_dir}")
+                  f"backend={self.backend} chunks={self.collection_count} path={self.persist_dir}")
+            if self.backend == "shards":
+                print(f"[检索] Chroma 索引不可用，已回退到分片向量（精确余弦）：{self._shard_error[:160]}")
+
+    # ---------- 回退后端：从 emb_shards + chunks.pkl 加载
+    def _load_shards(self) -> None:
+        import pickle
+
+        import numpy as np
+
+        chunks_file = self.persist_dir / "chunks.pkl"
+        shard_dir = self.persist_dir / "emb_shards"
+        shards = sorted(shard_dir.glob("shard_*.npy"))
+        full_emb = self.persist_dir / "embeddings.npy"
+        if not chunks_file.exists() or (not shards and not full_emb.exists()):
+            raise IndexMissingError(
+                f"Chroma 索引无法打开，且缺少回退数据：{chunks_file} / {shard_dir} / {full_emb}\n"
+                f"修复：python data_preprocess.py --group {self.group} --rebuild"
+            )
+        with chunks_file.open("rb") as f:
+            chunks = pickle.load(f)
+        dim = int(self.model.get_embedding_dimension()) if hasattr(self.model, "get_embedding_dimension") \
+            else int(self.model.get_sentence_embedding_dimension())
+        if shards:
+            emb = np.zeros((len(chunks), dim), dtype=np.float32)
+            for i, p in enumerate(shards):
+                arr = np.load(p)
+                idx = np.arange(i, len(chunks), len(shards))
+                if arr.shape[0] != len(idx):
+                    raise IndexMissingError(f"分片 {p.name} 行数 {arr.shape[0]} 与 chunk 数 {len(idx)} 不一致")
+                emb[idx] = arr
+        else:
+            emb = np.load(full_emb)
+        if emb.shape[0] != len(chunks):
+            raise IndexMissingError(
+                f"回退向量行数 {emb.shape[0]} 与 chunk 数 {len(chunks)} 不一致，请重建索引")
+        self._shard_emb = emb
+        self._shard_chunks = chunks
+        self.collection_count = len(chunks)
+
+    @staticmethod
+    def _chunk_row(c: dict) -> dict:
+        return {
+            "chunk_id": c.get("chunk_id", ""),
+            "text": c.get("text", ""),
+            "metadata": {
+                "source_file": c.get("source_file", ""),
+                "source_index": c.get("source_index"),
+                "chunk_index": c.get("chunk_index"),
+                "field_type": c.get("field_type", ""),
+                "start_char": c.get("start_char"),
+                "end_char": c.get("end_char"),
+                "token_count": c.get("token_count"),
+            },
+        }
 
     # ---------- 稠密检索
     def _encode(self, question: str):
@@ -344,7 +414,19 @@ class Retriever:
         return self.model.encode([prefix + question], normalize_embeddings=True,
                                  convert_to_numpy=True)[0]
 
-    def dense_search(self, question: str, top_k: int) -> list[dict]:
+    def dense_search(self, question: str, top_k: int, expand: bool = False) -> list[dict]:
+        if expand:
+            question = expand_query(question)[0]
+        if self.backend == "shards":
+            import numpy as np
+
+            q = self._encode(question)
+            scores = self._shard_emb @ q
+            k = min(max(int(top_k), 1), len(scores))
+            idx = np.argpartition(-scores, k - 1)[:k]
+            idx = idx[np.argsort(-scores[idx])]
+            return [{**self._chunk_row(self._shard_chunks[i]), "dense_score": float(scores[i])}
+                    for i in idx]
         emb = self._encode(question)
         res = self.collection.query(
             query_embeddings=[emb.tolist()],
@@ -383,18 +465,24 @@ class Retriever:
             except Exception:  # noqa: BLE001
                 pass
 
-        total = self.collection.count()
-        # 分页取回：一次 get(limit=33762) 会超过 SQLite 变量上限，按 5000 分页
-        ids, docs, metas = [], [], []
-        page = 5000
-        for offset in range(0, total, page):
-            part = self.collection.get(include=["documents", "metadatas"],
-                                       limit=min(page, total - offset), offset=offset)
-            ids.extend(part["ids"])
-            docs.extend(part["documents"])
-            metas.extend(part["metadatas"])
-        meta = [{"chunk_id": i, "text": d, "metadata": dict(m)}
-                for i, d, m in zip(ids, docs, metas)]
+        if self.backend == "shards":
+            meta = [{"chunk_id": c.get("chunk_id", ""), "text": c.get("text", ""),
+                     "metadata": self._chunk_row(c)["metadata"]}
+                    for c in self._shard_chunks]
+            docs = [m["text"] for m in meta]
+        else:
+            total = self.collection.count()
+            # 分页取回：一次 get(limit=33762) 会超过 SQLite 变量上限，按 5000 分页
+            ids, docs, metas = [], [], []
+            page = 5000
+            for offset in range(0, total, page):
+                part = self.collection.get(include=["documents", "metadatas"],
+                                           limit=min(page, total - offset), offset=offset)
+                ids.extend(part["ids"])
+                docs.extend(part["documents"])
+                metas.extend(part["metadatas"])
+            meta = [{"chunk_id": i, "text": d, "metadata": dict(m)}
+                    for i, d, m in zip(ids, docs, metas)]
         bm25 = BM25Okapi([_tokenize(d) for d in docs])
         self._bm25, self._bm25_meta = bm25, meta
         try:
@@ -404,8 +492,11 @@ class Retriever:
             pass
         return bm25, meta
 
-    def bm25_search(self, question: str, top_k: int) -> list[dict]:
+    def bm25_search(self, question: str, top_k: int, expand: bool = False) -> list[dict]:
         bm25, meta = self._load_bm25()
+        # 中文 query 与英文语料没有词汇重叠；扩展后的英文术语才能产生 BM25 词项命中
+        if expand:
+            question = expand_query(question)[0]
         tokens = _tokenize(question)
         if not tokens:  # 纯中文查询与英文语料没有词汇重叠，稀疏通道不参与
             return []
@@ -418,7 +509,10 @@ class Retriever:
                 for i in idx if scores[i] > 0]
 
     # ---------- 混合检索（RRF 融合）
-    def hybrid_search(self, question: str, top_k: int, pool: int = 20) -> list[dict]:
+    def hybrid_search(self, question: str, top_k: int, pool: int = 20,
+                      expand: bool = False) -> list[dict]:
+        if expand:
+            question = expand_query(question)[0]
         dense = self.dense_search(question, pool)
         sparse = self.bm25_search(question, pool)
         k = 60
@@ -435,7 +529,10 @@ class Retriever:
         return ordered
 
     # ---------- MMR 去冗余
-    def mmr_search(self, question: str, top_k: int, pool: int = 20, lam: float = 0.7) -> list[dict]:
+    def mmr_search(self, question: str, top_k: int, pool: int = 20, lam: float = 0.7,
+                   expand: bool = False) -> list[dict]:
+        if expand:
+            question = expand_query(question)[0]
         cand = self.dense_search(question, pool)
         embs = [self.model.encode([c["text"]], normalize_embeddings=True)[0] for c in cand]
         import numpy as np
@@ -455,13 +552,14 @@ class Retriever:
             cand[best]["mmr_score"] = best_score
         return [cand[i] for i in selected]
 
-    def retrieve(self, question: str, top_k: int = DEFAULT_TOP_K, mode: str = "dense") -> list[dict]:
+    def retrieve(self, question: str, top_k: int = DEFAULT_TOP_K, mode: str = "dense",
+                 expand: bool = False) -> list[dict]:
         if mode == "dense":
-            return self.dense_search(question, top_k)
+            return self.dense_search(question, top_k, expand=expand)
         if mode == "hybrid":
-            return self.hybrid_search(question, top_k)
+            return self.hybrid_search(question, top_k, expand=expand)
         if mode == "mmr":
-            return self.mmr_search(question, top_k)
+            return self.mmr_search(question, top_k, expand=expand)
         raise ValueError(f"未知检索模式：{mode}（可选 dense / hybrid / mmr）")
 
 
@@ -487,13 +585,16 @@ class ECGRAGChat:
     """检索增强问答会话。Embedding 与 LLM 分别初始化、分别记录设备。"""
 
     def __init__(self, group: str = "main", top_k: int = DEFAULT_TOP_K,
-                 retrieval_mode: str = "dense", load_llm: bool = True, verbose: bool = True):
+                 retrieval_mode: str = "dense", load_llm: bool = True, verbose: bool = True,
+                 use_query_expansion: bool | None = None):
         from transformers import AutoTokenizer
 
         self.top_k = top_k
         self.retrieval_mode = retrieval_mode
         self.group = group
         self.verbose = verbose
+        self.use_query_expansion = (QUERY_EXPANSION if use_query_expansion is None
+                                    else bool(use_query_expansion))
         self._retrievers: dict[str, Retriever] = {}
         self._llm: DeepSeekClient | AnthropicClient | None = None
         # 评测并发时保护 CPU 编码与 Chroma 查询（LLM 调用本身可并发）
@@ -568,14 +669,18 @@ class ECGRAGChat:
                group: str | None = None, top_k: int | None = None,
                retrieval_mode: str | None = None,
                max_new_tokens: int = MAX_NEW_TOKENS,
-               generate_fn=None) -> dict:
+               generate_fn=None, use_query_expansion: bool | None = None) -> dict:
         question = (question or "").strip()
+        expand = (self.use_query_expansion if use_query_expansion is None
+                  else bool(use_query_expansion))
         if not question:
             return {"answer": "请输入有效问题后再发送。", "sources": [], "cited": [],
                     "warnings": ["空输入，未触发检索"], "refused": False,
                     "prompt_tokens_est": 0, "usage": {}, "model_id": self.llm.model_id if self._llm else "",
                     "group": group or self.group, "use_rag": use_rag,
-                    "retrieval_mode": retrieval_mode or self.retrieval_mode}
+                    "retrieval_mode": retrieval_mode or self.retrieval_mode,
+                    "query_expansion": {"enabled": bool(use_rag and expand), "matched": [],
+                                        "query": question}}
 
         group = group or self.group
         top_k = int(top_k or self.top_k)
@@ -583,10 +688,14 @@ class ECGRAGChat:
         warnings: list[str] = []
         sources: list[dict] = []
 
+        expanded_query, expansion_hits = question, []
+        if use_rag and expand:
+            expanded_query, expansion_hits = expand_query(question)
+
         if use_rag:
             retriever = self.get_retriever(group)
             with self._retrieval_lock:
-                rows = retriever.retrieve(question, top_k=top_k, mode=mode)
+                rows = retriever.retrieve(expanded_query, top_k=top_k, mode=mode)
             for i, r in enumerate(rows, start=1):
                 meta = r.get("metadata", {})
                 sources.append({
@@ -646,6 +755,11 @@ class ECGRAGChat:
             "group": group,
             "use_rag": use_rag,
             "retrieval_mode": mode,
+            "query_expansion": {
+                "enabled": bool(use_rag and expand),
+                "matched": [{"zh": h["zh"], "en": h["en"]} for h in expansion_hits],
+                "query": expanded_query,
+            },
         }
 
     @staticmethod
@@ -676,6 +790,8 @@ def main(argv=None) -> int:
     parser.add_argument("--mode", choices=["dense", "hybrid", "mmr"], default="dense",
                         help="检索模式：dense / hybrid(RRF+BM25) / mmr")
     parser.add_argument("--no-rag", action="store_true", help="基线模式：不检索直接回答")
+    parser.add_argument("--no-expand", action="store_true",
+                        help="关闭中英术语扩展（只用原始中文 query 检索，供对照）")
     parser.add_argument("--max-new-tokens", type=int, default=MAX_NEW_TOKENS, help="生成最大 token")
     parser.add_argument("--retrieval-only", action="store_true", help="只检索并打印 chunk，不调用 LLM")
     parser.add_argument("--json", action="store_true", help="以 JSON 输出结果")
@@ -683,14 +799,16 @@ def main(argv=None) -> int:
 
     try:
         chat = ECGRAGChat(group=args.group, top_k=args.top_k, retrieval_mode=args.mode,
-                          load_llm=not args.retrieval_only)
+                          load_llm=not args.retrieval_only,
+                          use_query_expansion=not args.no_expand)
     except IndexMissingError as exc:
         print(f"[错误] {exc}")
         return 2
 
     def run(question: str, history=None):
         if args.retrieval_only:
-            rows = chat.get_retriever(args.group).retrieve(question, args.top_k, args.mode)
+            rows = chat.get_retriever(args.group).retrieve(
+                question, args.top_k, args.mode, expand=not args.no_expand)
             for i, r in enumerate(rows, start=1):
                 print(f"\n#{i} chunk_id={r['chunk_id']}")
                 print("  metadata:", json.dumps(r["metadata"], ensure_ascii=False))

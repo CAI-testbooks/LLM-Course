@@ -46,6 +46,13 @@ def render_sources(result: dict) -> str:
 
     parts = [f"<p><b>本轮检索到 {len(sources)} 条英文资料</b>；"
              f"模型合法引用：{('、'.join('#%d' % i for i in cited)) or '无'}</p>"]
+    expansion = result.get("query_expansion") or {}
+    if expansion.get("matched"):
+        terms = "；".join(f"{m['zh']} → {m['en']}" for m in expansion["matched"])
+        parts.append(
+            "<p style='color:#555;font-size:13px'><b>查询扩展</b>（中文术语 → 英文检索词）："
+            f"{html.escape(terms)}</p>"
+        )
     for s in sources:
         mark = "【已引用】" if s["index"] in cited else "【未引用】"
         parts.append(

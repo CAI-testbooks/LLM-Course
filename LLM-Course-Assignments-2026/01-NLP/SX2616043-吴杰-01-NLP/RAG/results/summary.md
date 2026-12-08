@@ -1,8 +1,8 @@
 # 评估结果
 
-- 生成时间：2026-11-21T23:39:18
+- 生成时间：2026-12-08T15:05:54
 - 模型：deepseek-flash[1M]（device=remote-api）
-- top_k：RAG-v1=4 dense；RAG-v2=k=4 dense；Ablation=4 dense
+- 检索：RAG-v1=4 dense；RAG-v2 复用验证集选定配置；RAG-QE=4 dense + 中英术语扩展；Ablation=4 dense
 - max_new_tokens=1024，temperature=0.0，seed=20261120
 - 测试样本=20，验证样本=36
 
@@ -11,4 +11,5 @@
 | Baseline（直接回答） | 20 | 90.00% | N/A | 10.00% | 0.00% | N/A | N/A |
 | RAG-v1（bge-m3 + dense k=4） | 20 | 5.00% | 0.8889 | 0.00% | 75.00% | 5.00% | 0.00% |
 | RAG-v2（验证集调参后） | 20 | 10.00% | 0.8572 | 33.33% | 70.00% | 5.00% | 0.00% |
+| RAG-QE（dense k=4 + 中英术语扩展） | 20 | 20.00% | 0.8421 | 28.57% | 65.00% | 15.00% | 0.00% |
 | Ablation（bge-small-zh-v1.5） | 20 | 10.00% | 0.6666 | 20.00% | 75.00% | 15.00% | 0.00% |

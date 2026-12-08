@@ -79,6 +79,7 @@ SHORT_LABELS = {
     "baseline": "Baseline",
     "rag_v1": "RAG-v1",
     "rag_v2": "RAG-v2",
+    "rag_qe": "RAG-QE",
     "ablation": "Ablation",
 }
 
@@ -131,7 +132,8 @@ def plot_groups(rows: list[dict]) -> Path:
     ax.set_xticks(list(x))
     ax.set_xticklabels(labels, fontsize=10)
     ax.set_ylabel("比例")
-    ax.set_title("四组测试结果（每组 20 条抽样样本）")
+    n = rows[0].get("n_samples", "") if rows else ""
+    ax.set_title(f"测试集分组结果（每组 {n} 条抽样样本）")
     ax.legend(fontsize=9, loc="upper right")
     ax.set_ylim(0, 1.08)
     ax.grid(axis="y", linestyle=":", alpha=0.6)
@@ -144,7 +146,8 @@ def plot_groups(rows: list[dict]) -> Path:
 
 def plot_refusal_by_source() -> Path:
     recs = [json.loads(l) for l in (RESULTS_DIR / "evaluation_details.jsonl").open(encoding="utf-8")]
-    groups = ["rag_v1", "rag_v2", "ablation"]
+    groups = [g for g in ("rag_v1", "rag_v2", "rag_qe", "ablation")
+              if any(r["group"] == g for r in recs)]
     stat = defaultdict(lambda: defaultdict(lambda: [0, 0]))
     for r in recs:
         if r["group"] not in groups:
@@ -158,19 +161,20 @@ def plot_refusal_by_source() -> Path:
     labels = [SOURCE_ZH[s] for s in order]
     n_per_source = [stat[groups[0]][s][0] for s in order]
     x = range(len(order))
-    width = 0.25
-    colors = {"rag_v1": "#2e86de", "rag_v2": "#27ae60", "ablation": "#e17055"}
+    width = 0.8 / max(1, len(groups))
+    colors = {"rag_v1": "#2e86de", "rag_v2": "#27ae60",
+              "rag_qe": "#8172b2", "ablation": "#e17055"}
     fig, ax = plt.subplots(figsize=(8.0, 4.3), dpi=150)
     for i, g in enumerate(groups):
         vals = [stat[g][s][1] / max(1, stat[g][s][0]) for s in order]
-        offsets = [v + (i - 1) * width for v in x]
+        offsets = [v + (i - (len(groups) - 1) / 2) * width for v in x]
         bars = ax.bar(offsets, vals, width=width, label=SHORT_LABELS[g], color=colors[g])
         for b, v in zip(bars, vals):
             ax.text(b.get_x() + b.get_width() / 2, v + 0.01, f"{v:.0%}", ha="center", fontsize=8)
     ax.set_xticks(list(x))
     ax.set_xticklabels([f"{lb}\n(n={n})" for lb, n in zip(labels, n_per_source)], fontsize=9)
     ax.set_ylabel("拒答率")
-    ax.set_title("三组 RAG 在各评测数据源上的拒答率")
+    ax.set_title("各 RAG 组在评测数据源上的拒答率")
     ax.set_ylim(0, 1.12)
     ax.legend(fontsize=9, loc="upper right")
     ax.grid(axis="y", linestyle=":", alpha=0.6)

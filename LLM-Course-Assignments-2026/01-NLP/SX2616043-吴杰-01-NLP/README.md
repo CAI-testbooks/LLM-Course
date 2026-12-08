@@ -9,6 +9,7 @@
 
 ```
 中文提问
+  → 中英术语扩展（中文专科词 → 英文检索词，仅作用于检索）
   → BAAI/bge-m3 编码（1024 维，归一化）
   → Chroma 余弦检索英文 chunk（top_k=4）
   → DeepSeek 阅读英文临床心电资料
@@ -18,9 +19,10 @@
 主要特点：
 
 - **跨语言检索**：中文 query 直接检索英文 chunk，不需要先翻译知识库；
+- **中英术语扩展**：把“心跳慢”“房颤”“心包积液”等中文术语映射为 `bradycardia`、`atrial fibrillation`、`pericardial effusion` 等英文检索词，缓解中文 query 与英文病历之间的词汇鸿沟；扩展结果同时用于稠密检索与 BM25，可通过 `--no-expand` 关闭；
 - **引用可核验**：回答中的引用编号严格校验范围，并映射回真实英文 chunk（编号 / 源文件 / 记录序号 / chunk 序号 / 原文）；
 - **严格拒答**：资料不足时按固定文本拒答，禁止编造；
-- **四组对比实验**：Baseline（无检索）/ RAG-v1 / RAG-v2（验证集调参）/ Ablation（bge-small-zh）；
+- **五组对比实验**：Baseline（无检索）/ RAG-v1 / RAG-v2（验证集调参）/ RAG-QE（术语扩展）/ Ablation（bge-small-zh）；
 - **评测集隔离**：四份评测集只读用于评估，绝不写入向量库。
 
 ### 技术架构
@@ -29,6 +31,7 @@
 |---|---|---|
 | 生成模型 | DeepSeek API（`deepseek-flash[1M]`） | 上下文 1,048,576 tokens；本机 2GB 显存无法本地加载生成权重，故走 API。支持 OpenAI 兼容与 Anthropic 兼容两种端点 |
 | 主检索 Embedding | BAAI/bge-m3（1024 维） | 归一化后余弦检索，独立集合 `ecg_m3` |
+| 查询扩展 | 人工整理的 70+ 组心电术语对照 | `query_expand.py`，最长匹配扫描，不调用额外模型或 API |
 | 消融 Embedding | BAAI/bge-small-zh-v1.5（512 维） | 独立目录与集合 `ecg_bge_small_zh`，禁止与主索引混用 |
 | 向量库 | Chroma（PersistentClient） | 主/消融分别持久化到 `chroma_db/ecg_bge_m3`、`chroma_db/ecg_bge_small_zh` |
 | 分块 | bge-m3 tokenizer 计数 | chunk_size=512 tokens，overlap=80 tokens |
@@ -115,8 +118,8 @@ RAG/
 │  ├─ Complex diagnosis (...).json         # 评测集
 │  └─ Medical inquiry (...).json           # 评测集（真实多轮）
 ├─ chroma_db/
-│  ├─ ecg_bge_m3/          # 主索引 + manifest.json
-│  └─ ecg_bge_small_zh/    # 消融索引 + manifest.json
+│  ├─ ecg_bge_m3/          # 主索引（manifest + 回退数据）
+│  └─ ecg_bge_small_zh/    # 消融索引（manifest + 回退数据）
 ├─ cache/                  # 翻译缓存 / judge 缓存 / BM25 缓存
 ├─ results/                # 评估结果
 │  ├─ evaluation_results.csv
@@ -129,6 +132,7 @@ RAG/
 ├─ models/                 # 权重（位于项目同级，不提交）
 ├─ config.py               # 全局配置（相对路径）
 ├─ data_preprocess.py
+├─ query_expand.py         # 中英心电术语扩展（检索 query 专用）
 ├─ rag_chat.py
 ├─ app.py
 ├─ evaluate.py
@@ -156,6 +160,7 @@ python data_preprocess.py --group main --merge-shards   # 合并分片并写入 
 ```
 
 - manifest（`chroma_db/<组>/manifest.json`）记录源文件 sha256、分块参数、embedding 模型、生成时间与 chunk 数；**manifest 未变化时直接跳过重建**；
+- 构建时同时保存 `chunks.pkl` 与 `embeddings.npy`（分片模式为 `emb_shards/`）。若当前 chromadb 版本无法重新打开已持久化的 HNSW 段，`Retriever` 会自动回退到这两份文件做精确余弦检索，保证换机器/换版本后仍可运行；
 - 分块使用 bge-m3 tokenizer 真实计数（`chunk_size=512`、`overlap=80`），每个 chunk 保存 `chunk_id / source_file / source_index / chunk_index / field_type / start_char / end_char / token_count`；
 - 数据量或 chunk 数异常（例如 chunk < 1000、超过 512 token）会**中止并报错**，不会静默成功。
 
@@ -165,9 +170,10 @@ python data_preprocess.py --group main --merge-shards   # 合并分片并写入 
 
 ```python
 from rag_chat import ECGRAGChat
-chat = ECGRAGChat(group="main", top_k=4)
-result = chat.answer(question="这份心电图提示左心室肥厚，意味着什么？", history=[], use_rag=True, group="main")
-# result: {answer, sources, cited, warnings, refused, prompt_tokens_est, usage, ...}
+chat = ECGRAGChat(group="main", top_k=4)  # 默认启用中英术语扩展
+result = chat.answer(question="这份心电图提示左心室肥厚，意味着什么？", history=[], use_rag=True,
+                     group="main", use_query_expansion=True)
+# result: {answer, sources, cited, warnings, refused, prompt_tokens_est, usage, query_expansion, ...}
 ```
 
 命令行：
@@ -175,6 +181,7 @@ result = chat.answer(question="这份心电图提示左心室肥厚，意味着�
 ```bash
 python rag_chat.py --question "心电图ST段抬高提示什么？"
 python rag_chat.py --question "..." --no-rag          # 基线：直接回答
+python rag_chat.py --question "..." --no-expand       # 关闭术语扩展，用于对照
 python rag_chat.py --question "..." --retrieval-only  # 只看检索结果（打印英文 chunk 与 metadata）
 python rag_chat.py                                    # 进入多轮交互
 ```
@@ -189,20 +196,20 @@ python app.py
 python app.py --server-port 7861
 ```
 
-界面包含：聊天窗口、中文输入框与发送按钮、多轮对话状态、清空对话、可展开的引用来源（编号 / 源文件 / 记录序号 / chunk 序号 / 英文原文），并在显著位置显示“本系统仅用于课程教学与研究演示，不构成医疗诊断或治疗建议。”
+界面包含：聊天窗口、中文输入框与发送按钮、多轮对话状态、清空对话、可展开的引用来源（编号 / 源文件 / 记录序号 / chunk 序号 / 英文原文），引用区同时显示本轮命中的术语扩展（中文术语 → 英文检索词），并在显著位置显示“本系统仅用于课程教学与研究演示，不构成医疗诊断或治疗建议。”
 
-## 7. 迭代优化与评估
+## 7. 评估与对比实验
 
 ```bash
 python evaluate.py --help
 python evaluate.py --limit 5                                    # 小样本 smoke（每组 4 源 × 5 = 20 条）
-python evaluate.py                                              # 验证集调参 + 四组测试集（每组 4 源 × 30/8）
+python evaluate.py                                              # 验证集调参 + 五组测试集（每组 4 源 × 30/8）
 python evaluate.py --reuse-val                                  # 复用已有 results/validation_tuning.json，不重跑验证集
 python evaluate.py --groups baseline,rag_v1,ablation            # 只跑部分组
 python plot_results.py                                          # 由已有真实结果文件重绘图表
 ```
 
-- **分组**：Baseline（无检索）、RAG-v1（bge-m3 + dense + k=4）、RAG-v2（验证集调参后）、Ablation（bge-small-zh + 相同模板/相同 k）；
+- **分组**：Baseline（无检索）、RAG-v1（bge-m3 + dense + k=4）、RAG-v2（验证集调参后）、RAG-QE（dense k=4 + 中英术语扩展）、Ablation（bge-small-zh + 相同模板/相同 k）；
 - **划分**：按数据源分层、固定 seed（默认 20261120）抽样，验证集只用于调参，测试集只报告最终结果；
 - **翻译**：英文问题用固定 Prompt 翻成中文 query，结果缓存到 `cache/translate/`；阶段内看不到金标与检索结果；
 - **多轮**：`Medical inquiry` 为真实多轮数据，按轮次顺序评估，每轮只使用此前历史；
@@ -216,9 +223,10 @@ python plot_results.py                                          # 由已有真�
 | Baseline（直接回答） | 20 | 90.00% | N/A | 10.00% | 0.00% |
 | RAG-v1（bge-m3 + dense k=4） | 20 | 5.00% | 0.8889 | 0.00% | 75.00% |
 | RAG-v2（k=4 dense） | 20 | 10.00% | 0.8572 | 33.33% | 70.00% |
+| RAG-QE（dense k=4 + 术语扩展） | 20 | 20.00% | 0.8421 | 28.57% | 65.00% |
 | Ablation（bge-small-zh） | 20 | 10.00% | 0.6666 | 20.00% | 75.00% |
 
-知识库只有个案病历，评测集里大量是通用心电知识，严格拒答模板下 RAG 组拒答率很高。这是本项目的主要发现：瓶颈在知识库覆盖，而不是检索管道或 top_k。详细分析见实验报告 §4、§5。
+知识库只有个案病历，评测集里大量是通用心电知识，严格拒答模板下 RAG 组拒答率很高。这是本项目的主要发现：瓶颈在知识库覆盖，而不是检索管道或 top_k。术语扩展把 RAG-QE 的准确率从 RAG-v1 的 5% 提到 20%、拒答率从 75% 降到 65%，增益集中在医患多轮问询（4 条正确，RAG-v1 为 1 条）；同时非拒答样本增加到 7 条，其中 2 条被判为幻觉，说明“敢答”之后仍需引用与证据约束。详细分析见实验报告 §4、§5。
 
 ## 8. 硬件与运行说明
 
@@ -240,7 +248,8 @@ python plot_results.py                                          # 由已有真�
 3. 评测集英文金标为长文本，准确率由 LLM judge 判定，存在自评偏差；
 4. 引用 F1 使用 silver/proxy 口径（judge 判定 chunk 是否支持金标），并非人工金标；
 5. 多轮数据中患者问题含“我的心电图”等指代，检索仅用最新问题，可能损失上下文信息；
-6. 知识库与评测集来自同一批心电记录的不同表述，已做精确/近似重合检查，但语义层面仍可能存在弱重叠。
+6. 知识库与评测集来自同一批心电记录的不同表述，已做精确/近似重合检查，但语义层面仍可能存在弱重叠；
+7. 术语扩展依赖人工整理的对照表，未收录的口语表达不会触发扩展；扩展词也可能把检索引向“提到该术语但并非回答问题”的病历，需要在生成侧继续用引用约束。
 
 ## 10. 复现流程
 

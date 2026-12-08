@@ -67,6 +67,12 @@ EMBED_CONFIG = {
 
 DEFAULT_TOP_K = 4
 
+# 中英术语扩展：把中文专科词映射为英文检索词（只作用于检索 query）。
+# 可用 RAG_QUERY_EXPANSION=0 关闭，便于对照实验。
+QUERY_EXPANSION = os.environ.get("RAG_QUERY_EXPANSION", "1").strip().lower() not in (
+    "0", "false", "off", "no", "",
+)
+
 # ---------------------------------------------------------------- 生成模型
 # 本机 2GB 显存无法加载 DeepSeek 开源权重，生成侧走 DeepSeek 官方 API。
 # 支持两种协议：OpenAI 兼容（/v1）与 Anthropic 兼容（/anthropic）。

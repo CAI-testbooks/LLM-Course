@@ -591,6 +591,30 @@ def build_index(group: str, chunks: list[dict], batch_size: int, threads: int = 
     return write_collection(group, chunks, embeddings, batch_size, int(dim), encode_seconds)
 
 
+def save_fallback_data(group: str, chunks: list[dict], embeddings) -> None:
+    """保存 chunk 文本与完整向量矩阵，供 Chroma HNSW 段无法打开时回退使用。"""
+    import pickle
+
+    import numpy as np
+
+    persist_dir = CHROMA_DIR / EMBED_CONFIG[group]["chroma_subdir"]
+    persist_dir.mkdir(parents=True, exist_ok=True)
+
+    chunks_file = persist_dir / "chunks.pkl"
+    tmp_chunks = persist_dir / "chunks.tmp.pkl"
+    fields = ("chunk_id", "text", "source_file", "source_index", "chunk_index",
+              "field_type", "start_char", "end_char", "token_count")
+    with tmp_chunks.open("wb") as f:
+        pickle.dump([{k: c.get(k) for k in fields} for c in chunks], f, protocol=4)
+    os.replace(tmp_chunks, chunks_file)
+
+    emb_file = persist_dir / "embeddings.npy"
+    tmp_emb = persist_dir / "embeddings.tmp.npy"
+    np.save(tmp_emb, np.asarray(embeddings, dtype=np.float32))
+    os.replace(tmp_emb, emb_file)
+    print(f"[索引] 回退数据已保存：{chunks_file.name} / {emb_file.name}")
+
+
 def write_collection(group: str, chunks: list[dict], embeddings, batch_size: int,
                      dim: int, encode_seconds: float) -> dict:
     import chromadb
@@ -598,6 +622,7 @@ def write_collection(group: str, chunks: list[dict], embeddings, batch_size: int
     cfg = EMBED_CONFIG[group]
     persist_dir = CHROMA_DIR / cfg["chroma_subdir"]
     persist_dir.mkdir(parents=True, exist_ok=True)
+    save_fallback_data(group, chunks, embeddings)
     client = chromadb.PersistentClient(path=str(persist_dir))
     try:
         client.delete_collection(cfg["collection"])
@@ -630,9 +655,27 @@ def write_collection(group: str, chunks: list[dict], embeddings, batch_size: int
         if done % 1000 == 0 or done == total:
             print(f"[索引] 已写入 {done}/{total}")
 
+    collection_count = collection.count()
+
+    # Chroma 1.5.x 的 HNSW 段在 close() 时才把 data_level0.bin 等落盘。
+    # 写入后先做一次查询，触发 HNSW 段构建；否则下一次打开集合会报
+    # "Error loading hnsw index"（只有 sqlite 数据，没有 hnsw 文件）。
+    if total and len(embeddings):
+        try:
+            collection.query(query_embeddings=[embeddings[0].tolist()], n_results=1)
+            print("[索引] HNSW 索引预热完成")
+        except Exception as exc:  # noqa: BLE001
+            print(f"[警告] HNSW 预热查询失败：{exc}")
+
+    # close() 之后 collection 句柄不可再用，因此先取 count 再关闭。
+    try:
+        client.close()
+    except Exception:  # noqa: BLE001
+        pass
+
     return {
         "embedding_dim": int(dim),
-        "collection_count": collection.count(),
+        "collection_count": collection_count,
         "encode_seconds": encode_seconds,
         "persist_dir": str(persist_dir),
     }

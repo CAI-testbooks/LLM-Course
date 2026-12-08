@@ -15,25 +15,36 @@
       "use_rag": false,
       "top_k": 0,
       "mode": "dense",
-      "group": "main"
+      "group": "main",
+      "expand": false
     },
     "rag_v1": {
       "use_rag": true,
       "top_k": 4,
       "mode": "dense",
-      "group": "main"
+      "group": "main",
+      "expand": false
     },
     "rag_v2": {
       "use_rag": true,
       "top_k": 4,
       "mode": "dense",
-      "group": "main"
+      "group": "main",
+      "expand": false
     },
     "ablation": {
       "use_rag": true,
       "top_k": 4,
       "mode": "dense",
-      "group": "ablation"
+      "group": "ablation",
+      "expand": false
+    },
+    "rag_qe": {
+      "use_rag": true,
+      "top_k": 4,
+      "mode": "dense",
+      "group": "main",
+      "expand": true
     }
   },
   "chosen_v2": {
@@ -114,5 +125,10 @@
     "hallucination_rate": "非拒答回答中含无依据/与金标冲突关键结论的比例",
     "violation_rate": "silver 为空（资料不足）却未拒答的比例（代理口径）"
   },
-  "runtime_seconds": 1757.3
+  "runtime_seconds": 1757.3,
+  "query_expansion": {
+    "enabled_by_default": true,
+    "max_matched_terms": 10,
+    "disable_env": "RAG_QUERY_EXPANSION=0"
+  }
 }
