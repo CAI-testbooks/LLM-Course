@@ -1,0 +1,15 @@
+# -*- coding: utf-8 -*-
+# 心电专科 RAG 问答系统依赖
+torch==2.15.0+cpu
+transformers==5.23.0
+sentence-transformers==6.3.0
+accelerate==1.16.0
+bitsandbytes==0.50.2
+chromadb==1.5.9
+gradio==6.32.0
+openai==3.57.0
+rank_bm25==0.2.2
+numpy==2.4.6
+pandas==3.1.1
+tqdm==4.70.1
+matplotlib==3.11.2
