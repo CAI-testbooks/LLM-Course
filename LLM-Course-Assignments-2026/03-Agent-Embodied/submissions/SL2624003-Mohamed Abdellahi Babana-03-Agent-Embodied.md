@@ -1,21 +1,21 @@
-# CrazyTask progress update
+# CrazyTask 阶段进展
 
-Mohamed Abdellahi Babana · SL2624003 · Track 03: Agent and Embodied Intelligence · December 7, 2026
+Mohamed Abdellahi Babana · SL2624003 · 方向 03：智能体及具身智能 · 2026 年 12 月 7 日
 
-Project code: https://github.com/Horma-mohamed/CrazyTask
+项目代码：https://github.com/Horma-mohamed/CrazyTask
 
-## Aim
+## 项目目标
 
-CrazyTask aims to let a simulated Crazyflie carry out a natural-language search Task. A perception model interprets camera observations, a planner selects one high-level action at a time, and a local safety gate checks each action before CrazySim receives it.
+CrazyTask 旨在让 Crazyflie 无人机在 CrazySim 仿真环境中执行自然语言搜索任务。感知模型解读摄像头画面，规划模型每次提出一个高层动作，本地安全检查通过后才将动作发送给仿真器。
 
-## Progress
+## 当前进展
 
-The Python harness, simulator adapter, camera relay, action checks, recovery path, and run records are implemented. Eighteen software checks pass across mission input, agent decisions, safety, model transport, and supervised commands. These checks use mocks and do not demonstrate flight.
+已实现 Python 智能体运行框架、仿真器接口、摄像头画面转发、动作安全检查、失败恢复和运行记录。针对任务输入、智能体决策、安全约束、模型通信及交互式指令的 18 项软件测试已通过。这些测试使用模拟组件，不能证明无人机已完成仿真飞行任务。
 
-CrazySim has provided live telemetry and camera frames. Separate flight checks have achieved takeoff; one reached about 0.52 m before crashing during horizontal travel. No complete takeoff, waypoint, return, and landing route has succeeded yet.
+CrazySim 已提供实时位姿和摄像头画面。独立飞行测试已实现起飞；其中一次升至约 0.52 米，但在水平移动时坠落。目前尚未完成起飞、航点移动、返航和降落的完整路线。
 
-A local Ollama `llama3` model returned structured actions for spoken-style commands. With the mock drone, it commanded takeoff and a 0.4 m rightward move through the local safety gate. This confirms the text command path, not an LLM-controlled CrazySim flight. The installed local models are text-only, so visual perception still needs an image-capable model.
+本地 Ollama `llama3` 模型能够为自然语言指令返回结构化动作。在模拟无人机测试中，它通过本地安全检查完成起飞和向右移动 0.4 米。这验证了文本指令链路，尚未验证 LLM 控制 CrazySim 飞行。当前安装的本地模型仅支持文本，视觉感知仍需接入具备图像处理能力的模型。
 
-## Next
+## 下一步
 
-Diagnose hover and horizontal-flight stability in CrazySim, then connect and evaluate the visual perception model. Once the simulator route is reliable, test complete agent missions and report outcomes from recorded live runs.
+排查 CrazySim 中的悬停和水平飞行稳定性，再接入并评估视觉感知模型。待仿真飞行路线稳定后，测试完整的智能体任务，并根据实际运行记录报告结果。
