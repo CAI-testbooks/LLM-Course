@@ -7,7 +7,7 @@ from contextlib import closing
 from pathlib import Path
 
 from .qa import ModelError, ask
-from .retrieval import search
+from .retrieval import RANKERS, search
 from .store import OFFICIAL_PORTAL, build, graph, open_database, stats
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,6 +50,8 @@ def parser():
     for command in (query, qa):
         command.add_argument("question")
         command.add_argument("--limit", type=bounded_limit, default=6)
+        command.add_argument("--ranker", choices=RANKERS, default="bm25",
+                             help="全文检索排序算法，默认为 bm25")
         command.add_argument("--json", action="store_true", help="输出 JSON")
     return cli
 
@@ -90,7 +92,7 @@ def main():
             elif args.command == "graph":
                 print_json(graph(db, args.article_id))
             elif args.command == "search":
-                hits = search(db, args.question, args.limit, args.graph)
+                hits = search(db, args.question, args.limit, args.graph, ranker=args.ranker)
                 if args.json:
                     print_json(hits)
                 elif hits:
@@ -102,7 +104,7 @@ def main():
             elif args.command == "ask":
                 base_url = args.ollama_url if "://" in args.ollama_url else f"http://{args.ollama_url}"
                 result = ask(db, args.question, args.model, base_url,
-                             args.timeout, args.limit, not args.no_graph)
+                             args.timeout, args.limit, not args.no_graph, ranker=args.ranker)
                 if args.json:
                     print_json({**result, "official_portal": OFFICIAL_PORTAL})
                 else:

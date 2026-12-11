@@ -71,7 +71,7 @@ class SmokeTest(unittest.TestCase):
             worker.start()
             try:
                 url = f"http://127.0.0.1:{server.server_port}"
-                known = ask(self.db, "合同法第一条", "qwen2.5:3b", url, timeout=5)
+                known = ask(self.db, "出租人收取押金", "qwen2.5:3b", url, timeout=5, ranker="tfidf")
                 unknown = ask(self.db, "《虚构法》第一条", "qwen2.5:3b", url, timeout=5)
             finally:
                 server.shutdown()
@@ -80,7 +80,9 @@ class SmokeTest(unittest.TestCase):
         self.assertEqual(len(requests), 1)
         self.assertEqual(requests[0][0], "/api/chat")
         self.assertEqual(requests[0][1]["model"], "qwen2.5:3b")
-        self.assertEqual(known["sources"][0]["id"], "contract-1")
+        self.assertEqual(known["sources"][0]["id"], "rent-1")
+        self.assertGreaterEqual(known["sources"][0]["rank"], -1.0)
+        self.assertLess(known["sources"][0]["rank"], 0.0)
         self.assertTrue(unknown["insufficient"])
         with self.assertRaises(ModelError):
             validated_sections({"insufficient": False, "sections": [{"text": "测试", "citations": [2]}]}, 1)

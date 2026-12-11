@@ -69,9 +69,9 @@ def validated_sections(data, evidence_count):
     return sections
 
 
-def ask(db, question, model, base_url, timeout=120, limit=6, expand_graph=True):
+def ask(db, question, model, base_url, timeout=120, limit=6, expand_graph=True, *, ranker="bm25"):
     question = question_text(question)
-    hits = search(db, question, limit, expand_graph)
+    hits = search(db, question, limit, expand_graph, ranker=ranker)
     sources = []
     remaining = 4400
     for hit in hits:

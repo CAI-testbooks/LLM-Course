@@ -17,6 +17,7 @@ python -X utf8 -m legal_rag graph labor-contract-law-0046
 
 ```powershell
 python -X utf8 -m legal_rag ask '房东不退押金怎么办'
+python -X utf8 -m legal_rag ask '房东不退押金怎么办' --ranker tfidf
 python -X utf8 -m legal_rag ask '公司裁员有补偿吗' --json
 python -X utf8 -m legal_rag ask '公司裁员有补偿吗' --no-graph
 ```
@@ -38,9 +39,17 @@ python -X utf8 -m legal_rag build
 ## 检索和图谱
 
 - **精确检索**匹配法律全称或简称和条号，支持中文数字、阿拉伯数字及「条之一」等附加条号。
-- **全文检索**使用中文字的二元组和三元组做 BM25 排序，并对少量常见口语表达做同义扩展。它走 SQLite 的全文索引，因此不需要嵌入模型。[SQLite FTS5](https://www.sqlite.org/fts5.html)
+- **BM25** 是默认排序。SQLite FTS5 使用中文二元组和三元组召回候选，查询支持少量常见口语同义词。[SQLite FTS5](https://www.sqlite.org/fts5.html)
+- **TF-IDF 余弦重排**通过 `--ranker tfidf` 启用。系统先用 FTS5 的 BM25 取最多 60 条候选，再通过全库文档频率计算 IDF，并用余弦相似度对候选法条重新排序。查询词项先去重，原问题词项的权重是仅由同义扩展引入的词项的两倍，法条词频采用对数缩放。已有 SQLite 索引可直接使用。[SQLite FTS5 词项统计](https://www.sqlite.org/fts5.html#the_fts5vocab_virtual_table_module)
 - **条文图谱**通过法规归属和原文中明确出现的条号构建。图谱边保留触发匹配的文本，跳过有多个目标候选的引用。问答默认追加最多两条有明确引用关系的证据，可以用 `--no-graph` 对比结果。
 - **版本范围**以构建时的语料快照为准。问答以中国大陆现行法条为主，适用日期、地方差异和具体案件事实需要结合官方文本核验。
+
+用相同问题对比两种排序。TF-IDF 模式的关键词命中在 JSON 中以负余弦相似度作为 `rank`，数值越小排序越靠前。
+
+```powershell
+python -X utf8 -m legal_rag search '房东不退押金怎么办' --ranker bm25 --limit 5
+python -X utf8 -m legal_rag search '房东不退押金怎么办' --ranker tfidf --limit 5
+```
 
 本地烟雾测试通过模拟 Ollama HTTP 接口验证问答和引用校验。运行测试无需下载模型或访问外网。
 
