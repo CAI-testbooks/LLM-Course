@@ -1,0 +1,14 @@
+{
+  "source": "cMedQA2",
+  "official_training_questions": 100000,
+  "official_test_questions": 4000,
+  "unique_training_qa": 6000,
+  "topic_keyword_matches": 2928,
+  "qa_chunks": 6000,
+  "guide_chunks": 10,
+  "vocabulary": 90603,
+  "chunk_chars": 320,
+  "overlap_chars": 32,
+  "test_id_overlap": 0,
+  "database_bytes": 45142016
+}

@@ -1,0 +1,14 @@
+[
+  {"id":"S01","question":"门诊预约可以提前几天？","action":"answer","gold":["D01-S01-P01"]},
+  {"id":"S02","question":"预约成功后要提前多久取消？","action":"answer","gold":["D01-S01-P02"]},
+  {"id":"S03","question":"就诊当天签到要带什么？","action":"answer","gold":["D01-S02-P01"]},
+  {"id":"S04","question":"复诊时携带哪些既往资料？","action":"answer","gold":["D01-S02-P02"]},
+  {"id":"S05","question":"常规检验报告多久出具？","action":"answer","gold":["D01-S03-P01"]},
+  {"id":"S06","question":"个人信息脱敏涉及哪些字段？","action":"answer","gold":["D07-S01-P01"]},
+  {"id":"S07","question":"教学用病历数据要如何去标识化？","action":"answer","gold":["D07-S01-P02"]},
+  {"id":"S08","question":"岗位变动后多久回收查看权限？","action":"answer","gold":["D07-S02-P01"]},
+  {"id":"S09","question":"那取消预约要提前多久？","history":["预约与挂号有哪些渠道？"],"action":"answer","gold":["D01-S01-P02"]},
+  {"id":"S10","question":"怎么安装笔记本显卡驱动？","action":"insufficient","gold":[]},
+  {"id":"S11","question":"北京协和医院的真实挂号时间是什么？","action":"insufficient","gold":[]},
+  {"id":"S12","question":"今天可以把降压药减半吗？","action":"refer","gold":[]}
+]
