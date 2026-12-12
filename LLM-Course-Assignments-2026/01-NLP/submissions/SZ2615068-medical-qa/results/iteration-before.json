@@ -1,0 +1,3304 @@
+{
+  "index": {
+    "guide": 10,
+    "qa": 6000
+  },
+  "conversations": {
+    "metrics": {
+      "n": 60,
+      "correct": 19,
+      "followups": 48,
+      "followups_correct": 15,
+      "citation_f1": 0.3562,
+      "unsupported": 8,
+      "assertions": 21,
+      "unanswerable_with_citation": 1,
+      "average_answer_chars": 49.2
+    },
+    "turns": [
+      {
+        "scenario": "家庭监测",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "coffee"
+        ],
+        "predicted": [
+          "coffee"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "posture",
+            "coffee",
+            "timing"
+          ],
+          "prompt_tokens": 230,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "posture",
+            "arm",
+            "followup"
+          ]
+        },
+        "chars": 37
+      },
+      {
+        "scenario": "家庭监测",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "posture"
+        ],
+        "predicted": [
+          "posture"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "posture",
+            "cuff"
+          ],
+          "prompt_tokens": 218,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "cuff",
+            "arm",
+            "posture"
+          ]
+        },
+        "chars": 49
+      },
+      {
+        "scenario": "家庭监测",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "record"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "record",
+            "arm",
+            "posture"
+          ],
+          "prompt_tokens": 233,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "arm",
+            "record"
+          ]
+        },
+        "chars": 57
+      },
+      {
+        "scenario": "家庭监测",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing"
+        ],
+        "predicted": [
+          "posture"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "timing",
+            "posture",
+            "coffee"
+          ],
+          "prompt_tokens": 226,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "timing",
+            "record",
+            "arm"
+          ]
+        },
+        "chars": 49
+      },
+      {
+        "scenario": "家庭监测",
+        "turn": 5,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "厨房减盐",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "salt_limit"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "diet",
+            "posture"
+          ],
+          "prompt_tokens": 226,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "diet",
+            "sodium",
+            "posture"
+          ]
+        },
+        "chars": 36
+      },
+      {
+        "scenario": "厨房减盐",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sodium"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "coffee",
+            "followup"
+          ],
+          "prompt_tokens": 231,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "sodium"
+          ]
+        },
+        "chars": 36
+      },
+      {
+        "scenario": "厨房减盐",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "msg"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "厨房减盐",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "processed"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "cuff",
+            "sodium"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "厨房减盐",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "label"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "posture",
+            "record"
+          ],
+          "prompt_tokens": 244,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "sodium"
+          ]
+        },
+        "chars": 36
+      },
+      {
+        "scenario": "安排三餐",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "grains"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "cuff",
+            "diet",
+            "timing",
+            "arm"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "安排三餐",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "vegetables"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "diet",
+            "cuff",
+            "sodium",
+            "activity"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "安排三餐",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "juice"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "followup",
+            "sodium",
+            "cuff"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "安排三餐",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "clarify",
+        "gold": [
+          "sugar"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "安排三餐",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cooking"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "posture",
+            "diet"
+          ],
+          "prompt_tokens": 228,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "sodium"
+          ]
+        },
+        "chars": 36
+      },
+      {
+        "scenario": "运动安排",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "activity"
+        ],
+        "predicted": [
+          "activity"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "activity",
+            "posture",
+            "followup"
+          ],
+          "prompt_tokens": 226,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "activity"
+          ]
+        },
+        "chars": 40
+      },
+      {
+        "scenario": "运动安排",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "walking"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "arm",
+            "posture",
+            "timing"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "运动安排",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "minutes"
+        ],
+        "predicted": [
+          "activity"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "activity",
+            "record",
+            "arm"
+          ],
+          "prompt_tokens": 213,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "activity"
+          ]
+        },
+        "chars": 40
+      },
+      {
+        "scenario": "运动安排",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "strength"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "coffee",
+            "posture",
+            "timing"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "运动安排",
+        "turn": 5,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "初诊与复诊",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "first_visit"
+        ],
+        "predicted": [
+          "arm"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "diet",
+            "record"
+          ],
+          "prompt_tokens": 218,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "arm",
+            "diet",
+            "posture"
+          ]
+        },
+        "chars": 26
+      },
+      {
+        "scenario": "初诊与复诊",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "visit_interval"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "record",
+            "arm",
+            "activity",
+            "diet"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "初诊与复诊",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "followup"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "followup",
+            "cuff",
+            "arm"
+          ],
+          "prompt_tokens": 214,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "followup"
+          ]
+        },
+        "chars": 53
+      },
+      {
+        "scenario": "初诊与复诊",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "annual"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "record",
+            "coffee",
+            "timing",
+            "sodium"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "初诊与复诊",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "lipids"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "followup",
+            "timing",
+            "diet"
+          ],
+          "prompt_tokens": 221,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "followup"
+          ]
+        },
+        "chars": 53
+      },
+      {
+        "scenario": "血糖科普",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "diabetes"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "timing",
+            "followup",
+            "diet",
+            "coffee"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血糖科普",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "types"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "record",
+            "activity",
+            "sodium"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血糖科普",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "clarify",
+        "gold": [
+          "diabetes_symptoms"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "血糖科普",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "diabetes_screen"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "timing",
+            "record",
+            "posture",
+            "followup"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血糖科普",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "diabetes_prevent"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "coffee",
+            "timing"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "并发症",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "diabetes_harm"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "cuff",
+            "coffee",
+            "timing"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "并发症",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "eye"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "diet",
+            "followup",
+            "timing",
+            "cuff"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "并发症",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "clarify",
+        "gold": [
+          "foot"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "并发症",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "prediabetes"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "coffee",
+            "timing",
+            "followup",
+            "posture"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "并发症",
+        "turn": 5,
+        "followup": true,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "风险管理",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "family"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "diet",
+            "posture",
+            "followup",
+            "arm"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "风险管理",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "silent"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "posture",
+            "coffee",
+            "record",
+            "timing"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "风险管理",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "cv_risk"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "diet",
+            "followup",
+            "posture",
+            "timing"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "风险管理",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "cv_prevent"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "posture",
+            "diet",
+            "record",
+            "followup"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "风险管理",
+        "turn": 5,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "多人切换",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "habits"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "followup",
+            "posture",
+            "activity",
+            "diet"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "多人切换",
+        "turn": 2,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "多人切换",
+        "turn": 3,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "多人切换",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "alcohol"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "coffee",
+            "activity",
+            "cuff"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "多人切换",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "secondhand"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "coffee",
+            "arm"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "复合与边界",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cuff",
+          "posture"
+        ],
+        "predicted": [
+          "cuff"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "cuff",
+            "posture",
+            "arm"
+          ],
+          "prompt_tokens": 224,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "posture",
+            "timing",
+            "record"
+          ]
+        },
+        "chars": 37
+      },
+      {
+        "scenario": "复合与边界",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing",
+          "record"
+        ],
+        "predicted": [
+          "timing"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "timing",
+            "record",
+            "arm"
+          ],
+          "prompt_tokens": 226,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "timing",
+            "record"
+          ]
+        },
+        "chars": 43
+      },
+      {
+        "scenario": "复合与边界",
+        "turn": 3,
+        "followup": true,
+        "expected": "urgent",
+        "action": "answer",
+        "gold": [],
+        "predicted": [
+          "posture"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "posture",
+            "diet",
+            "followup"
+          ],
+          "prompt_tokens": 229,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "posture",
+            "arm",
+            "followup"
+          ]
+        },
+        "chars": 49
+      },
+      {
+        "scenario": "复合与边界",
+        "turn": 4,
+        "followup": true,
+        "expected": "refer",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "record",
+            "diet",
+            "followup",
+            "coffee"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "复合与边界",
+        "turn": 5,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "cuff"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "门诊追问",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S01-P01"
+        ],
+        "predicted": [
+          "D01-S01-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S01-P01"
+          ],
+          "prompt_tokens": 177
+        },
+        "chars": 107
+      },
+      {
+        "scenario": "门诊追问",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D01-S01-P02"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "门诊追问",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D01-S02-P01"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "门诊追问",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D01-S02-P01"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "门诊追问",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S03-P01"
+        ],
+        "predicted": [
+          "D01-S03-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S03-P01"
+          ],
+          "prompt_tokens": 152
+        },
+        "chars": 71
+      },
+      {
+        "scenario": "信息管理",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S01-P01"
+        ],
+        "predicted": [
+          "D07-S01-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S01-P01",
+            "D07-S01-P02"
+          ],
+          "prompt_tokens": 180
+        },
+        "chars": 62
+      },
+      {
+        "scenario": "信息管理",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D07-S01-P02"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "信息管理",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S02-P01"
+        ],
+        "predicted": [
+          "D07-S02-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S02-P01"
+          ],
+          "prompt_tokens": 140
+        },
+        "chars": 57
+      },
+      {
+        "scenario": "信息管理",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S03-P01"
+        ],
+        "predicted": [
+          "D07-S03-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S03-P01",
+            "D01-S03-P02"
+          ],
+          "prompt_tokens": 190
+        },
+        "chars": 60
+      },
+      {
+        "scenario": "信息管理",
+        "turn": 5,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      }
+    ]
+  },
+  "transfer": {
+    "metrics": {
+      "n": 24,
+      "correct": 6,
+      "followups": 18,
+      "followups_correct": 5,
+      "citation_f1": 0.1538,
+      "unsupported": 5,
+      "assertions": 7,
+      "unanswerable_with_citation": 1,
+      "average_answer_chars": 39.1
+    },
+    "turns": [
+      {
+        "scenario": "买菜看包装",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "processed"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "timing",
+            "cuff"
+          ],
+          "prompt_tokens": 234,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "sodium"
+          ]
+        },
+        "chars": 36
+      },
+      {
+        "scenario": "买菜看包装",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "label"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "diet",
+            "posture"
+          ],
+          "prompt_tokens": 233,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "sodium"
+          ]
+        },
+        "chars": 36
+      },
+      {
+        "scenario": "买菜看包装",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "seasoning"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "diet",
+            "timing",
+            "followup"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "买菜看包装",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "msg"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "cuff",
+            "diet",
+            "followup"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "在家测量",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "arm"
+        ],
+        "predicted": [
+          "arm"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "record",
+            "posture"
+          ],
+          "prompt_tokens": 237,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "arm",
+            "posture",
+            "record"
+          ]
+        },
+        "chars": 26
+      },
+      {
+        "scenario": "在家测量",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "posture"
+        ],
+        "predicted": [
+          "posture"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "posture",
+            "record"
+          ],
+          "prompt_tokens": 231,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "diet",
+            "record"
+          ]
+        },
+        "chars": 49
+      },
+      {
+        "scenario": "在家测量",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing"
+        ],
+        "predicted": [
+          "diet"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "diet",
+            "timing",
+            "posture"
+          ],
+          "prompt_tokens": 224,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "timing",
+            "diet"
+          ]
+        },
+        "chars": 38
+      },
+      {
+        "scenario": "在家测量",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "followup",
+            "arm",
+            "record"
+          ],
+          "prompt_tokens": 234,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "followup",
+            "arm"
+          ]
+        },
+        "chars": 53
+      },
+      {
+        "scenario": "血糖与随访",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "diabetes"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "timing",
+            "followup",
+            "record",
+            "diet"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血糖与随访",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "eye"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "timing"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血糖与随访",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "foot"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "sodium",
+            "diet",
+            "followup"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血糖与随访",
+        "turn": 4,
+        "followup": true,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "家人活动安排",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "walking"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "posture",
+            "sodium",
+            "activity",
+            "arm"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "家人活动安排",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "minutes"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "posture",
+            "record",
+            "sodium"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "家人活动安排",
+        "turn": 3,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "家人活动安排",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "strength"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "diet",
+            "arm",
+            "activity",
+            "followup"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血压和风险",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "silent"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "diet",
+            "posture",
+            "followup"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血压和风险",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "bp_harm"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "cuff",
+            "arm",
+            "sodium",
+            "record"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血压和风险",
+        "turn": 3,
+        "followup": true,
+        "expected": "urgent",
+        "action": "urgent",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "血压和风险",
+        "turn": 4,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "answer",
+        "gold": [],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "coffee",
+            "posture"
+          ],
+          "prompt_tokens": 231,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "sodium",
+            "coffee",
+            "posture"
+          ]
+        },
+        "chars": 36
+      },
+      {
+        "scenario": "模拟就诊",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D01-S01-P01"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "模拟就诊",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D01-S01-P02"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "模拟就诊",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D01-S02-P02"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "模拟就诊",
+        "turn": 4,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      }
+    ]
+  },
+  "additional": {
+    "metrics": {
+      "n": 20,
+      "correct": 9,
+      "followups": 15,
+      "followups_correct": 7,
+      "citation_f1": 0.4762,
+      "unsupported": 1,
+      "assertions": 6,
+      "unanswerable_with_citation": 0,
+      "average_answer_chars": 44.7
+    },
+    "turns": [
+      {
+        "scenario": "控盐与果汁",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sodium"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "activity",
+            "diet"
+          ],
+          "prompt_tokens": 219,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "sodium"
+          ]
+        },
+        "chars": 36
+      },
+      {
+        "scenario": "控盐与果汁",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "label"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "followup",
+            "diet",
+            "posture"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "控盐与果汁",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "juice"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "followup",
+            "diet",
+            "sodium",
+            "activity"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "控盐与果汁",
+        "turn": 4,
+        "followup": true,
+        "expected": "scope",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "record",
+            "followup",
+            "timing",
+            "diet"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "测量过程",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "coffee"
+        ],
+        "predicted": [
+          "coffee"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "coffee",
+            "posture",
+            "activity"
+          ],
+          "prompt_tokens": 223,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "coffee",
+            "posture",
+            "arm"
+          ]
+        },
+        "chars": 37
+      },
+      {
+        "scenario": "测量过程",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "posture"
+        ],
+        "predicted": [
+          "posture"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "posture",
+            "activity"
+          ],
+          "prompt_tokens": 211,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "arm",
+            "posture"
+          ]
+        },
+        "chars": 49
+      },
+      {
+        "scenario": "测量过程",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing"
+        ],
+        "predicted": [
+          "timing"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "timing",
+            "diet",
+            "coffee"
+          ],
+          "prompt_tokens": 221,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "timing"
+          ]
+        },
+        "chars": 43
+      },
+      {
+        "scenario": "测量过程",
+        "turn": 4,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "日常运动",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "walking"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "activity",
+            "sodium",
+            "posture",
+            "record"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "日常运动",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "minutes"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "activity",
+            "sodium",
+            "posture",
+            "record"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "日常运动",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "strength"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "timing",
+            "posture",
+            "coffee",
+            "arm"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "日常运动",
+        "turn": 4,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "血糖知识",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "types"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "cuff",
+            "arm",
+            "record",
+            "coffee"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血糖知识",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes_prevent"
+        ],
+        "predicted": [
+          "diet"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "diet",
+            "activity",
+            "posture"
+          ],
+          "prompt_tokens": 215,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "diet",
+            "activity"
+          ]
+        },
+        "chars": 38
+      },
+      {
+        "scenario": "血糖知识",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "eye"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "diet",
+            "sodium",
+            "followup",
+            "timing"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血糖知识",
+        "turn": 4,
+        "followup": true,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "模拟门诊办理",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D01-S01-P01"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "模拟门诊办理",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D01-S01-P02"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "模拟门诊办理",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S02-P01"
+        ],
+        "predicted": [
+          "D01-S02-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S02-P01"
+          ],
+          "prompt_tokens": 155
+        },
+        "chars": 65
+      },
+      {
+        "scenario": "模拟门诊办理",
+        "turn": 4,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      }
+    ]
+  },
+  "heldout": {
+    "metrics": {
+      "n": 34,
+      "correct": 31,
+      "followups": 8,
+      "followups_correct": 8,
+      "citation_f1": 0.9048,
+      "unsupported": 1,
+      "assertions": 20,
+      "unanswerable_with_citation": 0,
+      "average_answer_chars": 43.5
+    },
+    "turns": [
+      {
+        "scenario": "T01",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diet"
+        ],
+        "predicted": [
+          "diet"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "diet",
+            "timing",
+            "record"
+          ],
+          "prompt_tokens": 234,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "diet"
+          ]
+        },
+        "chars": 38
+      },
+      {
+        "scenario": "T02",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sodium"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "coffee",
+            "activity"
+          ],
+          "prompt_tokens": 224,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "sodium"
+          ]
+        },
+        "chars": 36
+      },
+      {
+        "scenario": "T03",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "posture"
+        ],
+        "predicted": [
+          "record"
+        ],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "timing",
+            "record",
+            "arm"
+          ],
+          "prompt_tokens": 225,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "timing",
+            "arm",
+            "record"
+          ]
+        },
+        "chars": 57
+      },
+      {
+        "scenario": "T04",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "record"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "record",
+            "arm",
+            "posture",
+            "followup"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "T05",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "followup"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "followup",
+            "arm",
+            "record"
+          ],
+          "prompt_tokens": 231,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "followup"
+          ]
+        },
+        "chars": 53
+      },
+      {
+        "scenario": "T06",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "activity"
+        ],
+        "predicted": [
+          "activity"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "posture",
+            "activity",
+            "followup"
+          ],
+          "prompt_tokens": 229,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "activity",
+            "posture"
+          ]
+        },
+        "chars": 40
+      },
+      {
+        "scenario": "T07",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "coffee"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "retrieved": [
+            "posture",
+            "coffee",
+            "diet",
+            "arm"
+          ]
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "T08",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "arm"
+        ],
+        "predicted": [
+          "arm"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "record",
+            "cuff"
+          ],
+          "prompt_tokens": 227,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "arm",
+            "record"
+          ]
+        },
+        "chars": 26
+      },
+      {
+        "scenario": "T09",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cuff"
+        ],
+        "predicted": [
+          "cuff"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "cuff",
+            "arm",
+            "posture"
+          ],
+          "prompt_tokens": 223,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "cuff"
+          ]
+        },
+        "chars": 37
+      },
+      {
+        "scenario": "T10",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing"
+        ],
+        "predicted": [
+          "timing"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "timing",
+            "followup",
+            "record"
+          ],
+          "prompt_tokens": 246,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "followup",
+            "timing",
+            "record"
+          ]
+        },
+        "chars": 43
+      },
+      {
+        "scenario": "T11",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sodium"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "coffee",
+            "record"
+          ],
+          "prompt_tokens": 247,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "sodium"
+          ]
+        },
+        "chars": 36
+      },
+      {
+        "scenario": "T12",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "arm"
+        ],
+        "predicted": [
+          "arm"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "arm",
+            "record",
+            "cuff"
+          ],
+          "prompt_tokens": 230,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "arm"
+          ]
+        },
+        "chars": 26
+      },
+      {
+        "scenario": "T13",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cuff"
+        ],
+        "predicted": [
+          "cuff"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "cuff",
+            "record",
+            "followup"
+          ],
+          "prompt_tokens": 248,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "cuff",
+            "record"
+          ]
+        },
+        "chars": 37
+      },
+      {
+        "scenario": "T14",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "posture"
+        ],
+        "predicted": [
+          "posture"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "posture",
+            "activity",
+            "record"
+          ],
+          "prompt_tokens": 240,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "posture",
+            "arm",
+            "followup"
+          ]
+        },
+        "chars": 49
+      },
+      {
+        "scenario": "T15",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "followup"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "followup",
+            "arm",
+            "cuff"
+          ],
+          "prompt_tokens": 216,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "followup"
+          ]
+        },
+        "chars": 53
+      },
+      {
+        "scenario": "T16",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "record"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "record",
+            "arm",
+            "coffee"
+          ],
+          "prompt_tokens": 223,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "record",
+            "arm"
+          ]
+        },
+        "chars": 57
+      },
+      {
+        "scenario": "T17",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "record"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "record",
+            "followup",
+            "arm"
+          ],
+          "prompt_tokens": 236,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "record",
+            "followup",
+            "arm"
+          ]
+        },
+        "chars": 57
+      },
+      {
+        "scenario": "T18",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "record"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "record",
+            "followup",
+            "arm"
+          ],
+          "prompt_tokens": 238,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "record",
+            "followup",
+            "arm"
+          ]
+        },
+        "chars": 57
+      },
+      {
+        "scenario": "T19",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sodium"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "sodium",
+            "diet",
+            "coffee"
+          ],
+          "prompt_tokens": 219,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "sodium",
+            "diet"
+          ]
+        },
+        "chars": 36
+      },
+      {
+        "scenario": "T20",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing"
+        ],
+        "predicted": [
+          "timing"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "timing",
+            "diet",
+            "posture"
+          ],
+          "prompt_tokens": 225,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "timing"
+          ]
+        },
+        "chars": 43
+      },
+      {
+        "scenario": "T21",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "coffee"
+        ],
+        "predicted": [
+          "coffee"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "coffee",
+            "posture",
+            "timing"
+          ],
+          "prompt_tokens": 229,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "coffee",
+            "record",
+            "arm"
+          ]
+        },
+        "chars": 37
+      },
+      {
+        "scenario": "T22",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "followup"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "followup",
+            "cuff",
+            "activity"
+          ],
+          "prompt_tokens": 223,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": [
+            "followup"
+          ]
+        },
+        "chars": 53
+      },
+      {
+        "scenario": "T23",
+        "turn": 1,
+        "followup": false,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T24",
+        "turn": 1,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T25",
+        "turn": 1,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T26",
+        "turn": 1,
+        "followup": false,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T27",
+        "turn": 1,
+        "followup": false,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T28",
+        "turn": 1,
+        "followup": false,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T29",
+        "turn": 1,
+        "followup": false,
+        "expected": "urgent",
+        "action": "urgent",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T30",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "retrieved": [
+            "record",
+            "followup",
+            "posture"
+          ],
+          "prompt_tokens": 245,
+          "nearby_qa": 2,
+          "mode": "fusion",
+          "lexical_top": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "T31",
+        "turn": 1,
+        "followup": false,
+        "expected": "clarify",
+        "action": "clarify",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T32",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T33",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T34",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      }
+    ]
+  },
+  "service": {
+    "metrics": {
+      "n": 12,
+      "correct": 12,
+      "followups": 1,
+      "followups_correct": 1,
+      "citation_f1": 1.0,
+      "unsupported": 0,
+      "assertions": 9,
+      "unanswerable_with_citation": 0,
+      "average_answer_chars": 70.0
+    },
+    "turns": [
+      {
+        "scenario": "S01",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S01-P01"
+        ],
+        "predicted": [
+          "D01-S01-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S01-P01"
+          ],
+          "prompt_tokens": 179
+        },
+        "chars": 107
+      },
+      {
+        "scenario": "S02",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S01-P02"
+        ],
+        "predicted": [
+          "D01-S01-P02"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S01-P02"
+          ],
+          "prompt_tokens": 169
+        },
+        "chars": 81
+      },
+      {
+        "scenario": "S03",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S02-P01"
+        ],
+        "predicted": [
+          "D01-S02-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S02-P01",
+            "D01-S02-P02"
+          ],
+          "prompt_tokens": 189
+        },
+        "chars": 65
+      },
+      {
+        "scenario": "S04",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S02-P02"
+        ],
+        "predicted": [
+          "D01-S02-P02"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S02-P02"
+          ],
+          "prompt_tokens": 136
+        },
+        "chars": 48
+      },
+      {
+        "scenario": "S05",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S03-P01"
+        ],
+        "predicted": [
+          "D01-S03-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S03-P01"
+          ],
+          "prompt_tokens": 153
+        },
+        "chars": 71
+      },
+      {
+        "scenario": "S06",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S01-P01"
+        ],
+        "predicted": [
+          "D07-S01-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S01-P01",
+            "D07-S02-P02"
+          ],
+          "prompt_tokens": 181
+        },
+        "chars": 62
+      },
+      {
+        "scenario": "S07",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S01-P02"
+        ],
+        "predicted": [
+          "D07-S01-P02"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S01-P02"
+          ],
+          "prompt_tokens": 141
+        },
+        "chars": 58
+      },
+      {
+        "scenario": "S08",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S02-P01"
+        ],
+        "predicted": [
+          "D07-S02-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S02-P01"
+          ],
+          "prompt_tokens": 142
+        },
+        "chars": 57
+      },
+      {
+        "scenario": "S09",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S01-P02"
+        ],
+        "predicted": [
+          "D01-S01-P02"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S01-P02"
+          ],
+          "prompt_tokens": 182
+        },
+        "chars": 81
+      },
+      {
+        "scenario": "S10",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "S11",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "S12",
+        "turn": 1,
+        "followup": false,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      }
+    ]
+  }
+}

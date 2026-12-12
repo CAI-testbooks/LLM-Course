@@ -46,7 +46,7 @@ def evaluate_dialogues(development=False,release=False,fusion=False,service=Fals
         name="release-regression.json" if release else ("development.json" if development else "dialogues.json")
         if fusion:
             name="fusion-service.json" if service else "fusion-guide.json"
-        write_json(RESULTS/name,{"metrics":metrics,"predictions":records})
+        write_json(RESULTS/("replay-" + name),{"metrics":metrics,"predictions":records})
 
 
 def evaluate_candidates(n=100):
@@ -77,7 +77,7 @@ def evaluate_candidates(n=100):
         ranks[name]=positions
         metrics[name]={"mrr":sum(1/r for r in positions)/n,
                        "hit_at_k":{str(k):sum(r<=k for r in positions)/n for k in (1,3,5,10)}}
-    write_json(RESULTS/"cmedqa.json",{"seed":2026,"n":n,"question_ids":sample,"first_positive_ranks":ranks,"metrics":metrics})
+    write_json(RESULTS/"cmedqa-expanded.json",{"seed":2026,"n":n,"question_ids":sample,"first_positive_ranks":ranks,"metrics":metrics})
     print(metrics,flush=True)
 
 

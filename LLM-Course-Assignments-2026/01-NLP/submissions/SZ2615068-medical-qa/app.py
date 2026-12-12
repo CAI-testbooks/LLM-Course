@@ -5,29 +5,37 @@ from typing import Annotated, Literal
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
-from rag import MODEL, answer
+from rag import FACTS, MODEL, answer
+from literature import catalog, counts
 
 ROOT=Path(__file__).resolve().parent
-app=FastAPI(title="知压 · 中文医疗 RAG")
+app=FastAPI(title="医疗领域 RAG 问答系统")
 Question=Annotated[str,Field(min_length=1,max_length=500)]
 
 
 class Turn(BaseModel):
     question: Question
     history: list[Question]=Field(default_factory=list,max_length=12)
+    history_ids: list[Annotated[list[Annotated[str, Field(max_length=64)]], Field(max_length=3)]]=Field(default_factory=list,max_length=12)
     background: str=Field(default="",max_length=150000)
-    collection: Literal["guide","service"]="guide"
+    collection: Literal["guide","service","literature"]="guide"
 
 
 @app.get("/api/mode")
 def mode():
-    return {"model":MODEL}
+    return {"model":MODEL, "guides":len(FACTS), "library":counts(),
+            "topics":[row[0] for row in catalog().values()]}
 
 
 @app.post("/api/ask")
 def ask(turn: Turn):
+    if not turn.question.strip():
+        raise HTTPException(422, "请填写问题。")
+    if turn.history_ids and len(turn.history_ids) != len(turn.history):
+        raise HTTPException(422, "问题和引用历史必须逐轮对应。")
     try:
-        return answer(turn.question,turn.history,background=turn.background,collection=turn.collection)
+        return answer(turn.question,turn.history,background=turn.background,collection=turn.collection,
+                      history_ids=turn.history_ids)
     except (URLError,TimeoutError,RuntimeError,ValueError,KeyError) as exc:
         raise HTTPException(503,"推理未完成。请检查向量库、模型服务及上下文长度。") from exc
 

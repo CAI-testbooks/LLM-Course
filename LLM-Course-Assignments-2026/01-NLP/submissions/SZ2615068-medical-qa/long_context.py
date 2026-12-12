@@ -14,7 +14,7 @@ def run(api_url=None):
         questions=[r[0] for r in db.execute("SELECT DISTINCT title FROM doc WHERE kind='qa' ORDER BY title")]
     random.Random(2026).shuffle(questions)
     # All background stays local. Results contain lengths and IDs only.
-    full="\n".join(questions)
+    full="\n".join(questions[:3000])
     token_ids=request_json("/tokenize",{"content":full,"add_special":False})["tokens"]
     if len(token_ids)<34000:
         raise RuntimeError("真实背景文本不足 34000 tokens")
@@ -35,7 +35,7 @@ def run(api_url=None):
         record=dict(input_tokens=count,action=turn["action"],gold=["sodium"],predicted=turn["ids"],
                     hit=turn["ids"]==["sodium"],mode=turn["trace"]["mode"],
                     first_selection=turn["trace"].get("first_selection"),recheck_tokens=turn["trace"].get("recheck_tokens",0))
-        write_json(RESULTS/"fusion-long.json",record)
+        write_json(RESULTS/"iteration-long.json",record)
         print(record,flush=True)
         return
     results=[]
@@ -51,7 +51,7 @@ def run(api_url=None):
             raise RuntimeError("服务端记录的实际输入不足 32769 tokens")
         results.append(dict(position=name,input_tokens=tokens,gold=ids[1],predicted=predicted,
                             hit=predicted==ids[1],seconds=round(time.perf_counter()-started,2)))
-        write_json(RESULTS/"long_context.json",results)
+        write_json(RESULTS/"iteration-positions.json",results)
         print(results[-1],flush=True)
 
 

@@ -2,13 +2,25 @@
   "source": "cMedQA2",
   "official_training_questions": 100000,
   "official_test_questions": 4000,
-  "unique_training_qa": 6000,
-  "topic_keyword_matches": 2928,
-  "qa_chunks": 6000,
-  "guide_chunks": 10,
-  "vocabulary": 90603,
+  "unique_training_qa": 30000,
+  "topic_keyword_matches": 3824,
+  "qa_chunks": 30000,
+  "guide_chunks": 60,
+  "guide_documents": 10,
+  "topics": {
+    "测量": 8,
+    "饮食": 14,
+    "复诊": 6,
+    "运动": 5,
+    "血压常识": 6,
+    "生活方式": 7,
+    "血糖": 11,
+    "心血管": 3
+  },
+  "catalog_sha256": "6aebe69e004e57338a700d3dd6a246764c913c25b8d94f559f3591df3f1e7710",
+  "vocabulary": 212958,
   "chunk_chars": 320,
   "overlap_chars": 32,
   "test_id_overlap": 0,
-  "database_bytes": 45142016
+  "database_bytes": 286871552
 }

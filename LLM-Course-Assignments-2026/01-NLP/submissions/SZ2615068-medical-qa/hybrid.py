@@ -51,7 +51,7 @@ class PassageSearch:
 
 @lru_cache(maxsize=1)
 def guide_search():
-    return PassageSearch({f["id"]: " ".join([f["title"], f["answer"], f["quote"], *f["terms"]]) for f in facts()})
+    return PassageSearch({f["id"]: " ".join([f["title"], f["ask"], f["answer"], f["detail"], *f["terms"]]) for f in facts()})
 
 
 @lru_cache(maxsize=1)
