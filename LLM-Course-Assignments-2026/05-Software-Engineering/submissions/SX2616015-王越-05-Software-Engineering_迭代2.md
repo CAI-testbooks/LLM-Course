@@ -7,7 +7,7 @@
 | 姓名 | 王越 |
 | 报告日期 | 2026-12-13 |
 | 代码仓库 | [RepoDev-Agent](https://github.com/CCCyueyueyueyue/RepoDev-Agent-) |
-| 实验代码版本 | `c03200c` |
+
 
 ## 摘要
 
