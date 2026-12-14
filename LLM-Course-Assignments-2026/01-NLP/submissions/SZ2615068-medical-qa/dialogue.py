@@ -43,7 +43,7 @@ FOLLOWUP = {
     "测量": [
         ("早晨|早上|早饭|早晚|晚上|睡前|几点|饭前|饭后", "早晚测量时点 早餐前 睡前"),
         ("几次|几遍|多少次|多久再测|间隔|怎么记|写下|本子|记录|留哪|记哪|连着[测量]|连续[测量]", "记录读数 测几次"),
-        ("多高|怎么放|怎么坐|休息|坐多久", "测量坐姿 上臂"),
+        ("多高|怎么放|怎么坐|休息|坐多久|(?:胳膊|手臂|上臂).{0,6}(?:放|垫|搁|位置|摆)", "测量坐姿 上臂"),
     ],
     "运动": [("多久|多长时间|几分钟|一周|每周|多长|多少时间", "每周运动多久")],
     "复诊": [
@@ -140,7 +140,7 @@ def split_questions(question):
     return [p for p in groups if p.strip()] or [question]
 
 
-def rank_cards(query, store, facts):
+def rank_cards(query, store, facts, dense_rank=None):
     nearby = store.search(query, "qa", 3)
     extra = similar_questions(query)
     anchors = {term for f in facts.values() for term in f["terms"] if term in query}
@@ -149,6 +149,10 @@ def rank_cards(query, store, facts):
     search = " ".join([query, *dict.fromkeys([*echoed, *supported])])
     semantic = store.search(search, "guide", 12)
     scores = Counter({key: score for key, _, score in semantic})
+    # Re-rank guide cards with the same encoder as the disease library.
+    if dense_rank:
+        for key, similarity in dense_rank(query):
+            scores[key] += .20 * max(0, similarity - .50)
     for pos, (key, _, coverage, matched) in enumerate(guide_search().search(search)[:10]):
         if matched >= 2 or coverage >= .45:
             scores[key] += .22 / (pos + 1)
@@ -204,7 +208,8 @@ def choose_card(query, candidates, facts, background, select):
     return selected, details
 
 
-def answer_guide(question, history, history_ids, facts, index, select, background, library_only=False):
+def answer_guide(question, history, history_ids, facts, index, select, background, library_only=False,
+                 dense_rank=None):
     state, profiles = state_for(history, history_ids, facts)
     prior_topic = state["topic"]
     update_state(state, profiles, question)
@@ -262,7 +267,7 @@ def answer_guide(question, history, history_ids, facts, index, select, backgroun
         if not any(t in query for f in facts.values() for t in f["terms"]) and not first_match(TOPICS, query):
             incomplete = True
             continue
-        candidates, neighbor_count, qa_sources = rank_cards(query, index(), facts)
+        candidates, neighbor_count, qa_sources = rank_cards(query, index(), facts, dense_rank)
         if not candidates:
             incomplete = True
             continue

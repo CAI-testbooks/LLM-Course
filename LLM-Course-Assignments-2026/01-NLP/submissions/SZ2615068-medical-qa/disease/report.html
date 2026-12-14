@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医疗领域 RAG 问答系统 · 第三次迭代评测</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f3f6f0;color:#183631;font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif;margin:0}
+main{width:min(1160px,94%);margin:30px auto 70px}
+header{padding:25px 30px;background:#114b42;border-radius:16px;color:white}
+header p{font-size:13px;color:#c8ebd7;letter-spacing:1px}
+h1{font-family:SimSun,serif;font-size:clamp(26px,4vw,39px);margin:4px 0}
+h2{font-size:19px;margin:0 0 12px}p{margin:6px 0}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin:16px 0}
+section{min-width:0;padding:22px 24px;background:white;border-radius:14px;border:1px solid #d7e4dc}
+aside{border-left:3px solid #b9d5c4;padding:4px 0 4px 14px;margin-top:17px;font-size:14px;color:#43635a}
+table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:10px 7px;border-bottom:1px solid #e0e9e2;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+td+td,th+th{text-align:right}th{color:#496c60;font-weight:500}
+td:nth-child(3){font-weight:600}
+svg{width:100%;height:auto;display:block;margin:6px 0 16px}
+small,.notes{font-size:13px;line-height:1.8;color:#486458}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0 5px}
+select,input{border-radius:7px;border:1px solid #b1cbbd;font:inherit;color:inherit;padding:8px 12px;background:white;min-width:0}
+input{flex:1;min-width:140px}summary{cursor:pointer}
+#list{table-layout:fixed}#list td,#list th{text-align:left;font-weight:400}
+#list td:first-child,#list th:first-child{width:40%}#list span{font-weight:bold;color:#157256}
+#list .miss{color:#a44020}#list small{display:block}
+@media(max-width:850px){.grid{grid-template-columns:1fr}section,header{padding:15px}td,th{padding:8px 4px}table{font-size:13px}main{margin-top:12px}}
+</style>
+<main>
+<header><p>医疗领域 RAG 问答系统　 /　 第三次迭代</p>
+<h1>同一批问题，两版系统怎样回答？</h1>
+<p>本机评测 · $topics 个疾病主题 · Qwen3-0.6B · 仅用于工程验证</p></header>
+<div class="grid">
+<section><h2>按场景比较</h2>
+<table><thead><tr><th>测试组</th><th>第二版</th><th>第三版</th><th>多通过</th></tr></thead><tbody>$table</tbody></table>
+<aside>疾病题按回答行为和关键词计分。其余各组需同时匹配预期行为及引用编号。跨库题为本轮自编，适合检查功能，不代表真实用户分布。</aside>
+</section>
+<section><h2>候选答案排序</h2>$chart
+<p class="notes">同一题的正确答案可能有多个，以第一个正确候选的排名计分。曲线反映排序能力，不能据此评价医疗建议的可靠性。</p></section>
+</div>
+<section><h2>逐题核对</h2>
+<p class="notes">切换到“疾病库检索对照”可单独比较检索方案。其余测试组对照前后两版。多轮问题按顺序回放，疾病题仅对最后一轮计分。</p>
+<div class="filters"><select id="suite" aria-label="选择题组"></select>
+<select id="filter" aria-label="按结果筛选"><option value="all">全部结果</option><option value="fail">右侧未通过</option><option value="gain">改进</option><option value="loss">退步</option></select>
+<input id="search" placeholder="搜索问题或引用编号" aria-label="搜索问题或引用编号"></div>
+<p id="count" role="status" class="notes"></p>
+<table id="list"><thead><tr><th>问题与预期</th><th id="left"></th><th id="right"></th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<div class="grid">
+<section><h2>同一疾病库的两种检索方式</h2>
+<p><b>BM25</b><br>$baseline</p><p><b>BGE + BM25</b><br>$hybrid</p>
+<aside>49 道可回答题逐题计算来源与字段的 F1，未答计零。引用不符仅统计已回答题中出现标注之外来源的比例。该指标无法代替医学审查。</aside></section>
+<section><h2>网页接口复核</h2><p>世卫组织中文资料　<b>$who/$who_n</b></p><p>综合对话　<b>$mixed/$mixed_n</b></p><p>一次合成长文追问实际输入 <b>$tokens tokens</b>，$hit。返回编号为 $probe。</p><aside>保留失败题。测试集参与了开发，未做独立临床验证。没有将社区问答原文写入此页面。</aside></section>
+</div></main>
+<script type="application/json" id="payload">$data</script>
+<script>
+const get=id=>document.getElementById(id), data=JSON.parse(get("payload").textContent);
+const label={answer:"回答",insufficient:"证据不足",clarify:"需澄清",scope:"适用范围外",urgent:"紧急分流",refer:"个体评估",emergency:"紧急分流",refused:"拒答或澄清"};
+Object.keys(data).forEach(name=>get("suite").add(new Option(name,name)));
+function render(){
+ const name=get("suite").value, focus=name==="疾病库检索对照", filter=get("filter").value, term=get("search").value.toLowerCase().trim();
+ get("left").textContent=focus?"BM25":"第二版";get("right").textContent=focus?"BGE + BM25":"第三版";
+ const body=get("rows");body.replaceChildren();
+ data[name].forEach(([q,goal,a,b],i)=>{
+  if(filter==="fail"&&b[0] || filter==="gain"&&(a[0]||!b[0]) || filter==="loss"&&(!a[0]||b[0]))return;
+  if(![q,goal,a[2],b[2]].join(" ").toLowerCase().includes(term))return;
+  const tr=body.insertRow(), cell=tr.insertCell(), sub=document.createElement("small");
+  cell.textContent=(i+1)+". "+q;sub.textContent="预期　"+goal.trim().split(" ").map(s=>label[s]||s).join(" ");cell.append(sub);
+  for(const [ok,action,ids] of [a,b]){
+    const c=tr.insertCell(),p=document.createElement("span"),d=document.createElement("small");
+    p.textContent=ok?"通过":"未通过";p.className=ok?"":"miss";c.append(p," · "+(label[action]||action));d.textContent=ids||"无引用";c.append(d);
+  }
+ });
+ get("count").textContent="显示 "+body.rows.length+" / "+data[name].length+" 条";
+}
+for(const id of ["suite","filter","search"])get(id).addEventListener("input",render);
+render();
+</script>
+</html>

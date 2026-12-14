@@ -7,12 +7,24 @@
   <script defer src="evidence.js"></script><script defer src="agent.js"></script><script defer src="ui.js"></script>
 </head>
 <body>
-  <header class="top"><div class="brand"><span class="mark" aria-hidden="true">医</span><b>医疗领域 RAG 问答系统</b></div><button id="reset">重新对话</button></header>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">医</span><b>医疗领域 RAG 问答系统</b></div>
+    <nav><a id="report" href="/evaluation" target="_blank" rel="noopener" hidden>评测对照 ↗</a><button id="reset">重新对话</button></nav>
+  </header>
   <main>
     <section class="workspace" aria-label="问答区">
       <div class="section-head"><div><p class="eyebrow" id="topic-label">健康教育问答</p><h1>你想了解什么？</h1></div><span id="mode">离线证据检索</span></div>
       <div id="collection-picker" hidden>
-        <label>资料库 <select id="collection"><option value="guide">成人慢病与健康教育</option><option value="literature" hidden>世卫组织中文资料</option><option value="service">模拟医院服务制度</option></select></label>
+        <label>资料库 <select id="collection">
+          <option value="auto" hidden>综合问答</option>
+          <option value="guide" selected>成人慢病与健康教育</option>
+          <option value="disease" hidden>疾病资料</option>
+          <option value="literature" hidden>世卫组织中文资料</option>
+          <option value="service">模拟医院服务制度</option>
+        </select></label>
+        <label id="strategy-picker" hidden>疾病检索 <select id="strategy">
+          <option value="hybrid">BGE + BM25</option><option value="baseline">BM25 基线</option>
+        </select></label>
         <span id="library-summary"></span>
       </div>
       <div id="thread" role="log" aria-live="polite"></div>
@@ -24,7 +36,7 @@
           <button id="more-examples" type="button">换一组</button>
         </div>
         <div id="suggestions"></div>
-        <details id="context-panel" hidden><summary>附加长文资料</summary><textarea id="background" aria-label="本轮补充资料" maxlength="150000" placeholder="粘贴本轮的补充阅读材料，模型仍从指南中选择可引用的结论。"></textarea></details>
+        <details id="context-panel" hidden><summary>附加长文资料</summary><textarea id="background" aria-label="本轮补充资料" maxlength="150000" placeholder="仅供模型阅读，引用仍来自本地资料库。请勿输入姓名、病历号等个人信息。"></textarea></details>
         <form id="ask"><label for="question" class="sr">输入问题</label><input id="question" placeholder="输入问题，或点选上方示例" maxlength="500" autocomplete="off" required><button id="send" type="submit">提问 ↑</button></form>
         <small id="scope-note">成人慢病健康教育 · 课程演示</small>
       </div>

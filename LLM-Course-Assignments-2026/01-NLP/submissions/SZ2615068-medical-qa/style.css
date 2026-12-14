@@ -21,6 +21,21 @@ aside{padding:26px;position:sticky;top:16px}h2{font-size:23px;font-family:"Songt
 #cards { max-height: 72vh; overflow: auto; }
 .card { padding-bottom: 5px; }
 .card:focus { outline-offset: -2px; }
+nav { display:flex; gap:20px; align-items:center; }
+nav a { font-size:14px; color:var(--green); text-underline-offset:4px; }
+#collection-picker label[hidden] { display:none; }
+#strategy { font:inherit; color:var(--green); padding:7px; border:1px solid var(--line); border-radius:7px; background:white; }
+.tip-title { font-weight:600; margin-top:20px; font-size:14px; }
+.tips { padding-left:23px; color:#445b54; font-size:14px; line-height:1.9; margin:9px 0 0; }
+.tips li::marker { color:#448256; }
+.caution { color:#7d531a; margin:10px 0; font-size:13px; line-height:1.7; }
+.card blockquote { line-height:1.7; font-size:14px; overflow-wrap:anywhere; }
+@media(max-width:760px) {
+  .brand b { font-size:15px; letter-spacing:0; }
+  .top { gap:12px; flex-wrap:wrap; }
+  nav { gap:10px; } nav a { font-size:12px; }
+  #send { padding:9px 12px; }
+}
 @media(max-width: 760px) {
   #thread { max-height: 52vh; }
   #cards { max-height: none; }

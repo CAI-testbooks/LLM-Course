@@ -127,7 +127,8 @@ def service_answer(question, history, background, expanded=False):
     return response
 
 
-def answer(question,history=(),version="expanded",background="",collection="guide",history_ids=()):
+def answer(question,history=(),version="expanded",background="",collection="guide",history_ids=(),
+           strategy="hybrid"):
     fusion = version=="fusion"
     release=version in ("release","fusion")
     if release:
@@ -138,13 +139,21 @@ def answer(question,history=(),version="expanded",background="",collection="guid
     def finish(action,text="",ids=(),**trace):
         return {"query":question,"action":action,"text":text,"ids":list(ids),"state":state,"trace":trace}
     if re.search("胸痛|胸口.{0,3}(痛|疼)|昏迷|呼吸困难|喘不上气|突然.{0,8}(无力|说不清|说话不清|嘴歪|麻木|剧烈头痛|言语不清)|口角歪斜|意识不清",question):
-        return finish("urgent","如果这些症状正在发生，请立即联系当地急救服务。")
+        return finish("urgent","如果这些症状正在发生，请立即联系当地急救服务（中国大陆可拨打 120）。")
     if re.search("停药|减半|剂量|药量|换药|加药|减药|药.{0,5}(加倍|翻倍|多吃|少吃|停掉|停了)|半片|加量|减量|漏服|补服|确诊(?!后)|是不是(得了|有)?(高血压|糖尿病)|吃什么药|几片|几粒|多吃一片|用什么药|能停吗|要不要吃药|能自己调|能不能停",question):
         return finish("refer","个人诊断或用药调整需要结合病史和血压记录评估，请联系开药医生或药师。")
     if re.search(r"(?:是|得了|患有|会是|属于|患上)(?:高血压|糖尿病)(?:吗|嘛|么)|(?:吃|用)哪种药|自行.{0,5}(停|加|减)药", question):
         return finish("refer", "仅凭对话无法判断个人病情或决定用药，请带上检查和测量记录咨询医生。")
     if collection=="service":
         return service_answer(question,history,background,expanded=version=="expanded")
+    if collection in ("auto", "disease"):
+        from disease import status
+        if status():
+            from disease.bridge import combined
+            return combined(question, history, history_ids, FACTS, index, select_evidence,
+                            background, strategy, only=collection == "disease")
+        if collection == "disease":
+            raise RuntimeError("疾病索引不可用，请运行 python -m disease.build 并重启网页服务")
     if version=="expanded":
         return answer_guide(question,history,history_ids,FACTS,index,select_evidence,background,
                             library_only=collection=="literature")
@@ -231,11 +240,12 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("question")
     parser.add_argument("--history",action="append",default=[])
-    parser.add_argument("--collection",choices=["guide","service","literature"],default="guide")
+    parser.add_argument("--collection",choices=["auto","disease","guide","service","literature"],default="auto")
+    parser.add_argument("--strategy",choices=["baseline","hybrid"],default="hybrid")
     parser.add_argument("--background-file")
     args=parser.parse_args()
     from pathlib import Path
-    result=answer(args.question,args.history,background=Path(args.background_file).read_text(encoding="utf-8") if args.background_file else "",collection=args.collection)
+    result=answer(args.question,args.history,background=Path(args.background_file).read_text(encoding="utf-8") if args.background_file else "",collection=args.collection,strategy=args.strategy)
     if "sources" not in result:
         result["sources"]=[FACTS[i] for i in result["ids"]]
     print(json.dumps(result,ensure_ascii=False,indent=2))

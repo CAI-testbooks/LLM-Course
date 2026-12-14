@@ -9,6 +9,13 @@ let suggested = [];
 let page = 0;
 let publications = [];
 let libraryCounts = {};
+let diseaseCounts = {};
+const database = () => byId("collection").value;
+const diseaseMode = () => ["auto","disease"].includes(database());
+const clinicExamples = ["普通感冒和流感有什么区别？","慢性胃炎挂哪个科？","流感有哪些症状？","偏头痛有哪些诱因？",
+  "慢阻肺需要做哪些检查？","哮喘会有什么表现？","贫血有哪些病因？","甲减应该挂什么科？"];
+const combinedExamples = ["高血压患者饮食上要注意什么？","慢性胃炎挂哪个科？","流感有哪些症状？在家测血压怎么坐？","普通感冒和流感有什么区别？"];
+const demoTopics = ["流感", "哮喘", "胃炎", "偏头痛", "糖尿病", "慢阻肺", "高血压", "中耳炎"];
 const docExamples = ["哮喘是什么？", "骨关节炎有哪些症状？", "什么是慢阻肺？", "什么是贫血症？"];
 const usingLibrary = () => byId("collection").value === "literature";
 const serviceQuestions = [
@@ -27,7 +34,16 @@ function showSources(ids, selected, sources=evidence) {
   const cards = byId("cards");
   cards.replaceChildren();
   if (!ids.length) {
-    cards.append(el("p","点回答中的编号，可以查看资料来源和对应章节。","empty"));
+    cards.append(el("p","点击回答旁的编号，核对资料、章节和出处。","empty"));
+    if (diseaseMode()) {
+      cards.append(el("p","试试连续追问","tip-title"));
+      const steps = database()==="auto"
+        ? ["流感有哪些症状？","那怎么预防？","在家测血压怎么坐？"]
+        : ["什么是哮喘？","它有哪些症状？","哪些因素会诱发哮喘？"];
+      const list = el("ol","","tips");
+      steps.forEach(q=>list.append(el("li", q)));
+      cards.append(list);
+    }
     return;
   }
   ids.forEach((id, index) => {
@@ -35,6 +51,10 @@ function showSources(ids, selected, sources=evidence) {
     const card = el("article", "", "card");
     card.tabIndex = -1;
     card.append(el("p", "依据 " + (index+1) + " · " + (fact.full ? "WorkBuddy 模拟制度" : fact.publisher), "locator"), el("h3", fact.document), el("p", fact.section, "meta"));
+    if (fact.disease) {
+      card.append(el("p",fact.id+" · 片段 "+fact.segment,"ref-link"));
+      if (fact.line) card.append(el("p","百科条目未经临床审查，原始数据较大，可按行号在本地核对。","caution"));
+    }
     if (fact.quote) card.append(el("blockquote", fact.quote));
     else if (fact.excerpt) card.append(el("p", "原文段落编号 " + fact.id, "ref-link"));
     else card.append(el("p", fact.title, "source-topic"));
@@ -60,7 +80,10 @@ function showSources(ids, selected, sources=evidence) {
 function refreshSuggestions() {
   const topic = byId("topic-filter").value;
   const service = byId("collection").value === "service";
-  const all = service ? serviceQuestions : usingLibrary()
+  const all = service ? serviceQuestions : diseaseMode()
+    ? (topic ? ["什么是"+topic+"？",topic+"有什么症状？",topic+"有哪些病因？",topic+"挂什么科？"]
+      : database()==="auto" ? [...combinedExamples,...examples,...clinicExamples] : clinicExamples)
+    : usingLibrary()
     ? (topic ? [topic, topic+"有哪些症状？", topic+"有哪些风险因素？", "如何预防"+topic+"？"] : publications)
     : evidence.filter(f => !topic || f.topic === topic).map(f => f.ask);
   const first = topic ? [] : suggested;
@@ -79,7 +102,7 @@ function setSuggestions(items) {
 const topicFilter = byId("topic-filter");
 function setTopics() {
   topicFilter.replaceChildren(new Option(usingLibrary() ? "选择资料标题" : "推荐问题", ""));
-  for (const topic of usingLibrary() ? publications : new Set(evidence.map(f => f.topic))) {
+  for (const topic of usingLibrary() ? publications : diseaseMode() ? demoTopics : new Set(evidence.map(f => f.topic))) {
     topicFilter.add(new Option(topic, topic));
   }
 }
@@ -98,7 +121,8 @@ function suggestions(items) {
 function renderTurn(turn) {
   const sources=turn.sources || evidence;
   const box = el("article","","turn");
-  const label = turn.sources?.[0]?.excerpt ? "世卫组织中文资料" :
+  const label = turn.trace?.mode === "mixed" ? "跨库回答 · 逐项核对" :
+    turn.sources?.some(s=>s.disease) ? "疾病资料 · 依据摘录" : turn.sources?.[0]?.excerpt ? "世卫组织中文资料" :
     turn.action === "answer" && turn.sources?.[0]?.full ? "模拟制度依据" : labels[turn.action];
   box.append(el("p",turn.query,"user"),el("p",label,"who"));
   if (turn.text) box.append(el("p",turn.text,"reply"));
@@ -115,6 +139,8 @@ function renderTurn(turn) {
   const details = el("details");
   details.append(el("summary","查看本轮处理"),el("p", "适用人群：" + turn.state.population + "　主题：" + (turn.state.topic || "未确定") + "　采用段落：" + (turn.ids.join(", ") || "无") + (turn.trace?.prompt_tokens ? "　实际输入：" + turn.trace.prompt_tokens + " tokens" : "")));
   box.append(details); byId("thread").append(box);
+  if (turn.trace?.strategy) details.append(el("p","疾病检索采用 "+(turn.trace.strategy==="hybrid"?"BGE + BM25 混合排序":"BM25 原问题检索")+"。引用由本轮证据编号绑定。"));
+  if (turn.trace?.mode==="guide+bge") details.append(el("p","从原健康教育库检索，BGE 参与指南要点重排。"));
   const sourceNames = {cmedqa2:"cMedQA2", graph:"华佗知识图谱", encyclopedia:"华佗医学百科"};
   const names = Object.keys(turn.trace?.qa_sources || {}).map(k => sourceNames[k]);
   if (names.length) details.append(el("p","相似问法来自 " + names.join("、") + "，只辅助检索。"));
@@ -132,7 +158,7 @@ async function submitTurn(text) {
   byId("send").textContent="检索中…";
   if (served) {
     try {
-      const response = await fetch("/api/ask", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({question:text, history:historyText.slice(-12), history_ids:historyIds.slice(-12), background:byId("background").value, collection:byId("collection").value}), signal:AbortSignal.timeout(600000) });
+      const response = await fetch("/api/ask", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({question:text, history:historyText.slice(-12), history_ids:historyIds.slice(-12), background:byId("background").value, collection:database(), strategy:byId("strategy").value}), signal:AbortSignal.timeout(600000) });
       if (!response.ok) throw new Error("model unavailable");
       turn = await response.json();
     } catch {
@@ -168,6 +194,10 @@ function reset() {
   byId("prompt-title").textContent="从一个具体问题开始";
   const simulation=byId("collection").value==="service";
   const literature=usingLibrary();
+  byId("strategy-picker").hidden=database()!=="disease";
+  if (database()!=="disease") byId("strategy").value="hybrid";
+  if (served && !byId("collection-picker").hidden) byId("mode").textContent=simulation?"Qwen · 模拟门诊":literature?"Qwen · 文献检索":
+    database()==="disease" && byId("strategy").value==="baseline"?"Qwen · BM25":diseaseMode()?"Qwen · BGE + BM25":"Qwen · 混合检索";
   byId("topic-label").textContent=simulation?"模拟制度问答":literature?"中文文献查阅":"健康教育问答";
   byId("scope-note").textContent=simulation?"教学用虚构制度，实际办理请以医院公告为准。":literature?"原文摘录只供查阅，请结合发布机构的完整资料理解。":"成人慢病健康教育 · 个体诊疗请咨询医生";
   byId("source-title").textContent=simulation?"制度与原文":literature?"文献出处":"指南与原文";
@@ -175,20 +205,36 @@ function reset() {
     publications.length+" 篇实况报道 · "+libraryCounts.passages?.toLocaleString()+" 个段落":
     (libraryCounts.questions ? libraryCounts.questions.toLocaleString()+" 对问答 · " : "")+
     (libraryCounts.references ? libraryCounts.references+" 份资料 · " : "")+evidence.length+" 条精选要点";
+  if (diseaseMode()) {
+    const isAuto=database()==="auto";
+    byId("topic-label").textContent=isAuto?"综合问答 · 疾病与健康教育":"疾病资料问答";
+    byId("source-title").textContent=isAuto?"资料与出处":"疾病条目与出处";
+    byId("scope-note").textContent="仅供教学与健康科普，百科条目未经临床审查。请勿输入个人身份信息。";
+    byId("library-summary").textContent=isAuto
+      ? [libraryCounts.questions && libraryCounts.questions.toLocaleString()+" 对问答", libraryCounts.references+" 份资料", diseaseCounts.topics.toLocaleString()+" 个疾病主题"].filter(Boolean).join(" · ")
+      : diseaseCounts.documents.toLocaleString()+" 份文档 · "+diseaseCounts.chunks.toLocaleString()+" 个片段";
+  }
   setTopics();
   byId("suggestions").hidden=false;
   byId("topic-filter").hidden=simulation;
-  setSuggestions(simulation ? serviceQuestions : literature ? docExamples : examples);
+  setSuggestions(simulation ? serviceQuestions : literature ? docExamples : diseaseMode() ? [] : examples);
   showSources([]);
 }
 byId("reset").onclick=reset;
 byId("collection").onchange=reset;
+byId("strategy").onchange=reset;
 reset();
 if (served) {
   byId("mode").textContent="连接模型服务…";
   fetch("/api/mode").then(r=>r.ok ? r.json() : null).then(info=>{
     if (info?.model) {
       publications=info.topics || []; libraryCounts=info.library || {};
+      diseaseCounts=info.disease || {};
+      byId("report").hidden=!info.report;
+      if (diseaseCounts.topics) {
+        for (const name of ["auto","disease"]) byId("collection").querySelector('[value="'+name+'"]').hidden=false;
+        if (!historyText.length && !busy) byId("collection").value="auto";
+      }
       byId("collection").querySelector('[value="literature"]').hidden=!publications.length;
       byId("mode").textContent="Qwen · 混合检索";
       byId("context-panel").hidden=false; byId("collection-picker").hidden=false;
