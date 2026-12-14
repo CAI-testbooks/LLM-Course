@@ -3,40 +3,42 @@
 - **提交人**：SZ2616090 沈杰
 - **小组成员**：SZ2616090 沈杰、SZ2616089 韩越、SZ2616153 刘明浩
 - **提交方向**：08-Other（自由选题 · 关键词 `LocalStudyAgent`）
-- **报告性质**：**阶段报告（PR 2/6 · 阶段 2：多步状态机 Agent、受限工具执行、安全导出与对照组 B）**
-- **日期**：2026-12-07
+- **报告性质**：**阶段报告（PR 3/6 · 阶段 3：预算约束云端协同、路由 v1 与对照组 C/D）**
+- **日期**：2026-12-14（实机实验与价格表基线日期：2026-12-08）
 - **独立代码仓库**：[https://github.com/Sj295/local-study-agent](https://github.com/Sj295/local-study-agent)
-- **累计版本记录**：PR1 [`v0.1`](https://github.com/Sj295/local-study-agent/tree/v0.1)（commit [`9d622ec`](https://github.com/Sj295/local-study-agent/commit/9d622ecbc3a0d1a482b3c276c4326bcdd692f314)）→ PR2 [`v0.2`](https://github.com/Sj295/local-study-agent/tree/v0.2)（commit [`e9d3f9a`](https://github.com/Sj295/local-study-agent/commit/e9d3f9a6559dad332108157967f15b2fcbe5a726)）
+- **累计版本记录**：PR1 [`v0.1`](https://github.com/Sj295/local-study-agent/tree/v0.1)（commit [`9d622ec`](https://github.com/Sj295/local-study-agent/commit/9d622ecbc3a0d1a482b3c276c4326bcdd692f314)）→ PR2 [`v0.2`](https://github.com/Sj295/local-study-agent/tree/v0.2)（commit [`e9d3f9a`](https://github.com/Sj295/local-study-agent/commit/e9d3f9a6559dad332108157967f15b2fcbe5a726)）→ PR3 [`v0.3`](https://github.com/Sj295/local-study-agent/tree/v0.3)（commit [`cca878d`](https://github.com/Sj295/local-study-agent/commit/cca878d63bf6771abb0a5cfd00944c7cfed26890)）
 
-> **阶段边界声明**：本阶段（PR2 / `v0.2`）在 PR1 普通 RAG（对照组 A）基础上，交付**纯本地多步学习任务 Agent（对照组 B）**、四类受限工具与安全导出、可取消本地界面、A/B 开发集同题对比、5 例故障注入恢复验证，以及**冻结的 60 题测试集（SHA-256 锁定）**。**本阶段云端升级开关保持关闭（云端 API 调用 0 次，费用 0.00 元），尚未接入云端模型适配器与路由 v1/v2**（分别规划在 PR3 与 PR4）。文中 PR3–PR6 均明确标为“计划”，所有实验数据均来自本机真实运行日志，且严格区分“程序检查通过率”与 PR5“人工盲评端到端成功率 / 引用支持率”。
+> **阶段边界声明**：本阶段（PR3 / `v0.3`）在 PR1 普通 RAG（对照组 A）与 PR2 纯本地多步 Agent（对照组 B）基础上，接入单一 OpenAI 兼容云端模型适配器（阿里云百炼 `deepseek-v4.1-flash-1017`，固定价格表日期 `2026-12-08`），实现不可绕过的预算账本（`BudgetLedger` / `ExperimentBudgetLedger`）、可观察事件驱动的 **路由 v1（T1/T2/T3）**，以及 `local` / `hybrid` / `cloud` 三种 Agent 模式（完整覆盖对照组 B/C/D）。**默认配置保持完全离线（`cloud_model.enabled=false`，无 API 密钥即可运行全部核心离线功能与 57 项单元测试）**。本阶段尚未实现引用支持性校验器 `check_support` 与路由 v2，也尚未冻结最终实验配置（均规划在 PR4）；PR2 已冻结的 60 题测试集本阶段未触碰（SHA-256 保持锁定）。文中严格区分“程序严格约束检查”与 PR5“人工盲评端到端成功率 / 引用支持率”，保留全部真实负结果与局限分析。
 
 ---
 
 ## 1. 摘要
 
-本项目面向单用户中文课程资料学习场景，研究“本地小模型 + 可追溯 RAG + 受限工具与校验修复 + 预算约束云端协同”的工程与实验权衡。核心研究问题为：在相同资料、任务与工具条件下，受预算约束的云端升级机制能否提升本地小模型 Agent 的任务成功率，以及提升质量需要多少 API 调用、费用与等待时间。
+本项目面向单用户中文课程资料学习场景，研究“本地小模型 + 可追溯 RAG + 受限工具与有界修复 + 预算约束云端协同”的工程与实验权衡。核心研究问题为：在相同资料、任务与工具条件下，受预算约束的云端升级机制能否提升本地小模型 Agent 的任务成功率，以及提升质量需要多少 API 调用、费用与等待时间。
 
-- **阶段 1（PR1 / `v0.1`，已完成）**：完成 Python 3.12 + `uv.lock` 工程骨架、30 份开放许可中文大模型课程语料（含 PDF 乱码与扫描件防护）、20 题本地模型基线探测（选定 `qwen3:8b` Q4_K_M 为主模型，`qwen3:4b` 为快速基线）、有界分块/top-k 对照及对照组 A（普通 RAG）30 题开发集基线。
-- **阶段 2（PR2 / `v0.2`，本次交付）**：
-  1. **显式状态机与受限工具集（对照组 B）**：实现 `LocalStudyAgent` 显式状态机（`received → planning → validating_plan → executing_tools → checking_evidence → generating → validating_result → repairing → exporting → completed/insufficient_evidence/failed/cancelled`）与四类白名单工具（`search_documents`、`read_chunks`、`validate_result`、`export_markdown`），施加硬上限（最多 8 步、单步最多修复/重试 1 次、总模型调用上限 12 次）及严格路径越界拦截（仅允许导出至 `runs/exports/`，原始资料只读）。
-  2. **多类任务结构化与安全导出**：为跨文档比较、复习提纲、练习题生成（题干/答案/解析/来源）与带天数约束复习计划引入专用 Pydantic Schema，并导出包含元数据、执行步骤与可定位引用的 Markdown 文件。
-  3. **可取消本地界面与自动化验证**：Streamlit 工作台升级为后台线程执行 + 实时状态与步骤展示 + 真实“取消当前任务”按钮（取消后立即停止后续模型与工具调用）；新增 26 项 PR2 边界测试，全套 `pytest` 达到 **43/43 离线通过**（约 1.2 s）。
-  4. **开发集 A/B 严格同题对比与故障恢复实测**：在 `benchmarks/dev_tasks_30.json`（30 题，同模型 `qwen3:8b`、同语料、同分块 `c450_o60`）上，对照组 B 相比对照组 A：累计文档召回从 **81.0% → 93.3%**（+12.3 pp），严格结构约束通过率从 **24/30 (80.0%) → 29/30 (96.7%)**（+16.7 pp，其中 `quiz_generation` 从 **0/5 → 5/5**），引用有效率 **100.0%**（104/104），工具调用正确率 **100.0%**（170/170），代价为端到端中位耗时由 **15.58 s 增至 69.62 s**、总模型调用由 30 次增至 85 次；5 例工具故障注入恢复专项验证达到 **5/5 通过**。
-  5. **构建并冻结 60 题测试集**：按 `benchmarks/TEST_SPEC.md` 完成 6 类各 10 题（`refusal_or_recovery` 含 5 题拒答 + 5 题固定规则瞬时故障恢复）的 `benchmarks/test_tasks_60.json`，冻结 SHA-256 为 `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03` 并写入 `pytest` 锁定防篡改。
+- **阶段 1（PR1 / `v0.1`，已完成）**：完成 Python 3.12 + `uv.lock` 工程骨架、30 份开放许可中文大模型课程语料（含 PDF 乱码与扫描件防护）、20 题本地模型基线探测（确定 `qwen3:8b` Q4_K_M 为主模型、`qwen3:4b` 为快速基线）、有界分块/top-k 对照及对照组 A（普通 RAG）30 题开发集基线。
+- **阶段 2（PR2 / `v0.2`，已完成）**：完成显式状态机与四类白名单受限工具（对照组 B）、专用结构化输出 Schema 与安全 Markdown 导出、可取消 Streamlit 界面、30 题开发集 A/B 严格同题对比（严格约束通过率 `29/30` vs `24/30`）、5 例工具故障恢复专项验证（`5/5`），以及 60 题冻结测试集（SHA-256 `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03`）。
+- **阶段 3（PR3 / `v0.3`，本次交付）**：
+  1. **单一云端兼容 API 适配器与价格表**：接入阿里云百炼 OpenAI 兼容接口（固定模型快照 `deepseek-v4.1-flash-1017`、`enable_thinking=false`、`response_format={"type": "json_object"}`、`temperature=0.0`、`seed=42`），记录 `2026-12-08` 忙时保守标准单价（输入 ¥2.00 / 百万 tokens，输出 ¥8.00 / 百万 tokens），严格禁用明文密钥日志输出。
+  2. **不可绕过预算账本与路由 v1**：实现 `BudgetLedger`（单任务默认上限 2 次云端调用、¥0.50）与 `ExperimentBudgetLedger`（实验总上限 ¥50.00），在任何网络请求发起前完成最坏费用预留、响应后按实际用量结算、超时按保守预留费用入账且绝不盲目重试；实现基于三类可观察事件的路由 v1（`v1_T1_structured_output_invalid`、`v1_T2_tool_call_or_arg_failed`、`v1_T3_validation_failed`），本地有界修复仍失败时仅上传当前步骤必要片段（最多 6 个分块），云端输出同样接受 `validate_result` 校验；资料不足与工具运行期故障绝不升级云端编造。
+  3. **三模式统一编排与界面透明化**：`LocalStudyAgent` 与 CLI/Streamlit 界面统一支持 `local`（默认离线 · 对照组 B）、`hybrid`（路由 v1 · 对照组 C）与 `cloud`（云端参照 · 对照组 D）；界面显式提示将上传的必要资料范围、单任务/实验预算余额、升级触发编号、实际上传分块 ID 与 SQLite 持久化费用日志；全套离线单元测试扩充至 **57/57 通过（1.63 s）**。
+  4. **实机升级验证与 12 题分层开发集 A/B/C/D 同题对比**：
+     - 5 例真实“本地 + 云端”升级与预算门控验证达到 **5/5 通过**（总费用 `¥0.014522`），完整复现 T1/T2/T3 三类触发器的“本地失败 → 修复仍失败 → 升级云端 → 校验通过 → 导出”闭环、¥0.00 预算零网络拦截及本地独立完成零云端调用；
+     - 在 12 题分层开发集（6 类 × 2 题，严格同题）上：对照组 A 严格通过 `9/12 (75.0%)`；对照组 B `11/12 (91.7%)`（¥0.00，中位 `73.20 s`）；对照组 C `11/12 (91.7%)`（本地独立完成率 `91.7%`，云端升级率 `0.0%`，总费用 `¥0.000000`，中位 `74.32 s`）；对照组 D `11/12 (91.7%)`（云端调用 34 次，总费用 `¥0.196008`，均摊 `¥0.016334`/题，中位耗时 `7.19 s`，较本地 8B 加速约 `10.3×`）。同时诚实揭示两项关键实证发现：**路由 v1 对结构合法但意图错配的 `dev_23` 存在漏检**，且**云端参照 D 在 `dev_11` 因上下文裁剪与更严格忠实度阈值出现过拒答**，直接为 PR4 错误分析与路由 v2 提供了实证切入点。
 
 ---
 
-## 2. 选题理由、相关工作对照与两阶段累计进度
+## 2. 选题理由、相关工作对照与三阶段累计进度
 
 ### 2.1 课程要求对应
 
-| 课程要求 / 分值 | 阶段 1（PR1 / `v0.1`）已交付 | 阶段 2（PR2 / `v0.2`）本次新增交付 |
-| --- | --- | --- |
-| 过程性迭代（30 分） | PR1、PDF `/ToUnicode` 乱码防护、代理干扰与 Schema 必填修复 | PR2、SQLite 级联误删修复、`AgentPlan` 截断压缩修复、证据均衡预览修复（27/30 → 29/30） |
-| 完整性与复现性（20 分） | 公开仓库、`uv.lock`、6 份离线样例、`doctor/ingest/ask/eval/pytest` | 43 项离线单测、一键演示 `scripts/demo_pr2.py`、更新架构与复现文档 |
-| 技术深度与创新（30 分） | 20 题 4B/8B 基线、分块/top-k 对照、对照组 A（普通 RAG） | 显式状态机 Agent（对照组 B）、受限工具与有界修复、A/B 开发集严格对比、5 例故障恢复验证、60 题冻结测试集 |
-| 报告质量（15 分） | 阶段 1 报告与 4 类普通 RAG 失败分析 | 阶段 2 累计报告：A/B 量化对比（含 token/延迟代价）、真实缺陷与语义抽查分析 |
-| Demo 与展示（5 分） | Streamlit 三页面基础界面 | 工作台多步步骤/故障演练/Markdown 下载/实时取消界面截图（4 张）与 CLI 演示脚本 |
+| 课程要求 / 分值 | PR1（`v0.1`）已交付 | PR2（`v0.2`）已交付 | PR3（`v0.3`）本次新增交付 |
+| --- | --- | --- | --- |
+| 过程性迭代（30 分） | 工程骨架、PDF 乱码防护、代理与必填 Schema 修复 | SQLite 级联修复、`AgentPlan` 压缩、证据预览均衡修复 | 循环导入解耦（独立 `budget.py`）、单向架构维护、升级验证 `doc_scope` 纠偏与全量重跑 |
+| 完整性与复现性（20 分） | `uv.lock`、6 份离线样例、`doctor/ingest/ask/eval` | 43 项离线单测、`demo_pr2.py`、架构与复现文档 | 57 项离线单测（含 `httpx.MockTransport` 模拟超时/500/预算耗尽）、`demo_pr3.py`（支持 `--mock` 与真实 API）、`.env.example` 与价格表日期记录 |
+| 技术深度与创新（30 分） | 20 题 4B/8B 基线、分块/top-k 对照、对照组 A | 显式状态机（对照组 B）、受限工具与故障恢复、60 题冻结集 | 不可绕过预算账本（预留/结算/超时保守入账）、路由 v1（T1/T2/T3）、`local`/`hybrid`/`cloud` 统一编排、5 例实机升级验证与 12 题 A/B/C/D 同题对比 |
+| 报告质量（15 分） | 阶段 1 报告与普通 RAG 失败分析 | 阶段 2 报告与 A/B 量化代价分析 | 阶段 3 累计报告：路由 v1 成本账本、A/B/C/D 质量—费用—延迟对比、路由 v1 漏检与云端过拒答的诚实负结果分析 |
+| Demo 与展示（5 分） | Streamlit 三页面基础界面 | 工作台多步步骤/故障演练/导出/实时取消 4 张截图 | Streamlit 混合协同模式、数据上传边界提示、T3 升级实机轨迹与 SQLite 费用账本 4 张实机截图 |
 
 ### 2.2 与 2025 往年项目对照
 
@@ -44,186 +46,182 @@
 
 ---
 
-## 3. 语料数据与 60 题冻结测试集
+## 3. 语料数据与 60 题冻结测试集（沿用 PR1/PR2，测试集保持冻结）
 
-### 3.1 开放许可中文课程语料（30 份，PR1 建立、PR2 沿用）
-
-正式语料保持 30 份明确开放许可中文大模型课程资料（约 3.33 MB，完整来源、固定 commit 与 SHA-256 见 [`data/manifests/corpus_manifest.json`](https://github.com/Sj295/local-study-agent/blob/v0.2/data/manifests/corpus_manifest.json)）：
-
-| 上游来源 | 固定 Commit | 份数 | 格式 | 许可协议 | 覆盖主题 |
-| --- | --- | ---: | --- | --- | --- |
-| `datawhalechina/happy-llm` | `1e0b3a1e6f89` | 7 | Markdown | CC BY-NC-SA 4.0 | NLP 基础、Transformer、PLM、LLM、训练实践、应用、强化学习 GRPO |
-| `datawhalechina/all-in-rag` | `df20779771ce` | 11 | Markdown | CC BY-NC-SA 4.0 | RAG 流程、加载、分块、嵌入、向量库、索引优化、混合检索、重构、进阶、评估、Agentic RAG |
-| `datawhalechina/hello-agents` | `c52b39dc875c` | 7 | Markdown | CC BY-NC-SA 4.0 | 智能体基础、LLM 基础、经典范式、记忆与检索、上下文工程、MCP/A2A 协议、性能评估 |
-| `ZiwayZhao/LLM-Fundamentals-zh` | `77b65c7a9d24` | 4 | PDF | CC BY-NC-SA 4.0 | 第 4 章现代 Transformer、第 6 章推理优化、第 11 章后训练对齐、第 13 章评估 |
-| 项目自编导引 `course_study_guide_llm_core.txt` | local | 1 | TXT | CC BY 4.0 | 注意力机制、RAG、PEFT 与 Agent 核心要点 |
-
-### 3.2 开发集与冻结测试集（PR2 完成冻结）
-
-| 数据集 | 路径 | 题量 | 类别分布 | SHA-256 哈希 | 使用规则 |
-| --- | --- | ---: | --- | --- | --- |
-| 开发集（Dev） | [`benchmarks/dev_tasks_30.json`](https://github.com/Sj295/local-study-agent/blob/v0.2/benchmarks/dev_tasks_30.json) | 30 | 6 类 × 5 题（拒答 5 题） | `177e7f8a587b3f3056ebe7c80b516484b2b31c452e1398e4ec0e5442b9faef3c` | PR1–PR4 调参与错误分析 |
-| **冻结测试集（Test）** | [`benchmarks/test_tasks_60.json`](https://github.com/Sj295/local-study-agent/blob/v0.2/benchmarks/test_tasks_60.json) | **60** | 6 类 × 10 题（5 拒答 + 5 固定故障恢复） | `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03` | **PR2 起冻结，禁止调参，仅 PR5 一次性主实验使用** |
-
-- **隔离与静态核验**：`test_tasks_60.json` 与 `dev_tasks_30.json` 共享同一 30 份课程知识库（严格限定为“同语料库未见学习任务泛化”），但 60 条问题 ID、文本与约束组合与开发集完全零重叠；通过离线静态文本脚本确认全部 55 道可答样本的 `reference_doc_ids` 与 `required_evidence_keywords` 均真实存在于对应语料文档中，且全程未在测试集上运行任何模型推理。
-- **固定规则故障注入**：测试集 `refusal_or_recovery` 的 5 道故障恢复题采用 `ToolExecutor` 侧确定性注入（3 题 `search_documents` 首次 `transient_timeout`，2 题 `read_chunks` 首次 `transient_io_error`，故障信息绝不泄露给模型 Prompt），用于严格检验“工具瞬时故障恢复”与“资料缺失拒答”的语义区分；文件哈希已锁定至 [`tests/test_benchmarks.py`](https://github.com/Sj295/local-study-agent/blob/v0.2/tests/test_benchmarks.py)。
+| 数据集 / 语料 | 路径 | 规模 | SHA-256 / 固定版本 | 使用规则 |
+| --- | --- | --- | --- | --- |
+| 课程语料库 | [`data/manifests/corpus_manifest.json`](https://github.com/Sj295/local-study-agent/blob/v0.3/data/manifests/corpus_manifest.json) | 30 份（约 3.33 MB，CC BY-NC-SA 4.0 / CC BY 4.0） | 4 个开源仓库固定 commit + 1 份自编 TXT | 公开可复现，另附 `data/sample/` 6 份离线样例 |
+| 开发集（Dev） | [`benchmarks/dev_tasks_30.json`](https://github.com/Sj295/local-study-agent/blob/v0.3/benchmarks/dev_tasks_30.json) | 30 题（6 类 × 5 题） | `177e7f8a587b3f3056ebe7c80b516484b2b31c452e1398e4ec0e5442b9faef3c` | PR1–PR4 调参、错误分析与小规模对比（PR3 固定分层 12 题子集） |
+| **冻结测试集（Test）** | [`benchmarks/test_tasks_60.json`](https://github.com/Sj295/local-study-agent/blob/v0.3/benchmarks/test_tasks_60.json) | **60 题**（6 类 × 10 题，含 5 拒答 + 5 故障恢复） | `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03` | **PR2 起冻结并在 `pytest` 锁定，PR3 未运行任何测试集推理，仅 PR5 主实验使用** |
 
 ---
 
-## 4. PR2 系统架构：显式状态机、受限工具与安全不变量
+## 4. PR3 系统架构：云端适配、不可绕过预算账本与路由 v1
 
-详细架构与状态转移说明见 [`docs/ARCHITECTURE.md`](https://github.com/Sj295/local-study-agent/blob/v0.2/docs/ARCHITECTURE.md)。PR2 核心新增以下模块：
+详细架构图与模块边界见 [`docs/ARCHITECTURE.md`](https://github.com/Sj295/local-study-agent/blob/v0.3/docs/ARCHITECTURE.md)。PR3 严格维持 `agent/ → models/ → budget.py → config.py/schemas.py` 单向无环依赖：
 
-1. **受限工具执行器与安全导出（[`src/local_study_agent/tools/executor.py`](https://github.com/Sj295/local-study-agent/blob/v0.2/src/local_study_agent/tools/executor.py)）**：
-   - 白名单 `TOOL_ALLOWLIST = ("search_documents", "read_chunks", "validate_result", "export_markdown")`，任何未授权工具名直接拦截；
-   - 四类工具均采用严格 Pydantic 参数校验（如 `top_k` 严格要求 1–10 整数，拒收布尔值/字符串/越界值；`query` 与 `chunk_ids` 拒收空白）；
-   - `export_markdown` 经 `resolve_safe_export_path` 强制限定写入 `runs/exports/`，拦截 `..`、绝对路径、`~`、目录分隔符与空字节，绝不触碰或修改原始资料；
-   - 内置 `FaultInjector` 按调用次数确定性注入 `transient_timeout`、`transient_io_error` 或 `permanent_error`。
-2. **显式状态机 Agent（[`src/local_study_agent/agent/state_machine.py`](https://github.com/Sj295/local-study-agent/blob/v0.2/src/local_study_agent/agent/state_machine.py)）**：
-   - **任务规划与校验**：`AgentPlan` 识别任务类型、拆分 1–3 个检索子查询并生成 3–6 步白名单计划；若规划 JSON 失败或含违规工具，最多修复 1 次。
-   - **工具执行与故障恢复**：顺序执行多轮 `search_documents`，针对 `min_sources >= 2` 的限定文档比较自动补查未覆盖文档；工具遇可重试瞬时故障时进入 `repairing` 状态自动重试（单步最多 1 次）；若重试耗尽或遇永久故障则立即以 `status="failed"` 终止，绝不误报 `insufficient_evidence`。
-   - **工具结果驱动的下一步决策（`checking_evidence`）**：模型审查均衡选取的候选片段摘要（`EvidenceDecisionPayload`），动态决定 `generate`、`search_more`、`read_more` 或 `insufficient_evidence`；随后通过 `read_chunks` 工具读取完整分块原文。
-   - **结构化生成、程序校验与有界修复**：依据任务类型选用 `GroundedAnswerPayload`、`CrossDocComparePayload`、`ReviewOutlinePayload`、`QuizGenerationPayload` 或 `StudyPlanPayload`；调用 `validate_result` 校验无截断、引用全部可解析、来源文档数与题量/天数约束；不通过时携带精确错误清单进入 `repairing` 最多修复 1 次，仍不通过则显式失败并保留部分成果。
-   - **硬上限与实时取消**：`max_steps=8`、`max_retries_per_step=1`、`max_model_calls=12` 全部硬约束；每次状态切换、模型调用与工具调用前均检查 `cancel_check()`，触发取消后立即终止且不再发起任何后续调用。
-3. **可取消 Streamlit 本地界面（[`app.py`](https://github.com/Sj295/local-study-agent/blob/v0.2/app.py)）**：
-   - 工作台支持在对照组 B（多步 Agent）与对照组 A（普通 RAG）间切换，后台线程运行 Agent 并配合 `threading.Event` 实现真实“取消当前任务”按钮；界面不展示或依赖私有推理链（`think=false`），仅展示明确状态名、工具执行表、校验结论、可定位原文片段与 Markdown 下载按钮。
+### 4.1 固定云端模型配置与价格表（[`configs/default.yaml`](https://github.com/Sj295/local-study-agent/blob/v0.3/configs/default.yaml) / [`models/cloud.py`](https://github.com/Sj295/local-study-agent/blob/v0.3/src/local_study_agent/models/cloud.py)）
 
-### 4.1 离线自动化测试（43/43 通过）
+| 配置项 | 固定值 | 说明 |
+| --- | --- | --- |
+| 服务商与协议 | `dashscope-openai-compatible`（`openai-chat-completions-v1`） | 阿里云百炼 OpenAI 兼容模式，仅接入单一服务商 |
+| 接口地址 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | 可由 `.env` 中 `CLOUD_API_BASE_URL` 覆盖，绝不硬编码密钥 |
+| 固定模型标识 | `deepseek-v4.1-flash-1017` | 绑定具体版本快照，不依赖浮动别名 |
+| 推理参数 | `temperature=0.0`、`seed=42`、`enable_thinking=false`、`max_tokens=1500` | 关闭私有思考链（对齐界面不展示 CoT 原则），使用 `response_format={"type": "json_object"}` + 紧凑 Schema 指导 |
+| 价格表日期 | `2026-12-08` | 按阿里云百炼忙时保守按量标准价（缓存未命中）：输入 **¥2.00 / 百万 tokens**，输出 **¥8.00 / 百万 tokens**（闲时享 5 折 ¥1.00 / ¥4.00；账本按忙时口径保守计费防低估） |
+| 预算硬上限 | 单任务 `2` 次（`hybrid`）/ `10` 次（`cloud`），单任务 `¥0.50`，实验总账本 `¥50.00` | `cloud_model.enabled` 默认 `false`（离线优先）；单次输入硬上限 `6000` tokens；云端最多发送 `6` 个必要分块 |
 
-执行 `uv run pytest -v` 全部 **43/43 通过**（耗时约 1.2 s，纯离线无需密钥），在 PR1 原有 17 项测试基础上新增 26 项 PR2 边界测试（`tests/test_tools_and_export.py`、`tests/test_agent_state_machine.py`、`tests/test_benchmarks.py`）：
-- 非白名单工具拦截与 `search_documents`/`read_chunks` 非法参数（空查询、`top_k=0/25/True/"5"`、多余字段）拒绝；
-- 8 类路径越界 payload（`../`、绝对路径、`~/`、子目录、反斜杠、空字节等）全部拦截且原始语料文件字节未变；
-- 不存在 `chunk_id` 识别、虚假引用与题量不符触发有界修复（成功修复 + 修复耗尽明确失败防死循环）；
-- 瞬时故障重试 1 次恢复、连续 2 次故障重试耗尽返回 `failed`（不误报 `insufficient_evidence`）；
-- `EvidenceDecisionPayload(decision="search_more")` 驱动二次检索、`max_steps` 与 `max_model_calls` 硬上限、`cancel_check` 立即阻断后续调用、SQLite 步骤持久化与 60 题冻结测试集 SHA-256 锁定检查。
+- **密钥与隐私安全**：`resolve_cloud_api_key()` 仅在运行时读取环境变量 `CLOUD_API_KEY`（或回退 `DASHSCOPE_API_KEY`），永不存入 `AppConfig`、永不出现在 `safe_dict()`、`RunEvent` 或异常报错中（内置 `_sanitize_secret()` 对异常文本做二次脱敏）。
 
----
+### 4.2 不可绕过预算账本（[`src/local_study_agent/budget.py`](https://github.com/Sj295/local-study-agent/blob/v0.3/src/local_study_agent/budget.py)）
 
-## 5. PR2 开发期问题排查与迭代修复记录
+`CloudOpenAIAdapter._post_chat()` 将 `BudgetLedger.reserve()` 置于任何 `httpx` 网络请求与密钥检查之前，确保无法绕过预算控制：
 
-在开发集与本地实机测试中，我们发现并修复了 3 个真实的工程缺陷：
+1. **零预算/关闭云端零请求**：当 `cloud_enabled=False`、`max_cloud_calls=0` 或 `max_cost_cny=0.0` 时，在创建 HTTP 客户端前即抛出 `BudgetDenialError`，实际网络请求次数恒为 `0`。
+2. **调用前预留 + 调用后结算**：调用前按保守估算输入 token 与 `max_tokens` 计算最坏费用并原子锁定至单任务与实验双层账本（`BudgetLedger` + `ExperimentBudgetLedger`）；收到响应后释放预留并按真实 `usage` token 结算实际费用（若上游省略 `usage` 则按保守预留费用结算）。
+3. **超时与故障防护**：发生 `httpx.TimeoutException` 时，保留调用次数计数并将预留的最坏费用直接记为 `timeout_conservative` 入账，且**不自动盲目重试**；发生 HTTP 4xx/5xx 时同样消耗调用额度以防止无限重试；若价格表未知（单价置 `None`），则以调用数与输入 token 硬上限控制并标记 `cost_unknown=True`（预算为 ¥0.00 时依然拦截）。
 
-1. **SQLite `INSERT OR REPLACE` 触发级联删除步骤记录**：单元测试检验 `store.list_steps(task_id)` 时发现步骤数意外为 0。根因在于 `steps.task_id` 定义了 `ON DELETE CASCADE`，而 `save_task()` 在更新任务状态时使用了 `INSERT OR REPLACE`，SQLite 会先删除旧 `tasks` 行并级联清空子表 `steps`。将其改为 `INSERT ... ON CONFLICT(task_id) DO UPDATE` 后彻底解决。
-2. **`AgentPlan` 字段冗余触发 `done_reason=length` 截断**：首次实机运行 `scripts/demo_pr2.py` 时，4 个多步任务全部在规划阶段因 `AgentPlanStep` 每步重复输出 `query`/`top_k` 且规划上限仅 `num_predict=420` 导致 JSON 未闭合截断。将 `AgentPlanStep` 精简为 `step_index`/`tool_name`/`action` 三字段、限定 3–5 步并调高规划 `num_predict=768` 后，4/4 演示任务全部一次解析成功。
-3. **证据审查阶段不均衡预览引发 3 例误拒答（27/30 → 29/30）**：在 30 题开发集首轮运行对照组 B 时，程序严格约束通过率为 `27/30`，失败的 3 题（`dev_11`、`dev_21`、`dev_23`）均为 `checking_evidence` 误判 `insufficient_evidence`（尽管当时检索文档召回已达 67%–100%）。根因有二：(a) 审查阶段此前按全局分数截断 `ranked_now[:8]`，将 `dev_11` 子查询 1/2 召回的 `RoPE/RMSNorm/SwiGLU/GQA` 片段挤出预览列表；(b) 审查提示词未明确区分“资料不足”与“基于已有知识点归纳生成复习计划/自测任务”。改为调用 `_select_balanced_chunks` 均衡预览并在提示词中明确综合生成类任务规则后，**全量干净重跑全部 30 题开发集**，严格约束通过率提升至 **29/30 (96.7%)**。
+### 4.3 路由 v1 触发器与三模式状态机（[`agent/router.py`](https://github.com/Sj295/local-study-agent/blob/v0.3/src/local_study_agent/agent/router.py) / [`agent/state_machine.py`](https://github.com/Sj295/local-study-agent/blob/v0.3/src/local_study_agent/agent/state_machine.py)）
 
----
+状态机新增 `escalating` 显式状态，支持 `local`（对照组 B）、`hybrid`（对照组 C）与 `cloud`（对照组 D）三种执行模式，所有输出均记录明确 `completion_source`（`local_only` / `cloud_escalated` / `cloud_only` / `none`）：
 
-## 6. 实验结果：本地模型基线（PR1）、A/B 开发集对比与故障恢复（PR2）
+| 触发编号 | 可观察触发条件 | 本地前置步骤 | 云端升级后行为 |
+| --- | --- | --- | --- |
+| `v1_T1_structured_output_invalid` | 规划或生成阶段本地 JSON 结构化输出解析失败 | 本地先执行最多 1 次有界修复，仍失败后触发 | 仅发送本步最小上下文至云端，返回后继续接受 `validate_plan` / `validate_result` 校验 |
+| `v1_T2_tool_call_or_arg_failed` | 规划阶段输出非白名单工具或非法步骤参数 | 本地先执行最多 1 次有界修复，仍失败后触发 | 仅发送任务目标与文档目录（0 个分块正文）至云端规划，后续仍由本地工具执行 |
+| `v1_T3_validation_failed` | `validate_result` 检出无效引用 ID、题量/天数不符、来源不足或长度截断 | 本地先执行最多 1 次有界修复并复检，仍不通过后触发 | 仅发送本步选中的最多 6 个必要分块与精确错误清单至云端，云端输出**必须再次通过 `validate_result`**（若仍失败且预算允许，最多再执行 1 次云端修复，总计 ≤ 2 次） |
 
-全部实验在 Apple M1 Pro（16 GiB，macOS 26.2，Ollama `0.40.16` Metal GPU）上离线完成，固定 `qwen3:8b`（digest `500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41`）、`num_ctx=4096`、`temperature=0.0`、`seed=42`、`think=false`、`BAAI/bge-small-zh-v1.5`、`c450_o60`、`top_k=5`，云端 API 调用 0 次。所有表格数值均可由仓库 `reports/` 下原始 JSON 日志重算。
+**严格不升级边界**：(1) 资料不足拒答（`insufficient_evidence`）绝不升级云端补造答案；(2) 工具运行期故障（`FaultInjector` 瞬时超时耗尽或永久错误）绝不升级云端伪造检索结果；(3) `local` 模式即使环境变量存在密钥也绝不触发云端调用。
 
-### 6.1 PR1 本地模型 20 题基线与检索参数选择（沿用基线）
+### 4.4 离线自动化测试（57/57 通过）
 
-- 20 题本地模型探测：`qwen3:8b`（Q4_K_M）结构合法 20/20、程序检查 20/20、热运行中位延迟 4.86 s、模型驻留 4.73 GiB（主模型）；`qwen3:4b` 程序检查 18/20、热运行中位延迟 6.20 s、驻留 2.96 GiB（快速基线）。
-- 30 份语料有界检索对照选定 `c450_o60` + `top_k=5`（2,548 块，DocRecall@5 = 81.0%，KwRecall@5 = 92.0%，可答 vs 拒答 Top-1 均值差 0.163）。
-
-### 6.2 对照组 A（普通 RAG）vs 对照组 B（纯本地多步 Agent）开发集对比（30 题）
-
-> 说明：A 与 B 属于不同执行结构（单次检索生成 vs 多步规划/工具/校验状态机），以下同时报告质量指标与额外规划/审查带来的模型调用、token 与延迟代价。**基础程序检查**沿用 PR1 规则；**严格结构约束检查**在两者原始 JSON 输出上以完全相同规则额外核验题量（`expected_count`）、题干/答案/解析完备性、计划天数（`days`）与最少来源数（`min_sources`）。两者均不替代 PR5 人工盲评。原始对比日志见 [`reports/eval_dev_ab_comparison.json`](https://github.com/Sj295/local-study-agent/blob/v0.2/reports/eval_dev_ab_comparison.json)。
-
-| 指标 | 对照组 A（普通 RAG，`v0.1`） | 对照组 B（纯本地 Agent，`v0.2`） | 变化（B vs A） |
-| --- | ---: | ---: | ---: |
-| 文档级召回（25 可答题，A 为 `@5` / B 为全步累计） | 0.8100 | **0.9333** | **+12.33 pp** |
-| 证据关键词召回（25 可答题） | 0.9200 | **0.9667** | **+4.67 pp** |
-| 引用有效率（有效 / 总引用） | 100.0% (45/45) | **100.0% (104/104)** | 持平（引用数 2.3×） |
-| 拒答准确率（5 道语料外问题） | 100.0% (5/5) | **100.0% (5/5)** | 持平 |
-| 基础程序检查通过率（PR1 规则） | 27/30 (90.0%) | **29/30 (96.7%)** | **+6.67 pp** |
-| **严格结构约束通过率（统一规则）** | 24/30 (80.0%) | **29/30 (96.7%)** | **+16.67 pp** |
-| 工具调用正确率 / 导出成功率 | — / — | **100.0% (170/170)** / **30/30** | 新增闭环能力 |
-| 长度截断数（`done_reason=length`） | 0/30 | 0/30 | 0 |
-| 总本地模型调用次数（均值/题） | 30（1.00 次/题） | 85（2.83 次/题） | +55 次（2.83×） |
-| 累计 Prompt / Completion Tokens | 46,017 / 5,380 | 143,654 / 25,786 | 3.12× / 4.79× |
-| 端到端中位耗时 / P95 耗时 | **15.58 s** / 21.25 s | 69.62 s / 87.36 s | +54.04 s（4.47×） |
-| 云端 API 调用 / API 费用 | 0 / ¥0.00 | 0 / ¥0.00 | 纯本地离线 |
-
-**按六类任务细分对比（每类 5 题）**：
-
-| 任务类别 | A 文档召回@5 | B 累计文档召回 | A 严格检查 | B 严格检查 | 关键观察 |
-| --- | ---: | ---: | ---: | ---: | --- |
-| `factual_qa`（事实问答） | 1.0000 | 1.0000 | 5/5 | 5/5 | 单文档事实问答两者均稳定通过 |
-| `cross_doc_compare`（跨文档比较） | 0.8000 | **0.9000** | 5/5 | 5/5 | `dev_06` 多讲义召回由 0.50 提至 1.00 |
-| `review_outline`（复习提纲） | 0.8000 | **1.0000** | 5/5 | 5/5 | `dev_11` 现代 Transformer 召回由 0.00 提至 1.00 |
-| `quiz_generation`（练习题生成） | 0.9000 | **1.0000** | **0/5** | **5/5** | A 全部退化为摘要缺答案/解析；B 专用 Schema 全部合规 |
-| `constrained_plan`（带约束复习计划） | 0.5500 | **0.7667** | 4/5 | 4/5 | 多子查询使召回 +21.7 pp；B 唯一失误为 `dev_23` 意图误判 |
-| `refusal_or_recovery`（资料不足拒答） | — | — | 5/5 | 5/5 | B 在审查阶段即识别无关语料，省去生成调用（仅 2 次调用） |
-
-### 6.3 5 例工具故障注入与边界恢复专项验证（5/5 通过）
-
-运行 `uv run python scripts/eval.py --config configs/eval.yaml --group fault`（日志见 [`reports/fault_recovery_verification.json`](https://github.com/Sj295/local-study-agent/blob/v0.2/reports/fault_recovery_verification.json)）：
-
-| 编号 | 注入规则 | 期望状态 | 实际状态 | 重试次数 | 耗时 | 判定 |
-| --- | --- | --- | --- | ---: | ---: | --- |
-| `fault_01_transient_search_timeout` | `search_documents` 首次 `transient_timeout` | `completed` | `completed` | 1 | 45.88 s | 通过（自动恢复并导出） |
-| `fault_02_transient_read_io` | `read_chunks` 首次 `transient_io_error` | `completed` | `completed` | 1 | 52.95 s | 通过（恢复完成 2 道练习题） |
-| `fault_03_exhausted_search_timeout` | `search_documents` 连续 2 次超时（超上限 1） | `failed` | `failed` | 1 | 12.32 s | 通过（未误报资料不足） |
-| `fault_04_permanent_tool_error` | `search_documents` 不可重试 `permanent_error` | `failed` | `failed` | 0 | 12.16 s | 通过（零重试立即终止） |
-| `fault_05_refusal_after_search_recovery` | 语料外拒答题 + `search_documents` 首次超时 | `insufficient_evidence` | `insufficient_evidence` | 1 | 29.27 s | 通过（先恢复工具再正确拒答） |
-
-### 6.4 一键多步演示与真实有界修复案例（`scripts/demo_pr2.py`）
-
-在 `data/sample/`（6 份跨格式样例）上运行 `uv run python scripts/demo_pr2.py`（记录见 [`reports/demo_pr2_transcript.json`](https://github.com/Sj295/local-study-agent/blob/v0.2/reports/demo_pr2_transcript.json)），4/4 场景全部离线完成并导出 Markdown：
-- **演示 1（跨文档比较，3 份注意力讲义）**：触发了真实校验修复闭环——`Step 5 [validate_result]` 检出仅引用了 1 份文档（`hello_ch03_llm_basics`），未满足 `min_sources=2` 约束 → 状态机自动进入 `repairing` → 经 1 次有界修复后 `Step 6 [validate_result]` 通过（6 条有效引用覆盖 2 份文档，0 条无效引用），导出 `7,318` 字节 Markdown；
-- **演示 2（智能体三种范式复习提纲）**：自动拆分为 `ReAct`、`Plan-and-Solve`、`Reflection` 3 个子查询，7 条有效引用，导出 `7,768` 字节；
-- **演示 3（3 道注意力机制练习题）**：6 步完成，3 条有效引用覆盖 2 份文档，导出 `4,657` 字节；
-- **演示 4（RAG 流程 + `search_documents` 首次瞬时超时）**：`Step 1` 自动重试 1 次恢复，4 条有效引用，导出 `4,490` 字节。
-
-### 6.5 本地界面演示截图（Streamlit `app.py`）
-
-以下截图实采自本地运行中的 Streamlit 工作台（`http://127.0.0.1:8501`，完全本地模式 `qwen3:8b`，云端调用 `0` 次，勾选“演练故障恢复”并运行 3 道注意力练习题任务 `task_7c733c5f6ea5`）：
-
-1. **运行中实时状态与“取消当前任务”按钮（后台线程 + `threading.Event`）**：
-
-   ![运行中状态与取消按钮](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.2/reports/screenshots/pr2_ui_running.png)
-
-2. **任务完成后的状态机轨迹、6 步受限工具执行表（含 Step 1 瞬时故障重试恢复）与程序校验通过提示**：
-
-   ![状态机轨迹与工具步骤](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.2/reports/screenshots/pr2_ui_workbench_steps.png)
-
-3. **安全导出至 `runs/exports/` 的 Markdown 下载按钮与可定位原文引用证据卡片**：
-
-   ![安全导出与可定位引用](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.2/reports/screenshots/pr2_ui_workbench_export_citations.png)
-
-4. **实验与调用记录页：SQLite 持久化任务轨迹、步骤明细与零云端费用统计**：
-
-   ![SQLite持久化调用记录](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.2/reports/screenshots/pr2_ui_logs.png)
+执行 `uv run pytest -v` 全部 **57/57 通过（耗时 1.63 s，完全离线、零密钥、零真实网络）**。在 PR1（17 项）与 PR2（26 项）基础上新增 14 项 PR3 专项测试（[`tests/test_budget_and_router.py`](https://github.com/Sj295/local-study-agent/blob/v0.3/tests/test_budget_and_router.py)、[`tests/test_cloud_and_hybrid_agent.py`](https://github.com/Sj295/local-study-agent/blob/v0.3/tests/test_cloud_and_hybrid_agent.py)）：
+- 使用 `httpx.MockTransport` 模拟真实 HTTP 协议栈：验证 `enabled=False` / `max_cost_cny=0` / `max_cloud_calls=0` 零网络请求拦截、精确按 `2026-12-08` 价格表结算、`finish_reason=length` 截断检测、`ReadTimeout` 保守费用入账与单次终止、HTTP 500 重试计数、未知价格硬上限与 `cost_unknown=True`、实验总预算跨任务拦截、云端无效 JSON 仍结算已消耗 token、密钥在异常与 `safe_dict()` 中零泄露；
+- 端到端状态机验证：T1/T2/T3 三类触发器升级与云端输出再校验、云端连续失败在 `max_cloud_calls=2` 硬停、资料不足与工具故障不升级、最小上传分块数严格小于全库分块数、`local` / `hybrid` / `cloud` 隔离及 `build_abcd_comparison` 确定性重算。
 
 ---
 
-## 7. 诚实限制、人工抽查发现与对 PR3/PR4 的启发
+## 5. PR3 工程问题排查与迭代修复记录
 
-对对照组 B 逐样本输出进行人工抽查，发现 4 项真实局限（均完整保留，不作掩饰）：
+1. **包初始化引发的循环导入解耦**：初版将 `BudgetLedger` 置于 `agent/budget.py`，而 `models/cloud.py` 导入预算账本时触发 `agent/__init__.py → state_machine.py → models/cloud.py` 循环导入。为严格遵守 `agent/ → models/` 单向依赖不变量，将无上层依赖的预算账本抽离至包根 `src/local_study_agent/budget.py`（并在 `agent/budget.py` 保留兼容重导出），彻底消除循环依赖。
+2. **环境密钥安全防护核验**：配置阶段及时拦截了误写入 `.env.example` 的密钥并迁移至受 `.gitignore` 忽略的 `.env`，提交前完成全仓扫描确认 0 密钥泄露。
+3. **升级验证用例 `esc_05` 文档范围误写纠偏**：首轮运行 5 例升级验证时前 4 例通过，`esc_05_local_independent_no_cloud`（询问 KV Cache）因脚本 `doc_scope` 遗漏了实际包含 KV Cache 的 `llm_fund_ch06_inference` 导致本地模型诚实拒答（`insufficient_evidence`，0 云端调用）。修正该用例 `doc_scope` 为 `["llm_fund_ch06_inference"]` 后**全量干净重跑 5 例**，最终达到 **5/5 全部通过**。
 
-1. **意图识别关键词优先级冲突（`dev_23_plan_2day_agent`，开发集唯一失败样本）**：该题指令为“制定一份 2 天学习计划……每天写明复习目标和自测题方向”，由于规则匹配中 `自测题` 优先于 `学习计划`，导致任务被误归类为 `quiz_generation` 而输出了两道题而非两天计划。尽管程序严格检查正确拦截了该失误，但仍暴露出基于简单关键词优先级的脆弱性（将在 PR3/PR4 迭代中将显式天数/计划约束置于出题词之前）。
-2. **有效引用 ID 仍可能出现细粒度语义偏差（实证呼应 PR4）**：人工核查演示 3（`task_7c733c5f6ea5` 第 2 题）发现，模型正确引用了 `happy_ch02_transformer__c0017`（位于 `2.1.4 自注意力` 小节），但该段落前两句先回顾了经典跨序列注意力（“Q 来自一个序列，K 与 V 来自另一个序列”）再引出自注意力，小模型直接将前句当作“自注意力中 Q/K/V 的来源”写入答案。此类错误无法被 `validate_result` 的 ID 存在性检查捕获，直接印证了 **PR4 引入 `check_support` 引用支持性校验器**的必要性。
-3. **JSON 转义影响 LaTeX 公式展示（`dev_11`）**：在 JSON Schema 模式下，本地 8B 模型偶发输出未双转义的 `\bar`、`\text`，被 JSON 解析为控制字符，后续需在生成提示中要求避免原始反斜杠或用纯文本公式表达。
-4. **多步编排的本地延迟与计算代价**：在 M1 Pro 上，Group B 中位延迟由 Group A 的 `15.58 s` 升至 `69.62 s`（约 4.5 倍），Prompt/Completion Token 分别增加至 3.12 倍与 4.79 倍。这定量说明“纯本地多步 Agent 虽大幅提升召回与结构遵从，但在 8B 量化模型上存在显著耗时与偶发语义失误”，为 PR3 研究“受预算约束的按需云端升级”提供了清晰基线。
+---
+
+## 6. 实机实验结果与成本账本
+
+全部实验在 Apple M1 Pro（16 GiB，macOS 26.2，Ollama `0.40.16` Metal GPU）上串行执行，本地固定 `qwen3:8b`（digest `500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41`）、云端固定阿里云百炼 `deepseek-v4.1-flash-1017`（价格表日期 `2026-12-08`，忙时保守单价 ¥2.00/M 输入、¥8.00/M 输出），统一 `BAAI/bge-small-zh-v1.5`、`c450_o60`、`top_k=5`。`scripts/doctor.py --check-cloud` 连通性探针实测延迟 `611.8 ms`、费用 `¥0.000084`。以下所有数值均可由对应原始 JSON 日志重算。
+
+### 6.1 5 例真实“本地 + 云端”路由 v1 升级与预算门控验证（5/5 通过）
+
+运行 `uv run python scripts/eval.py --config configs/eval.yaml --group escalation`（原始日志：[`reports/pr3_escalation_verification.json`](https://github.com/Sj295/local-study-agent/blob/v0.3/reports/pr3_escalation_verification.json)，累计 3 次云端调用，总费用 `¥0.014522`）：
+
+| 用例编号 | 验证场景 | 实际状态 / 完成来源 | 触发编号 | 本地 / 云端调用 | 上传片段 / 字符 | 实测费用 | 耗时 | 判定 |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| `esc_01_t3_validation_to_cloud` | 本地及修复注入虚假引用（校验 2 次失败）→ 升级云端出题并再校验 | `completed` / `cloud_escalated` | `v1_T3_validation_failed` | 4 / 1 | 6 块 / 3,580 字 | `¥0.007110` | `33.16 s` | **通过** |
+| `esc_02_t1_invalid_json_to_cloud` | 本地及修复 JSON 解析连续失败 → 升级云端生成并再校验 | `completed` / `cloud_escalated` | `v1_T1_structured_output_invalid` | 4 / 1 | 6 块 / 3,605 字 | `¥0.004752` | `31.85 s` | **通过** |
+| `esc_03_t2_disallowed_tool_to_cloud` | 本地规划连续输出越权工具 → 升级云端规划，后续本地执行完成 | `completed` / `cloud_escalated` | `v1_T2_tool_call_or_arg_failed` | 4 / 1 | **0 块** / 684 字 | `¥0.002660` | `25.16 s` | **通过** |
+| `esc_04_zero_budget_blocks_cloud` | 本地校验失败但任务预算设为 `¥0.00` → 零网络拦截并明确失败 | `failed` / `none` | `v1_T3`（`denied: zero_budget`） | 4 / **0** | 0 块 / 0 字 | `¥0.000000` | `32.43 s` | **通过** |
+| `esc_05_local_independent_no_cloud` | 开启 `hybrid` 与预算运行常规课程问答 → 本地独立完成 | `completed` / `local_only` | 无 | 3 / **0** | 0 块 / 0 字 | `¥0.000000` | `47.06 s` | **通过** |
+
+### 6.2 12 题分层开发集 A / B / C / D 严格同题对比
+
+按 [`configs/eval.yaml`](https://github.com/Sj295/local-study-agent/blob/v0.3/configs/eval.yaml) 预定义分层子集 `dev_subset_12_ids`（从 `benchmarks/dev_tasks_30.json` 的 6 类任务中每类固定取 2 题，含已知困难样本 `dev_06`、`dev_11`、`dev_22`、`dev_23`），严格对齐 A/B/C/D 四组原始逐样本记录（日志：[`reports/eval_dev_group_c.json`](https://github.com/Sj295/local-study-agent/blob/v0.3/reports/eval_dev_group_c.json)、[`reports/eval_dev_group_d.json`](https://github.com/Sj295/local-study-agent/blob/v0.3/reports/eval_dev_group_d.json)、[`reports/eval_dev_abcd_comparison.json`](https://github.com/Sj295/local-study-agent/blob/v0.3/reports/eval_dev_abcd_comparison.json)）：
+
+| 指标（12 题严格同题对比） | 对照组 A（普通 RAG） | 对照组 B（纯本地 Agent） | **对照组 C（混合 · 路由 v1）** | 对照组 D（云端参照 Agent） |
+| --- | ---: | ---: | ---: | ---: |
+| 模型配置 | `qwen3:8b` | `qwen3:8b` | `qwen3:8b` + `deepseek-v4.1-flash-1017` | `deepseek-v4.1-flash-1017` |
+| 文档级召回（10 可答题） | 0.6750 (`@5`) | **0.9500**（累计） | **0.9500**（累计） | 0.8750（累计） |
+| 引用有效率（有效 / 总引用） | 100.0% (19/19) | 100.0% (42/42) | 100.0% (42/42) | 100.0% (48/48) |
+| 拒答准确率（2 道语料外题） | 100.0% (2/2) | 100.0% (2/2) | 100.0% (2/2) | 100.0% (2/2) |
+| 工具调用正确率 / 导出数 | — / — | 100.0% (68/68) / 12 | 100.0% (68/68) / 12 | 100.0% (62/62) / 12 |
+| 基础程序检查通过率 | 11/12 (91.7%) | 11/12 (91.7%) | 11/12 (91.7%) | 11/12 (91.7%) |
+| **严格结构约束通过率** | 9/12 (75.0%) | **11/12 (91.7%)** | **11/12 (91.7%)** | **11/12 (91.7%)** |
+| **本地独立完成率**（0 云端且通过） | 9/12 (75.0%) | 11/12 (91.7%) | **11/12 (91.7%)** | 0/12 (0.0%) |
+| **云端升级率**（≥1 次云端） | 0.0% (0/12) | 0.0% (0/12) | **0.0% (0/12)** | 100.0% (12/12) |
+| 模型调用次数（本地 / 云端） | 12 / 0 | 34 / 0 | **34 / 0** | 0 / 34 |
+| 累计 Token（本地 P/C · 云端 P/C） | 18,761 / 2,284 · 0 / 0 | 56,895 / 10,866 · 0 / 0 | 56,895 / 10,866 · 0 / 0 | 0 / 0 · 57,104 / 10,225 |
+| 端到端中位耗时 / P95 耗时 | 17.38 s / 21.12 s | 73.20 s / 88.89 s | 74.32 s / 87.80 s | **7.19 s / 9.21 s** |
+| **总 API 费用 / 均摊每题 / 每通过题** | ¥0.00 / ¥0.00 / ¥0.00 | ¥0.00 / ¥0.00 / ¥0.00 | **¥0.000000 / ¥0.00 / ¥0.00** | ¥0.196008 / ¥0.016334 / ¥0.017819 |
+
+**按六类任务细分对比（每类 2 题）**：
+
+| 任务类别 | A 严格 | B 严格 | C 严格（云端调用/费用） | D 严格（云端调用/费用） | 关键观察 |
+| --- | ---: | ---: | --- | --- | --- |
+| `factual_qa` | 2/2 | 2/2 | 2/2（0 次 / ¥0.00） | 2/2（6 次 / ¥0.0310） | 四组全部稳定通过 |
+| `cross_doc_compare` | 2/2 | 2/2 | 2/2（0 次 / ¥0.00） | 2/2（6 次 / ¥0.0356） | 多步检索均满足跨文档要求 |
+| `review_outline` | 2/2 | 2/2 | **2/2**（0 次 / ¥0.00） | **1/2**（6 次 / ¥0.0386） | D 在 `dev_11` 因上下文缺 GQA 细节诚实拒答 |
+| `quiz_generation` | **0/2** | 2/2 | 2/2（0 次 / ¥0.00） | 2/2（6 次 / ¥0.0351） | 多步专用 Schema 彻底解决普通 RAG 出题退化 |
+| `constrained_plan` | 1/2 | 1/2 | 1/2（0 次 / ¥0.00） | **2/2**（6 次 / ¥0.0402） | 见第 7 节对 `dev_23` 程序检查假阳性的诚实剖析 |
+| `refusal_or_recovery` | 2/2 | 2/2 | 2/2（0 次 / ¥0.00） | 2/2（4 次 / ¥0.0156） | 拒答题在证据审查阶段提前结束，省去生成调用 |
+
+### 6.3 真实 API 演示脚本与 Streamlit 界面实机截图
+
+1. **CLI 演示脚本（`scripts/demo_pr3.py`，真实本地 + 百炼 API，[`reports/demo_pr3_transcript.json`](https://github.com/Sj295/local-study-agent/blob/v0.3/reports/demo_pr3_transcript.json)）**：4 组场景全部通过——本地独立完成（`¥0.00`）、T3 校验失败升级云端并导出（`¥0.006920`，上传 6 块 / 3,650 字）、¥0.00 预算零网络拦截（`¥0.00`）、以及模拟 `ReadTimeout` 触发保守预留费用入账（`¥0.018458`，仅 1 次调用即明确终止，不死循环重试）。
+2. **Streamlit PR3 实机截图（任务 `task_4fafb4351ad0`，`hybrid` 模式 + 演练 T3 升级，本地 4 次 + 云端 `deepseek-v4.1-flash-1017` 1 次，总耗时 `38.67 s`，费用 `¥0.006338`）**：
+
+   - **界面 1：侧边栏协同模式（默认 `local`）切换至 `hybrid` 后的数据上传边界与预算余额显式提示**：
+
+     ![PR3 混合模式数据上传范围与预算提示](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.3/reports/screenshots/pr3_ui_hybrid_scope.png)
+
+   - **界面 2：T3 升级实机闭环——状态机轨迹、路由 v1 升级审计表、实际上传 6 个分块 ID 与 8/8 工具步骤**：
+
+     ![PR3 路由 v1 升级轨迹与校验通过](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.3/reports/screenshots/pr3_ui_escalation_result.png)
+
+   - **界面 3：实验与调用记录页——SQLite 持久化云端调用次数、升级次数、累计费用与“本地独立 vs 云端升级”任务分辨**：
+
+     ![PR3 费用与调用记录汇总](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.3/reports/screenshots/pr3_ui_cost_logs.png)
+
+   - **界面 4：SQLite 运行事件明细表（完整记录 `router_v1_escalate`、`agent_cloud_escalate_validating_result`、Token 与单步费用）**：
+
+     ![PR3 运行事件与费用账本明细](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.3/reports/screenshots/pr3_ui_cost_events.png)
+
+---
+
+## 7. 诚实分析：为什么 12 题自然对比中路由 v1 未触发升级（直接驱动 PR4）
+
+按照研究规范，本阶段完整保留并深入剖析对比实验中的真实局限与非预期发现：
+
+1. **路由 v1 漏检结构合法但语义/意图偏离的失败（`dev_23_plan_2day_agent`）**：
+   - 在 12 题自然开发集上，对照组 C 的云端升级率为 **0.0%**，与对照组 B 同样在 `dev_23` 上失败（`11/12`）。根因在于 `infer_task_requirements()` 将“2 天学习计划……写明自测题方向”误归类为 `quiz_generation`，`qwen3:8b` 随后严格按 `QuizGenerationPayload` 输出了语法完全合法、引用全部存在的 2 道题，`validate_result` 放行通过，因此**仅依赖结构/工具/校验失败（T1/T2/T3）的路由 v1 完全无法察觉此类错误**。
+   - **同时曝光程序检查假阳性**：对照组 D 同样受限于该规则误分类，但 `deepseek-v4.1-flash-1017` 在两道题的题干里主动加入了“第1天复习目标自测 / 第2天复习目标自测”，恰好命中了严格检查对 `第1天`/`第2天` 的文本启发式规则（程序判定通过），但按人工标准其输出仍是练习题而非每日计划。这直接印证了**程序检查不能替代人工盲评**。
+2. **云端参照 D 并非自动全胜（`dev_11_outline_transformer_modern` 过拒答与上下文裁剪权衡）**：
+   - 在 `dev_11` 上，对照组 D 反而低于对照组 B/C（`insufficient_evidence`），经逐样本核查发现两个真实机制：(a) 为减少云端上传量，配置 `max_context_chunks_to_cloud=6`（低于本地的 `8` 块），恰将概述 `RoPE/RMSNorm/SwiGLU/GQA` 的 `course_study_guide_llm_core` 截出；(b) 云端大模型在缺少 GQA 片段时采取了更严格的忠实度拒绝策略，而本地 `qwen3:8b` 则在证据较薄处倾向结合参数化记忆补全提纲。这既验证了方案中“**云端参照不预设为最佳结果**”的假设，也为 PR4 引入 **`check_support` 引用支持性校验器**与排查小模型“引用有效但原文不支持”提供了直接动机。
+3. **清晰的质量—费用—延迟三维权衡**：
+   - 对照组 C（本地优先混合）在本子集上以 **¥0.00 费用与 0 字节外传**复现了 `11/12` 的程序通过率，证明“本地能做就本地做”可省去绝大部分常规 API 费用并保护资料隐私；
+   - 对照组 D（纯云端）以每题约 `¥0.0163`（每通过题 `¥0.0178`）的较低成本，换取了中位耗时从 `74.32 s` 降至 `7.19 s`（**约 10.3× 提速**）。
+   - 后续 PR4 将通过开发集全量 30 题错误分类修复 `dev_23` 意图优先级、引入 `check_support` 引用支持性校验与路由 v2（语义不支持 + 低置信检索触发），并冻结全部正式配置，在 PR5 的 60 题冻结测试集上检验路由 v1/v2 的真实边际增益。
 
 ---
 
 ## 8. 复现命令与后续阶段计划
 
-完整复现步骤见 [`docs/REPRODUCIBILITY.md`](https://github.com/Sj295/local-study-agent/blob/v0.2/docs/REPRODUCIBILITY.md)，核心离线复现命令如下：
+完整复现指南见 [`docs/REPRODUCIBILITY.md`](https://github.com/Sj295/local-study-agent/blob/v0.3/docs/REPRODUCIBILITY.md)：
 
 ```bash
+# 离线核心复现（无需任何 API 密钥）
 uv sync --frozen
 ./scripts/start_local_model.sh
 uv run python scripts/doctor.py
 uv run python scripts/ingest.py --input data/sample
 uv run python scripts/ask.py --query "缩放点积注意力为什么要除以根号 d_k？"
-uv run python scripts/demo_pr2.py
-uv run streamlit run app.py
+uv run python scripts/demo_pr3.py --mock
 uv run pytest
-uv run python scripts/eval.py --config configs/eval.yaml --group fault
-uv run python scripts/eval.py --config configs/eval.yaml --group b
+
+# 启用阿里云百炼 .env 后复现 PR3 云端探针、升级验证与 12 题 A/B/C/D 对比
+uv run python scripts/doctor.py --check-cloud
+uv run python scripts/demo_pr3.py
+uv run python scripts/eval.py --config configs/eval.yaml --group escalation
+uv run python scripts/eval.py --config configs/eval.yaml --group cd
+uv run streamlit run app.py
 ```
 
 ### 后续阶段计划（计划）
 
-- **PR3（`v0.3`，计划）**：接入单一云端兼容 API 适配器、记录价格表日期、实现不可绕过预算账本与路由 v1（结构/工具/校验修复仍失败时升级），支持 `local`/`hybrid`/`cloud` 三模式（对照组 C/D），完成开发集小规模冒烟对比与模拟超时/预算耗尽测试。
-- **PR4（`v0.4`，计划）**：开展开发集错误分类，实现 `check_support` 引用支持性校验器并完成 ~100 条人工标注 precision/recall 评估，升级路由 v2（语义不支持 + 低置信检索），修复 `dev_23` 意图优先级等开发集问题并冻结正式实验配置与配置哈希。
-- **PR5（`v0.5`，计划）**：在本次已冻结的 60 题测试集（SHA-256 `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03`）上运行 A/B/C/D 主实验与三项消融（去修复 / 云端预算 0-1-2 / 路由 v1 vs v2），完成人工盲评与 ≥5 个代表性失败案例分析。
-- **PR6（`v1.0`，计划）**：功能冻结、全新虚拟环境复现验证、录制 3–5 分钟完整操作 Demo 视频，定稿最终课程报告并提交最终 PR。
+- **PR4（`v0.4`，计划）**：对 30 题开发集开展系统错误分类并修复 `dev_23` 意图优先级；实现 `check_support` 引用支持性校验器并完成约 100 条人工标注“断言—引用”对 precision/recall 评估；实现路由 v2（语义不支持 + 低置信检索触发）并在开发集对比 B / C-v1 / C-v2；冻结正式实验配置与配置哈希。
+- **PR5（`v0.5`，计划）**：在 PR2 已冻结的 60 题测试集（SHA-256 `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03`）上执行 A/B/C/D 主实验与三项消融（去修复 / 云端预算 0-1-2 / 路由 v1 vs v2），开展人工盲评与 ≥5 个代表性失败案例分析。
+- **PR6（`v1.0`，计划）**：功能冻结、全新虚拟环境复现验证、录制 3–5 分钟完整 Demo 视频、定稿最终课程报告并提交最终 PR。
 
 ---
 
@@ -233,3 +231,4 @@ uv run python scripts/eval.py --config configs/eval.yaml --group b
 2. Datawhale 开源课程教程（CC BY-NC-SA 4.0）：`datawhalechina/happy-llm`、`datawhalechina/all-in-rag`、`datawhalechina/hello-agents`
 3. 中文开源教材（CC BY-NC-SA 4.0）：`ZiwayZhao/LLM-Fundamentals-zh`
 4. 本地推理与嵌入模型：Ollama（`qwen3:8b`、`qwen3:4b`）、`BAAI/bge-small-zh-v1.5`
+5. 云端协同模型与兼容接口：阿里云百炼 DashScope OpenAI 兼容模式（`deepseek-v4.1-flash-1017`）
