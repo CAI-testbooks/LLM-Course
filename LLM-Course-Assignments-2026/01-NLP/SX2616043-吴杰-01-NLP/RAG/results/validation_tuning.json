@@ -1,0 +1,76 @@
+{
+  "candidates": [
+    {
+      "top_k": 3,
+      "mode": "dense",
+      "label": "k=3 dense"
+    },
+    {
+      "top_k": 4,
+      "mode": "dense",
+      "label": "k=4 dense"
+    },
+    {
+      "top_k": 6,
+      "mode": "hybrid",
+      "label": "k=6 hybrid"
+    },
+    {
+      "top_k": 8,
+      "mode": "hybrid",
+      "label": "k=8 hybrid"
+    },
+    {
+      "top_k": 4,
+      "mode": "mmr",
+      "label": "k=4 mmr"
+    }
+  ],
+  "results": {
+    "k=3 dense": {
+      "use_rag": true,
+      "top_k": 3,
+      "mode": "dense",
+      "group": "main",
+      "accuracy": 0.2222,
+      "n": 36
+    },
+    "k=4 dense": {
+      "use_rag": true,
+      "top_k": 4,
+      "mode": "dense",
+      "group": "main",
+      "accuracy": 0.3333,
+      "n": 36
+    },
+    "k=6 hybrid": {
+      "use_rag": true,
+      "top_k": 6,
+      "mode": "hybrid",
+      "group": "main",
+      "accuracy": 0.1944,
+      "n": 36
+    },
+    "k=8 hybrid": {
+      "use_rag": true,
+      "top_k": 8,
+      "mode": "hybrid",
+      "group": "main",
+      "accuracy": 0.25,
+      "n": 36
+    },
+    "k=4 mmr": {
+      "use_rag": true,
+      "top_k": 4,
+      "mode": "mmr",
+      "group": "main",
+      "accuracy": 0.2222,
+      "n": 36
+    }
+  },
+  "chosen": {
+    "top_k": 4,
+    "mode": "dense",
+    "label": "k=4 dense"
+  }
+}
