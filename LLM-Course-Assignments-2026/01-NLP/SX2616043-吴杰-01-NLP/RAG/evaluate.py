@@ -76,6 +76,7 @@ GROUP_LABELS = {
     "rag_v1": "RAG-v1（bge-m3 + dense k=4）",
     "rag_v2": "RAG-v2（验证集调参后）",
     "rag_qe": "RAG-QE（dense k=4 + 中英术语扩展）",
+    "rag_hybrid": "RAG-H（dense+BM25 RRF k=4 + 中英术语扩展）",
     "ablation": "Ablation（bge-small-zh-v1.5）",
 }
 
@@ -544,8 +545,9 @@ def main(argv=None) -> int:
     parser.add_argument("--limit", type=int, default=0,
                         help="测试集最多取 N 条做 smoke test（0=不限制，按分层抽样）")
     parser.add_argument("--val-limit", type=int, default=0, help="验证集最多取 N 条")
-    parser.add_argument("--groups", type=str, default="baseline,rag_v1,rag_v2,rag_qe,ablation",
-                        help="逗号分隔：baseline,rag_v1,rag_v2,rag_qe,ablation")
+    parser.add_argument("--groups", type=str,
+                        default="baseline,rag_v1,rag_v2,rag_qe,rag_hybrid,ablation",
+                        help="逗号分隔：baseline,rag_v1,rag_v2,rag_qe,rag_hybrid,ablation")
     parser.add_argument("--concurrency", type=int, default=6, help="API 并发数")
     parser.add_argument("--seed", type=int, default=SEED, help=f"随机种子，默认 {SEED}")
     parser.add_argument("--test-per-source", type=int, default=0,
@@ -637,6 +639,7 @@ def main(argv=None) -> int:
         "rag_v1": {"use_rag": True, "top_k": 4, "mode": "dense", "group": "main", "expand": False},
         "rag_v2": {"use_rag": True, "top_k": 6, "mode": "hybrid", "group": "main", "expand": False},
         "rag_qe": {"use_rag": True, "top_k": 4, "mode": "dense", "group": "main", "expand": True},
+        "rag_hybrid": {"use_rag": True, "top_k": 4, "mode": "hybrid", "group": "main", "expand": True},
         "ablation": {"use_rag": True, "top_k": 4, "mode": "dense", "group": "ablation", "expand": False},
     }
 
@@ -793,7 +796,7 @@ def main(argv=None) -> int:
         f.write(f"- 模型：{llm_info['model_id']}（context={llm_info['context_window']}，"
                 f"device={llm_info['device']}，quantization={llm_info['quantization']}）\n")
         f.write(f"- 检索：RAG-v1=4 dense；RAG-v2={chosen_v2['label']}；"
-                f"RAG-QE=4 dense + 中英术语扩展；Ablation=4 dense\n")
+                f"RAG-QE=4 dense + 中英术语扩展；RAG-H=4 hybrid + 中英术语扩展；Ablation=4 dense\n")
         f.write(f"- max_new_tokens={MAX_NEW_TOKENS}，temperature={TEMPERATURE}，seed={args.seed}\n")
         f.write(f"- 测试样本={len(test_samples)}，验证样本={len(val_samples)}（按数据源分层抽样）\n")
         f.write(f"- judge：{llm_info['judge_model']}，temperature=0（同一模型自评，存在偏差可能）\n\n")

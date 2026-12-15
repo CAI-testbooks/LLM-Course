@@ -36,6 +36,7 @@ from config import (
     CACHE_DIR,
     CHROMA_DIR,
     DEFAULT_MODEL_ID,
+    DEFAULT_RETRIEVAL_MODE,
     DEFAULT_TOP_K,
     EMBED_CONFIG,
     LLM_PROVIDER,
@@ -585,8 +586,8 @@ class ECGRAGChat:
     """检索增强问答会话。Embedding 与 LLM 分别初始化、分别记录设备。"""
 
     def __init__(self, group: str = "main", top_k: int = DEFAULT_TOP_K,
-                 retrieval_mode: str = "dense", load_llm: bool = True, verbose: bool = True,
-                 use_query_expansion: bool | None = None):
+                 retrieval_mode: str = DEFAULT_RETRIEVAL_MODE, load_llm: bool = True,
+                 verbose: bool = True, use_query_expansion: bool | None = None):
         from transformers import AutoTokenizer
 
         self.top_k = top_k
@@ -706,7 +707,7 @@ class ECGRAGChat:
                     "source_index": meta.get("source_index"),
                     "chunk_index": meta.get("chunk_index"),
                     "field_type": meta.get("field_type", ""),
-                    "score": round(float(r.get("dense_score", r.get("rrf", r.get("mmr_score", 0.0)))), 4),
+                    "score": round(float(r.get("rrf", r.get("dense_score", r.get("mmr_score", 0.0)))), 4),
                 })
             if not sources:
                 warnings.append("未检索到任何 chunk")
@@ -787,8 +788,9 @@ def main(argv=None) -> int:
     parser.add_argument("--group", choices=["main", "ablation"], default="main",
                         help="main=bge-m3 主索引；ablation=bge-small-zh 消融索引")
     parser.add_argument("--top-k", type=int, default=DEFAULT_TOP_K, help="检索条数，默认 4")
-    parser.add_argument("--mode", choices=["dense", "hybrid", "mmr"], default="dense",
-                        help="检索模式：dense / hybrid(RRF+BM25) / mmr")
+    parser.add_argument("--mode", choices=["dense", "hybrid", "mmr"],
+                        default=DEFAULT_RETRIEVAL_MODE,
+                        help="检索模式：hybrid(默认, RRF+BM25) / dense / mmr")
     parser.add_argument("--no-rag", action="store_true", help="基线模式：不检索直接回答")
     parser.add_argument("--no-expand", action="store_true",
                         help="关闭中英术语扩展（只用原始中文 query 检索，供对照）")

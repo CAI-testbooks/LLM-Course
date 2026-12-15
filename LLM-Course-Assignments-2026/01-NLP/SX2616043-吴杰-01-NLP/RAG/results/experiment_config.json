@@ -45,6 +45,13 @@
       "mode": "dense",
       "group": "main",
       "expand": true
+    },
+    "rag_hybrid": {
+      "use_rag": true,
+      "top_k": 4,
+      "mode": "hybrid",
+      "group": "main",
+      "expand": true
     }
   },
   "chosen_v2": {

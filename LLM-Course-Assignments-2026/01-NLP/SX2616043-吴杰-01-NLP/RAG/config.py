@@ -66,6 +66,8 @@ EMBED_CONFIG = {
 }
 
 DEFAULT_TOP_K = 4
+# 默认检索方式：术语扩展使 BM25 能命中英文词项，默认使用 dense + BM25 的 RRF 混合检索
+DEFAULT_RETRIEVAL_MODE = "hybrid"
 
 # 中英术语扩展：把中文专科词映射为英文检索词（只作用于检索 query）。
 # 可用 RAG_QUERY_EXPANSION=0 关闭，便于对照实验。

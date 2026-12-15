@@ -30,7 +30,7 @@ def get_engine() -> ECGRAGChat:
     global _chat_engine
     if _chat_engine is None:
         _chat_engine = ECGRAGChat(group="main", top_k=DEFAULT_TOP_K,
-                                  retrieval_mode="dense", load_llm=True)
+                                  retrieval_mode="hybrid", load_llm=True)
     return _chat_engine
 
 
@@ -44,7 +44,9 @@ def render_sources(result: dict) -> str:
             msg += "（或当前为直接回答模式）"
         return f"<p style='color:#666'>{html.escape(msg)}</p>"
 
+    score_label = "RRF 融合分" if result.get("retrieval_mode") == "hybrid" else "相似度"
     parts = [f"<p><b>本轮检索到 {len(sources)} 条英文资料</b>；"
+             f"检索模式：{result.get('retrieval_mode', 'dense')}；"
              f"模型合法引用：{('、'.join('#%d' % i for i in cited)) or '无'}</p>"]
     expansion = result.get("query_expansion") or {}
     if expansion.get("matched"):
@@ -59,7 +61,7 @@ def render_sources(result: dict) -> str:
             "<details style='margin:6px 0;border:1px solid #ddd;border-radius:6px;padding:8px'>"
             f"<summary style='cursor:pointer'>{mark} <b>#{s['index']}</b> "
             f"　{s['source_file']}　记录 {s['source_index']}　chunk {s['chunk_index']}　"
-            f"字段 {s['field_type']}　相似度 {s['score']}</summary>"
+            f"字段 {s['field_type']}　{score_label} {s['score']}</summary>"
             f"<div style='margin-top:8px;color:#555;font-size:12px'>chunk_id: {s['chunk_id']}</div>"
             "<pre style='white-space:pre-wrap;word-break:break-word;background:#f7f7f7;"
             f"padding:8px;border-radius:4px;font-size:13px'>{html.escape(s['text'])}</pre>"
