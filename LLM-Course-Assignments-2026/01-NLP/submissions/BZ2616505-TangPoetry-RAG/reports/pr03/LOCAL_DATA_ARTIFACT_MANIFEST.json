@@ -1,0 +1,68 @@
+﻿[
+    {
+        "File":  "source_datasets.jsonl",
+        "Records":  2,
+        "Bytes":  3491,
+        "SHA256":  "04F66D8189DD571D6DE0BE0675ED64FD4EFD6E7C97645E1295008815EB0D14D3"
+    },
+    {
+        "File":  "source_records.jsonl",
+        "Records":  202,
+        "Bytes":  361053,
+        "SHA256":  "877B0E7526EC8F396DFD9B64F13E7F0F09738228A62E1DDDA56B9A8E68402E79"
+    },
+    {
+        "File":  "source_occurrences.jsonl",
+        "Records":  400,
+        "Bytes":  521335,
+        "SHA256":  "5BF5D67A5953B77816B241494C072694F08351E9636EA0D15194E9CC0ECA50F5"
+    },
+    {
+        "File":  "text_versions.jsonl",
+        "Records":  800,
+        "Bytes":  1067190,
+        "SHA256":  "5D02E8B6840BE23C80ED148713D884C36B3A841216E6E211E9CE8CAEFB142D7A"
+    },
+    {
+        "File":  "work_candidates.jsonl",
+        "Records":  205,
+        "Bytes":  489860,
+        "SHA256":  "7DB4BCD9B9BCD8569FEA054BAC7E2739B0681D31B299D0E3806636269F97E5A6"
+    },
+    {
+        "File":  "text_segments.jsonl",
+        "Records":  600,
+        "Bytes":  690640,
+        "SHA256":  "B608A4ED766B2BE80EF808FF7902B60493993A06F1CC1A8A097B31CEB016972B"
+    },
+    {
+        "File":  "segmentation_decisions.jsonl",
+        "Records":  400,
+        "Bytes":  361293,
+        "SHA256":  "434B73DBBC044251E8CA5147DA9C6A6E7900E366DB56642B0D26366625CAD35D"
+    },
+    {
+        "File":  "author_names.jsonl",
+        "Records":  2,
+        "Bytes":  50860,
+        "SHA256":  "32A649A05C5E0D6BB7A7F9A9AA6A6AB9C399A2E1FF53CAEA9ACC1A3566AC61D4"
+    },
+    {
+        "File":  "attribution_assertions.jsonl",
+        "Records":  400,
+        "Bytes":  437986,
+        "SHA256":  "610C8FA851C5CC3037FC7F2599A5B63AD0F6BD902DBC8E07AD9D712D335F04C9"
+    },
+    {
+        "File":  "title_assertions.jsonl",
+        "Records":  400,
+        "Bytes":  379758,
+        "SHA256":  "344A245A1070CDFEA58D7A461C9DC6E104D5AE418548DE731AF0151971AA80DB"
+    },
+    {
+        "File":  "evidence.jsonl",
+        "Records":  202,
+        "Bytes":  207182,
+        "SHA256":  "4A509F3308BDDE6DA207B7D2ECA80C256CA5BB1DFC8BC5D171615665A78B3AC2"
+    }
+]
