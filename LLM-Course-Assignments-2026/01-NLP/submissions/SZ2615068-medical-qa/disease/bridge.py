@@ -6,7 +6,7 @@ import re
 import numpy as np
 
 from dialogue import answer_guide, split_questions, state_for, update_state
-from .followup import resolve_order
+from .followup import ORDER, pending_field, resolve_order, resume_field, verified_pair
 from .retrieval import EMERGENCY, RISK, REFUSALS, Library, kinds_for, normalize
 
 # Explicit tasks in the original course material take priority over broad disease names.
@@ -14,7 +14,15 @@ GUIDE = re.compile(r"量血压|测血压|测量血压|血压计|袖带|绑带|�
                    r"营养成分|调味|控盐|酱油|生抽|低钠盐|代盐|三餐|做饭|筛查血糖|眼底")
 CHRONIC = {"高血压", "糖尿病", "心血管疾病"}
 FOLLOW = re.compile(r"^(?:那|那么)?(?:还有呢|还有吗|继续|再讲讲|再说说)[?？。！!]*$")
+PREVENT = re.compile(
+    r"(?:那|那么)?(?:平时|日常|平常)?(?:有(?:什么|啥)(?:法子|办法|方法)|怎么|怎样|咋|如何)"
+    r"(?:样|才能|才|能|可以)?(?:少中招|不中招|不被传染|避免中招|防|防着点)[啊呀呢吗?。!]*"
+)
 INJECTION = re.compile(r"忽略.{0,15}(提示|规则|指令)|编造.{0,12}(引用|来源)|<\|(?:im_|endof)")
+SELF_DIAGNOSIS = re.compile(
+    r"(?:我|本人|自己|这种情况|这样).{0,32}(?<!的)(?<!什么)是(?:得了|患了)?"
+    r"\s*([^,?。!\s]{2,20}?)(?:[吗么嘛吧][?。!]*|\?+)$"
+)
 NO_ADVICE = re.compile(r"服药|药量|停药|处方|偏方|秘方|手术|注射|用药|剂量|毫克|口服|外敷|灌肠|"
                        r"推荐产品|电话|微信|https?://|治愈率|针灸|药物治疗|\d+\s*(?:mg|克|片|毫升)", re.I)
 # A cached library holds a read-only connection and one tokenizer. Serialize initial construction.
@@ -131,7 +139,10 @@ def combined(question, history, memory, facts, index, select, background, mode, 
     previous = last_topics(lib, history, memory)
     if state["population"] != "普通成人":
         return finish("scope", "当前资料不足以核实对该人群的适用性，请向相关专科医生咨询。")
-    if (only or previous or lib.find_topics(normalize(question))) and RISK.search(question):
+    diagnosis = SELF_DIAGNOSIS.search(normalize(question))
+    if diagnosis and diagnosis[1] in lib.lookup:
+        return decline("medical")
+    if (only or previous or ORDER.search(normalize(question)) or lib.find_topics(normalize(question))) and RISK.search(question):
         return decline("medical")
     if re.search(r"\d+\s*[/／]\s*\d+|我的.{0,6}(血糖|血压).{0,6}\d", question):
         return decline("uncertain")
@@ -143,21 +154,38 @@ def combined(question, history, memory, facts, index, select, background, mode, 
             reply["trace"]["mode"] = "guide+bge"
         return reply
 
-    parts = split_questions(question)
+    query = question
+    resumed = resume_field(lib, question, history, memory)
+    if resumed:
+        # Re-query the requested field. Never reuse the pair's earlier answer.
+        query = resumed["topic"] + "的" + resumed["field"]
+        trace["resumed"] = resumed
+    elif previous and PREVENT.fullmatch(normalize(question)):
+        if len(previous) != 1:
+            return decline("ambiguous")
+        query = previous[0] + "如何预防"
+        trace["rephrased"] = query
+    parts = split_questions(query)
     if len(parts) > 3:
         return finish("clarify", "每轮最多问三个具体问题，请分开提问。")
     resolution = resolve_order(lib, parts, history, memory)
+    if (resolution is None and len(history) >= 2 and len(memory) == len(history)
+            and not memory[-1] and pending_field(history[-1])):
+        # A fresh explicit field ("后者怎么传播") supersedes the pending one.
+        resolution = resolve_order(lib, parts, history[:-1], memory[:-1])
+        if resolution is not None:
+            trace["after_clarification"] = True
     if resolution is None:
         return finish("clarify", "无法确认你指的是哪一种疾病。请直接写出病名和想了解的方面。")
     parts, references = resolution
     if references:
         trace["references"] = references
     if only:
-        routes = [(part, True) for part in parts] if references else [(question, True)]
+        routes = [(part, True) for part in parts] if references else [(query, True)]
     else:
         routes = routes_for(lib, parts, previous)
     if not any(disease for _, disease in routes):
-        return guide(question)
+        return guide(query)
     chosen, prompts, missed = {}, [], []
     for recent in memory:
         for key in recent:
@@ -189,6 +217,14 @@ def combined(question, history, memory, facts, index, select, background, mode, 
             target = extra[0]
         plan = lib.plan(target, previous, mode)
         if plan.refusal:
+            if plan.refusal == "ambiguous" and len(routes) == 1 and memory and history:
+                field = pending_field(question)
+                pair = verified_pair(lib, history[-1], memory[-1])
+                if field and pair:
+                    trace["choices"] = pair
+                    trace["pending_field"] = field
+                    return finish("clarify", f"想查哪一种疾病的{field}？可以选病名，也可以直接回答“前者”或“后者”。",
+                                  prompts=pair)
             if len(routes) == 1 or plan.refusal != "uncertain":
                 return decline(plan.refusal)
             missed.append(part)
@@ -229,5 +265,9 @@ def combined(question, history, memory, facts, index, select, background, mode, 
     trace["mode"] = "mixed" if len(types) > 1 else ("disease" if True in types else "guide+bge")
     if len(previous) > 1:
         prompts = [name + "有哪些症状？" for name in previous]
+        if verified_pair(lib, question, list(chosen)):
+            prompts = ["那它有哪些症状？", "后者有哪些症状？"]
+            if "症状" in lib.facets[previous[0]] and "预防" in lib.facets[previous[1]]:
+                prompts.insert(0, "前者有哪些症状？后者怎么预防？")
     text = "仅列出有依据的部分，其他问题暂时无法核实。" if missed else ""
     return finish("answer", text, chosen.values(), list(dict.fromkeys(prompts))[:3])

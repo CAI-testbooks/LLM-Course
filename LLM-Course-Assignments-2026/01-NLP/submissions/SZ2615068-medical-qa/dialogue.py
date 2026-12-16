@@ -130,13 +130,16 @@ def split_questions(question):
     for clause in re.split(r"[？?；;。！!\n]+|(?:同时还想问|另外还想问|还想问)", question):
         if not clause.strip():
             continue
-        parts = re.split(r"[，,]|以及", clause)
-        for part in parts[:-1]:
-            if re.search("怎么|如何|哪|多久|多少|什么|几次|几遍|多高|吗|是否|多远", part):
-                groups.append(part)
-            else:
-                parts[-1] = part + "，" + parts[-1]
-        groups.append(parts[-1])
+        pending = []
+        for piece in re.split(r"[，,]|以及", clause):
+            if not piece.strip():
+                continue
+            pending.append(piece.strip())
+            if re.search("怎么|如何|哪|多久|多少|什么|几次|几遍|多高|吗|是否|多远|啥|咋|怎样", piece):
+                groups.append("，".join(pending))
+                pending = []
+        if pending:
+            groups.append("，".join(pending))
     return [p for p in groups if p.strip()] or [question]
 
 

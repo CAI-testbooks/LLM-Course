@@ -14,7 +14,7 @@ const database = () => byId("collection").value;
 const diseaseMode = () => ["auto","disease"].includes(database());
 const clinicExamples = ["普通感冒和流感有什么区别？","慢性胃炎挂哪个科？","流感有哪些症状？","偏头痛有哪些诱因？",
   "慢阻肺需要做哪些检查？","哮喘会有什么表现？","贫血有哪些病因？","甲减应该挂什么科？"];
-const combinedExamples = ["高血压患者饮食上要注意什么？","慢性胃炎挂哪个科？","流感有哪些症状？在家测血压怎么坐？","普通感冒和流感有什么区别？"];
+const combinedExamples = ["普通感冒和流感有什么区别？","流感有啥表现，量血压时袖带怎么绑？","高血压患者饮食上要注意什么？","慢性胃炎挂哪个科？"];
 const demoTopics = ["流感", "哮喘", "胃炎", "偏头痛", "糖尿病", "慢阻肺", "高血压", "中耳炎"];
 const docExamples = ["哮喘是什么？", "骨关节炎有哪些症状？", "什么是慢阻肺？", "什么是贫血症？"];
 const usingLibrary = () => byId("collection").value === "literature";
@@ -38,7 +38,7 @@ function showSources(ids, selected, sources=evidence) {
     if (diseaseMode()) {
       cards.append(el("p","试试连续追问","tip-title"));
       const steps = database()==="auto"
-        ? ["流感有哪些症状？","那怎么预防？","在家测血压怎么坐？"]
+        ? ["普通感冒和流感有什么区别？","那它有哪些症状？","我指的是流感。"]
         : ["什么是哮喘？","它有哪些症状？","哪些因素会诱发哮喘？"];
       const list = el("ol","","tips");
       steps.forEach(q=>list.append(el("li", q)));
@@ -127,8 +127,14 @@ function renderTurn(turn) {
   box.append(el("p",turn.query,"user"),el("p",label,"who"));
   if (turn.trace?.references?.length) {
     const links = turn.trace.references.map(r => "「" + r.phrase + "」指" + r.topic);
-    box.append(el("p", "按上一轮对比顺序，" + links.join("，") + "。", "resolution"));
+    const intro = turn.trace.after_clarification ? "按澄清前的对比顺序，" : "按上一轮对比顺序，";
+    box.append(el("p", intro + links.join("，") + "。", "resolution"));
   }
+  if (turn.trace?.resumed) {
+    const intent = turn.trace.resumed;
+    box.append(el("p", "已确认“" + intent.topic + "”，继续查找上一问的“" + intent.field + "”。", "resolution"));
+  }
+  if (turn.trace?.rephrased) box.append(el("p", "按“" + turn.trace.rephrased + "”查找资料。", "resolution"));
   if (turn.text) box.append(el("p",turn.text,"reply"));
   turn.ids.forEach((id, i) => {
     const fact = sources.find(row => row.id === id);
@@ -143,13 +149,18 @@ function renderTurn(turn) {
   const details = el("details");
   details.append(el("summary","查看本轮处理"),el("p", "适用人群：" + turn.state.population + "　主题：" + (turn.state.topic || "未确定") + "　采用段落：" + (turn.ids.join(", ") || "无") + (turn.trace?.prompt_tokens ? "　实际输入：" + turn.trace.prompt_tokens + " tokens" : "")));
   box.append(details); byId("thread").append(box);
+  if (turn.trace?.resumed) details.append(el("p","前次依据 " + turn.trace.resumed.source + " 仅用于确认病名，本轮重新检索。"));
   if (turn.trace?.strategy) details.append(el("p","疾病检索采用 "+(turn.trace.strategy==="hybrid"?"BGE + BM25 混合排序":"BM25 原问题检索")+"。引用由本轮证据编号绑定。"));
   if (turn.trace?.mode==="guide+bge") details.append(el("p","从原健康教育库检索，BGE 参与指南要点重排。"));
   const sourceNames = {cmedqa2:"cMedQA2", graph:"华佗知识图谱", encyclopedia:"华佗医学百科"};
   const names = Object.keys(turn.trace?.qa_sources || {}).map(k => sourceNames[k]);
   if (names.length) details.append(el("p","相似问法来自 " + names.join("、") + "，只辅助检索。"));
   byId("thread").scrollTop = box.offsetTop - byId("thread").offsetTop;
-  showSources(turn.ids, undefined, sources);
+  if (turn.trace?.choices) {
+    const cards=byId("cards");
+    cards.replaceChildren(el("p","请先确认要查的疾病，本轮未引用资料。","empty"));
+    turn.trace.choices.forEach((name,i)=>cards.append(el("p",(i?"后者　":"前者　")+name,"resolution")));
+  } else showSources(turn.ids, undefined, sources);
 }
 async function submitTurn(text) {
   if (busy || !text.trim()) return;
@@ -181,13 +192,15 @@ async function submitTurn(text) {
   if (byId("collection").value === "service") setSuggestions(serviceQuestions);
   else if (usingLibrary() && !turn.sources?.[0]?.excerpt) setSuggestions(docExamples);
   else setSuggestions(turn.suggestions || relatedQuestions(turn.ids, historyIds.flat()));
+  const choices = turn.trace?.choices;
+  if (choices) suggestions(choices.map(name=>"我指的是"+name));
   const pause = ["urgent","refer","scope"].includes(turn.action);
   byId("suggestions").hidden = pause;
-  byId("more-examples").hidden ||= pause;
-  byId("topic-filter").hidden = pause || byId("collection").value === "service";
+  byId("more-examples").hidden ||= pause || !!choices;
+  byId("topic-filter").hidden = pause || !!choices || byId("collection").value === "service";
   byId("prompt-title").textContent = {
     urgent:"请优先联系当地急救服务", refer:"可继续咨询一般健康知识", scope:"如需切换咨询对象，请说明具体人群"
-  }[turn.action] || "继续提问";
+  }[turn.action] || (choices ? "选择病名，继续查“" + turn.trace.pending_field + "”" : "继续提问");
   byId("question").focus();
 }
 byId("ask").addEventListener("submit", e => { e.preventDefault(); submitTurn(byId("question").value); });

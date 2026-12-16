@@ -7,9 +7,14 @@
 | 知医的 `app/engine.py`、`app/ranking.py` | 复用 BGE 的 512 维 CLS 编码与分数融合。模型和数据统一放在 `.cache/semantic/` |
 | 知医的 `scripts/setup.py`、`scripts/build.py` | 采用固定文件校验值和分块规则，在 [build.py](./build.py) 生成只读检索所需的 SQLite 和 FTS5 索引 |
 | 知医的 `app/retrieval.py` | 在 [retrieval.py](./retrieval.py) 改用上轮采纳的资料标识恢复病名，保留歧义澄清与证据筛选 |
-| 知医的 `data/authority.json` | [19 份中文摘要](./authority.json) 以 `ref-编号/字段` 关联机构页面。摘要出自资料包，不等于机构原文 |
+| 知医的 `data/authority.json` | [19 份中文摘要](./authority.json) 以 `ref-编号/字段` 关联机构页面。第四次迭代更新了成人中耳炎条目。摘要为中文整理，原文以机构页面为准 |
 | 知医的 `tests/cases.json`、`tests/gold_sources.json` | [疾病用例](../eval/disease_cases.json)和[标注来源](../eval/disease_gold.json)仅用于离线打分，不进索引或提示词 |
 | 知医的 `scripts/cmedqa.py` | [候选排序评测](../evaluate_ranking.py) 使用本项目上一轮的固定 100 题，重算四种排序，按答案 ID 处理并列 |
+
+### 第四次迭代的来源修订
+
+- `ref-17/症状` 保留原主题和字段编号。旧版的[儿童资料](https://www.nidcd.nih.gov/health/ear-infections-children)不能用于成人问答，改用[约翰斯·霍普金斯医学中心的成人资料](https://www.hopkinsmedicine.org/health/conditions-and-diseases/otitis-media-middle-ear-infection-in-adults)重新撰写摘要，并重建索引。核对历史结果时需同时查看版本、URL 和索引摘要值。
+- 参考 NHS 的[花粉症](https://www.nhs.uk/conditions/hay-fever/)与[过敏性鼻炎](https://www.nhs.uk/conditions/allergic-rhinitis/)说明，将花粉症相关问法引到已有的过敏性鼻炎症状资料。别名仅供检索，不能由此诊断病因。保留“花粉过敏性哮喘”独立主题。
 
 ## 可以核对的资料
 

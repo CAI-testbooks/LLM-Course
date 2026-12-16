@@ -1,6 +1,42 @@
 # 医疗领域 RAG 问答系统
 
 <a id="v4"></a>
+## 第四次迭代 · 说清病名后，接着回答上一问
+
+提交人　SZ2615044 李传良<br>
+小组成员　冒鑫焱、高子豪、张慧垄、李传良
+
+[小组第四版报告](../SZ2615068-冒鑫焱-01-NLP-第四次迭代.md) · [组员个人报告](../SZ2615044-李传良-01-NLP.md) · [交互对照页（下载后打开）](./results/team-v4-report.html) · [运行 Demo](#在本机运行) · [课程主作业 #136](https://github.com/CAI-testbooks/LLM-Course/pull/136)
+
+先问“普通感冒和流感有什么区别？”，再问“那它有哪些症状？”。系统会请你选一个病名。点击“我指的是流行性感冒”，它会接着查症状，并在右侧给出这次用到的依据。也可以直接问“前者有啥症状，后者咋预防？”。
+
+| 固定对话 | 第三版 | 李传良 PR #1 | 小组整合版 |
+|---|---:|---:|---:|
+| 顺序追问 | 10/32 | 32/32 | 32/32 |
+| 口语、澄清与边界 | 8/24 | 10/24 | 24/24 |
+
+原题回归由 144/146 提高到 146/146。两条漏答通过更换成人资料和补充别名修复，已用于调试。专项结果限于这些对话。[来源修订](./disease/SOURCES.md) · [澄清界面](./results/team-v4/clarify.png) · [三轮问答](./results/team-v4/answer.png) · [长文实测](./results/team-v4/latency.svg)
+
+### 复现第四版
+
+先按[在本机运行](#在本机运行)建库、启动 Qwen 和 FastAPI。从第三版升级时先停止网页服务并运行 `python -m disease.build` 更新成人资料的索引。保留原有三个库即可。模型窗口需容纳超过 34,158 tokens 的输入与输出。浏览器打开 [Demo](http://127.0.0.1:8000/) 或 [评测页](http://127.0.0.1:8000/evaluation)。
+
+以下命令在独立仓库完整克隆的根目录运行。三版复测通过 Git 读取历史提交，共用当前资料快照，使用独立进程加载各自代码。若只下载了课程作业子目录，改用 `& $py evaluate_team_v4.py --version team` 复测当前版本。重新生成三版对照页前，须保证三份结果的模型、语料校验值和题目一致。
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py -m unittest discover -v
+node check.cjs
+& $py evaluate_team_v4.py
+& $py verify_team_v4.py --url http://127.0.0.1:8000
+& $py report_team_v4.py
+```
+
+可选网页回放需要 Node.js 和 Playwright。安装 `npm install --no-save playwright` 后运行 `npx playwright install chromium`，或把 `BROWSER_EXE` 设为本机 Edge 可执行文件路径。执行 `node check_team_v4.cjs http://127.0.0.1:8000/` 可重拍界面。组员原始结果保存在 `results/v4-*`，复测另存到 `results/team-v4*`。
+
+<details>
+<summary>李传良原始 PR 的独立实验与复现步骤（使用组员分支）</summary>
+
 ## 第四次迭代 · 两种疾病比较后的追问
 
 **SZ2615044 李传良**　[个人实验报告](../SZ2615044-李传良-01-NLP.md) · [网页截图](./results/v4-demo.png) · [长上下文曲线](./results/v4-latency.svg) · [独立项目本轮分支](https://github.com/Leina-br/medical-rag-qa/tree/nlp/sz2615044-context)
@@ -42,12 +78,15 @@ Copy-Item -LiteralPath .cache/semantic/knowledge.sqlite,.cache/semantic/bge-smal
 
 专项回放有 32 条，原题回归有 146 条。请分别查阅 [第三版](./results/v4-previous.json)、[本轮](./results/v4-current.json)、[回归](./results/v4-regression.json) 和 [五档长文](./results/v4-long.json)。长文实测依赖大于 34,158 tokens 的模型窗口。若显存有限，可先在较小窗口演示短对话，长文测试需恢复足够的窗口容量。
 
+</details>
+
 ## 作者与方向
 
 - 学号　SZ2615068
 - 姓名　冒鑫焱
 - 作业方向　01-NLP（自然语言处理）
 - 项目与领域　医疗领域 RAG 问答系统，在同一轮里核对疾病资料与健康教育指南，另可查阅世卫组织中文资料和模拟门诊制度。
+- 第四次迭代　[小组报告](../SZ2615068-冒鑫焱-01-NLP-第四次迭代.md) · [李传良个人报告](../SZ2615044-李传良-01-NLP.md) · [逐题对照](./results/team-v4-report.html) · [澄清与续问](./results/team-v4/answer.png)
 - 第三次迭代　[本轮实验报告](../SZ2615068-冒鑫焱-01-NLP-第三次迭代.md) · [交互评测（下载后打开）](./results/v3-report.html) · [Hit@K 曲线](./results/v3-hit.svg)
 
 ## 代码与 Demo
@@ -67,7 +106,7 @@ Copy-Item -LiteralPath .cache/semantic/knowledge.sqlite,.cache/semantic/bge-smal
 
 ## 系统迭代历程
 
-前两轮按[课程 PR #136 的提交记录](https://github.com/CAI-testbooks/LLM-Course/pull/136/commits)标注时间，第三轮记录本机回测完成时间。均为北京时间（UTC+8）。点击各轮标题可查阅独立报告。
+前两轮按[课程 PR #136 的提交记录](https://github.com/CAI-testbooks/LLM-Course/pull/136/commits)标注时间，第三、四轮记录本机回测完成时间。均为北京时间（UTC+8）。点击各轮标题可查阅独立报告。
 
 ### [第一次迭代](https://github.com/mao04-min/LLM-Course/blob/454c5b7da021a2e6f707642193e4b911faa2d985/LLM-Course-Assignments-2026/01-NLP/submissions/SZ2615068-冒鑫焱-01-NLP-第一次迭代.md) · 指南问答与模拟门诊
 
@@ -92,6 +131,17 @@ Copy-Item -LiteralPath .cache/semantic/knowledge.sqlite,.cache/semantic/bge-smal
 - 保留原 1,065,049 对问答和 141 份资料，接入《知医》的 8,799 个疾病主题、49,735 个片段。默认综合模式可连续追问、切换主题，在同一轮对不同来源分别编号。
 - 同一组 60 个疾病用例通过数从 19 增至 58。另编 20 轮跨库对话，从 7 轮增至 20 轮同时匹配行为与引用。错例为中耳炎资料人群不符、花粉症未识别。题目用于工程回归，未做临床验证。
 - [cMedQA2 同题候选排序](./results/v3-ranking.json)中，原 TF-IDF、BM25、纯 BGE 和混合检索的首位命中各为 57、58、80 和 69 题。[网页实测](./results/v3-web.json)中，一次 34,157 tokens 的长文追问命中对应传播字段。
+
+### [第四次迭代](../SZ2615068-冒鑫焱-01-NLP-第四次迭代.md) · 顺序追问、澄清续问与两道漏答修复
+
+**2026-12-17 00:04**　[李传良 PR #1](https://github.com/mao04-min/LLM-Course/pull/1) · [三版对照](./results/team-v4-report.html) · [网页截图](./results/team-v4/pair.png)
+
+提交人　SZ2615044 李传良<br>
+小组成员　冒鑫焱、高子豪、张慧垄、李传良
+
+- 先核对上轮病名和引用的顺序。指代不明时请用户确认病名，再检索原问题的字段。口语复合问句可以分别引用疾病资料和指南。
+- 同一索引下，第三版、组员版、小组整合版分别通过 10、32、32 条顺序追问和 8、10、24 条整合专项。两组各有 32、24 条。
+- 更换中耳炎的成人依据，补充花粉症检索别名，保留人群限制。原题回归从 144/146 到 146/146，另测边界 12/12、WHO 18/18。题目参与过调试，下一轮将用独立问题检查泛化。
 
 ## 第二版数据、方法与评估
 

@@ -31,6 +31,15 @@ nav a { font-size:14px; color:var(--green); text-underline-offset:4px; }
 .tips li::marker { color:#448256; }
 .caution { color:#7d531a; margin:10px 0; font-size:13px; line-height:1.7; }
 .card blockquote { line-height:1.7; font-size:14px; overflow-wrap:anywhere; }
+.workspace:has(.turn) .section-head { padding-block: 14px; }
+.workspace:has(.turn) h1 { font-size: 23px; }
+.workspace:has(.turn) .eyebrow { display: none; }
+.workspace:has(.turn) .turn { padding-block: 15px; }
+.workspace:has(.turn) #collection-picker { flex-wrap: wrap; }
+#suggestions button:focus-visible, .cite:focus-visible { outline: 3px solid #527f65; outline-offset: 3px; }
+@media(min-width:761px) {
+  .workspace:has(.turn) #thread { max-height: clamp(390px, 55vh, 740px); }
+}
 @media(max-width:760px) {
   .brand b { font-size:15px; letter-spacing:0; }
   .top { gap:12px; flex-wrap:wrap; }

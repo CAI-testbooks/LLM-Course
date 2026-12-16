@@ -10,6 +10,8 @@ from literature import catalog, counts
 from disease import status as disease_status
 
 ROOT=Path(__file__).resolve().parent
+V4_REPORT = ROOT / "results/team-v4-report.html"
+V3_REPORT = ROOT / "results/v3-report.html"
 app=FastAPI(title="医疗领域 RAG 问答系统")
 Question=Annotated[str,Field(min_length=1,max_length=500)]
 
@@ -26,7 +28,7 @@ class Turn(BaseModel):
 @app.get("/api/mode")
 def mode():
     return {"model":MODEL, "guides":len(FACTS), "library":counts(), "disease":disease_status(),
-            "report":(ROOT/"results/v3-report.html").is_file(),
+            "report":V4_REPORT.is_file() or V3_REPORT.is_file(),
             "topics":[row[0] for row in catalog().values()]}
 
 
@@ -50,10 +52,17 @@ def home():
 
 @app.get("/evaluation")
 def evaluation():
-    report = ROOT/"results/v3-report.html"
+    report = V4_REPORT if V4_REPORT.is_file() else V3_REPORT
     if not report.is_file():
         raise HTTPException(404, "请先生成第三次迭代评测报告")
     return FileResponse(report)
+
+
+@app.get("/evaluation/v3")
+def old_evaluation():
+    if not V3_REPORT.is_file():
+        raise HTTPException(404, "请先生成第三次迭代评测报告")
+    return FileResponse(V3_REPORT)
 
 
 @app.get("/{asset}")
