@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tangpoetry-rag.local/schemas/v1.1/candidatemembership.schema.json",
+  "title": "CandidateMembership",
+  "description": "A traceable membership edge connecting a V1.0 algorithmic WorkCandidate to one source occurrence. Membership never confirms historical work identity.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "candidate_membership_id": {
+      "type": "string",
+      "pattern": "^CBM-[0-9a-f]{32}$"
+    },
+    "candidate_work_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_occurrence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "membership_basis": {
+      "type": "string",
+      "enum": [
+        "V1_BASELINE_IMPORT",
+        "EXACT_TEXT_MATCH",
+        "NORMALIZED_TEXT_MATCH",
+        "MANUAL_REVIEW",
+        "OTHER"
+      ]
+    },
+    "membership_status": {
+      "type": "string",
+      "enum": [
+        "CANDIDATE",
+        "ACCEPTED",
+        "REJECTED",
+        "SUPERSEDED"
+      ]
+    },
+    "candidate_algorithm_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalization_profile_id": {
+      "type": "string",
+      "pattern": "^NPR-[0-9a-f]{32}$"
+    },
+    "decision_id": {
+      "type": "string",
+      "pattern": "^CDS-[0-9a-f]{32}$"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "candidate_membership_id",
+    "candidate_work_id",
+    "source_occurrence_id",
+    "membership_basis",
+    "membership_status",
+    "created_at"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "membership_status": {
+            "enum": [
+              "ACCEPTED",
+              "REJECTED",
+              "SUPERSEDED"
+            ]
+          }
+        },
+        "required": [
+          "membership_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "decision_id"
+        ]
+      }
+    }
+  ]
+}

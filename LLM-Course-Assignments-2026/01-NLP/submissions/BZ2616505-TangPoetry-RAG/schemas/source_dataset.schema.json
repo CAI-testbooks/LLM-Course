@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tangpoetry-rag:schema:source-dataset:1.0.0",
+  "title": "SourceDataset",
+  "description": "A source dataset release and its provenance/licensing metadata.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source_dataset_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "dataset_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_role": {
+      "enum": [
+        "primary_text_source",
+        "cross_reference_source",
+        "author_metadata_source",
+        "bibliographic_source",
+        "benchmark_source",
+        "other"
+      ]
+    },
+    "repository_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "landing_page_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "doi": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_release_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_archive": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "size_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checksum_algorithm": {
+          "enum": [
+            "sha256",
+            "md5",
+            "sha1",
+            "unknown",
+            null
+          ]
+        },
+        "checksum": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "repository_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "download_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "filename",
+        "size_bytes",
+        "checksum_algorithm",
+        "checksum",
+        "sha256",
+        "repository_commit",
+        "download_url"
+      ],
+      "additionalProperties": false
+    },
+    "license": {
+      "type": "object",
+      "properties": {
+        "identifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "declared",
+            "unverified",
+            "unknown"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "dataset_content",
+            "repository_code",
+            "metadata_only",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "evidence_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "identifier",
+        "name",
+        "status",
+        "scope",
+        "evidence_url",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "source_description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ingestion_status": {
+      "enum": [
+        "planned",
+        "downloaded",
+        "checksum_verified",
+        "audited",
+        "ingested",
+        "deprecated"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "source_dataset_id",
+    "dataset_name",
+    "source_role",
+    "source_release_id",
+    "retrieved_at",
+    "source_archive",
+    "license",
+    "ingestion_status"
+  ],
+  "additionalProperties": false
+}

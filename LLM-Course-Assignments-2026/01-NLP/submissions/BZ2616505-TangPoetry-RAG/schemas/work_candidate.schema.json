@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tangpoetry-rag:schema:work-candidate:1.0.0",
+  "title": "WorkCandidate",
+  "description": "An algorithmic or editorial candidate cluster; it is not a historically confirmed work.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "candidate_work_id": {
+      "type": "string",
+      "pattern": "^WKC-[A-Fa-f0-9-]{8,80}$"
+    },
+    "candidate_status": {
+      "enum": [
+        "unverified",
+        "under_review",
+        "resolved_to_work",
+        "rejected",
+        "split",
+        "merged"
+      ]
+    },
+    "candidate_basis": {
+      "enum": [
+        "exact_normalized_text_match",
+        "single_source_only",
+        "title_author_candidate",
+        "fuzzy_text_candidate",
+        "manual_candidate",
+        "other"
+      ]
+    },
+    "normalization_profile_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "normalized_text_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "normalized_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_occurrence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "source_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "source_dataset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "author_names_as_recorded": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "title_variants_as_recorded": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "conflict_flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "AUTHOR_METADATA_CONFLICT",
+          "CROSS_SEQUENCE_ALIGNMENT",
+          "TITLE_VARIANT",
+          "TEXT_VARIANT",
+          "SINGLE_SOURCE_ONLY",
+          "SEGMENTATION_UNRESOLVED",
+          "OTHER"
+        ]
+      }
+    },
+    "historical_identity_confirmed": {
+      "const": false
+    },
+    "resolved_work_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "priority": {
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "status": {
+          "enum": [
+            "UNREVIEWED",
+            "IN_PROGRESS",
+            "REVIEWED_ACCEPTED",
+            "REVIEWED_REJECTED",
+            "NEEDS_MORE_EVIDENCE"
+          ]
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "priority",
+        "status",
+        "reviewer",
+        "reviewed_at",
+        "decision",
+        "rationale",
+        "evidence_ids"
+      ],
+      "additionalProperties": false
+    },
+    "algorithm_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "algorithm_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_partition_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "candidate_work_id",
+    "candidate_status",
+    "candidate_basis",
+    "normalization_profile_id",
+    "normalized_text_sha256",
+    "normalized_text",
+    "source_occurrence_ids",
+    "source_record_ids",
+    "source_dataset_ids",
+    "author_names_as_recorded",
+    "title_variants_as_recorded",
+    "conflict_flags",
+    "historical_identity_confirmed",
+    "resolved_work_id",
+    "review",
+    "algorithm_id",
+    "algorithm_version",
+    "created_at",
+    "source_partition_ids"
+  ],
+  "additionalProperties": false
+}

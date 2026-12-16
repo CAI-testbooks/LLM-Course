@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tangpoetry-rag.local/schemas/v1.1/segmentationdecision.schema.json",
+  "title": "SegmentationDecision",
+  "description": "A human or rule-based decision about whether and how a source occurrence should be segmented.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "segmentation_decision_id": {
+      "type": "string",
+      "pattern": "^SGD-[0-9a-f]{32}$"
+    },
+    "source_occurrence_id": {
+      "$ref": "#/$defs/sourceOccurrenceId"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "SEGMENT",
+        "CONFIRM_WHOLE_RECORD",
+        "NO_SEGMENT",
+        "UNRESOLVED",
+        "REJECT_SEGMENTATION"
+      ]
+    },
+    "text_segment_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_ids": {
+      "$ref": "#/$defs/evidenceIds"
+    },
+    "decided_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "created_at": {
+      "$ref": "#/$defs/dateTime"
+    }
+  },
+  "required": [
+    "schema_version",
+    "segmentation_decision_id",
+    "source_occurrence_id",
+    "outcome",
+    "rationale",
+    "reviewer",
+    "decided_at",
+    "created_at"
+  ],
+  "$defs": {
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sourceRecordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceOccurrenceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "textVersionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidateWorkId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorNameId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "json_pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "array_indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "start_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_native_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "volume": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_no": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "minProperties": 1
+    }
+  }
+}

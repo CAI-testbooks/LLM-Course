@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tangpoetry-rag:schema:source-occurrence:1.0.0",
+  "title": "SourceOccurrence",
+  "description": "A poem-sized unit or candidate textual unit located within a source record.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source_occurrence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurrence_kind": {
+      "enum": [
+        "whole_record_poem",
+        "poem_within_collection_record",
+        "text_fragment",
+        "unclassified_unit"
+      ]
+    },
+    "segmentation_status": {
+      "enum": [
+        "source_native_unit",
+        "rule_extracted",
+        "manually_verified",
+        "unresolved"
+      ]
+    },
+    "occurrence_locator": {
+      "type": "object",
+      "properties": {
+        "json_pointer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fragment_index_zero_based": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fragment_field_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_sequence_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_title_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_volume_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "json_pointer",
+        "fragment_index_zero_based",
+        "fragment_field_name",
+        "source_sequence_label",
+        "source_title_as_recorded",
+        "source_volume_as_recorded"
+      ],
+      "additionalProperties": false
+    },
+    "title_as_recorded": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "author_name_as_recorded": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "author_metadata_as_recorded": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "part_index": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "total_parts": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "text_version_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "candidate_work_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "schema_version",
+    "source_occurrence_id",
+    "source_record_id",
+    "occurrence_kind",
+    "segmentation_status",
+    "occurrence_locator",
+    "title_as_recorded",
+    "author_name_as_recorded",
+    "author_metadata_as_recorded",
+    "part_index",
+    "total_parts",
+    "text_version_ids",
+    "candidate_work_id",
+    "quality_flags",
+    "created_at"
+  ],
+  "additionalProperties": false
+}

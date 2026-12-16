@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tangpoetry-rag.local/schemas/v1.1/workrelation.schema.json",
+  "title": "WorkRelation",
+  "description": "A typed relation between two curated work entities.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "work_relation_id": {
+      "type": "string",
+      "pattern": "^WRL-[0-9a-f]{32}$"
+    },
+    "source_work_entity_id": {
+      "type": "string",
+      "pattern": "^WKE-[0-9a-f]{32}$"
+    },
+    "target_work_entity_id": {
+      "type": "string",
+      "pattern": "^WKE-[0-9a-f]{32}$"
+    },
+    "relation_type": {
+      "type": "string",
+      "enum": [
+        "RELATED_TO",
+        "TEXTUAL_DERIVATIVE_OF",
+        "IMITATION_OF",
+        "TRANSLATION_OF",
+        "COMMENTARY_ON",
+        "ALTERNATIVE_VERSION_OF",
+        "POSSIBLE_SAME_WORK",
+        "SUPERSEDES"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PROPOSED",
+        "UNDER_REVIEW",
+        "CONFIRMED",
+        "DISPUTED",
+        "REJECTED"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_ids": {
+      "$ref": "#/$defs/evidenceIds"
+    },
+    "created_at": {
+      "$ref": "#/$defs/dateTime"
+    }
+  },
+  "required": [
+    "schema_version",
+    "work_relation_id",
+    "source_work_entity_id",
+    "target_work_entity_id",
+    "relation_type",
+    "status",
+    "rationale",
+    "created_at"
+  ],
+  "$defs": {
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sourceRecordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceOccurrenceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "textVersionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidateWorkId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorNameId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "json_pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "array_indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "start_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_native_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "volume": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_no": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "minProperties": 1
+    }
+  }
+}

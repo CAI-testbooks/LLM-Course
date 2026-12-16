@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tangpoetry-rag.local/schemas/v1.1/attributionassertion.schema.json",
+  "title": "AttributionAssertion",
+  "description": "A traceable statement that a source or authority attributes a work/text to an author.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "attribution_assertion_id": {
+      "type": "string",
+      "pattern": "^ATA-[0-9a-f]{32}$"
+    },
+    "subject_type": {
+      "type": "string",
+      "enum": [
+        "WORK_ENTITY",
+        "WORK_VERSION",
+        "SOURCE_OCCURRENCE",
+        "TEXT_SEGMENT"
+      ]
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author_name_id": {
+      "type": "string",
+      "pattern": "^AUN-[0-9a-f]{32}$"
+    },
+    "author_entity_id": {
+      "type": "string",
+      "pattern": "^AUE-[0-9a-f]{32}$"
+    },
+    "assertion_kind": {
+      "type": "string",
+      "enum": [
+        "SOURCE_RECORDED",
+        "EDITORIAL_ATTRIBUTION",
+        "SCHOLARLY_ATTRIBUTION",
+        "DISPUTED"
+      ]
+    },
+    "stance": {
+      "type": "string",
+      "enum": [
+        "ATTRIBUTED_TO",
+        "ALTERNATIVELY_ATTRIBUTED_TO",
+        "UNATTRIBUTED",
+        "UNKNOWN",
+        "DISPUTED"
+      ]
+    },
+    "source_record_id": {
+      "$ref": "#/$defs/sourceRecordId"
+    },
+    "evidence_ids": {
+      "$ref": "#/$defs/evidenceIds"
+    },
+    "assessment_status": {
+      "type": "string",
+      "enum": [
+        "UNASSESSED",
+        "PROVISIONAL",
+        "SUPPORTED",
+        "DISPUTED",
+        "REJECTED"
+      ]
+    },
+    "evidence_strength": {
+      "type": "string",
+      "enum": [
+        "UNASSESSED",
+        "WEAK",
+        "MODERATE",
+        "STRONG"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_at": {
+      "$ref": "#/$defs/dateTime"
+    }
+  },
+  "required": [
+    "schema_version",
+    "attribution_assertion_id",
+    "subject_type",
+    "subject_id",
+    "assertion_kind",
+    "stance",
+    "assessment_status",
+    "evidence_strength",
+    "created_at"
+  ],
+  "$defs": {
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sourceRecordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceOccurrenceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "textVersionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidateWorkId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorNameId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "json_pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "array_indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "start_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_native_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "volume": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_no": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "minProperties": 1
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "author_name_id"
+      ]
+    },
+    {
+      "required": [
+        "author_entity_id"
+      ]
+    },
+    {
+      "properties": {
+        "stance": {
+          "enum": [
+            "UNATTRIBUTED",
+            "UNKNOWN"
+          ]
+        }
+      }
+    }
+  ]
+}

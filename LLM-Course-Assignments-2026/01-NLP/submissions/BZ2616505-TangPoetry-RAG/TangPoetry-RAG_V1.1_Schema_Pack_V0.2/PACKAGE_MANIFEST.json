@@ -1,0 +1,147 @@
+{
+  "project": "TangPoetry-RAG",
+  "package": "TangPoetry-RAG_V1.1_Schema_Pack_V0.2",
+  "schema_version": "1.1",
+  "package_revision": "0.2",
+  "status": "REVIEW_CANDIDATE",
+  "json_schema_draft": "2020-12",
+  "schema_count": 19,
+  "test_count": 10,
+  "files": [
+    {
+      "path": "INSTALL_AND_RUN.md",
+      "size_bytes": 2248,
+      "sha256": "4956d0addf5c71820e070538c85aee18ae3e269526a2fc45625e2bb17fd5629a"
+    },
+    {
+      "path": "V1.1_V0.2_CHANGELOG.md",
+      "size_bytes": 2151,
+      "sha256": "c332e5c239579dfd1775dc8edd3fdaef785dcf27d72031c49dc42811b4a104cf"
+    },
+    {
+      "path": "install_v1_1_v0_2.ps1",
+      "size_bytes": 2977,
+      "sha256": "564e045fc8eca0eb8f0986fb0924b9bef117fc09806b04d39d2b5d4a5add30dd"
+    },
+    {
+      "path": "schemas/README.md",
+      "size_bytes": 3824,
+      "sha256": "89c8a21c3dff3d1d077b18fd285d7736396d7b4eaf84978440751f4c17c38546"
+    },
+    {
+      "path": "schemas/attribution_assertions.schema.json",
+      "size_bytes": 5347,
+      "sha256": "274f0f56a9b9819edcd26b16524c2dee4e80535ebb1caa7a9002baa8003a9b1a"
+    },
+    {
+      "path": "schemas/author_entities.schema.json",
+      "size_bytes": 4161,
+      "sha256": "ab493be12695f98e200fb00f8c6222952a457be4173e170385d52c5903c2ada1"
+    },
+    {
+      "path": "schemas/author_name_entity_links.schema.json",
+      "size_bytes": 4048,
+      "sha256": "d6fa06edb56335950c3ff0d712ea0ffc978a3953f3dbbbd99b5241d193e8c882"
+    },
+    {
+      "path": "schemas/author_names.schema.json",
+      "size_bytes": 3572,
+      "sha256": "94f3f4f850cb54c683f26dfbe5b141fe80dbdfad38e269f21d46915b46909a88"
+    },
+    {
+      "path": "schemas/candidate_decisions.schema.json",
+      "size_bytes": 5800,
+      "sha256": "3ebe808c330d707137a8156a080a7b6ec0fecb416e9b9c69b45ac70ac0c5972f"
+    },
+    {
+      "path": "schemas/candidate_memberships.schema.json",
+      "size_bytes": 2263,
+      "sha256": "e858ac149d70e8cc55fe588fc024c7508fb1117bbf38950de8c52909972f590e"
+    },
+    {
+      "path": "schemas/candidate_relations.schema.json",
+      "size_bytes": 3905,
+      "sha256": "6aaa4032b9cbcb0a2344cf4abf24aa97f3482949c03efbd072c8b5a4859031a8"
+    },
+    {
+      "path": "schemas/collection_memberships.schema.json",
+      "size_bytes": 4601,
+      "sha256": "d65e9f5cd03df7b3ddca3f27781323f6fd98911ab522e6bfcf235b1379e6113a"
+    },
+    {
+      "path": "schemas/evidence.schema.json",
+      "size_bytes": 5875,
+      "sha256": "35bbddc6e8efe5ec88f8d357b8f4d0a53303c2c47dfcd8bae37bbb6de6f78aee"
+    },
+    {
+      "path": "schemas/normalization_profiles.schema.json",
+      "size_bytes": 4772,
+      "sha256": "2fe99e80b3aede154941801728c6de5bba30b4b67af0190ab3d2de82c9e1033e"
+    },
+    {
+      "path": "schemas/normalization_results.schema.json",
+      "size_bytes": 5019,
+      "sha256": "a375b53e779b3d770f47de68870ee926f33f9ff6ebc0675b0afdfe9d0e7f00da"
+    },
+    {
+      "path": "schemas/normalization_rules.schema.json",
+      "size_bytes": 4387,
+      "sha256": "d7c5aaa9d6110f2682f1e0911a96da4a149453c325fcf2e09954fa539481a953"
+    },
+    {
+      "path": "schemas/schema_catalog.json",
+      "size_bytes": 1612,
+      "sha256": "95bdbc3a1c0127901bff5fe5fb3e5e56f8ed684f4c9ce3fc60b3bbb3122c96fb"
+    },
+    {
+      "path": "schemas/segmentation_decisions.schema.json",
+      "size_bytes": 4021,
+      "sha256": "c22ac6dce07207b5726b1009db1cb252a3bf309d0c4fa633b0241c64f46d1877"
+    },
+    {
+      "path": "schemas/text_segments.schema.json",
+      "size_bytes": 4297,
+      "sha256": "98217bf7349f8e89b0cf9c941095536b6ab8d05ec3d5a3b195d8a7f4abf46175"
+    },
+    {
+      "path": "schemas/title_assertions.schema.json",
+      "size_bytes": 4013,
+      "sha256": "5a31f4604b306188b8bfa19689c7fc46be8dac7ae7293ee6bede05704ea9ad1a"
+    },
+    {
+      "path": "schemas/validate_v1_1_schemas.py",
+      "size_bytes": 1219,
+      "sha256": "3cfee6c8f9b261ce9de0ded048009519c76a0d7ab76c915c7bee915e0ce003dc"
+    },
+    {
+      "path": "schemas/work_entities.schema.json",
+      "size_bytes": 4220,
+      "sha256": "259bfee31e38a8f244f55895b481d823f4ce83b455d0ec0ee6e2f6151133e5e3"
+    },
+    {
+      "path": "schemas/work_relations.schema.json",
+      "size_bytes": 3909,
+      "sha256": "8111557c6c88624622d732a07991073b6c59295e763a0adc74beeda3c39670b5"
+    },
+    {
+      "path": "schemas/work_version_text_links.schema.json",
+      "size_bytes": 4188,
+      "sha256": "358fddf9e3de51521c0b61738bfc0079bfa9c77c46d698b206e21acb80aa2b2b"
+    },
+    {
+      "path": "schemas/work_versions.schema.json",
+      "size_bytes": 4206,
+      "sha256": "4039c04363f084173496cf7408b03d05fd4ddd2398aa2d60d123ce945b72b502"
+    },
+    {
+      "path": "tests/test_v1_1_contract_v0_2.py",
+      "size_bytes": 5551,
+      "sha256": "1d45e2824d60f59ab1da1d110e0fdae841a3911cbedecfb75d0a2914064a248a"
+    },
+    {
+      "path": "validate_v1_1_contract_v0_2.py",
+      "size_bytes": 42093,
+      "sha256": "B326B0993C02A1E8066CD4A5CD50893F06FFBEDBCAB9E0122E5B9CDA014798E8"
+    }
+  ]
+}

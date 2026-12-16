@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tangpoetry-rag.local/schemas/v1.1/normalizationresult.schema.json",
+  "title": "NormalizationResult",
+  "description": "A derived text representation tied to one source TextVersion and one immutable normalization profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "normalization_result_id": {
+      "type": "string",
+      "pattern": "^NRM-[0-9a-f]{32}$"
+    },
+    "text_version_id": {
+      "$ref": "#/$defs/textVersionId"
+    },
+    "source_occurrence_id": {
+      "$ref": "#/$defs/sourceOccurrenceId"
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^NPR-[0-9a-f]{32}$"
+    },
+    "input_text_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "output_text_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "normalized_text": {
+      "type": "string"
+    },
+    "transformation_summary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^NRL-[0-9a-f]{32}$"
+          },
+          "operation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "changed_char_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      }
+    },
+    "character_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "input_start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based offset; interval end is exclusive."
+          },
+          "input_end": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based offset; interval end is exclusive."
+          },
+          "output_start": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based offset; interval end is exclusive."
+          },
+          "output_end": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based offset; interval end is exclusive."
+          },
+          "operation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "input_start",
+          "input_end",
+          "output_start",
+          "output_end"
+        ]
+      },
+      "description": "Character offsets are zero-based half-open intervals [start,end); zero-length intervals are allowed for insertion or deletion mappings."
+    },
+    "created_at": {
+      "$ref": "#/$defs/dateTime"
+    }
+  },
+  "required": [
+    "schema_version",
+    "normalization_result_id",
+    "text_version_id",
+    "source_occurrence_id",
+    "profile_id",
+    "input_text_sha256",
+    "output_text_sha256",
+    "normalized_text",
+    "created_at"
+  ],
+  "$defs": {
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sourceRecordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceOccurrenceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "textVersionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidateWorkId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorNameId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "json_pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "array_indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "start_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_native_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "volume": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_no": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "minProperties": 1
+    }
+  }
+}

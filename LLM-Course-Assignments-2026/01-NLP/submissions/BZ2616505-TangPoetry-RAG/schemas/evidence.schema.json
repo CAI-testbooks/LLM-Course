@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tangpoetry-rag:schema:evidence:1.0.0",
+  "title": "Evidence",
+  "description": "A traceable evidence item supporting, qualifying, or contradicting a claim about a poem or its metadata.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^EVD-[A-Za-z0-9-]{8,80}$"
+    },
+    "evidence_type": {
+      "enum": [
+        "source_record",
+        "dataset_metadata",
+        "bibliographic_reference",
+        "scholarly_publication",
+        "editorial_note",
+        "human_review",
+        "algorithmic_comparison",
+        "other"
+      ]
+    },
+    "subject": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "enum": [
+            "source_dataset",
+            "source_record",
+            "source_occurrence",
+            "text_version",
+            "work_candidate",
+            "work_entity",
+            "author",
+            "claim"
+          ]
+        },
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "entity_type",
+        "entity_id"
+      ],
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "predicate": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {},
+        "claim_status": {
+          "enum": [
+            "proposed",
+            "supported",
+            "disputed",
+            "rejected",
+            "unresolved"
+          ]
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "predicate",
+        "value",
+        "claim_status",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "source_reference": {
+      "type": "object",
+      "properties": {
+        "source_dataset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_release_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_record_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_occurrence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_file_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bibliographic_citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "page_or_section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quoted_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source_dataset_id",
+        "source_release_id",
+        "source_record_id",
+        "source_occurrence_id",
+        "source_file_path",
+        "locator",
+        "source_url",
+        "doi",
+        "bibliographic_citation",
+        "page_or_section",
+        "quoted_text"
+      ],
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "accepted",
+            "contested",
+            "rejected"
+          ]
+        },
+        "strength": {
+          "enum": [
+            "direct",
+            "indirect",
+            "contextual",
+            "unknown"
+          ]
+        },
+        "assessor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assessed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "strength",
+        "assessor",
+        "assessed_at",
+        "rationale"
+      ],
+      "additionalProperties": false
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "evidence_type",
+    "subject",
+    "claim",
+    "source_reference",
+    "assessment",
+    "created_at",
+    "notes"
+  ],
+  "additionalProperties": false
+}

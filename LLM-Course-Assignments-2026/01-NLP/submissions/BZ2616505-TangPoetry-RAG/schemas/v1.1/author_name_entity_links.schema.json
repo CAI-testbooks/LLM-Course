@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tangpoetry-rag.local/schemas/v1.1/authornameentitylink.schema.json",
+  "title": "AuthorNameEntityLink",
+  "description": "Maps a recorded name to a person identity only when evidence supports that mapping.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "author_name_entity_link_id": {
+      "type": "string",
+      "pattern": "^ANL-[0-9a-f]{32}$"
+    },
+    "author_name_id": {
+      "type": "string",
+      "pattern": "^AUN-[0-9a-f]{32}$"
+    },
+    "author_entity_id": {
+      "type": "string",
+      "pattern": "^AUE-[0-9a-f]{32}$"
+    },
+    "relation_type": {
+      "type": "string",
+      "enum": [
+        "ALIAS_OF",
+        "VARIANT_NAME_OF",
+        "COURTESY_NAME_OF",
+        "STYLE_NAME_OF",
+        "POSSIBLY_REFERS_TO",
+        "NOT_SAME_PERSON"
+      ]
+    },
+    "confidence_level": {
+      "type": "string",
+      "enum": [
+        "UNASSESSED",
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PROVISIONAL",
+        "CONFIRMED",
+        "DISPUTED",
+        "REJECTED"
+      ]
+    },
+    "evidence_ids": {
+      "$ref": "#/$defs/evidenceIds"
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "$ref": "#/$defs/dateTime"
+    }
+  },
+  "required": [
+    "schema_version",
+    "author_name_entity_link_id",
+    "author_name_id",
+    "author_entity_id",
+    "relation_type",
+    "confidence_level",
+    "status",
+    "rationale",
+    "created_at"
+  ],
+  "$defs": {
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sourceRecordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceOccurrenceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "textVersionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidateWorkId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorNameId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "json_pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "array_indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "start_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_native_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "volume": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_no": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "minProperties": 1
+    }
+  }
+}

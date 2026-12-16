@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tangpoetry-rag.local/schemas/v1.1/normalizationprofile.schema.json",
+  "title": "NormalizationProfile",
+  "description": "A versioned, named normalization pipeline. It never replaces source text.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^NPR-[0-9a-f]{32}$"
+    },
+    "profile_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "APPROVED",
+        "DEPRECATED",
+        "RETIRED"
+      ]
+    },
+    "input_scope": {
+      "type": "string",
+      "enum": [
+        "SOURCE_TEXT",
+        "TEXT_VERSION",
+        "TEXT_SEGMENT",
+        "GENERAL"
+      ]
+    },
+    "output_policy": {
+      "type": "string",
+      "enum": [
+        "CANDIDATE_ONLY",
+        "SEARCH_ONLY",
+        "DISPLAY_SAFE",
+        "OTHER"
+      ]
+    },
+    "reversible": {
+      "type": "boolean"
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "UNICODE_NFC",
+              "UNICODE_NFKC",
+              "TRIM_WHITESPACE",
+              "COLLAPSE_WHITESPACE",
+              "REMOVE_WHITESPACE",
+              "REMOVE_PUNCTUATION",
+              "NORMALIZE_PUNCTUATION",
+              "TRADITIONAL_SIMPLIFIED_MAP",
+              "VARIANT_CHAR_MAP",
+              "CUSTOM_REWRITE"
+            ]
+          },
+          "parameters": {
+            "type": "object"
+          },
+          "rule_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "order",
+          "operation"
+        ]
+      }
+    },
+    "profile_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/dateTime"
+    }
+  },
+  "required": [
+    "schema_version",
+    "profile_id",
+    "profile_name",
+    "profile_version",
+    "purpose",
+    "status",
+    "input_scope",
+    "output_policy",
+    "reversible",
+    "operations",
+    "created_at"
+  ],
+  "$defs": {
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sourceRecordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceOccurrenceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "textVersionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidateWorkId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorNameId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "json_pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "array_indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "start_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_native_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "volume": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_no": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "minProperties": 1
+    }
+  }
+}

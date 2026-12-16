@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Credentials
+.env
+.env.*
+!.env.example
+# Generated artifacts and downloaded data
+/data/raw/*
+/data/processed/*
+/data/txt/*
+/database/*
+/indexes/*
+/models/*
+!/data/raw/README.md
+!/data/processed/README.md
+!/data/txt/README.md
+!/database/README.md
+!/indexes/README.md
+!/models/README.md
+
+# TangPoetry local and generated artifacts
+/downloads/
+/schemas/v1.1_v0.2/
+__pycache__/
+*.py[cod]
+*.bak
+*.bak_*
+*.before_*.bak
+.env
+.env.*
+!.env.example
