@@ -1,5 +1,47 @@
 # 医疗领域 RAG 问答系统
 
+<a id="v4"></a>
+## 第四次迭代 · 两种疾病比较后的追问
+
+**SZ2615044 李传良**　[个人实验报告](../SZ2615044-李传良-01-NLP.md) · [网页截图](./results/v4-demo.png) · [长上下文曲线](./results/v4-latency.svg) · [独立项目本轮分支](https://github.com/Leina-br/medical-rag-qa/tree/nlp/sz2615044-context)
+
+先问“普通感冒和流感有什么区别？”，再问“前者有什么症状？后者怎么预防？”。网页会标出两个指代分别对应的病名，并按子问题顺序展示引用。重置后只问“流感有哪些症状？”，再说“后者怎么预防？”，系统会先请用户明确病名。新逻辑位于 [disease/followup.py](./disease/followup.py)，仅用于综合问答与疾病资料模式。
+
+**复现实验**　使用 Windows x64、Python 3.12 和 PowerShell。以下命令在个人独立项目分支根目录运行。为对应本轮实验，用新目录，只构建 cMedQA2、健康教育和疾病索引。完整系统的其他库仍可按下方原说明另行安装。首次运行需联网，原始数据和模型不会随仓库提交。
+
+```powershell
+git clone --branch nlp/sz2615044-context https://github.com/Leina-br/medical-rag-qa.git medical-v4
+Set-Location medical-v4
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe corpus.py
+.\.venv\Scripts\python.exe -m disease.build
+.\.venv\Scripts\python.exe -m unittest discover -v
+.\start-model.ps1
+```
+
+模型启动后保持窗口运行。另开 PowerShell，进入同一个 `medical-v4` 目录，导出小组第三版到空目录。只复制检索所需的只读文件，两版共用本机模型。下列基线提交号仅适用于独立项目仓库。
+
+```powershell
+git archive --format=zip --output=.cache/v3.zip 7ce022cda8fddc46eec66c0deb5e2803a219904e
+Expand-Archive -LiteralPath .cache/v3.zip -DestinationPath .cache/v3 -Force
+New-Item -ItemType Directory -Force .cache/v3/.cache/semantic | Out-Null
+Copy-Item -LiteralPath .cache/medical.sqlite -Destination .cache/v3/.cache/
+Copy-Item -LiteralPath .cache/semantic/knowledge.sqlite,.cache/semantic/bge-small-zh.onnx,.cache/semantic/tokenizer.json -Destination .cache/v3/.cache/semantic/
+.\.venv\Scripts\python.exe evaluate_v4.py --project .cache/v3 --output results/v4-previous.json
+.\.venv\Scripts\python.exe evaluate_v4.py
+.\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+打开 [本地网页](http://127.0.0.1:8000/)。在第三个窗口进入同一目录，执行以下命令。运行脚本会更新本地同名实验记录，耗时与硬件、缓存有关。
+
+```powershell
+.\.venv\Scripts\python.exe verify_v4.py
+.\.venv\Scripts\python.exe plot_v4.py
+```
+
+专项回放有 32 条，原题回归有 146 条。请分别查阅 [第三版](./results/v4-previous.json)、[本轮](./results/v4-current.json)、[回归](./results/v4-regression.json) 和 [五档长文](./results/v4-long.json)。长文实测依赖大于 34,158 tokens 的模型窗口。若显存有限，可先在较小窗口演示短对话，长文测试需恢复足够的窗口容量。
+
 ## 作者与方向
 
 - 学号　SZ2615068
