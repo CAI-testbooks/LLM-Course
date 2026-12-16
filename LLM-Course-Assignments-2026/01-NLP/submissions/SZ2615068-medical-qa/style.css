@@ -11,6 +11,7 @@ aside{padding:26px;position:sticky;top:16px}h2{font-size:23px;font-family:"Songt
 #topic-filter { max-width: min(315px, 72vw); }
 .ref-link { margin-top: 8px; font-size: 13px; color: #435f53; }
 .answer-title { font-size: 16px; line-height: 1.6; margin-top: 12px; }
+.resolution { margin: 10px 0; border-left: 3px solid var(--green); padding: 8px 12px; background: #f0f6ef; color: #345c42; font-size: 14px; line-height: 1.65; }
 .answer-detail { color: #426054; font-size: 14px; line-height: 1.8; }
 .topic-tools, .topic-tools label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .topic-tools { justify-content: space-between; margin-bottom: 14px; font-size: 14px; color: #385748; }

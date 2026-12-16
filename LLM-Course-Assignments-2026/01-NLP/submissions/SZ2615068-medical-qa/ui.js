@@ -125,6 +125,10 @@ function renderTurn(turn) {
     turn.sources?.some(s=>s.disease) ? "疾病资料 · 依据摘录" : turn.sources?.[0]?.excerpt ? "世卫组织中文资料" :
     turn.action === "answer" && turn.sources?.[0]?.full ? "模拟制度依据" : labels[turn.action];
   box.append(el("p",turn.query,"user"),el("p",label,"who"));
+  if (turn.trace?.references?.length) {
+    const links = turn.trace.references.map(r => "「" + r.phrase + "」指" + r.topic);
+    box.append(el("p", "按上一轮对比顺序，" + links.join("，") + "。", "resolution"));
+  }
   if (turn.text) box.append(el("p",turn.text,"reply"));
   turn.ids.forEach((id, i) => {
     const fact = sources.find(row => row.id === id);

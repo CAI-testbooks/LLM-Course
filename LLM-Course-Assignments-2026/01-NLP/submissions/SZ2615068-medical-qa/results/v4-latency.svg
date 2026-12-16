@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 352" role="img" aria-labelledby="title desc"><title id="title">追问输入长度与接口耗时</title>
+<desc id="desc">同一追问，五种背景长度。横轴为实际词元数，纵轴为秒。</desc>
+<rect width="820" height="352" rx="12" fill="#f6f9f6"/>
+<g fill="#203d32" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14">
+<text x="30" y="36" font-size="20" font-weight="bold">同一条追问，增加附加背景后的响应时间</text>
+<text x="30" y="62" fill="#51685d">FastAPI 本地实测 · 每档一次 · 标注为秒</text>
+<path d="M78 276 H766" stroke="#d9e4dd"/>
+<text x="60" y="281" text-anchor="end">0</text>
+<path d="M78 240 H766" stroke="#d9e4dd"/>
+<text x="60" y="245" text-anchor="end">7</text>
+<path d="M78 204 H766" stroke="#d9e4dd"/>
+<text x="60" y="209" text-anchor="end">14</text>
+<path d="M78 168 H766" stroke="#d9e4dd"/>
+<text x="60" y="173" text-anchor="end">21</text>
+<path d="M78 132 H766" stroke="#d9e4dd"/>
+<text x="60" y="137" text-anchor="end">28</text>
+<path d="M78 96 H766" stroke="#d9e4dd"/>
+<text x="60" y="101" text-anchor="end">35</text>
+<polyline fill="none" stroke="#08775b" stroke-width="3" points="88.9,275.3 246.0,259.9 402.9,231.9 559.9,188.3 756.0,132.4"/>
+<circle cx="88.9" cy="275.3" r="5" fill="#08775b"/>
+<text x="88.9" y="262.3" font-weight="bold" text-anchor="middle">0.13</text>
+<text x="88.9" y="301" text-anchor="middle">146</text>
+<circle cx="246.0" cy="259.9" r="5" fill="#08775b"/>
+<text x="246.0" y="246.9" font-weight="bold" text-anchor="middle">3.13</text>
+<text x="246.0" y="301" text-anchor="middle">8,158</text>
+<circle cx="402.9" cy="231.9" r="5" fill="#08775b"/>
+<text x="402.9" y="218.9" font-weight="bold" text-anchor="middle">8.57</text>
+<text x="402.9" y="301" text-anchor="middle">16,158</text>
+<circle cx="559.9" cy="188.3" r="5" fill="#08775b"/>
+<text x="559.9" y="175.3" font-weight="bold" text-anchor="middle">17.05</text>
+<text x="559.9" y="301" text-anchor="middle">24,158</text>
+<circle cx="756.0" cy="132.4" r="5" fill="#08775b"/>
+<text x="756.0" y="119.4" font-weight="bold" text-anchor="middle">27.93</text>
+<text x="756.0" y="301" text-anchor="middle">34,158</text>
+<text x="415" y="335" text-anchor="middle">模型实际输入量（tokens）</text></g></svg>
