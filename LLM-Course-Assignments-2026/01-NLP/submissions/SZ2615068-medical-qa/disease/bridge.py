@@ -6,6 +6,7 @@ import re
 import numpy as np
 
 from dialogue import answer_guide, split_questions, state_for, update_state
+from .followup import resolve_order
 from .retrieval import EMERGENCY, RISK, REFUSALS, Library, kinds_for, normalize
 
 # Explicit tasks in the original course material take priority over broad disease names.
@@ -145,7 +146,16 @@ def combined(question, history, memory, facts, index, select, background, mode, 
     parts = split_questions(question)
     if len(parts) > 3:
         return finish("clarify", "每轮最多问三个具体问题，请分开提问。")
-    routes = [(question, True)] if only else routes_for(lib, parts, previous)
+    resolution = resolve_order(lib, parts, history, memory)
+    if resolution is None:
+        return finish("clarify", "无法确认你指的是哪一种疾病。请直接写出病名和想了解的方面。")
+    parts, references = resolution
+    if references:
+        trace["references"] = references
+    if only:
+        routes = [(part, True) for part in parts] if references else [(question, True)]
+    else:
+        routes = routes_for(lib, parts, previous)
     if not any(disease for _, disease in routes):
         return guide(question)
     chosen, prompts, missed = {}, [], []
