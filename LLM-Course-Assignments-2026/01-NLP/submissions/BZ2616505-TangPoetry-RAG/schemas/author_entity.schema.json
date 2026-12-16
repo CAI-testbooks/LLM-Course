@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tangpoetry-rag:schema:author-entity:1.0.0",
+  "title": "AuthorEntity",
+  "description": "A project-level author/person entity. Same-name strings are not automatically merged into one historical person.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "author_id": {
+      "type": "string",
+      "pattern": "^AUT-[A-Za-z0-9-]{8,80}$"
+    },
+    "identity_status": {
+      "enum": [
+        "provisional",
+        "verified",
+        "disputed",
+        "rejected"
+      ]
+    },
+    "preferred_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "name_variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name_type": {
+            "enum": [
+              "source_recorded",
+              "courtesy_name",
+              "art_name",
+              "pseudonym",
+              "alias",
+              "transliteration",
+              "variant_form",
+              "unknown"
+            ]
+          },
+          "script_form": {
+            "enum": [
+              "simplified",
+              "traditional",
+              "mixed",
+              "unknown"
+            ]
+          },
+          "source_dataset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "source_record_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "status": {
+            "enum": [
+              "unreviewed",
+              "supported",
+              "disputed",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "name_type",
+          "script_form",
+          "source_dataset_ids",
+          "source_record_ids",
+          "evidence_ids",
+          "status"
+        ]
+      }
+    },
+    "biographical_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "predicate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {},
+          "claim_status": {
+            "enum": [
+              "proposed",
+              "supported",
+              "disputed",
+              "rejected",
+              "unknown"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "predicate",
+          "value",
+          "claim_status",
+          "evidence_ids",
+          "notes"
+        ]
+      }
+    },
+    "source_author_metadata": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "source_dataset_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metadata_as_recorded": {
+            "type": "object"
+          },
+          "field_provenance_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_dataset_id",
+          "source_record_id",
+          "metadata_as_recorded",
+          "field_provenance_note"
+        ]
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "not_reviewed",
+            "in_review",
+            "verified",
+            "disputed",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "decision_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "reviewer",
+        "reviewed_at",
+        "evidence_ids",
+        "decision_note"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "schema_version",
+    "author_id",
+    "identity_status",
+    "preferred_name",
+    "name_variants",
+    "biographical_claims",
+    "source_author_metadata",
+    "verification",
+    "created_at",
+    "updated_at"
+  ]
+}

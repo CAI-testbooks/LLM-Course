@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.1",
+  "draft": "0.1",
+  "json_schema_draft": "2020-12",
+  "status": "DISCUSSION_DRAFT",
+  "schema_count": 18,
+  "schemas": [
+    "attribution_assertions.schema.json",
+    "author_entities.schema.json",
+    "author_name_entity_links.schema.json",
+    "author_names.schema.json",
+    "candidate_decisions.schema.json",
+    "candidate_relations.schema.json",
+    "collection_memberships.schema.json",
+    "evidence.schema.json",
+    "normalization_profiles.schema.json",
+    "normalization_results.schema.json",
+    "normalization_rules.schema.json",
+    "segmentation_decisions.schema.json",
+    "text_segments.schema.json",
+    "title_assertions.schema.json",
+    "work_entities.schema.json",
+    "work_relations.schema.json",
+    "work_version_text_links.schema.json",
+    "work_versions.schema.json"
+  ],
+  "notes": [
+    "These schemas define record shape, not cross-file referential integrity.",
+    "Existing V1.0 IDs are treated as opaque strings and are not rewritten.",
+    "V1.1 generated entity IDs use PREFIX- plus 32 lowercase hexadecimal characters (UUID4 hex recommended).",
+    "Human or documentary decisions require semantic validation beyond JSON Schema."
+  ]
+}

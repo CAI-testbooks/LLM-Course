@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tangpoetry-rag:schema:work-entity:1.0.0",
+  "title": "WorkEntity",
+  "description": "A project-level work entity whose identity and assertions are supported by reviewable evidence.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "work_id": {
+      "type": "string",
+      "pattern": "^WRK-[A-Za-z0-9-]{8,80}$"
+    },
+    "identity_status": {
+      "enum": [
+        "provisional",
+        "verified",
+        "disputed",
+        "rejected"
+      ]
+    },
+    "preferred_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "alternate_titles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "title_assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_occurrence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "assertion_status": {
+            "enum": [
+              "source_recorded",
+              "supported",
+              "disputed",
+              "rejected",
+              "unreviewed"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "source_occurrence_ids",
+          "evidence_ids",
+          "assertion_status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "author_attributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "author_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "author_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attribution_status": {
+            "enum": [
+              "source_recorded",
+              "corroborated",
+              "disputed",
+              "unknown",
+              "rejected"
+            ]
+          },
+          "source_occurrence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "author_name",
+          "author_id",
+          "attribution_status",
+          "source_occurrence_ids",
+          "evidence_ids",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "source_occurrence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "source_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "text_version_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "candidate_work_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "work_relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relation_type": {
+            "enum": [
+              "part_of",
+              "contains_part",
+              "variant_of",
+              "related_to",
+              "sequence_precedes",
+              "sequence_follows",
+              "possible_same_work",
+              "other"
+            ]
+          },
+          "target_work_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation_status": {
+            "enum": [
+              "proposed",
+              "supported",
+              "disputed",
+              "verified",
+              "rejected"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "relation_type",
+          "target_work_id",
+          "relation_status",
+          "evidence_ids",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bibliographic_locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "collection_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "volume_as_recorded": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sequence_as_recorded": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_occurrence_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "locator_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "collection_name",
+          "volume_as_recorded",
+          "sequence_as_recorded",
+          "source_occurrence_id",
+          "evidence_ids",
+          "locator_notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "not_reviewed",
+            "in_review",
+            "verified",
+            "disputed",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "decision_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "reviewer",
+        "reviewed_at",
+        "evidence_ids",
+        "decision_note",
+        "review_method"
+      ],
+      "additionalProperties": false
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "schema_version",
+    "work_id",
+    "identity_status",
+    "preferred_title",
+    "alternate_titles",
+    "title_assertions",
+    "author_attributions",
+    "source_occurrence_ids",
+    "source_record_ids",
+    "text_version_ids",
+    "candidate_work_ids",
+    "work_relations",
+    "bibliographic_locations",
+    "verification",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

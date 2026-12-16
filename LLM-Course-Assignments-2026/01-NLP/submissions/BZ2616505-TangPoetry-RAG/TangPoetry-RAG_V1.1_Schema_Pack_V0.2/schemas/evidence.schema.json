@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tangpoetry-rag.local/schemas/v1.1/evidence.schema.json",
+  "title": "Evidence",
+  "description": "A traceable evidence item supporting a decision or assertion. Algorithmic evidence is distinguished from documentary evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^EVD-[0-9a-f]{32}$"
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": [
+        "PRIMARY_SOURCE",
+        "SCHOLARLY_EDITION",
+        "BIBLIOGRAPHY",
+        "CATALOG",
+        "ARCHIVAL_RECORD",
+        "ALGORITHM",
+        "HUMAN_REVIEW",
+        "OTHER"
+      ]
+    },
+    "evidence_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "WORK_IDENTITY",
+          "TEXT_VARIANT",
+          "AUTHOR_ATTRIBUTION",
+          "TITLE",
+          "SEQUENCE",
+          "SEGMENTATION",
+          "AUTHOR_IDENTITY",
+          "SOURCE_PROVENANCE",
+          "OTHER"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "bibliographic_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author_or_editor": {
+          "type": "string"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "publication_year": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "volume": {
+          "type": "string"
+        },
+        "page": {
+          "type": "string"
+        },
+        "isbn_or_identifier": {
+          "type": "string"
+        }
+      },
+      "minProperties": 1
+    },
+    "source_record_id": {
+      "$ref": "#/$defs/sourceRecordId"
+    },
+    "locator": {
+      "$ref": "#/$defs/locator"
+    },
+    "quotation_or_excerpt": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "accessed_at": {
+      "$ref": "#/$defs/dateTime"
+    },
+    "content_hash": {
+      "$ref": "#/$defs/sha256"
+    },
+    "independence_note": {
+      "type": "string"
+    },
+    "reliability_note": {
+      "type": "string"
+    },
+    "created_at": {
+      "$ref": "#/$defs/dateTime"
+    }
+  },
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "evidence_type",
+    "evidence_scope",
+    "created_at"
+  ],
+  "$defs": {
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "sourceRecordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceOccurrenceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "textVersionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidateWorkId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorEntityId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorNameId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "json_pointer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "array_indices": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "start_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_char": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_native_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "volume": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_no": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "minProperties": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "evidence_type": {
+            "enum": [
+              "PRIMARY_SOURCE",
+              "SCHOLARLY_EDITION",
+              "BIBLIOGRAPHY",
+              "CATALOG",
+              "ARCHIVAL_RECORD"
+            ]
+          }
+        },
+        "required": [
+          "evidence_type"
+        ]
+      },
+      "then": {
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "bibliographic_ref"
+                ]
+              },
+              {
+                "required": [
+                  "source_record_id"
+                ]
+              },
+              {
+                "required": [
+                  "url"
+                ]
+              }
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "locator"
+                ]
+              },
+              {
+                "properties": {
+                  "quotation_or_excerpt": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "quotation_or_excerpt"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

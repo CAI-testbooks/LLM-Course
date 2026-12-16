@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tangpoetry-rag:schema:text-version:1.0.0",
+  "title": "TextVersion",
+  "description": "A source-verbatim or derived text representation for one source occurrence.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "text_version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_occurrence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version_kind": {
+      "enum": [
+        "source_verbatim",
+        "unicode_nfc",
+        "unicode_nfkc",
+        "match_normalized",
+        "traditional_to_simplified",
+        "simplified_to_traditional",
+        "editorial_transcription",
+        "other"
+      ]
+    },
+    "text_content": {
+      "type": "string"
+    },
+    "text_segments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "text_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "is_source_verbatim": {
+      "type": "boolean"
+    },
+    "parent_text_version_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "normalization_profile_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "normalization_profile": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "unicode_normalization": {
+              "enum": [
+                "none",
+                "NFC",
+                "NFD",
+                "NFKC",
+                "NFKD"
+              ]
+            },
+            "whitespace_policy": {
+              "enum": [
+                "preserve",
+                "trim",
+                "collapse",
+                "remove_all",
+                "other"
+              ]
+            },
+            "punctuation_policy": {
+              "enum": [
+                "preserve",
+                "remove_all",
+                "normalize",
+                "other"
+              ]
+            },
+            "script_conversion": {
+              "enum": [
+                "none",
+                "traditional_to_simplified",
+                "simplified_to_traditional",
+                "other"
+              ]
+            },
+            "variant_character_policy": {
+              "enum": [
+                "preserve",
+                "mapped",
+                "editorially_reviewed",
+                "unspecified"
+              ]
+            },
+            "algorithm_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "algorithm_version": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "transformation_steps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "unicode_normalization",
+            "whitespace_policy",
+            "punctuation_policy",
+            "script_conversion",
+            "variant_character_policy",
+            "algorithm_id",
+            "algorithm_version",
+            "transformation_steps"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "transformation_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "text_version_id",
+    "source_occurrence_id",
+    "version_kind",
+    "text_content",
+    "text_segments",
+    "text_sha256",
+    "is_source_verbatim",
+    "parent_text_version_id",
+    "normalization_profile_id",
+    "normalization_profile",
+    "created_by",
+    "created_at",
+    "transformation_notes"
+  ],
+  "additionalProperties": false
+}

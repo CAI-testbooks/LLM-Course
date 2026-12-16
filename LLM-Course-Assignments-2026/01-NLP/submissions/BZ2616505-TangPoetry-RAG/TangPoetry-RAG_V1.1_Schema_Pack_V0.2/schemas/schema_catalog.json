@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.1",
+  "draft": "0.2",
+  "json_schema_draft": "2020-12",
+  "status": "REVIEW_CANDIDATE",
+  "schema_count": 19,
+  "schemas": [
+    "normalization_profiles.schema.json",
+    "normalization_rules.schema.json",
+    "normalization_results.schema.json",
+    "text_segments.schema.json",
+    "segmentation_decisions.schema.json",
+    "candidate_memberships.schema.json",
+    "candidate_decisions.schema.json",
+    "candidate_relations.schema.json",
+    "work_entities.schema.json",
+    "work_versions.schema.json",
+    "work_version_text_links.schema.json",
+    "collection_memberships.schema.json",
+    "work_relations.schema.json",
+    "author_entities.schema.json",
+    "author_names.schema.json",
+    "author_name_entity_links.schema.json",
+    "attribution_assertions.schema.json",
+    "title_assertions.schema.json",
+    "evidence.schema.json"
+  ],
+  "notes": [
+    "These schemas define record shape, not cross-file referential integrity.",
+    "Existing V1.0 IDs are treated as opaque strings and are not rewritten.",
+    "V1.1 generated entity IDs use PREFIX- plus 32 lowercase hexadecimal characters (UUID4 hex recommended).",
+    "Human or documentary decisions require semantic validation beyond JSON Schema.",
+    "V0.2 adds CandidateMembership as an explicit edge between a V1.0 WorkCandidate and SourceOccurrence.",
+    "V0.2 adds conditional schema constraints for attribution, decisions, evidence, confirmation states, segmentation, and source-specific sequence membership.",
+    "Cross-file references and non-local invariants still require the V0.2 contract validator."
+  ]
+}

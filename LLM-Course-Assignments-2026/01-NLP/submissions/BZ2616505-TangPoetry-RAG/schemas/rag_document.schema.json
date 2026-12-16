@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tangpoetry-rag:schema:rag-document:1.0.0",
+  "title": "RAGDocument",
+  "description": "A derived retrieval document or chunk with mandatory source traceability.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "rag_document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_kind": {
+      "enum": [
+        "poem_full_text",
+        "poem_segment",
+        "metadata",
+        "preface",
+        "note",
+        "text_variant",
+        "attribution_evidence",
+        "bibliographic_location"
+      ]
+    },
+    "text_content": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "embedding_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "work_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "candidate_work_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_occurrence_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "chunking": {
+      "type": "object",
+      "properties": {
+        "strategy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strategy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chunk_level": {
+          "enum": [
+            "whole_poem",
+            "stanza",
+            "paragraph",
+            "couplet",
+            "line",
+            "metadata",
+            "preface",
+            "note",
+            "variant",
+            "other"
+          ]
+        },
+        "segment_start_zero_based": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "segment_end_zero_based": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "segment_labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "strategy_id",
+        "strategy_version",
+        "chunk_level",
+        "segment_start_zero_based",
+        "segment_end_zero_based",
+        "segment_labels"
+      ],
+      "additionalProperties": false
+    },
+    "retrieval_metadata": {
+      "type": "object",
+      "properties": {
+        "title_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "author_name_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "author_attribution_status": {
+          "enum": [
+            "unknown",
+            "source_recorded",
+            "corroborated",
+            "disputed",
+            "verified"
+          ]
+        },
+        "collection_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "volume_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_dataset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "language": {
+          "type": "string",
+          "default": "zh"
+        }
+      },
+      "required": [
+        "title_as_recorded",
+        "author_name_as_recorded",
+        "author_attribution_status",
+        "collection_as_recorded",
+        "volume_as_recorded",
+        "source_dataset_ids",
+        "language"
+      ],
+      "additionalProperties": false
+    },
+    "provenance_status": {
+      "enum": [
+        "source_verbatim",
+        "derived",
+        "editorially_verified",
+        "pending"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "citations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_dataset_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_release_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_occurrence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_file_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "license_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "license_status": {
+            "enum": [
+              "verified",
+              "declared",
+              "unverified",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "source_dataset_id",
+          "source_release_id",
+          "source_record_id",
+          "source_occurrence_id",
+          "source_file_path",
+          "source_locator",
+          "source_url",
+          "doi",
+          "license_identifier",
+          "license_status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "text_version_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "rag_document_id",
+    "document_kind",
+    "text_content",
+    "display_text",
+    "embedding_text",
+    "work_id",
+    "candidate_work_id",
+    "source_occurrence_ids",
+    "source_record_ids",
+    "chunking",
+    "retrieval_metadata",
+    "provenance_status",
+    "created_at",
+    "citations",
+    "text_version_ids"
+  ],
+  "additionalProperties": false
+}

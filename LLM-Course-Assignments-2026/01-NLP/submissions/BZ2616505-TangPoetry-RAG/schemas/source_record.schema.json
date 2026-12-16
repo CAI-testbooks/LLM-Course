@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tangpoetry-rag:schema:source-record:1.0.0",
+  "title": "SourceRecord",
+  "description": "An immutable top-level record as represented in a source dataset.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_release_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_locator": {
+      "type": "object",
+      "properties": {
+        "source_file_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_index_zero_based": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "json_pointer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_native_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "volume_file_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "volume_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "source_file_path",
+        "record_index_zero_based",
+        "json_pointer",
+        "source_native_id",
+        "volume_file_number",
+        "volume_label"
+      ],
+      "additionalProperties": false
+    },
+    "source_payload": {
+      "type": "object"
+    },
+    "extracted_fields": {
+      "type": "object",
+      "properties": {
+        "title_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "author_name_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "author_value_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "author_metadata_as_recorded": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "volume_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sequence_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content_field_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text_segments_as_recorded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "segment_semantics": {
+          "enum": [
+            "line",
+            "paragraph",
+            "poem",
+            "group_member",
+            "unknown"
+          ]
+        },
+        "preface_as_recorded": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes_as_recorded": {},
+        "variant_fields_as_recorded": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "title_as_recorded",
+        "author_name_as_recorded",
+        "author_value_as_recorded",
+        "author_metadata_as_recorded",
+        "volume_as_recorded",
+        "sequence_as_recorded",
+        "content_field_name",
+        "text_segments_as_recorded",
+        "segment_semantics",
+        "preface_as_recorded",
+        "notes_as_recorded",
+        "variant_fields_as_recorded"
+      ],
+      "additionalProperties": true
+    },
+    "raw_record_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "ingested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "integrity_status": {
+      "enum": [
+        "intact",
+        "parse_warning",
+        "malformed",
+        "pending"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "source_record_id",
+    "source_dataset_id",
+    "source_release_id",
+    "source_locator",
+    "source_payload",
+    "extracted_fields",
+    "raw_record_sha256",
+    "ingested_at",
+    "quality_flags",
+    "integrity_status"
+  ],
+  "additionalProperties": false
+}
