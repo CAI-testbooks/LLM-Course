@@ -1,0 +1,14 @@
+{
+  "input_tokens": 34229,
+  "action": "answer",
+  "gold": [
+    "sodium"
+  ],
+  "predicted": [
+    "sodium"
+  ],
+  "hit": true,
+  "mode": "fusion",
+  "first_selection": "diet",
+  "recheck_tokens": 122
+}

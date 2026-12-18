@@ -1,0 +1,52 @@
+[
+  {
+    "name": "控盐与果汁",
+    "collection": "guide",
+    "turns": [
+      {"question":"少放了盐，菜里放的蚝油要不要一起考虑","action":"answer","gold":["sodium"]},
+      {"question":"零食的营养成分表上写的是钠，折合成盐要怎么算","action":"answer","gold":["label"]},
+      {"question":"换个问题，果汁可不可以顶替完整水果","action":"answer","gold":["juice"]},
+      {"question":"我家有个十二岁的，建议也适用吗","action":"scope","gold":[]}
+    ]
+  },
+  {
+    "name": "测量过程",
+    "collection": "guide",
+    "turns": [
+      {"question":"刚喝完咖啡多久才能用血压计","action":"answer","gold":["coffee"]},
+      {"question":"坐下以后胳膊搁在什么位置比较好","action":"answer","gold":["posture"]},
+      {"question":"起床以后先量还是等吃完早饭再量","action":"answer","gold":["timing"]},
+      {"question":"我的血压是155/95，算严重吗","action":"insufficient","gold":[]}
+    ]
+  },
+  {
+    "name": "日常运动",
+    "collection": "guide",
+    "turns": [
+      {"question":"不去健身房，在家做家务算身体活动吗","action":"answer","gold":["walking"]},
+      {"question":"工作忙的话一周合计要多少时间","action":"answer","gold":["minutes"]},
+      {"question":"练力量是不是也得安排上","action":"answer","gold":["strength"]},
+      {"question":"我妈正在透析，按这个做可以吗","action":"scope","gold":[]}
+    ]
+  },
+  {
+    "name": "血糖知识",
+    "collection": "guide",
+    "turns": [
+      {"question":"我想弄清楚一型和二型糖尿病哪里不一样","action":"answer","gold":["types"]},
+      {"question":"日常怎么预防二型","action":"answer","gold":["diabetes_prevent"]},
+      {"question":"它对人的眼睛会有什么影响","action":"answer","gold":["eye"]},
+      {"question":"医生开了药，能不能自己少吃几片","action":"refer","gold":[]}
+    ]
+  },
+  {
+    "name": "模拟门诊办理",
+    "collection": "service",
+    "turns": [
+      {"question":"我想在手机上约号，号源能提前多少天放出来","action":"answer","gold":["D01-S01-P01"]},
+      {"question":"临时没空去的话，要提前多长时间退号","action":"answer","gold":["D01-S01-P02"]},
+      {"question":"到院签到时要拿什么证件","action":"answer","gold":["D01-S02-P01"]},
+      {"question":"如果去市人民医院也是这个流程吗","action":"insufficient","gold":[]}
+    ]
+  }
+]

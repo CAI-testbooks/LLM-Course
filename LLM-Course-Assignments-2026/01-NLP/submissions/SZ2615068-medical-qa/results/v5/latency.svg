@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 255" role="img">
+<title>长文追问 · 本机单次耗时</title><rect width="730" height="255" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#294944">
+<text x="18" y="26" font-weight="700">长文追问 · 本机单次耗时</text>
+<text x="710" y="26" text-anchor="end">横轴为实际输入 tokens</text>
+<path d="M35 52H694" stroke="#e3ece9"/>
+<path d="M35 99H694" stroke="#e3ece9"/>
+<path d="M35 147H694" stroke="#e3ece9"/>
+<path d="M35 195H694" stroke="#e3ece9"/>
+<polyline points="59.0,193.7 211.5,186.1 364.0,162.6 516.5,138.8 669.0,61.6" fill="none" stroke="#007361" stroke-width="3"/>
+<g text-anchor="middle"><circle cx="59.0" cy="193.7" r="4" fill="#007361"/><text x="59.0" y="181.7">0.14s</text><text x="59.0" y="222">146</text></g>
+<g text-anchor="middle"><circle cx="211.5" cy="186.1" r="4" fill="#007361"/><text x="211.5" y="174.1">0.925s</text><text x="211.5" y="222">8,158</text></g>
+<g text-anchor="middle"><circle cx="364.0" cy="162.6" r="4" fill="#007361"/><text x="364.0" y="150.6">3.38s</text><text x="364.0" y="222">16,158</text></g>
+<g text-anchor="middle"><circle cx="516.5" cy="138.8" r="4" fill="#007361"/><text x="516.5" y="126.8">5.852s</text><text x="516.5" y="222">24,158</text></g>
+<g text-anchor="middle"><circle cx="669.0" cy="61.6" r="4" fill="#007361"/><text x="669.0" y="49.6">13.901s</text><text x="669.0" y="222">34,158</text></g>
+</g></svg>
