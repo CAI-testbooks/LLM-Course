@@ -55,7 +55,7 @@ async function run(browser) {
     await p.setViewportSize({width:1440,height:1390});
   };
   await checkMobile();
-  await p.goto(new URL("/evaluation", root).href);
+  await p.goto(new URL("/evaluation/v4", root).href);
   assert.equal(await p.locator("article").count(),56);
   await p.selectOption("#filter","better");
   assert.equal(await p.locator("article").count(),14);

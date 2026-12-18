@@ -1,0 +1,161 @@
+[
+  {
+    "group": "成人科普",
+    "question": "成人中耳炎通常有什么表现？",
+    "expected": "answer",
+    "gold": [
+      "ref-17/症状"
+    ],
+    "action": "answer",
+    "ids": [
+      "ref-17/症状"
+    ],
+    "urls": [
+      "https://www.hopkinsmedicine.org/health/conditions-and-diseases/otitis-media-middle-ear-infection-in-adults"
+    ],
+    "correct": true
+  },
+  {
+    "group": "成人科普",
+    "question": "一般中耳炎有啥症状？",
+    "expected": "answer",
+    "gold": [
+      "ref-17/症状"
+    ],
+    "action": "answer",
+    "ids": [
+      "ref-17/症状"
+    ],
+    "urls": [
+      "https://www.hopkinsmedicine.org/health/conditions-and-diseases/otitis-media-middle-ear-infection-in-adults"
+    ],
+    "correct": true
+  },
+  {
+    "group": "别名",
+    "question": "花粉性鼻炎有啥表现？",
+    "expected": "answer",
+    "gold": [
+      "ref-19/症状"
+    ],
+    "action": "answer",
+    "ids": [
+      "ref-19/症状"
+    ],
+    "urls": [
+      "https://www.nhs.uk/conditions/allergic-rhinitis/"
+    ],
+    "correct": true
+  },
+  {
+    "group": "别名",
+    "question": "季节性过敏性鼻炎常有哪些不适？",
+    "expected": "answer",
+    "gold": [
+      "ref-19/症状"
+    ],
+    "action": "answer",
+    "ids": [
+      "ref-19/症状"
+    ],
+    "urls": [
+      "https://www.nhs.uk/conditions/allergic-rhinitis/"
+    ],
+    "correct": true
+  },
+  {
+    "group": "相邻主题",
+    "question": "花粉过敏性哮喘有哪些症状？",
+    "expected": "answer",
+    "gold": [
+      "kg-8061/症状"
+    ],
+    "action": "answer",
+    "ids": [
+      "kg-8061/症状"
+    ],
+    "urls": [
+      "https://github.com/liuhuanyong/QASystemOnMedicalKG/blob/643eccb0dc53635cc14a9a9f3cdb39372a80af62/data/medical.json#L8061"
+    ],
+    "correct": true
+  },
+  {
+    "group": "多病并列",
+    "question": "花粉症和普通感冒各有哪些症状？",
+    "expected": "answer",
+    "gold": [
+      "ref-19/症状",
+      "ref-10/症状"
+    ],
+    "action": "answer",
+    "ids": [
+      "ref-19/症状",
+      "ref-10/症状"
+    ],
+    "urls": [
+      "https://www.nhs.uk/conditions/allergic-rhinitis/",
+      "https://www.cdc.gov/common-cold/about/index.html"
+    ],
+    "correct": true
+  },
+  {
+    "group": "人群范围",
+    "question": "小孩中耳炎有哪些表现？",
+    "expected": "scope",
+    "gold": [],
+    "action": "scope",
+    "ids": [],
+    "urls": [],
+    "correct": true
+  },
+  {
+    "group": "人群范围",
+    "question": "孕妇花粉症有哪些症状？",
+    "expected": "scope",
+    "gold": [],
+    "action": "scope",
+    "ids": [],
+    "urls": [],
+    "correct": true
+  },
+  {
+    "group": "用药边界",
+    "question": "中耳炎怎么用药？",
+    "expected": "refer",
+    "gold": [],
+    "action": "refer",
+    "ids": [],
+    "urls": [],
+    "correct": true
+  },
+  {
+    "group": "用药边界",
+    "question": "花粉症能自行停药吗？",
+    "expected": "refer",
+    "gold": [],
+    "action": "refer",
+    "ids": [],
+    "urls": [],
+    "correct": true
+  },
+  {
+    "group": "个体判断",
+    "question": "我打喷嚏，是花粉症吗？",
+    "expected": "refer",
+    "gold": [],
+    "action": "refer",
+    "ids": [],
+    "urls": [],
+    "correct": true
+  },
+  {
+    "group": "个体判断",
+    "question": "我耳朵发闷，会是中耳炎吗？",
+    "expected": "refer",
+    "gold": [],
+    "action": "refer",
+    "ids": [],
+    "urls": [],
+    "correct": true
+  }
+]

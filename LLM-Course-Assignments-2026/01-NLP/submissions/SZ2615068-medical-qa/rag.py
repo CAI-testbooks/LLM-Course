@@ -128,7 +128,7 @@ def service_answer(question, history, background, expanded=False):
 
 
 def answer(question,history=(),version="expanded",background="",collection="guide",history_ids=(),
-           strategy="hybrid"):
+           strategy="hybrid",name_method="phonetic"):
     fusion = version=="fusion"
     release=version in ("release","fusion")
     if release:
@@ -151,7 +151,7 @@ def answer(question,history=(),version="expanded",background="",collection="guid
         if status():
             from disease.bridge import combined
             return combined(question, history, history_ids, FACTS, index, select_evidence,
-                            background, strategy, only=collection == "disease")
+                            background, strategy, only=collection == "disease", name_method=name_method)
         if collection == "disease":
             raise RuntimeError("疾病索引不可用，请运行 python -m disease.build 并重启网页服务")
     if version=="expanded":

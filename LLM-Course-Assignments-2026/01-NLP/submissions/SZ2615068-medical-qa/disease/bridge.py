@@ -7,6 +7,7 @@ import numpy as np
 
 from dialogue import answer_guide, split_questions, state_for, update_state
 from .followup import ORDER, pending_field, resolve_order, resume_field, verified_pair
+from .resolve_name import CANCEL, SELECTION, extract, previous_request, resolver
 from .retrieval import EMERGENCY, RISK, REFUSALS, Library, kinds_for, normalize
 
 # Explicit tasks in the original course material take priority over broad disease names.
@@ -114,7 +115,8 @@ def suggestions(lib, topics, seen):
     return selected[:3]
 
 
-def combined(question, history, memory, facts, index, select, background, mode, only=False):
+def combined(question, history, memory, facts, index, select, background, mode, only=False,
+             name_method="phonetic"):
     if mode not in ("baseline", "hybrid"):
         raise ValueError("未知检索策略")
     state, profiles = state_for(history, memory, facts)
@@ -140,9 +142,12 @@ def combined(question, history, memory, facts, index, select, background, mode, 
     if state["population"] != "普通成人":
         return finish("scope", "当前资料不足以核实对该人群的适用性，请向相关专科医生咨询。")
     diagnosis = SELF_DIAGNOSIS.search(normalize(question))
-    if diagnosis and diagnosis[1] in lib.lookup:
+    if diagnosis and (diagnosis[1] in lib.lookup or
+                      resolver(lib).suggest(diagnosis[1] + "有哪些症状", name_method)):
         return decline("medical")
-    if (only or previous or ORDER.search(normalize(question)) or lib.find_topics(normalize(question))) and RISK.search(question):
+    if RISK.search(question) and (only or previous or ORDER.search(normalize(question))
+                                  or lib.find_topics(normalize(question))
+                                  or re.search(r"药|治疗|诊断|确诊|是不是得了", question)):
         return decline("medical")
     if re.search(r"\d+\s*[/／]\s*\d+|我的.{0,6}(血糖|血压).{0,6}\d", question):
         return decline("uncertain")
@@ -155,6 +160,33 @@ def combined(question, history, memory, facts, index, select, background, mode, 
         return reply
 
     query = question
+    text = normalize(question).rstrip("。?! ")
+    selected = SELECTION.fullmatch(text)
+    if text in CANCEL:
+        trace["cancelled"] = True
+        return finish("clarify", "已取消选择。请重新输入病名和想了解的方面。")
+    pending = None
+    if selected or text in lib.lookup:
+        pending = previous_request(lib, history, memory, name_method)
+    if selected or pending:
+        topic = lib.lookup.get(selected[1].strip() if selected else text)
+        if pending and topic in [c["topic"] for c in pending["candidates"]]:
+            query = topic + "的" + pending["field"]
+            trace["confirmed_name"] = dict(topic=topic, field=pending["field"], term=pending["term"])
+        elif selected:
+            return finish("clarify", "本轮没有匹配的待选病名。请重新输入完整问题。")
+    if "confirmed_name" not in trace and not GUIDE.search(question):
+        suggestion = resolver(lib).suggest(question, name_method)
+        if suggestion:
+            if suggestion.get("reason") == "multiple":
+                return finish("clarify", "问题里有多个病名需要核对，请一次确认一个病名。")
+            trace["name_check"] = suggestion
+            return finish("clarify", f"请确认“{suggestion['term']}”指的是哪种疾病。确认后会继续查找“{suggestion['field']}”。")
+        # An unrecognised new disease should not inherit the last disease's citation.
+        requested = extract(question)
+        if (requested and not lib.find_topics(requested[0]) and
+                re.search(r"(病|炎|症|综合征|癌|障碍|感染|肿瘤)$", requested[0])):
+            return decline("uncertain")
     resumed = resume_field(lib, question, history, memory)
     if resumed:
         # Re-query the requested field. Never reuse the pair's earlier answer.

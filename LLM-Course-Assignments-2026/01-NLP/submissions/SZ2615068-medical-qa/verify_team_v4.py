@@ -9,7 +9,7 @@ from evaluate_v3 import load
 import verify_v4
 
 
-def verify(url):
+def verify(url, output=None):
     if urlsplit(url).hostname not in {"localhost", "127.0.0.1", "::1"}:
         raise ValueError("仅测试本机部署")
     client = build_opener(ProxyHandler({}))
@@ -24,7 +24,7 @@ def verify(url):
     assert info["library"]["articles"] == 138 and info["library"]["questions"] > 1000000
     assert info["disease"]["topics"] == 8799
     # Preserve the contributor's original measurements in results/v4-*.json.
-    output = RESULTS / "team-v4"
+    output = output or RESULTS / "team-v4"
     output.mkdir(parents=True, exist_ok=True)
     old = verify_v4.RESULTS
     try:

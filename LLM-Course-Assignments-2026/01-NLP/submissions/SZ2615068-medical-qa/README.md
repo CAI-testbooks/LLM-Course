@@ -1,5 +1,48 @@
 # 医疗领域 RAG 问答系统
 
+<a id="v5"></a>
+## 第五次迭代 · 病名写错时先确认，再接着回答
+
+提交人　SX2615016 张慧垄<br>
+小组成员　冒鑫焱、高子豪、张慧垄、李传良
+
+[第五次迭代报告](../SZ2615068-冒鑫焱-01-NLP-第五次迭代.md) · [张慧垄的实验记录](../SX2615016-张慧垄-01-NLP.md) · [39 秒演示](./results/v5/demo.webm) · [交互评测（下载打开）](./results/v5/report.html) · [课程主作业 #136](https://github.com/CAI-testbooks/LLM-Course/pull/136)
+
+输入“流型感冒有什么表现？”，选择“流行性感冒”，再问“那怎么预防？”。系统会先确认病名，再分别检索症状和预防依据。若选项都不对，点击“都不是”重新输入。正确的病名和常用别名无需多点一次。
+
+| 内部保留集 | 第四版 | 第五版仅字形 | 第五版字形与拼音 |
+|---|---:|---:|---:|
+| 全程通过 | 25/60 | 52/60 | 59/60 |
+| 末轮引用 F1 | 0.425 | 0.850 | 0.975 |
+| 正确提问被多余澄清 | 0/15 | 0/15 | 0/15 |
+
+[病名选择](./results/v5/options.png) · [确认后的回答](./results/v5/confirmed.png) · [正确病名直接回答](./results/v5/exact.png) · [查看失败案例](./results/v5/report.png)
+
+### 复现第五版
+
+首次运行按[在本机运行](#在本机运行)安装依赖、构建索引并启动 Qwen 与 FastAPI。从第四版升级可复用原索引，先停止网页服务，运行 `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` 安装新增的 pypinyin 和 RapidFuzz，再重启网页服务。访问 [本机 Demo](http://127.0.0.1:8000/) 或 [第五版评测页](http://127.0.0.1:8000/evaluation)。
+
+以下命令在[独立仓库](https://github.com/mao04-min/medical-rag-qa)完整克隆的根目录运行。三组回放需要 Git 历史中的 `d4f7f26`。课程子目录或 ZIP 不含这段历史，可在两条 `evaluate_v5.py` 命令后分别加 `--version phonetic` 只跑当前策略。生成完整对照页需要相同题集、模型与索引的三组输出。不同电脑的响应时间会有差异。
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py -m unittest discover -v
+node check.cjs
+& $py evaluate_v5.py --split dev
+& $py evaluate_v5.py --split heldout
+& $py verify_v5.py --url http://127.0.0.1:8000
+& $py audit_v5.py --url http://127.0.0.1:8000
+& $py rank_v5.py
+& $py report_v5.py
+```
+
+[数据集](./eval/)与[原始记录](./results/v5/)一同提供。脚本仅将当轮结果写入 `results/v5/`。重跑须预留足够模型窗口，长文检查依照第四版的五档设置。
+
+可选网页测试使用 Node.js 与 Playwright。安装 `npm install --no-save playwright` 和 `npx playwright install chromium ffmpeg` 后执行 `node check_v5.cjs http://127.0.0.1:8000/ --record`。若使用现有 Edge，可把环境变量 `BROWSER_EXE` 设为本机 Edge 可执行文件的路径。去掉 `--record` 可仅检查交互和生成截图。历史第四版评测仍可在 [/evaluation/v4](http://127.0.0.1:8000/evaluation/v4) 打开。
+
+<details>
+<summary>第四版实验说明与组员原始复现步骤</summary>
+
 <a id="v4"></a>
 ## 第四次迭代 · 说清病名后，接着回答上一问
 
@@ -19,7 +62,7 @@
 
 ### 复现第四版
 
-先按[在本机运行](#在本机运行)建库、启动 Qwen 和 FastAPI。从第三版升级时先停止网页服务并运行 `python -m disease.build` 更新成人资料的索引。保留原有三个库即可。模型窗口需容纳超过 34,158 tokens 的输入与输出。浏览器打开 [Demo](http://127.0.0.1:8000/) 或 [评测页](http://127.0.0.1:8000/evaluation)。
+先按[在本机运行](#在本机运行)建库、启动 Qwen 和 FastAPI。从第三版升级时先停止网页服务并运行 `python -m disease.build` 更新成人资料的索引。保留原有三个库即可。模型窗口需容纳超过 34,158 tokens 的输入与输出。浏览器打开 [Demo](http://127.0.0.1:8000/) 或 [第四版评测页](http://127.0.0.1:8000/evaluation/v4)。
 
 以下命令在独立仓库完整克隆的根目录运行。三版复测通过 Git 读取历史提交，共用当前资料快照，使用独立进程加载各自代码。若只下载了课程作业子目录，改用 `& $py evaluate_team_v4.py --version team` 复测当前版本。重新生成三版对照页前，须保证三份结果的模型、语料校验值和题目一致。
 
@@ -80,12 +123,15 @@ Copy-Item -LiteralPath .cache/semantic/knowledge.sqlite,.cache/semantic/bge-smal
 
 </details>
 
+</details>
+
 ## 作者与方向
 
 - 学号　SZ2615068
 - 姓名　冒鑫焱
 - 作业方向　01-NLP（自然语言处理）
 - 项目与领域　医疗领域 RAG 问答系统，在同一轮里核对疾病资料与健康教育指南，另可查阅世卫组织中文资料和模拟门诊制度。
+- 第五次迭代　[小组报告](../SZ2615068-冒鑫焱-01-NLP-第五次迭代.md) · [张慧垄实验报告](../SX2615016-张慧垄-01-NLP.md) · [交互评测](./results/v5/report.html) · [39 秒演示](./results/v5/demo.webm)
 - 第四次迭代　[小组报告](../SZ2615068-冒鑫焱-01-NLP-第四次迭代.md) · [李传良个人报告](../SZ2615044-李传良-01-NLP.md) · [逐题对照](./results/team-v4-report.html) · [澄清与续问](./results/team-v4/answer.png)
 - 第三次迭代　[本轮实验报告](../SZ2615068-冒鑫焱-01-NLP-第三次迭代.md) · [交互评测（下载后打开）](./results/v3-report.html) · [Hit@K 曲线](./results/v3-hit.svg)
 
@@ -106,7 +152,7 @@ Copy-Item -LiteralPath .cache/semantic/knowledge.sqlite,.cache/semantic/bge-smal
 
 ## 系统迭代历程
 
-前两轮按[课程 PR #136 的提交记录](https://github.com/CAI-testbooks/LLM-Course/pull/136/commits)标注时间，第三、四轮记录本机回测完成时间。均为北京时间（UTC+8）。点击各轮标题可查阅独立报告。
+前两轮按[课程 PR #136 的提交记录](https://github.com/CAI-testbooks/LLM-Course/pull/136/commits)标注时间，第三至五轮记录本机回测完成时间。均为北京时间（UTC+8）。点击各轮标题可查阅独立报告。
 
 ### [第一次迭代](https://github.com/mao04-min/LLM-Course/blob/454c5b7da021a2e6f707642193e4b911faa2d985/LLM-Course-Assignments-2026/01-NLP/submissions/SZ2615068-冒鑫焱-01-NLP-第一次迭代.md) · 指南问答与模拟门诊
 
@@ -142,6 +188,17 @@ Copy-Item -LiteralPath .cache/semantic/knowledge.sqlite,.cache/semantic/bge-smal
 - 先核对上轮病名和引用的顺序。指代不明时请用户确认病名，再检索原问题的字段。口语复合问句可以分别引用疾病资料和指南。
 - 同一索引下，第三版、组员版、小组整合版分别通过 10、32、32 条顺序追问和 8、10、24 条整合专项。两组各有 32、24 条。
 - 更换中耳炎的成人依据，补充花粉症检索别名，保留人群限制。原题回归从 144/146 到 146/146，另测边界 12/12、WHO 18/18。题目参与过调试，下一轮将用独立问题检查泛化。
+
+### [第五次迭代](../SZ2615068-冒鑫焱-01-NLP-第五次迭代.md) · 病名纠错、用户确认与继续追问
+
+**2026-12-18 19:56**　[张慧垄实验记录](../SX2615016-张慧垄-01-NLP.md) · [逐轮对照](./results/v5/report.html) · [网页演示](./results/v5/demo.webm)
+
+提交人　SX2615016 张慧垄<br>
+小组成员　冒鑫焱、高子豪、张慧垄、李传良
+
+- 原问题“流型感冒有什么表现？”会只匹配到“感冒”。第五版用字形与拼音召回病名，用户确认后恢复原字段并重新检索。
+- 60 条内部保留用例中，第四版、仅字形版和拼音辅助版分别全程通过 25、52、59 条。15 条正确输入都没有被额外澄清。“平血”未能召回预期病名，系统未给出引用。
+- 原有 146 条回归和 56 条多轮专项均通过。另用开发题选择检索权重，固定 100 题的候选首位命中由 69 题提高到 79 题，纯 BGE 为 80 题。新权重仅用于离线对照。
 
 ## 第二版数据、方法与评估
 

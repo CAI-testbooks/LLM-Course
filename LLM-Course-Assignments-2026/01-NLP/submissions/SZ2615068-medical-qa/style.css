@@ -35,6 +35,14 @@ nav a { font-size:14px; color:var(--green); text-underline-offset:4px; }
 .workspace:has(.turn) h1 { font-size: 23px; }
 .workspace:has(.turn) .eyebrow { display: none; }
 .workspace:has(.turn) .turn { padding-block: 15px; }
+.name-match { margin:14px 0; padding:14px 16px; background:#f1f6f0; border-radius:10px; }
+.name-match small { color:#466952; font-size:13px; }
+.name-match h3 { margin:5px 0 0; font-size:18px; overflow-wrap:anywhere; }
+#suggestions .pick-name { padding:11px 20px; color:white; font-size:15px; background:var(--green); border-radius:10px; }
+#suggestions .pick-name:hover { background:#103f32; }
+#suggestions .cancel-name { padding:10px 16px; border-radius:10px; }
+.prompt-box:has(.pick-name) { background:#f7faf6; }
+.prompt-box:has(.pick-name) #prompt-title { font-weight:600; }
 .workspace:has(.turn) #collection-picker { flex-wrap: wrap; }
 #suggestions button:focus-visible, .cite:focus-visible { outline: 3px solid #527f65; outline-offset: 3px; }
 @media(min-width:761px) {
