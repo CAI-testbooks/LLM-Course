@@ -14,7 +14,7 @@
 |---|---|---|
 | 陈煜超（SX2616021，yuchao1516） | 在平行时间线中加入艾琳的合作态度和只读咨询，接入南航 `deepseek-flash`。发现台词会擅自承诺交付抄本，增加交付检查，复测三条时间线。 | [PR #7](https://github.com/yuchao1516/interactive-novel-agent/pull/7) 待合并 · [实验与逐题记录](https://github.com/yuchao1516/interactive-novel-agent/blob/05c2e1f927eeffb43cf449abb0b41d7c59343526/docs/nuaa-evaluation-20261216.md) |
 | 张兴磊（SX2616022，M20Xing） | 新增单轮接口检查脚本。在 `9058626` 上用南航 `deepseek-v4.1-flash` 对照两种输出上限，归档接口中断、续跑与角色评分。12 条匿名样本采用 AI 辅助单评，其中 2 条缺台词。 | [PR #8](https://github.com/yuchao1516/interactive-novel-agent/pull/8) 待合并 · [基线报告](https://github.com/yuchao1516/interactive-novel-agent/blob/ffb32ff2e76a8cc6a99fa78fb81e33043fe77538/docs/story-zxl-real-evaluation-20261216.md) |
-| 刘文惠（SX2616048，lwh） | 在 #7 的基础上实现“缺失的一行”支线、长期记忆检索与合作态度演化。完成 16 条离线路径、14 道延迟追问和 98 次 qwen-plus 请求，分析错误并精简咨询上下文。 | 团队仓库本地分支 `codex/eileen-memory`，提交 `c27b551`。本期提交报告，新增代码和逐题文件尚未推送。 |
+| 刘文惠（SX2616048，lwh） | 在 #7 的基础上实现“缺失的一行”支线、长期记忆检索与合作态度演化。完成 16 条离线路径、14 道延迟追问和 98 次 qwen-plus 请求，分析错误并精简咨询上下文。 | 已推送至 [codex/eileen-memory](https://github.com/yuchao1516/interactive-novel-agent/tree/codex/eileen-memory) · [功能提交 c27b551](https://github.com/yuchao1516/interactive-novel-agent/commit/c27b5517ac71d7d6690852ddc96bbb68af01c957) · [草稿 PR #9](https://github.com/yuchao1516/interactive-novel-agent/pull/9) 待审查，基于 #7，尚未合并。 |
 
 下列南航数据来自两位成员各自的实验记录。刘文惠的对照使用阿里云 qwen-plus，开发与实验整理有 Codex 辅助。三个实验的模型、代码版本和任务不同，分别报告结果。
 
@@ -48,7 +48,7 @@
 
 ### 复现与下一步
 
-在本地提交 `c27b551` 按 README 安装依赖。打开古堡的“艾琳的见证约定”，履约后分叉，一条线留空、一条线猜补，两条线均保留批注，再问“你还信任我吗？”前者可直接署名，后者需要先重校。
+从[实验代码版本](https://github.com/yuchao1516/interactive-novel-agent/tree/c27b5517ac71d7d6690852ddc96bbb68af01c957) 按 README 安装依赖，参见[支线设计和演示路线](https://github.com/yuchao1516/interactive-novel-agent/blob/c27b5517ac71d7d6690852ddc96bbb68af01c957/docs/eileen-memory.md)。打开古堡的“艾琳的见证约定”，履约后分叉，一条线留空、一条线猜补，两条线均保留批注，再问“你还信任我吗？”前者可直接署名，后者需要先重校。
 
 ```powershell
 python -X utf8 app.py --backend mock --port 8000
@@ -57,7 +57,9 @@ python -X utf8 -m scripts.evaluate_eileen
 python -X utf8 -m scripts.evaluate_eileen_memory --output experiments/results/eileen-weekly
 ```
 
-题目见 `data/eileen_probes.json`，真实模型命令及逐题记录索引见本地 `docs/verification/eileen-memory-comparison/qwen-report.md`。下一步由其他成员独立设计反问和多次反转题，单列“引用正确但台词矛盾”的比例，补做双人独立评分。
+[14 道追问](https://github.com/yuchao1516/interactive-novel-agent/blob/c27b5517ac71d7d6690852ddc96bbb68af01c957/data/eileen_probes.json) · [实验报告与复现命令](https://github.com/yuchao1516/interactive-novel-agent/blob/c27b5517ac71d7d6690852ddc96bbb68af01c957/docs/verification/eileen-memory-comparison/qwen-report.md) · [首轮逐题记录](https://github.com/yuchao1516/interactive-novel-agent/blob/c27b5517ac71d7d6690852ddc96bbb68af01c957/docs/verification/eileen-memory-comparison/qwen/cases.jsonl) · [复测逐题记录](https://github.com/yuchao1516/interactive-novel-agent/blob/c27b5517ac71d7d6690852ddc96bbb68af01c957/docs/verification/eileen-memory-comparison/qwen-optimized/cases.jsonl)
+
+下一步由其他成员独立设计反问和多次反转题，单列“引用正确但台词矛盾”的比例，补做双人独立评分。
 
 ---
 
