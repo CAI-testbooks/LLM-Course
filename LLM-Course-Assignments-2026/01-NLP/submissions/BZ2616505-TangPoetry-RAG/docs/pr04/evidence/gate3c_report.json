@@ -1,0 +1,57 @@
+{
+  "status": "PASSED",
+  "method": "pr04-gate3c-source-bounded-adjudication-v1",
+  "baseline_commit": "e450729d7d894fcf4a835f22caba63cb88704b4d",
+  "generated_at": "2026-12-17T15:43:30.795538+00:00",
+  "input_artifacts_verified": 29,
+  "inputs_unchanged": true,
+  "independently_regenerated_candidate_relations": 61,
+  "independently_regenerated_relation_evidence": 61,
+  "review_case_counts": {
+    "CANDIDATE": 205,
+    "RELATION": 61,
+    "AUTHOR_NAME": 2
+  },
+  "review_cases_total": 268,
+  "historical_confirmation_blocked_cases": 268,
+  "evidence_type_counts": {
+    "OTHER": 202,
+    "ALGORITHM": 266
+  },
+  "actual_documentary_evidence_records": 0,
+  "historical_adjudication_completed": false,
+  "approved_candidate_decisions": 0,
+  "confirmed_candidate_relations": 0,
+  "actual_new_v1_1_records": 0,
+  "gate4_plan_counts": {
+    "source_bounded_single_poem_entities": 205,
+    "source_specific_collection_entities": 4,
+    "source_attested_work_versions": 400,
+    "source_witness_text_links": 400,
+    "source_specific_collection_memberships": 400,
+    "proposed_work_relations": 61,
+    "author_entities": 0
+  },
+  "work_entities_created": 0,
+  "author_entities_created": 0,
+  "reference_audit": {
+    "v1_0_files_loaded": 5,
+    "v1_1_files_loaded": 8,
+    "schemas_checked": 18,
+    "schema_invalid_count": 0,
+    "v1_1_records": 2536,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 10,
+    "status": "PASSED"
+  },
+  "optional_review_requests_evaluated": 0,
+  "output_artifact_sha256": {
+    "gate4_plan/proposed_work_relation_plan.jsonl": "596074ec087a955b52410fbed9b958b6525c4244b2c00b56e61244935578bbaa",
+    "gate4_plan/provisional_work_entity_plan.jsonl": "f0269f2d627c39e5ed74ae474b67818cfb90cbb13c9e342263bae47812ab4780",
+    "gate4_plan/source_witness_plan.jsonl": "b22a9836e079bb2ecff1fe206b57be52be74acf6aa5f2f459553480c96d17c55",
+    "review_cases.jsonl": "4fe76cca1159e82720be64058f3b2913aea6b527355314c0c136b8ef972cb69c",
+    "review_request_evaluations.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "interpretation": "Gate 3C validates review eligibility and provisional source-bounded materialization plan only; no historical identity approval, author resolution, canonical title, historical sequence or cross-candidate merge."
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASSED",
+  "schemas_checked": 18,
+  "v1_0_schemas_checked": 5,
+  "v1_1_files_loaded": 13,
+  "v1_1_records": 1849311,
+  "references_checked": 6299136,
+  "records_semantically_checked": 1849311,
+  "schema_invalid_count": 0,
+  "errors": 0,
+  "warnings": 0,
+  "method": "disk-backed full snapshot schema, primary-key and reference audit with independently recomputed V1.0 lineage"
+}

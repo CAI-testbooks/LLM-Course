@@ -1,0 +1,129 @@
+===== pr04_review/replay/tests/test_pr04_gate3_review.py =====
+test_conflict_flags_must_be_recomputed (__main__.Gate3Tests.test_conflict_flags_must_be_recomputed) ... ok
+test_duplicate_identifiers (__main__.Gate3Tests.test_duplicate_identifiers) ... ok
+test_evidence_is_not_independent (__main__.Gate3Tests.test_evidence_is_not_independent) ... ok
+test_forged_author_confirmation (__main__.Gate3Tests.test_forged_author_confirmation) ... ok
+test_generated_rows_validate_against_existing_schemas (__main__.Gate3Tests.test_generated_rows_validate_against_existing_schemas) ... ok
+test_manifest_and_exact_file_match (__main__.Gate3Tests.test_manifest_and_exact_file_match) ... ok
+test_proposed_not_approved (__main__.Gate3Tests.test_proposed_not_approved) ... ok
+test_tampered_text (__main__.Gate3Tests.test_tampered_text) ... ok
+test_wrong_candidate_membership (__main__.Gate3Tests.test_wrong_candidate_membership) ... ok
+test_wrong_evidence_link (__main__.Gate3Tests.test_wrong_evidence_link) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.068s
+
+OK
+===== pr04_review/replay/tests/test_pr04_gate3b04_candidate_relations.py =====
+test_bad_distance (__main__.Tests.test_bad_distance) ... ok
+test_bad_evidence (__main__.Tests.test_bad_evidence) ... ok
+test_bad_source_metadata (__main__.Tests.test_bad_source_metadata) ... ok
+test_component_no_transitive_edge (__main__.Tests.test_component_no_transitive_edge) ... ok
+test_duplicate_relation (__main__.Tests.test_duplicate_relation) ... ok
+test_invalid_aggregate (__main__.Tests.test_invalid_aggregate) ... ok
+test_no_approved_decisions (__main__.Tests.test_no_approved_decisions) ... ok
+test_no_self_or_reverse_relation (__main__.Tests.test_no_self_or_reverse_relation) ... ok
+test_noncanonical_evidence_hash (__main__.Tests.test_noncanonical_evidence_hash) ... ok
+test_proposed_relation_and_evidence (__main__.Tests.test_proposed_relation_and_evidence) ... ok
+test_real_schemas (__main__.Tests.test_real_schemas) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.054s
+
+OK
+===== pr04_review/replay/tests/test_pr04_gate3b_text_alignment.py =====
+test_components (__main__.Tests.test_components) ... ok
+test_distance (__main__.Tests.test_distance) ... ok
+test_hash_tampering (__main__.Tests.test_hash_tampering) ... ok
+test_invalid_normalization (__main__.Tests.test_invalid_normalization) ... ok
+test_nfkc (__main__.Tests.test_nfkc) ... ok
+test_punctuation (__main__.Tests.test_punctuation) ... ok
+test_raw_exact (__main__.Tests.test_raw_exact) ... ok
+test_transcription_difference (__main__.Tests.test_transcription_difference) ... ok
+test_verified_lineage (__main__.Tests.test_verified_lineage) ... ok
+test_whitespace (__main__.Tests.test_whitespace) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+===== pr04_review/replay/tests/test_pr04_gate3c_adjudication_plan.py =====
+test_algorithm_not_documentary (__main__.Tests.test_algorithm_not_documentary) ... ok
+test_candidate_plan_no_auto_merge (__main__.Tests.test_candidate_plan_no_auto_merge) ... ok
+test_claim_scope_validation (__main__.Tests.test_claim_scope_validation) ... ok
+test_component_review_required (__main__.Tests.test_component_review_required) ... ok
+test_conflict_attestation (__main__.Tests.test_conflict_attestation) ... ok
+test_defer_open_review (__main__.Tests.test_defer_open_review) ... ok
+test_invalid_author_assertion_rejected (__main__.Tests.test_invalid_author_assertion_rejected) ... ok
+test_missing_human (__main__.Tests.test_missing_human) ... ok
+test_missing_locator (__main__.Tests.test_missing_locator) ... ok
+test_no_auto_approval_even_ready (__main__.Tests.test_no_auto_approval_even_ready) ... ok
+test_preapproved_candidate_rejected (__main__.Tests.test_preapproved_candidate_rejected) ... ok
+test_unknown_evidence (__main__.Tests.test_unknown_evidence) ... ok
+test_wrong_scope (__main__.Tests.test_wrong_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK
+===== pr04_review/replay/tests/test_pr04_gate4_work_entities.py =====
+test_actual_schemas (__main__.Tests.test_actual_schemas) ... ok
+test_confirmed_relation_rejected (__main__.Tests.test_confirmed_relation_rejected) ... ok
+test_determinism (__main__.Tests.test_determinism) ... ok
+test_duplicate_relation_rejected (__main__.Tests.test_duplicate_relation_rejected) ... ok
+test_duplicate_source_slot_rejected (__main__.Tests.test_duplicate_source_slot_rejected) ... ok
+test_export_verified_and_nonoverwriting (__main__.Tests.test_export_verified_and_nonoverwriting) ... ok
+test_link_verbatim_and_hash (__main__.Tests.test_link_verbatim_and_hash) ... ok
+test_materialization_counts_and_source_boundaries (__main__.Tests.test_materialization_counts_and_source_boundaries) ... ok
+test_missing_evidence_rejected (__main__.Tests.test_missing_evidence_rejected) ... ok
+test_missing_witness_rejected (__main__.Tests.test_missing_witness_rejected) ... ok
+test_no_transitive_edges (__main__.Tests.test_no_transitive_edges) ... ok
+test_non_source_sequence_rejected (__main__.Tests.test_non_source_sequence_rejected) ... ok
+test_normalized_link_rejected (__main__.Tests.test_normalized_link_rejected) ... ok
+test_pin_rejects_modified_bytes (__main__.Tests.test_pin_rejects_modified_bytes) ... ok
+test_preapproved_entity_rejected (__main__.Tests.test_preapproved_entity_rejected) ... ok
+test_relation_id_mapping (__main__.Tests.test_relation_id_mapping) ... ok
+test_reverse_edge_rejected (__main__.Tests.test_reverse_edge_rejected) ... ok
+test_wrong_candidate_rejected (__main__.Tests.test_wrong_candidate_rejected) ... ok
+test_wrong_relation_id_rejected (__main__.Tests.test_wrong_relation_id_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.009s
+
+OK
+===== pr04_review/replay/tests/test_pr04_gate5_full_corpus.py =====
+test_author_metadata (__main__.Tests.test_author_metadata) ... ok
+test_candidate_empty (__main__.Tests.test_candidate_empty) ... ok
+test_duplicate_coordinate_rejected (__main__.Tests.test_duplicate_coordinate_rejected) ... ok
+test_equal_text_group (__main__.Tests.test_equal_text_group) ... ok
+test_raw_containers (__main__.Tests.test_raw_containers) ... ok
+test_real_focused_release_reconciliation_and_synthetic_extension (__main__.Tests.test_real_focused_release_reconciliation_and_synthetic_extension) ... Indexing and validating source_datasets...
+Indexing and validating source_records...
+Indexing and validating source_occurrences...
+Indexing and validating text_versions...
+Indexing and validating work_candidates...
+Building all source provenance evidence...
+Building complete source-bounded candidate entities...
+Building all source occurrences, metadata, segments and source-witness versions...
+Auditing saved evidence...
+Auditing saved text_segments...
+Auditing saved segmentation_decisions...
+Auditing saved author_names...
+Auditing saved attribution_assertions...
+Auditing saved title_assertions...
+Auditing saved candidate_decisions...
+Auditing saved work_entities...
+Auditing saved work_versions...
+Auditing saved work_version_text_links...
+Auditing saved collection_memberships...
+Auditing saved candidate_relations...
+Auditing saved work_relations...
+ok
+test_reference_audit_rejects_missing (__main__.Tests.test_reference_audit_rejects_missing) ... ok
+test_script_conversion_not_performed (__main__.Tests.test_script_conversion_not_performed) ... ok
+test_source_slots (__main__.Tests.test_source_slots) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.075s
+
+OK

@@ -1,0 +1,69 @@
+{
+  "status": "PASSED",
+  "method": "pr04-gate3b03-source-text-alignment-v1",
+  "generated_at": "2026-12-17T15:22:22.262517+00:00",
+  "baseline_commit": "e450729d7d894fcf4a835f22caba63cb88704b4d",
+  "input_artifact_sha256": {
+    "gate3a_report.json": "d47398a242b8efe79ea59b9f3de8b1a6ae2b71499c211e9e4f39524994a0acd4",
+    "review/candidate_review_queue.jsonl": "7a8e1a7d12128f259cd080a387a307b44761531a054c81a8c66420fad30b36fa",
+    "text_versions.jsonl": "5d02e8b6840be23c80ed148713d884c36b3a841216e6e211e9ce8caefb142d7a"
+  },
+  "inputs_unchanged": true,
+  "historical_adjudication_completed": false,
+  "candidate_relations_created": 0,
+  "work_entities_created": 0,
+  "author_entities_created": 0,
+  "metrics": {
+    "candidate_count": 205,
+    "occurrence_count": 400,
+    "text_versions_verified": 800,
+    "exact_match_pair_count": 282,
+    "exact_raw_difference_categories": {
+      "RAW_IDENTICAL": 98,
+      "WHITESPACE_ONLY": 183,
+      "PUNCTUATION_OR_WHITESPACE": 1
+    },
+    "exact_raw_categories_by_dataset_scope": {
+      "SAME_DATASET": {
+        "RAW_IDENTICAL": 98,
+        "PUNCTUATION_OR_WHITESPACE": 1
+      },
+      "CROSS_DATASET": {
+        "WHITESPACE_ONLY": 183
+      }
+    },
+    "same_author_same_sequence_exact_match_counts": {
+      "錢起": 63,
+      "錢珝": 59
+    },
+    "same_author_same_sequence_different_candidate_counts": {
+      "錢起": 37,
+      "錢珝": 41
+    },
+    "different_candidate_pair_count": 78,
+    "different_candidate_edge_count": 61,
+    "alignment_graph_nodes": 118,
+    "alignment_component_size_counts": {
+      "2": 53,
+      "3": 4
+    },
+    "cross_candidate_edit_distance_buckets": {
+      "1": 60,
+      "2": 12,
+      "3-5": 6
+    },
+    "cross_candidate_edit_distance_buckets_by_recorded_author": {
+      "錢起": {
+        "1": 27,
+        "3-5": 4,
+        "2": 6
+      },
+      "錢珝": {
+        "1": 33,
+        "2": 6,
+        "3-5": 2
+      }
+    }
+  },
+  "interpretation": "Text difference metrics, not proof of work identity, authorship, edition priority, or historical order."
+}

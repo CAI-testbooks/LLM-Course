@@ -1,0 +1,23 @@
+{
+  "status": "PASSED",
+  "scope": "Independent compact evidence audit only; not a full-corpus rerun. Full local 20/20 output hash check reported by operator; 5 artifact hashes recomputed directly from provided ZIP. Sample ID/metadata consistency, not independent full-text verification for the 8 samples.",
+  "baseline_commit": "e450729d7d894fcf4a835f22caba63cb88704b4d",
+  "evidence_zip_size_bytes": 174641,
+  "evidence_zip_sha256": "ea7966d9f5cc83d450e942978cb90a0697114d4a049fb199897271075a133b75",
+  "gate5_report_sha256": "e058604597c284e3090fabd4549315a0891aadbb3b9fff37ba293a32ed5a5bb7",
+  "compact_zip_members": 6,
+  "compact_output_hashes_verified": 5,
+  "gate4_artifact_hashes_verified": 20,
+  "pr03_artifact_hashes_verified": 11,
+  "witness_mappings_exactly_regenerated": 400,
+  "collection_orders_verified": 4,
+  "source_provenance_mappings": 202,
+  "direct_relation_mappings_exactly_regenerated": 122,
+  "noncandidate_exceptions_exactly_regenerated": 180,
+  "source_witness_samples_checked": 3,
+  "candidate_conflict_samples_checked": 5,
+  "reported_total_records": 1849311,
+  "reported_references_checked": 6299136,
+  "full_snapshot_output_hash_manifest_count": 20,
+  "operator_reported_post_power_loss_output_hashes_verified": 20
+}

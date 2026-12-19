@@ -1,0 +1,63 @@
+{
+  "status": "PASSED",
+  "method": "pr04-gate3b04-candidate-relation-v1",
+  "baseline_commit": "e450729d7d894fcf4a835f22caba63cb88704b4d",
+  "generated_at": "2026-12-17T15:32:54Z",
+  "input_artifacts_verified": 17,
+  "inputs_unchanged": true,
+  "independently_recomputed_exact_pairs": 282,
+  "independently_recomputed_alignment_pairs": 78,
+  "candidate_relations_created": 61,
+  "relation_type": "TEXT_VARIANT_CANDIDATE",
+  "relation_status": "PROPOSED",
+  "algorithm_evidence_added": 61,
+  "evidence_total": 468,
+  "relation_evidence_reference_count": 339,
+  "relation_distance_counts": {
+    "1": 44,
+    "2": 11,
+    "3": 6
+  },
+  "relation_support_counts": {
+    "1": 44,
+    "2": 17
+  },
+  "component_size_counts": {
+    "2": 53,
+    "3": 4
+  },
+  "review_flag_counts": {
+    "AUTHOR_METADATA_CONFLICT_PRESENT": 34,
+    "LARGER_NORMALIZED_TEXT_DIFFERENCE": 6,
+    "MULTI_NODE_COMPONENT_REVIEW": 8
+  },
+  "approved_candidate_decisions": 0,
+  "confirmed_candidate_relations": 0,
+  "historical_adjudication_completed": false,
+  "work_entities_created": 0,
+  "author_entities_created": 0,
+  "reference_audit": {
+    "v1_0_files_loaded": 5,
+    "v1_1_files_loaded": 8,
+    "schemas_checked": 18,
+    "schema_invalid_count": 0,
+    "v1_1_records": 2536,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 10,
+    "status": "PASSED"
+  },
+  "output_artifact_sha256": {
+    "review/relation_components.jsonl": "0b705c57268d4b3f886be639d21a598610316fb16587eeb0936b09c365c2f3d6",
+    "review/relation_evidence_review.jsonl": "2bd259a2c0841037a7e2f407e8488bcc71795ca4f5d6230774f857f80c7d3c90",
+    "v1_1/attribution_assertions.jsonl": "610c8fa851c5cc3037fc7f2599a5b63ad0f6bd902dbc8e07ad9d712d335f04c9",
+    "v1_1/author_names.jsonl": "32a649a05c5e0d6bb7a7f9a9aa6a6ab9c399a2e1ff53caea9acc1a3566ac61d4",
+    "v1_1/candidate_decisions.jsonl": "630812bbba95a80d2453b44c92e68dba90f43f4094b48d38b45fd87ec167d4fb",
+    "v1_1/candidate_relations.jsonl": "8c8c6225124a7ca8a2b73bbe6896f56eacaf46defd27044f0e945b4783e1212a",
+    "v1_1/evidence.jsonl": "c2aa808ed70a45dc59923428c30b6cbdeac4e1dc6192b413e43237c1e32f0d56",
+    "v1_1/segmentation_decisions.jsonl": "434b73dbbc044251e8ca5147da9c6a6e7900e366db56642b0d26366625cad35d",
+    "v1_1/text_segments.jsonl": "b608a4ed766b2be80ef808ff7902b60493993a06f1cc1a8a097b31ceb016972b",
+    "v1_1/title_assertions.jsonl": "344a245a1070cdfea58d7a461c9dc6e104d5ae418548de731af0151971aa80db"
+  },
+  "interpretation": "Only proposed undirected text-variant candidate relations; no historical work merge, author confirmation or transitive closure."
+}
