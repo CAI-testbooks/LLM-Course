@@ -1,0 +1,52 @@
+{
+  "report_type": "PR04 Gate 3A candidate review preparation",
+  "status": "PASSED",
+  "historical_adjudication_completed": false,
+  "baseline_commit": "e450729d7d894fcf4a835f22caba63cb88704b4d",
+  "generated_at": "2026-12-17T15:12:10Z",
+  "method": "pr04-gate3a-exact-text-review-v1",
+  "gate1_dir": "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\pr03_gate1_20261216_215236\\jiangxing_v1_regression",
+  "gate2_dir": "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\pr03_gate2_20261216_231242",
+  "accepted_manifest_sha256": "81a4d2752202398350eeaf67895a8385df6b5afc3c6f8de84f3f0f63bae556cc",
+  "input_artifacts_verified": 11,
+  "baseline_reconciliation": {
+    "candidates": 205,
+    "occurrences": 400,
+    "single_partition": 71,
+    "author_conflict": 73,
+    "cross_sequence": 38,
+    "pairwise_edges": 282,
+    "shared_across_partitions": 134
+  },
+  "review_priority_counts": {
+    "HIGH": 73,
+    "MEDIUM": 71,
+    "LOW": 61
+  },
+  "conflict_flag_counts": {
+    "AUTHOR_METADATA_CONFLICT": 73,
+    "CROSS_SEQUENCE_ALIGNMENT": 38,
+    "TITLE_VARIANT": 104,
+    "TEXT_VARIANT": 97,
+    "SINGLE_SOURCE_ONLY": 71
+  },
+  "proposed_unresolved_decisions": 205,
+  "approved_decisions": 0,
+  "new_algorithm_evidence": 205,
+  "original_provenance_evidence": 202,
+  "work_entities_created": 0,
+  "author_entities_created": 0,
+  "candidate_relations_created": 0,
+  "reference_audit": {
+    "v1_0_files_loaded": 5,
+    "v1_1_files_loaded": 7,
+    "schemas_checked": 18,
+    "schema_invalid_count": 0,
+    "v1_1_records": 2414,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 11,
+    "status": "PASSED"
+  },
+  "inputs_unchanged": true
+}
