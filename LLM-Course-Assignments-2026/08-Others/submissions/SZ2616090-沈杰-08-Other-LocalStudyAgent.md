@@ -3,228 +3,188 @@
 - **提交人**：SZ2616090 沈杰
 - **小组成员**：SZ2616090 沈杰、SZ2616089 韩越、SZ2616153 刘明浩
 - **提交方向**：08-Other（自由选题 · 关键词 `LocalStudyAgent`）
-- **报告性质**：**阶段报告（PR 4/6 · 阶段 4：错误分析驱动的语义校验、路由 v2 与正式配置冻结）**
-- **日期**：2026-12-14
+- **报告性质**：**阶段报告（PR 5/6 · 阶段 5：60 题冻结测试集主实验、三项消融、人工盲评与失败分析）**
+- **日期**：2026-12-17
 - **独立代码仓库**：[https://github.com/Sj295/local-study-agent](https://github.com/Sj295/local-study-agent)
-- **累计版本记录**：PR1 [`v0.1`](https://github.com/Sj295/local-study-agent/tree/v0.1)（commit [`9d622ec`](https://github.com/Sj295/local-study-agent/commit/9d622ecbc3a0d1a482b3c276c4326bcdd692f314)）→ PR2 [`v0.2`](https://github.com/Sj295/local-study-agent/tree/v0.2)（commit [`e9d3f9a`](https://github.com/Sj295/local-study-agent/commit/e9d3f9a6559dad332108157967f15b2fcbe5a726)）→ PR3 [`v0.3`](https://github.com/Sj295/local-study-agent/tree/v0.3)（commit [`cca878d`](https://github.com/Sj295/local-study-agent/commit/cca878d63bf6771abb0a5cfd00944c7cfed26890)）→ PR4 [`v0.4`](https://github.com/Sj295/local-study-agent/tree/v0.4)（commit [`dcefad4`](https://github.com/Sj295/local-study-agent/commit/dcefad47af91d1ea410221afe347dac7456d4b2f)）
+- **累计版本记录**：PR1 [`v0.1`](https://github.com/Sj295/local-study-agent/tree/v0.1)（commit [`9d622ec`](https://github.com/Sj295/local-study-agent/commit/9d622ecbc3a0d1a482b3c276c4326bcdd692f314)）→ PR2 [`v0.2`](https://github.com/Sj295/local-study-agent/tree/v0.2)（commit [`e9d3f9a`](https://github.com/Sj295/local-study-agent/commit/e9d3f9a6559dad332108157967f15b2fcbe5a726)）→ PR3 [`v0.3`](https://github.com/Sj295/local-study-agent/tree/v0.3)（commit [`cca878d`](https://github.com/Sj295/local-study-agent/commit/cca878d63bf6771abb0a5cfd00944c7cfed26890)）→ PR4 [`v0.4`](https://github.com/Sj295/local-study-agent/tree/v0.4)（commit [`dcefad4`](https://github.com/Sj295/local-study-agent/commit/dcefad47af91d1ea410221afe347dac7456d4b2f)）→ PR5 [`v0.5`](https://github.com/Sj295/local-study-agent/tree/v0.5)（commit [`582c1ad`](https://github.com/Sj295/local-study-agent/commit/582c1ad5c9a7a236820f98d323d4025b1c8ba3f7)）
 
-> **阶段边界声明**：本阶段（PR4 / `v0.4`）完全基于 30 题开发集（`benchmarks/dev_tasks_30.json`）完成“系统性错误审计 → 定向修复与语义校验 → 路由 v2 对比迭代 → 正式配置冻结”闭环。**默认配置保持完全离线（`cloud_model.enabled=false`，无 API 密钥即可运行全部核心离线功能、配置哈希验签与 67 项单元测试）**。文中严格区分“自动 `check_support` 支持性判定”与“人工引用支持率”，严格区分“程序严格约束通过率”与 PR5“人工盲评端到端成功率”。PR2 冻结的 60 题测试集（`benchmarks/test_tasks_60.json`，SHA-256 `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03`）在本阶段**零读取、零调参、零运行**；PR5 主实验与消融及 PR6 最终复现均明确标为“计划”。
-
----
-
-## 1. 摘要
-
-本项目面向单用户中文课程资料学习场景，研究“本地小模型 + 可追溯 RAG + 受限工具与有界修复 + 预算约束云端协同”的工程与实验权衡。核心研究问题为：在相同资料、任务与工具条件下，受预算约束的云端升级机制能否提升本地小模型 Agent 的任务成功率，以及提升质量需要多少 API 调用、费用与等待时间。
-
-- **阶段 1（PR1 / `v0.1`，已完成）**：完成 Python 3.12 + `uv.lock` 工程骨架、30 份开放许可中文大模型课程语料（含 PDF 乱码与扫描件防护）、20 题本地模型基线探测（确定 `qwen3:8b` Q4_K_M 为主模型、`qwen3:4b` 为快速基线）、有界分块/top-k 对照及对照组 A（普通 RAG）30 题开发集基线。
-- **阶段 2（PR2 / `v0.2`，已完成）**：完成显式状态机与受限工具集（对照组 B）、专用结构化输出 Schema 与安全 Markdown 导出、可取消 Streamlit 界面、30 题开发集 A/B 严格同题对比（严格约束通过率 `29/30` vs `24/30`）、5 例工具故障恢复专项验证（`5/5`），以及 60 题冻结测试集（SHA-256 `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03`）。
-- **阶段 3（PR3 / `v0.3`，已完成）**：接入阿里云百炼单一兼容 API（`deepseek-v4.1-flash-1017`，固定价格表日期 `2026-12-08`），实现不可绕过预算账本与路由 v1（T1/T2/T3）、`local`/`hybrid`/`cloud` 三模式统一编排、5 例实机升级验证（`5/5`）与 12 题 A/B/C/D 对比（并诚实暴露路由 v1 漏检结构合法但语义/意图偏离样本的局限）。
-- **阶段 4（PR4 / `v0.4`，本次交付）**：
-  1. **开发集全量错误审计与定向改进决策**：逐句核验 PR1–PR3 全部 223 条真实“断言—引用”对与 `c450_o60` 原文（[`reports/pr4_dev_error_analysis.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/pr4_dev_error_analysis.json)），证明对照组 B（30 题）虽有 `100%` 引用有效率与 `93.3%` 累计文档召回，但 **13/30 题（占 B 组全部审计问题实例的 72.2%）存在“引用 ID 有效但原文不支持断言”的语义缺陷**，外加 `dev_23` 规划意图分类错误。依据数据证据决定**不引入可选 BM25 混合检索**，集中修复 `dev_23` 意图优先级并构建引用支持性校验与路由 v2。
-  2. **引用支持性校验器 `check_support` 与 100 条人工标注评测**：新增白名单受限工具 `check_support(claim, chunk_ids)`，由本地 `qwen3:8b` 进行结构化 NLI 判定（`supported` / `unsupported` / `uncertain`）。构建 100 条完全源自开发集真实输出的“断言—引用”人工核验集（[`benchmarks/support_eval_dev_100.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/benchmarks/support_eval_dev_100.json)，SHA-256 `78efb43fb803...`，逐条审阅表 [`reports/PR4_SUPPORT_ANNOTATION_REVIEW.md`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/PR4_SUPPORT_ANNOTATION_REVIEW.md)），对比 `single` 与 `batch` 模式后选定 **`single` 模式**：以 `unsupported` 为正类达到 **Precision `0.8333`、Recall `0.6579`、F1 `0.7353`**，三分类准确率 `0.7500`，对 50 条真实 `supported` 样本实现 **`0.0%` 零误报（0/50）**，单条中位延迟 `4.99 s`（显著优于 `batch` 模式的 F1 `0.5846` 与 `6.0%` 误报率）。
-  3. **路由 v2、5 例实机验证与 30 题开发集 B / C-v1 / C-v2 两轮迭代对比**：
-     - 在路由 v1（T1–T3）基础上新增 `v2_T4_support_unsupported`（支持性校验修复后仍不支持）与 `v2_T5_low_retrieval_confidence`（确认非拒答的综合任务 `top1 < 0.65` 且改写检索后仍低），支持通过配置 `router_version` 一键在 `v1`/`v2` 间切换，预算硬约束对新触发器完全生效；5 例实机专项验证达到 **5/5 通过**（总费用 `¥0.020502`）。
-     - **完整保留开发集两轮迭代记录**：第一轮 C-v2（[`reports/eval_dev_pr4_group_c_v2_iter1.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/eval_dev_pr4_group_c_v2_iter1.json)）虽将事后不支持断言降至 `0/51`，但诚实暴露出“8 步上限截断第 3 条检索词”与“部分子细节缺失误丢弃完整结构化正文”两项工程缺陷，导致严格通过率一度降至 `26/30 (86.7%)`。针对性修复后执行第二轮 30 题全量复测（[`reports/eval_dev_pr4_v1_v2_comparison.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/eval_dev_pr4_v1_v2_comparison.json)）：Group B（PR4）、C-v1 与 C-v2 严格约束通过率均达 **`29/30 (96.7%)`**（`dev_23` 已修复通过，累计文档召回均对齐为 `0.9133`，导出 `30/30`）；C-v2 自然触发 **5/30（16.7%）云端升级**（精准命中 B/C-v1 全部 3 例事后不支持题 `dev_15`/`dev_16`/`dev_23` 的 `v2_T4` 升级，以及 2 例低置信综合题 `dev_20`/`dev_24` 的 `v2_T5` 升级），将 24 题完成输出的事后 `check_support` 判定通过率由 B/C-v1 的 **`55/58 (94.83%)`（干净任务率 `87.5%`）提升至 `58/58 (100.0%)`（干净任务率 `100.0%`）**，总云端费用仅 **`¥0.056466`**（均摊 `¥0.001882`/题）；同时如实量化额外本地代价——增加 **+71 次本地调用**（其中 `check_support` 70 次，均值 `14.39 s`/题），中位端到端延迟由 `66.44 s` 升至 **`76.98 s`（+10.54 s / +15.9%）**，P95 延迟由 `85.34 s` 升至 `141.57 s`。
-  4. **正式冻结 PR5 实验配置与防漂移哈希**：生成 [`configs/frozen_pr5.yaml`](https://github.com/Sj295/local-study-agent/blob/v0.4/configs/frozen_pr5.yaml) 与 [`configs/frozen_experiment_manifest.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/configs/frozen_experiment_manifest.json)（总配置哈希 `292b182f19715a4a5d267e645f4633170043a81ce8963c5345ffff4309f42049`、Prompt 模板包哈希 `e5c4c79de1c0b2578ea5d7dee0fbea77ddffa9aa049b694bdc9649314ef36900`），通过 `scripts/freeze_config.py --verify` 与 **67/67 离线单元测试**自动守卫，为 PR5 60 题冻结主实验做好无漂移基线。
+> **阶段边界与实验纪律声明**：本阶段（PR5 / `v0.5`）严格基于 PR4 冻结配置（[`configs/frozen_pr5.yaml`](https://github.com/Sj295/local-study-agent/blob/v0.5/configs/frozen_pr5.yaml)，总配置 SHA-256 `292b182f19715a4a5d267e645f4633170043a81ce8963c5345ffff4309f42049`，Prompt 包 SHA-256 `e5c4c79de1c0b2578ea5d7dee0fbea77ddffa9aa049b694bdc9649314ef36900`），在 PR2 已冻结的 60 题未见测试集（[`benchmarks/test_tasks_60.json`](https://github.com/Sj295/local-study-agent/blob/v0.5/benchmarks/test_tasks_60.json)，SHA-256 `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03`）上一次性完成 5 组主实验、3 项消融与 20 题分层重复稳定性测试（共 13 组实机运行，累计云端调用 `262` 次，总费用 **`¥1.607514`**，远低于 ¥50.00 实验总预算上限）。实验全程**零修改任何冻结配置、Prompt、检索或路由参数**；所有汇总表图均可由公开原始 JSON 日志（[`reports/pr5/`](https://github.com/Sj295/local-study-agent/tree/v0.5/reports/pr5)）离线零密钥一键重算。文中严格区分“程序严格约束通过率”与“人工盲评端到端成功率”，严格区分“引用有效率”与“人工引用支持率”，并如实保留全部负结果与未达预期目标的根因分析。**默认配置保持完全离线（`cloud_model.enabled=false`，70/70 离线单元测试通过）**；PR6 最终复现验证与 Demo 录屏标为“计划”。
 
 ---
 
-## 2. 选题理由、相关工作对照与四阶段累计进度
+## 1. 摘要与五阶段核心进展
 
-### 2.1 课程要求对应
+本项目面向单用户中文课程资料学习场景，研究“本地小模型 + 可追溯 RAG + 受限工具与有界修复 + 预算约束云端协同”的工程与实验权衡。核心研究问题为：**在相同资料、任务与工具条件下，受预算约束的云端升级机制能否提高本地小模型 Agent 的任务成功率？提高质量需要多少 API 调用、费用和等待时间？**
 
-| 课程要求 / 分值 | PR1–PR3（`v0.1`–`v0.3`）已交付 | PR4（`v0.4`）本次新增交付 |
+- **阶段 1–4（PR1–PR4 / `v0.1`–`v0.4`，已完成）**：依次交付了工程骨架与 30 份开源语料及普通 RAG 基线（A）、显式状态机与受限工具集及有界修复（B，冻结 60 题测试集）、不可绕过预算账本与路由 v1（C-v1/D）、开发集错误审计驱动的 `check_support` 校验器（100 条人工标注评测）与路由 v2（C-v2），并于 PR4 冻结了全部 PR5 正式实验配置哈希。
+- **阶段 5（PR5 / `v0.5`，本次交付）**：在 60 题冻结测试集上完成完整对照、三项消融、重复稳定性检查、300 份输出严格人工盲评与 6 例全维度失败分析，得到以下核心可复查结论：
+  1. **多步受限工具 Agent（B）相比单轮普通 RAG（A）带来质的飞跃**：在纯本地 `qwen3:8b`（¥0.00）同模型同语料条件下，程序严格通过率由 `34/60 (56.7%)` 升至 `57/60 (95.0%)`（`+38.3 pp`），**人工盲评端到端成功率由 `10/60 (16.7%)` 升至 `27/60 (45.0%)`（`+28.3 pp`，近 3 倍）**，人工引用支持率由 `47.4%` 升至 `58.5%`，工具瞬时故障恢复由 `0/5` 升至程序 `5/5`（人工 `3/5`）。
+  2. **仅靠表层结构触发的路由 v1（C-v1）在未见测试集上完全失效，语义路由 v2（C-v2）带来 `+10.0 pp` 端到端成功与 `+18.1 pp` 引用支持提升**：
+     - **C-v1**：因本地 8B 叠加有界修复已达 100% 语法与引用 ID 合法，T1–T3 触发 **0 次（¥0.00）**，相对 B 组 **`0.0 pp` 零提升**；
+     - **C-v2（主方案）**：在保持 5 道拒答题 `0` 次误升级的前提下自然触发 `15/60 (25.0%)` 任务升级（共 `16` 次云端调用：`9×v2_T4 + 7×v2_T5`，总费用仅 **`¥0.158508`**），将**人工端到端成功率提升至 `33/60 (55.0%)`（相对 B/C-v1 净增 `+10.0 pp`，零退化 `0/60`）**，将**人工引用支持率提升至 `128/167 (76.6%)`（净增 `+18.1 pp`）**；
+     - **质量—费用—延迟权衡**：对比纯云端参照 **D**（`38/60 = 63.3%` 端到端成功、`95.0%` 人工引用支持、174 次调用、`¥0.964174`、中位 `7.41 s`），**C-v2 以 D 组 `16.4%` 的 API 费用（节省 `83.6%` 费用与 `90.8%` 云端调用）实现了其 `86.8%`（`33/38`）的人工端到端成功率**；相应代价是新增 `+175` 次本地调用（其中 `check_support` 171 次，均摊 `17.07 s`/题），中位耗时由 `67.50 s` 升至 **`80.05 s`（`+12.54 s`）**，P95 尾延迟由 `90.24 s` 升至 **`161.32 s`**。
+  3. **三项消融与重复性测试结果清晰**：消融一去修复使 B 组严格通过率从 `95.0%` 骤降至 `80.0%`（`-15.0 pp`，5 例故障 `5/5 → 0/5`）；消融二 20 题预算扫描证实 `cap=0` 零外网硬拦截（9 次 `request_cap_reached`）、`cap=0 → 1` 为核心性价比拐点、`cap=1 → 2` 兜底二次修复长尾；20 题重复测试中本地 A/B/C-v1 与 C-v2 均达 `100.0%` 状态与通过率一致，而纯云端 D 因真实 TLS 异常跌至 `95.0%`（预算账本按保守费用正确入账）。
+  4. **诚实保留并解释两大未达拟定目标的负结果根因**：即使纯云端 D 组也仅达 `63.3%` 端到端成功（低于 7.4 节 80% 拟定研究目标），主因是**高文档级召回（`DocRecall_all ≈ 95.2%–95.8%`）掩盖了纯向量检索的块级/小节级漏召回**（如 `test_42` 五组全员误拒答）；而 C-v2 自动支持率 `100.0%` 与人工支持率 `76.6%` 的差距，经 672 条测试集匹配断言校准证实源于本地 8B 自校验器在分布外仅有 `35.4%` 的不支持召回率（但保持仅 `2.0%` 正确断言误报率）。
+
+---
+
+## 2. 课程要求对应与五阶段累计进度
+
+| 课程要求 / 分值 | PR1–PR4（`v0.1`–`v0.4`）已交付 | PR5（`v0.5`）本次新增交付 |
 | --- | --- | --- |
-| 过程性迭代（30 分） | 工程骨架、乱码防护、SQLite 级联修复、预算账本解耦与 12 题 A/B/C/D 对比 | 30 题全量错误审计、修复 `dev_23` 意图优先级、保留并修复 C-v2 第一轮 `26/30 → 29/30` 两项真实工程缺陷（含两轮完整原始日志） |
-| 完整性与复现性（20 分） | `uv.lock`、6 份离线样例、57 项单测、`demo_pr2/pr3` | 扩充至 **67 项离线单测**、新增 `demo_pr4.py`（支持 `--mock` 与实机）、`freeze_config.py` 冻结配置与 Prompt 哈希防漂移验签 |
-| 技术深度与创新（30 分） | 本地模型基线、普通 RAG（A）、多步 Agent（B）、预算账本与路由 v1（C/D）、60 题冻结集 | 五类白名单工具新增 `check_support`（100 条人工标注评测 `single` vs `batch`）、路由 v2（T4/T5 + 配置切换 `v1`/`v2`）、30 题 B/C-v1/C-v2 同题量化代价分析 |
-| 报告质量（15 分） | 阶段 1–3 报告与诚实局限分析 | 阶段 4 累计报告：可重算错误分类表、BM25 取舍依据、校验器 3×3 混淆矩阵与误判分析、路由 v2 两轮对比与延迟/调用开销拆分、PR5 冻结配置哈希表 |
-| Demo 与展示（5 分） | Streamlit 三页面基础界面、PR2/PR3 共 8 张实机截图 | Streamlit 升级支持路由 `v1`/`v2` 热切换、`check_support` 逐条核验明细表、T4 演练开关与 PR5 冻结配置校验标识 |
-
-### 2.2 与 2025 往年项目对照
-
-参考课程仓库 2025 年提交（未复现其实验结果）：医疗 RAG（SX2516078 李威）与金融 RAG（SZ2515029 许晋诚）验证了本地小模型结合 RAG 与引用溯源的基本可行性；数据分析代理（SX2508019 叶思雨）体现了“输入任务 → 工具执行 → 产物导出”闭环；具身智能体（SX2516063 魏文玺）聚焦仿真环境交互。本项目聚焦中文课程资料学习任务，系统构建并测量“普通 RAG（A）→ 纯本地校验修复 Agent（B）→ 预算约束混合协同 Agent（C，含路由 v1/v2 与引用支持性校验）→ 云端参照（D）”的质量、引用支持率、延迟与费用权衡。
+| 过程性迭代（30 分） | 工程骨架、乱码防护、多步 Agent、预算账本、开发集错误审计、`check_support`、路由 v2 两轮修复与配置冻结 | 严格零漂移执行 13 组冻结测试实验（60 题主实验 + 消融一/二/三 + 20 题重复测试），暴露并深析文档级高召回掩盖块级漏召回与 8B 自检漏检率两大深层局限 |
+| 完整性与复现性（20 分） | `uv.lock`、6 份离线样例、`freeze_config.py` 验签、67 项离线单测 | 新增 `scripts/eval_pr5.py`（含逐题原子断点续跑、离线一键 `--recompute --charts`）、全量公开 13 组原始 JSON 日志、离线单测扩充至 **70/70 全部通过** |
+| 技术深度与创新（30 分） | A/B/C-v1/C-v2/D 统一编排、五类受限工具、100 条开发集支持性评测与预算硬约束 | 60 题未见集完整对照 + 三项消融量化证据 + 300 份输出去标识化人工盲评（852 条断言）+ 672 条分布外 `check_support` 精度/召回校准 |
+| 报告质量（15 分） | 阶段 1–4 累计报告与诚实局限分析 | 阶段 5 累计报告：全可重算主实验/分项/消融/重复性表、4 张高清中文图表、300 条公开盲评审阅表、6 例覆盖检索/规划/引用/校验/路由/预算的失败剖析 |
+| Demo 与展示（5 分） | Streamlit 三页面界面（含 v1/v2 热切换与费用账本）、PR2/PR3 实机截图 | 4 张结构化结果可视化图表嵌入报告（完整 3–5 分钟端到端 Demo 录屏计划于 PR6 完成） |
 
 ---
 
-## 3. 语料数据、人工核验集与 60 题冻结测试集
+## 3. 冻结实验设置与防漂移校验
 
-| 数据集 / 语料 | 路径 | 规模 | SHA-256 / 固定版本 | 使用规则 |
-| --- | --- | --- | --- | --- |
-| 课程语料库 | [`data/manifests/corpus_manifest.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/data/manifests/corpus_manifest.json) | 30 份（约 3.33 MB，CC BY-NC-SA 4.0 / CC BY 4.0） | `89df951b8010c5e347a251d475f4bf0f5671828f38b9d184907e10dffb74329b` | 公开可复现，另附 `data/sample/` 6 份离线样例 |
-| 开发集（Dev） | [`benchmarks/dev_tasks_30.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/benchmarks/dev_tasks_30.json) | 30 题（6 类 × 5 题） | `177e7f8a587b3f3056ebe7c80b516484b2b31c452e1398e4ec0e5442b9faef3c` | PR1–PR4 错误分析、阈值标定与开发集对比 |
-| **支持性人工标注集（PR4 新增）** | [`benchmarks/support_eval_dev_100.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/benchmarks/support_eval_dev_100.json) | **100 条**真实开发集“断言—引用”对 | `78efb43fb80382b6c84083e9313b047abfb7f337974123f95e64d5e59ef40b1f` | 零人工造假，用于评测 `check_support` precision/recall；附逐条审阅表 |
-| **冻结测试集（Test）** | [`benchmarks/test_tasks_60.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/benchmarks/test_tasks_60.json) | **60 题**（6 类 × 10 题，含 5 拒答 + 5 故障恢复） | `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03` | **PR2 起冻结并在 `pytest` 锁定，PR4 零读取、零运行，仅 PR5 主实验使用** |
+全部 PR5 实验由 [`scripts/eval_pr5.py`](https://github.com/Sj295/local-study-agent/blob/v0.5/scripts/eval_pr5.py) 与 [`src/local_study_agent/evaluation/pr5_eval.py`](https://github.com/Sj295/local-study-agent/blob/v0.5/src/local_study_agent/evaluation/pr5_eval.py) 执行，每次运行前强制校验 PR4 冻结哈希清单，未通过即中止：
 
----
-
-## 4. 开发集系统性错误分类与改进决策
-
-在 PR4 首步，我们重新索引 30 份语料（`c450_o60`，共 2,548 个分块），逐条提取 PR1–PR3 开发集原始日志中的全部 223 条真实“断言—引用”对（A 组 69 条、B 组 115 条、D 组 39 条），对照对应分块原文进行逐字语义核验，并结合程序约束与文档召回结果汇总可重算错误分类表（原始明细：[`reports/pr4_dev_error_analysis.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/pr4_dev_error_analysis.json)）：
-
-| 评测组（样本量） | 程序严格失败题数 | 含任意审计问题题数 | `unsupported_citation`（引用不支持断言） | `retrieval_miss`（参考文档未全召回） | `format_or_count_error`（格式/数量错） | `plan_or_intent_error`（计划/意图错） | `false_refusal`（误拒答） | `tool_arg_or_call_error` |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **A：普通 RAG（30 题）** | 6 | 16（21 例） | 7 题（23.3% / 占 33.3%） | 8 题（26.7% / 占 38.1%） | 6 题（20.0% / 占 28.6%） | 0 | 0 | 0 |
-| **B：纯本地 Agent PR2（30 题）** | 1 | 15（18 例） | **13 题（43.3% / 占 72.2%）** | 4 题（13.3% / 占 22.2%） | 0 | **1 题（3.3% / 占 5.6%）** | 0 | 0 |
-| **C-v1：混合路由 v1 PR3（12 题）** | 1 | 6（7 例） | **5 题（41.7% / 占 71.4%）** | 1 题（8.3% / 占 14.3%） | 0 | 1 题（8.3% / 占 14.3%） | 0 | 0 |
-| **D：云端参照 PR3（12 题）** | 1 | 5（5 例） | **0 题（0.0%）** | 3 题（25.0% / 占 60.0%） | 0 | 1 题（8.3% / 占 20.0%） | 1 题（8.3% / 占 20.0%） | 0 |
-
-### 4.1 关键诊断结论与两项数据驱动决策
-
-1. **主要失败根因在“语义支持性”而非“表层结构”**：多步 Agent（B 组）已完全消除 A 组的格式/数量错误（`6 → 0`），并将检索漏召回减半（`8 → 4`，累计 `DocRecall = 0.9333`、`KwRecall = 0.9667`），且工具调用错误率为 `0%`。但在 B 组剩余 18 例审计问题中，**高达 72.2%（13/30 题）是“引用 ID 合法存在，但原文并未实质支持该断言”**——典型子类包括参数化无据扩写（`parametric_padding`，如 `dev_11`/`dev_13`）、错引弱相关残句/函数签名分块（`wrong_chunk_cited`，如 `dev_15`/`dev_16`）、事实反转或公式畸变（`factual_or_formula_error`，如 `dev_03` KV Cache 显存方向反转、`dev_20` ELO 公式畸变）及跨文档错误归因（`cross_doc_misattribution`，如 `dev_06`）。相比之下，云端参照 D 在 12 题、39 条核验断言中实现 **0 例 `unsupported_citation`**，直接验证了“本地小模型出现持续不支持断言时升级云端”的可行性。
-2. **可选 BM25 混合检索的取舍决策（不引入）**：遵循“仅当错误分析显示检索漏召回是主要失败原因时才加入 BM25 混合检索”的准则，B 组 30 题累计文档召回已达 `93.3%`（25 道可答题中 21 题全召回）、关键词召回达 `96.7%`，4 例部分漏召回样本全部通过严格结构检查且仅 1 例叠加语义不支持。因此 PR4 **不引入 BM25 混合检索**，避免无益复杂度干扰后续消融对照。
-3. **修复 `dev_23` 意图优先级错误**：修改 `infer_task_requirements()`，当任务明确含“计划/学习计划/复习计划”及天数约束（`days` 或 `N 天`）时优先判定为 `constrained_plan`，不再被句中附属短语“自测题方向”劫持为 `quiz_generation`。全量 30 题开发集意图回归测试达到 **30/30 精确匹配**。
-
----
-
-## 5. `check_support` 引用支持性校验器设计与 100 条人工标注评测
-
-### 5.1 工具设计与提取机制
-
-在 [`tools/registry.py`](https://github.com/Sj295/local-study-agent/blob/v0.4/src/local_study_agent/tools/registry.py)（五类受限工具白名单）与 [`agent/support_checker.py`](https://github.com/Sj295/local-study-agent/blob/v0.4/src/local_study_agent/agent/support_checker.py) 中新增 **`check_support(claim, chunk_ids)`**：
-- **本地结构化 NLI 判定**：复用本地固定主模型 `qwen3:8b`（零新增模型下载、完全离线可运行），使用严格禁用外部常识脑补的系统 Prompt（`SUPPORT_CHECK_SYSTEM_PROMPT`），通过 Ollama JSON Schema 约束输出 `SupportJudgePayload(verdict ∈ {supported, unsupported, uncertain}, reason, evidence_quote)`。
-- **确定性关键断言提取（`extract_key_claims`）**：按任务结构确定性抽取最多 `max_claims_per_task=3` 条关键“断言—引用分块”对（提纲按章节轮询、比较按维度、练习题按题、计划按天、问答按含引用句），并计入任务步数与模型调用总上限，防止无限循环。
-
-### 5.2 100 条真实人工标注集与 `single` vs `batch` 实机对比
-
-从 223 条真实开发集输出断言中抽取 **100 条自然发生的“断言—引用”对**（**零人工造假扰动**，覆盖全部 25 道可答开发题与 5 类可答任务，来源分布：A 组 31 条、B 组 63 条、D 组 6 条），逐字核验 `c450_o60` 原文标注为：`supported = 50`、`unsupported = 38`（`parametric_padding` 16、`wrong_chunk_cited` 15、`factual_or_formula_error` 6、`cross_doc_misattribution` 1）、`uncertain = 12`（逐条审阅表：[`reports/PR4_SUPPORT_ANNOTATION_REVIEW.md`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/PR4_SUPPORT_ANNOTATION_REVIEW.md)）。
-
-在本地 `qwen3:8b` 上同条件对比两种调用模式（原始日志：[`reports/pr4_support_checker_eval.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/pr4_support_checker_eval.json)、[`reports/pr4_support_checker_eval_batch.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/pr4_support_checker_eval_batch.json)）：
-
-| 评测指标（100 条人工标注，正类=`unsupported`） | **`single` 模式（1 调用/条，选定）** | `batch` 模式（最多 3 条/调用） | 选型结论 |
-| --- | ---: | ---: | --- |
-| 模型调用次数 / 累计 Token（P / C） | 100 / 83,919 / 6,004 | 34 / 53,255 / 4,094 | `batch` 省调用但精度显著下降 |
-| 单条中位耗时 / P95 耗时 | 4,990.6 ms / 7,533.2 ms | 4,147.2 ms / 5,187.2 ms | `single` 单条慢约 0.84 s |
-| **`unsupported` Precision / Recall / F1** | **0.8333 / 0.6579 / 0.7353** | 0.7037 / 0.5000 / 0.5846 | **`single` F1 高出 +15.1 pp** |
-| 非支持合并二分类（`unsup+unc`）P / R / F1 | **1.0000 / 0.6000 / 0.7500** | 0.8889 / 0.4800 / 0.6234 | `single` 对真实不支持/存疑精确率 100% |
-| 三分类精确准确率（Exact 3-class Acc） | **0.7500** | 0.6600 | `single` 领先 +9.0 pp |
-| **`supported` 样本误报率（False Alarm）** | **0.0000 (0/50)** | 0.0600 (3/50) | **`single` 零误伤正确断言，防止无效升级** |
-
-**`single` 模式 3×3 混淆矩阵**：
-
-| 人工标注 \ 模型判定（`single`） | `supported` | `unsupported` | `uncertain` | 合计 |
-| --- | ---: | ---: | ---: | ---: |
-| 人工 `supported` | **50** | **0** | 0 | 50 |
-| 人工 `unsupported` | 13（FN） | **25（TP）** | 0 | 38 |
-| 人工 `uncertain`（部分支持） | 7 | 5（FP） | 0 | 12 |
-| **合计** | 70 | 30 | 0 | 100 |
-
-- **按不支持子类召回**：`cross_doc_misattribution` **1/1（100.0%）**、`wrong_chunk_cited` **11/15（73.3%）**、`factual_or_formula_error` **4/6（66.7%）**、`parametric_padding` **9/16（56.25%）**。
-- **典型误判与明确边界**：5 例 FP 全部来自人工 `uncertain`（部分支持）样本，对 50 条明确 `supported` 样本误报率 `0%`；13 例 FN 表明本地 8B（`think=false`）倾向清晰二分类，对“主干正确但夹带合理常识扩写”的 `parametric_padding` 及局部方向反转存在漏检。因此 **`check_support` 仅作在线过滤与路由触发器，绝不替代 PR5 人工盲评的真实引用支持率**。
-
----
-
-## 6. 路由 v2 设计、实机验证与 30 题开发集 B / C-v1 / C-v2 完整对比
-
-详细架构与状态流转见 [`docs/ARCHITECTURE.md`](https://github.com/Sj295/local-study-agent/blob/v0.4/docs/ARCHITECTURE.md)。路由 v2（[`agent/router.py`](https://github.com/Sj295/local-study-agent/blob/v0.4/src/local_study_agent/agent/router.py)）在 v1（T1–T3）基础上新增两类触发器，通过 `cloud_model.router_version` 一键在 `v1`/`v2` 间切换，预算账本对全部触发器一致生效：
-- **`v2_T4_support_unsupported`**：`check_support` 检出 `unsupported` → 先执行本地有界恢复（可选改写检索 + 1 次本地修复 + 复检）→ 仍不支持且预算允许时上传 ≤6 块至云端重生成，云端输出**必须再过 `validate_result` 与 `check_support`**。
-- **`v2_T5_low_retrieval_confidence`**：严格在 `checking_evidence` **确认非 `insufficient_evidence` 之后**触发，仅作用于综合任务（`cross_doc_compare` / `review_outline` / `quiz_generation` / `constrained_plan`）。按开发集 PR2 B 组分布标定阈值：5 道拒答题 `top1_score ∈ [0.5126, 0.5474]`，25 道可答题 `top1_score ∈ [0.6081, 0.7666]`，固定 **`low_retrieval_score_threshold = 0.65`**；低于阈值先在本地改写检索 1 次，仍 `< 0.65` 且预算允许时升级云端，预算拒绝时平滑回退本地。
-
-### 6.1 5 例真实“本地 + 云端”路由 v2 专项验证（5/5 通过）
-
-运行 `uv run python scripts/eval.py --config configs/eval.yaml --group router-v2-verify`（日志：[`reports/pr4_router_v2_verification.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/pr4_router_v2_verification.json)，总云端调用 2 次，总费用 `¥0.020502`）：
-
-| 用例编号 | 验证目标 | 路由 | 实际状态 / 来源 | 本地(含校验) / 云端 | 触发编号 / 费用 | 耗时 | 判定 |
-| --- | --- | :---: | --- | ---: | --- | ---: | :---: |
-| `v2_01_t4_unsupported_to_cloud` | 本地支持性修复后仍不支持 → T4 升级云端并通过再校验 | `v2` | `completed` / `cloud_escalated` | 10 (6) / 1 | `v2_T4` / `¥0.006954` | 103.88 s | **通过** |
-| `v2_02_t5_low_retrieval_to_cloud` | 综合计划改写检索后仍低置信 → T5 升级云端并通过再校验 | `v2` | `completed` / `cloud_escalated` | 5 (2) / 1 | `v2_T5` / `¥0.013548` | 70.38 s | **通过** |
-| `v2_03_zero_budget_blocks_v2_t4` | T4 触发但预算 `¥0.00` → 零网络拦截，保留 `support_check.passed=False` | `v2` | `completed` / `local_only` | 7 (3) / **0** | `v2_T4 (denied: zero_budget)` / `¥0.00` | 50.02 s | **通过** |
-| `v2_04_refusal_never_escalates_on_v2` | 语料外拒答题（`top1≈0.52 < 0.65`）在 v2 下诚实拒答，绝不触发 T5 | `v2` | `insufficient_evidence` / `local_only` | 2 (0) / **0** | 无 / `¥0.00` | 30.83 s | **通过** |
-| `v2_05_v1_config_switch_ignores_t4` | 同题切换 `router_version="v1"` → 禁用支持性校验，不触发 T4 | `v1` | `completed` / `local_only` | 3 (0) / **0** | 无 / `¥0.00` | 59.21 s | **通过** |
-
-### 6.2 30 题开发集 B / C-v1 / C-v2 全量对比与两轮迭代记录
-
-在全部 30 题开发集上同条件运行 PR4 Group B、Group C-v1 与 Group C-v2（日志：[`reports/eval_dev_pr4_group_b.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/eval_dev_pr4_group_b.json)、[`reports/eval_dev_pr4_group_c_v1.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/eval_dev_pr4_group_c_v1.json)、[`reports/eval_dev_pr4_group_c_v2_iter1.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/eval_dev_pr4_group_c_v2_iter1.json)、[`reports/eval_dev_pr4_group_c_v2.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/eval_dev_pr4_group_c_v2.json)、[`reports/eval_dev_pr4_v1_v2_comparison.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/eval_dev_pr4_v1_v2_comparison.json)），并对三组最终输出施加完全一致的事后 `check_support` 审计：
-
-| 指标（30 题开发集严格同题） | Group B（PR4 纯本地） | Group C-v1（路由 v1） | C-v2 第一轮（修复前，留档） | **C-v2 第二轮（修复后，已冻结）** |
-| --- | ---: | ---: | ---: | ---: |
-| 累计文档召回（`DocRecall_all`） | 0.9133 | 0.9133 | 0.8800 | **0.9133** |
-| 引用有效率（有效 / 总引用） | 100.0% (107/107) | 100.0% (107/107) | 100.0% (105/105) | **100.0% (107/107)** |
-| 拒答准确率（5 道语料外题） | 100.0% (5/5) | 100.0% (5/5) | 100.0% (5/5) | **100.0% (5/5)** |
-| 工具调用正确率 / 成功导出数 | 100% (168/168) / 30 | 100% (168/168) / 30 | 100% (178/178) / 29 | **100% (195/195) / 30** |
-| **严格结构约束通过率** | **29/30 (96.7%)** | **29/30 (96.7%)** | 26/30 (86.7%) | **29/30 (96.7%)** |
-| **事后 `check_support` 通过率（自动估计）** | 55/58 (94.83%) | 55/58 (94.83%) | 51/51 (100.0%) | **58/58 (100.0%)** |
-| **事后零不支持断言任务率（完成题）** | 21/24 (87.5%) | 21/24 (87.5%) | 21/21 (100.0%) | **24/24 (100.0%)** |
-| 本地独立完成率 / 云端升级率 | 96.7% / 0.0% | 96.7% / 0.0% | 83.3% / 13.3% (4 题) | **80.0% / 16.7% (5 题)** |
-| 触发器分布 | 无 | 无 | 3×`v2_T4` + 1×`v2_T5` | **3×`v2_T4` + 2×`v2_T5`** |
-| **云端调用总数 / 总费用 / 均摊每题** | 0 / ¥0.00 / ¥0.00 | 0 / ¥0.00 / ¥0.00 | 4 / ¥0.040640 / ¥0.001355 | **5 / ¥0.056466 / ¥0.001882** |
-| **本地总调用（非校验 + `check_support`）** | 84 (84 + 0) | 84 (84 + 0) | 169 (93 + 76) | **155 (85 + 70)** |
-| **新增本地调用代价（对比 C-v1）** | — | 基准 | +85 次（+2.83/题） | **+71 次（+2.37/题，其中校验 70 次）** |
-| **`check_support` 专属耗时（均值/题）** | 0.00 s | 0.00 s | 15.33 s（总 460.0 s） | **14.39 s（总 431.8 s）** |
-| **端到端中位耗时 / 均值 / P95** | 69.13 / 65.17 / 88.09 s | 66.44 / 63.15 / 85.34 s | 86.82 / 85.00 / 139.72 s | **76.98 / 79.61 / 141.57 s** |
-| **新增延迟代价（中位 / 均值，对比 C-v1）** | — | 基准 | +20.38 s / +21.85 s | **+10.54 s (+15.9%) / +16.46 s** |
-
-#### 6.2.1 两轮迭代复盘、5 例升级审计与诚实现存局限
-
-1. **第一轮暴露的两项工程缺陷与定向修复（`26/30 → 29/30`）**：
-   - 第一轮 C-v2 为在 `max_steps=8` 内给 `check_support` 留步数而截断第 3 条计划检索词，导致 3 主题任务（`dev_06`/`08`/`13`）召回降至 `0.8800` 且 `dev_06` 步数耗尽未导出；同时在 `dev_06`/`08`/`11`/`13` 中模型已生成含 3–6 个有效维度/章节与 4–6 条有效引用的结构化正文，却因个别细枝末节缺失勾选 `insufficient_evidence=True`，被渲染层整体丢弃引发 4 例 `false_refusal`。
-   - 修复措施：(a) 恢复 C-v2 与 B/C-v1 完全一致的 3 轮初始检索，并在云端再校验阶段为 `export_markdown` 预留 1 步（满步时改走确定性校验 `validate_agent_output`，不绕过校验且确保 8 步内稳定导出 `30/30`）；(b) 在 `render_payload_to_markdown()` 中区分“无有效正文/引用的真正拒答”与“含充分引用主干但附带个别子细节缺失（保留正文并附 `资料覆盖补充说明`）”，5 道语料外拒答题保持 `100%` 准确拒答。
-2. **第二轮 5 例自然云端升级逐题审计**：
-   - **3 × `v2_T4` 精准命中并修复了 B/C-v1 全部 3 例事后不支持题**：`dev_15`（修复单句 `c0039` 无据列举，`¥0.012162`）、`dev_16`（修复函数签名 `c0024` 编造 softmax 梯度消失解析，`¥0.009120`）、`dev_23`（修复 `c0122` 无据扩写，`¥0.012552`），全部通过云端再校验与 `check_support`；
-   - **2 × `v2_T5` 命中低置信综合题**：`dev_20`（`top1=0.6255 < 0.65`，`¥0.008886`，耗时 `54.8 s` 反而较本地 `76.9 s` 缩短 `22.1 s`）与 `dev_24`（`top1=0.6097 < 0.65`，`¥0.013746`，`65.4 s`）。
-3. **诚实保留的现存局限**：
-   - `dev_11` 在五类工具白名单更新后于 `checking_evidence` 阶段即主动拒答（三组均为 `29/30`），按“拒答不升级”边界路由 v2 不会干预前置拒答；
-   - `v2_T4` 升级链路（初检 + 本地修复 + 复检 + 云端生成 + 云端后检）拉高了长尾耗时（P95 由 `85.34 s` 升至 `141.57 s`，最长 `dev_23` 为 `183.9 s`）；
-   - 自动 `check_support` 存在 `34.2%` 的不支持漏检率，真实引用支持率需在 PR5 60 题冻结测试集上通过人工盲评确认。
-
-### 6.3 实机演示脚本与界面升级
-
-- **PR4 四场景演示脚本（[`scripts/demo_pr4.py`](https://github.com/Sj295/local-study-agent/blob/v0.4/scripts/demo_pr4.py)）**：支持 `--mock` 离线零密钥复现与实机本地+云端运行；实机运行记录保存于 [`reports/demo_pr4_transcript.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/reports/demo_pr4_transcript.json)（4/4 场景全部通过并导出，累计 3 次云端调用、总费用 `¥0.028216`：场景 1 验证 `dev_23` 意图识别为 `constrained_plan` 并完成 T5 升级 `¥0.009640`，场景 2 复现 T4 升级再校验 `¥0.008734`，场景 3 复现 T5 综合计划升级 `¥0.009842`，场景 4 预算 `¥0.00` 拦截 T4 实现 `0` 次网络请求与 `¥0.000000` 费用）。
-- **Streamlit 本地界面（[`app.py`](https://github.com/Sj295/local-study-agent/blob/v0.4/app.py)）**：升级至 `v0.4`，在保持默认 `local` 完全离线的前提下，新增 `hybrid` 模式路由 `v1` / `v2` 热切换、`local` 模式可选 `check_support` 开关、`check_support` 逐条核验明细表、T4 演练开关与侧边栏 PR5 冻结配置哈希校验标识。
-
----
-
-## 7. PR5 正式实验配置冻结与防漂移哈希清单
-
-正式冻结用于 PR5 60 题主实验（A/B/C-v1/C-v2/D）与三项消融（去修复 / 云端预算 0-1-2 / 路由 v1 vs v2）的全部模型 digest、Prompt 模板、检索/校验/路由参数与基准集哈希，纳入 `scripts/freeze_config.py --verify` 与 **67/67 离线单元测试**自动验签：
-
-| 冻结项 | 固定值 / 路径 | SHA-256 / 校验标识 |
+| 冻结验证项 | 固定值 / 路径 | SHA-256 / 固定参数 |
 | --- | --- | --- |
-| **PR5 冻结配置总哈希** | [`configs/frozen_pr5.yaml`](https://github.com/Sj295/local-study-agent/blob/v0.4/configs/frozen_pr5.yaml) + [`configs/frozen_experiment_manifest.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/configs/frozen_experiment_manifest.json) | `292b182f19715a4a5d267e645f4633170043a81ce8963c5345ffff4309f42049` |
-| **Prompt 模板包哈希** | 7 组 Agent + `check_support` 模板 | `e5c4c79de1c0b2578ea5d7dee0fbea77ddffa9aa049b694bdc9649314ef36900` |
-| 本地主模型 / 快速基线 | `qwen3:8b` / `qwen3:4b`（`num_ctx=4096, T=0.0, seed=42, think=false`） | `500a1f067a9f...` / `359d7dd4bcda...` |
-| 云端协同模型与价格表 | 阿里云百炼 `deepseek-v4.1-flash-1017`（`enable_thinking=false`） | 价格表 `2026-12-08`（¥2.00/M 输入，¥8.00/M 输出） |
-| 检索与分块参数 | `BAAI/bge-small-zh-v1.5`、`c450_o60`、`top_k=5`、`min_score=0.35`、`bm25=false` | `corpus_manifest.json`: `89df951b8010c5e3...` |
-| `check_support` 与路由 v2 | `mode="single"`, `max_claims=3`, `low_retrieval_score_threshold=0.65` | `max_steps=8, max_retries=1, max_cloud_calls=2, ¥0.50/题, ¥50.00/实验` |
-| **60 题冻结测试集** | [`benchmarks/test_tasks_60.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/benchmarks/test_tasks_60.json)（PR2 冻结，PR4 零触碰） | `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03` |
-| 100 条支持性人工标注集 | [`benchmarks/support_eval_dev_100.json`](https://github.com/Sj295/local-study-agent/blob/v0.4/benchmarks/support_eval_dev_100.json) | `78efb43fb80382b6c84083e9313b047abfb7f337974123f95e64d5e59ef40b1f` |
+| **PR5 冻结配置总哈希** | [`configs/frozen_pr5.yaml`](https://github.com/Sj295/local-study-agent/blob/v0.5/configs/frozen_pr5.yaml) + [`configs/frozen_experiment_manifest.json`](https://github.com/Sj295/local-study-agent/blob/v0.5/configs/frozen_experiment_manifest.json) | `292b182f19715a4a5d267e645f4633170043a81ce8963c5345ffff4309f42049` |
+| **Prompt 模板包哈希** | 7 组 Agent + `check_support` 模板（PR4–PR5 零改动） | `e5c4c79de1c0b2578ea5d7dee0fbea77ddffa9aa049b694bdc9649314ef36900` |
+| **60 题冻结测试集** | [`benchmarks/test_tasks_60.json`](https://github.com/Sj295/local-study-agent/blob/v0.5/benchmarks/test_tasks_60.json)（PR2 冻结，六类各 10 题，含 5 拒答 + 5 瞬时故障） | `9b7ce7385eb8ca51e2f3104f25ecd97acccb13fe9f5ad5b6a325126140832f03` |
+| **语料库与检索配置** | 30 份开源语料（2,548 块，`c450_o60`，`BAAI/bge-small-zh-v1.5`，`top_k=5`，`bm25=false`） | `corpus_manifest.json`: `89df951b8010c5e3...` |
+| **本地 / 云端模型** | Ollama `qwen3:8b` Q4_K_M / 阿里云百炼 `deepseek-v4.1-flash-1017`（`T=0.0, seed=42, think=false`） | digest `500a1f067a9f...` / 价格表日期 `2026-12-08`（¥2/¥8 每百万 token） |
+| **预固定 20 题分层子集** | [`configs/eval_pr5.yaml`](https://github.com/Sj295/local-study-agent/blob/v0.5/configs/eval_pr5.yaml)（测试前预先声明，6 类全覆盖：3/3/3/3/4/4，含 2 拒答 + 2 故障恢复） | 用于消融二（预算 `0/1/2`）与第 2 遍重复稳定性测试 |
+| **运行硬件与内存纪律** | Apple M1 Pro（16 GiB 统一内存），macOS 26.2，单模型串行执行，每批后卸载嵌入与权重 | 冷启动单独探针记录，不混入稳态中位/P95 延迟 |
+
+> **普通 RAG（对照组 A）对 5 道故障注入题的公平处理**：在不改动已冻结 `rag.py` 的前提下，评测运行器在检索适配层施加与 Agent 完全一致的单次瞬时故障（`test_56`–`test_60`）；普通 RAG 因无重试机制 5 题均显式记为 `status=failed`（未误报为资料不足），下表同步报告全量 60 题与 55 道非故障题通过率。
 
 ---
 
-## 8. 复现命令与后续阶段计划
+## 4. 60 题冻结测试集主实验结果（A / B / C-v1 / C-v2 / D）
 
-完整复现指南见 [`docs/REPRODUCIBILITY.md`](https://github.com/Sj295/local-study-agent/blob/v0.4/docs/REPRODUCIBILITY.md)：
+### 4.1 汇总主表（全部数据可由 [`reports/pr5/pr5_full_summary.json`](https://github.com/Sj295/local-study-agent/blob/v0.5/reports/pr5/pr5_full_summary.json) 一键离线重算）
+
+| 核心指标（60 题冻结测试集） | **A：普通 RAG** | **B：纯本地 Agent** | **C-v1：路由 v1** | **C-v2：路由 v2（主方案）** | **D：云端参照** |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 检索 `DocRecall@5` / 全步 `DocRecall_all` | 0.7485 / 0.7485 | 0.8561 / 0.9515 | 0.8561 / 0.9515 | 0.8561 / 0.9515 | 0.8833 / **0.9576** |
+| 证据关键词全步 `KwRecall_all` | 0.7667 | 0.9364 | 0.9364 | 0.9364 | 0.9182 |
+| 程序基础检查通过率 | 44/60 (73.3%) | 57/60 (95.0%) | 57/60 (95.0%) | 57/60 (95.0%) | 59/60 (98.3%) |
+| **程序严格约束通过率**（非故障 55 题） | 34/60 (56.7%) *(34/55)* | 57/60 (95.0%) *(52/55)* | 57/60 (95.0%) *(52/55)* | 57/60 (95.0%) *(52/55)* | 58/60 (96.7%) *(53/55)* |
+| **人工盲评端到端成功率（核心）** | **10/60 (16.7%)** | **27/60 (45.0%)** | **27/60 (45.0%)** | **33/60 (55.0%)** | **38/60 (63.3%)** |
+| 人工事实无误率 / 人工约束满足率 | 76.7% / 45.0% | 73.3% / 93.3% | 73.3% / 93.3% | **81.7% / 93.3%** | 95.0% / 96.7% |
+| 拒答成功（5 题）/ 故障恢复成功（5 题，人工） | 5/5 / 0/5 | 5/5 / 3/5 *(程序 5/5)* | 5/5 / 3/5 *(程序 5/5)* | 5/5 / 3/5 *(程序 5/5)* | 5/5 / **5/5** |
+| 引用有效率（程序：有效/总引用） | 100.0% (98/98) | 100.0% (208/208) | 100.0% (208/208) | 100.0% (202/202) | 100.0% (239/239) |
+| **人工盲评引用支持率（支持/审查断言）** | **74/156 (47.4%)** | **96/164 (58.5%)** | **96/164 (58.5%)** | **128/167 (76.6%)** | **191/201 (95.0%)** |
+| 人工审查不支持 / 存疑断言数 | 63 / 19 | 44 / 24 | 44 / 24 | **22 / 17** | 3 / 7 |
+| 应引用核心断言覆盖率 | 130/157 (82.8%) | 301/306 (98.4%) | 301/306 (98.4%) | 299/304 (98.4%) | 343/348 (98.6%) |
+| 事后 `check_support` 通过率（自动估计，非人工） | 88/122 (clean 48.9%) | 113/133 (clean 71.2%) | 113/133 (clean 71.2%) | 134/134 (clean 100.0%) | 148/150 (clean 98.2%) |
+| 工具调用正确率 / 重试 / 修复 / 导出 | — / 0 / 0 / 0 | 100% (352/352) / 5 / 4 / 60 | 100% (352/352) / 5 / 4 / 60 | 100% (413/413) / 5 / 15 / 60 | 100% (335/335) / 5 / 0 / 60 |
+| 离线成功率（B）/ 本地独立人工成功率 | 16.7% | **45.0%** | 45.0% (27/60) | **41.7% (25/60)** | 0.0% |
+| 云端升级率 / 总云端调用 / 触发分布 | 0.0% / 0 / 无 | 0.0% / 0 / 无 | **0.0% / 0 / 无** | **25.0% (15/60) / 16** (`9×T4, 7×T5`) | 100.0% / 174 / 纯云端 |
+| 本地模型调用（非校验 + `check_support`） | 55 (55 + 0) | 176 (176 + 0) | 176 (176 + 0) | **351 (180 + 171)** | 0 |
+| 累计 Token（本地 P / C｜云端 P / C） | 83.2k / 10.9k｜0 / 0 | 300.7k / 54.0k｜0 / 0 | 300.7k / 54.0k｜0 / 0 | 466.2k / 67.1k｜34.7k / 11.1k | 0 / 0｜290.3k / 47.9k |
+| **冷启动耗时**（单独记录） | 5.61 s | 3.96 s | 3.28 s | 2.18 s | —（无本地模型） |
+| **端到端中位 / 均值 / P95 耗时** | 15.87 / 14.92 / 22.28 s | 70.36 / 67.96 / 93.75 s | 67.50 / 66.68 / 90.24 s | **80.05 / 84.76 / 161.32 s** | **7.41 / 7.08 / 9.54 s** |
+| **总 API 费用 / 每任务 / 每人工成功任务** | ¥0.00 / ¥0.00 / ¥0.00 | ¥0.00 / ¥0.00 / ¥0.00 | ¥0.00 / ¥0.00 / ¥0.00 | **¥0.158508 / ¥0.002642 / ¥0.004803** | ¥0.964174 / ¥0.016070 / ¥0.025373 |
+
+![图 1：PR5 60 题冻结测试集主实验 — 成功率与引用质量对比](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.5/reports/charts/pr5_main_success_and_citation.png)
+
+### 4.2 六类任务分项表现（人工盲评端到端成功 / 程序严格通过，每类 10 题）
+
+| 任务类别（每类 10 题） | **A：普通 RAG** | **B：纯本地 Agent** | **C-v1：路由 v1** | **C-v2：路由 v2** | **D：云端参照** | 核心观察 |
+| --- | :---: | :---: | :---: | :---: | :---: | --- |
+| `factual_qa`（事实问答） | 3 / 10 | 7 / 9 | 7 / 9 | **8 / 9** | 8 / 10 | C-v2 追平 D 组（`test_08` 纯本地 `check_support` 修复翻盘，0 费用） |
+| `cross_doc_compare`（跨文档比较） | 0 / 1 | 2 / 10 | 2 / 10 | **3 / 10** | 5 / 9 | 难度最高类：C-v2 攻克 `test_19`（反超 D），多题受块级检索限制 |
+| `review_outline`（复习提纲） | 2 / 9 | 3 / 9 | 3 / 9 | **4 / 9** | 3 / 10 | C-v2 在 `test_29` 凭 T4 升级获 6/6 全支持，唯一类别反超纯云端 D |
+| `quiz_generation`（练习生成） | 0 / 0 | 5 / 10 | 5 / 10 | **6 / 10** | 7 / 10 | 多步结构化 Schema 使 B 组从 0% 跃升至 50%，C-v2 再升至 60% |
+| `constrained_plan`（带约束计划） | 0 / 9 | 2 / 9 | 2 / 9 | **4 / 9** | 5 / 9 | C-v2 在 `test_41`/`test_46` 翻盘翻倍（2→4），逼近云端参照 D（5） |
+| `refusal_or_recovery`（5 拒答 + 5 故障） | 5 / 5 | 8 / 10 | 8 / 10 | 8 / 10 | **10 / 10** | A/B/C/D 拒答全 5/5；本地组 5 故障全恢复但 `test_57`/`60` 因公式/引用未过盲评 |
+
+![图 2：六类任务分项表现热力图](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.5/reports/charts/pr5_category_heatmap.png)
+
+![图 3：端到端延迟与云端 API 总费用对比](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.5/reports/charts/pr5_cost_latency_pareto.png)
+
+### 4.3 300 份输出人工盲评方法、偏差披露与 `check_support` 测试集校准
+
+- **盲评机制与偏差诚实说明**：[`blind_grading.py`](https://github.com/Sj295/local-study-agent/blob/v0.5/src/local_study_agent/evaluation/blind_grading.py) 按固定随机种子 `20261216` 将 300 份输出打乱编号为 `BLIND_001`–`BLIND_300`，彻底剥离组别/模式/路由/模型/费用/耗时字段并附全部引用原文（共 852 条待核验断言，0 条缺失分块），按内容哈希去重保证同内容 100% 同判定；初稿在严格盲态下由项目提交人（SZ2616090 沈杰）复核确认后再正式解盲（完整 300 条明细表见 [`reports/PR5_BLIND_GRADING_REVIEW.md`](https://github.com/Sj295/local-study-agent/blob/v0.5/reports/PR5_BLIND_GRADING_REVIEW.md) 与 [`reports/pr5/blind_eval_unblinded.json`](https://github.com/Sj295/local-study-agent/blob/v0.5/reports/pr5/blind_eval_unblinded.json)）。需坦诚说明：虽已严格隐藏组别，但评阅仍在项目内部完成，且单轮 RAG 段落与 Agent 结构化输出存在风格可辨识性，无法完全消除作者熟悉度偏差，故完整公开全部逐样本判定理由供第三方复查。
+- **`check_support` 672 条测试集分布外校准**：将五组统一事后 `check_support`（`single` 模式，`qwen3:8b`）与盲评对齐得 672 条匹配断言（以 `unsupported` 为正类）：`TP=52, FP=24（9 条来自 supported + 15 条来自 uncertain）, FN=95, TN=501`，即 **`Precision = 0.6842`、`Recall = 0.3537`、`F1 = 0.4664`、`Supported False Alarm = 0.0200 (9/451)`**（对照 PR4 开发集 100 条：`P=0.8333 / R=0.6579 / F1=0.7353 / False Alarm=0.0%`）。测试集校准说明本地 8B 自校验维持了极低误报（仅 2.0%，不乱花预算），但存在 64.6% 的隐蔽不支持漏检，直接解释了 C-v2 自动支持率 `100.0%` 与真实人工支持率 `76.6%` 之间的落差。
+
+---
+
+## 5. 三项消融实验与 20 题重复稳定性测试
+
+### 5.1 消融一：B 去除有界修复与重试（全量 60 题，纯本地 ¥0.00）
+
+| 指标（60 题同题） | Group B（`enable_repair=true`） | B 无修复（`enable_repair=false`） | 差值 |
+| --- | ---: | ---: | ---: |
+| **程序严格约束通过率** | **57/60 (95.0%)** | 48/60 (80.0%) | **-9 题（-15.0 pp）** |
+| 瞬时故障恢复通过数（5 题） | **5/5 (100.0%)** | **0/5 (0.0%)** | **-5 题（且 0 例误报资料不足）** |
+| 跨文档比较严格通过数（10 题） | **10/10 (100.0%)** | 6/10 (60.0%) | **-4 题（`test_14`–`17` 全失败）** |
+| 端到端中位 / P95 耗时 | 70.36 s / 93.75 s | 66.78 s / 84.91 s | 保留修复仅多耗 +3.58 s 中位耗时 |
+
+### 5.2 消融二：C-v2 云端预算上限扫描 `0 / 1 / 2`（预固定 20 题分层子集）
+
+| 配置（预固定 20 题子集，18 可答 + 2 拒答） | 上限 | 云端调用 / 升级题 | 预算拦截 | 支持性校验通过率（18 题） | 人工盲评端到端（20 题） | 云端费用 | 中位 / P95 耗时 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B 基线（无 `check_support`） | 0 | 0 / 0 | 0 | 11/18 (61.1%) *(事后)* | 11/20 (55.0%) | ¥0.000000 | 71.14 / 93.75 s |
+| **C-v2（`cap=0`，预算阻断）** | **0** | **0 / 0** | **9** | 12/18 (66.7%) *(在线)* | *(本地修复 `test_08`)* | **¥0.000000** | 91.38 / 154.02 s |
+| **C-v2（`cap=1`）** | **1** | **7 / 7** | 0 | **18/18 (100.0%)** *(在线)* | — | ¥0.075974 | **79.97** / 168.75 s |
+| **C-v2（`cap=2`，主方案切片）** | **2** | **8 / 7** | 0 | **18/18 (100.0%)** *(在线)* | **17/20 (85.0%)** | ¥0.083238 | 82.25 / 173.94 s |
+
+`cap=0` 验证了 9 次升级请求均被 `request_cap_reached` 零外网拦截；`cap=0 → 1` 为核心性价比拐点（在线支持性由 `66.7% → 100.0%` 且 T5 跳过慢本地生成使中位耗时反降 `11.4 s`）；`cap=1 → 2` 多花 `¥0.0073` 在 `test_19` 上完成二次修复升级。
+
+### 5.3 消融三：路由 v1 vs 路由 v2 同预算对照（全量 60 题，上限 2 次 / ¥0.50）
+
+在完全相同的 60 题与预算上限下，C-v2 相对 C-v1 实现：**人工盲评端到端成功率 `+10.0 pp`（`27/60 → 33/60`，零退化）**、**人工引用支持率 `+18.1 pp`（`58.5% → 76.6%`，不支持断言由 `44` 减半至 `22`）**；在发生改动的 17 题中（15 题云端升级 + 2 题纯本地修复），6 题直接从失败翻转为端到端成功（`test_08` 纯本地 0 费用翻盘；`test_19`/`29`/`31`/`41`/`46` 云端升级翻盘，其中前 4 题反超纯云端 D），另有 7 题云端将全部断言修为 100% 忠实原文（仅受限于上游检索缺节）。相应代价为云端 `+16` 次调用（`¥0.158508`）、本地 `+175` 次调用（其中 `check_support` 171 次，均摊 `17.07 s`/题）、中位耗时 `+12.54 s`、P95 耗时 `+71.08 s`。
+
+![图 4：三项消融实验与云端升级触发分布](https://raw.githubusercontent.com/Sj295/local-study-agent/v0.5/reports/charts/pr5_ablations_and_triggers.png)
+
+### 5.4 20 题分层子集第 2 遍重复稳定性测试（Run 1 vs Run 2）
+
+| 组别（20 题子集） | 状态一致率 | 严格通过一致率 | 费用差（Run2 − Run1） | 中位耗时差 | 差异说明 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| A / B / C-v1（纯本地路径） | **100.0% (20/20)** | **100.0%** | ¥0.000000 | -0.65 / -4.15 / -1.43 s | 完全一致 |
+| **C-v2（混合路由 v2）** | **100.0% (20/20)** | **100.0%** | -¥0.007680 | -2.08 s | `test_19` 云端调用 `2 → 1`（首轮即过复检） |
+| D（纯云端参照） | 95.0% (19/20) | 95.0% (19/20) | +¥0.011744 | -1.47 s | `test_35` 遇 TLS 异常失败并按保守费用入账 |
+
+---
+
+## 6. 代表性失败案例分析（6 例，覆盖六大核心维度）
+
+1. **检索维度（块级漏召回导致的五组全员误拒答 · `test_42_plan_2day_modern_llm_inference`）**：A / B / C-v1 / C-v2 / D 五组全部误拒答。日志显示 B/C/D 的累计检索实际上已命中两份参考文档（`DocRecall_all = 1.0`、`top1 = 0.6715`），但纯稠密向量模型 `bge-small-zh-v1.5` 对含多英文缩写（RoPE/SwiGLU/GQA/Prefill/Decode/FlashAttention）的复合长查询仅召回了章节导语与外围片段，致使本地与云端模型均诚实判定缺少正文。这揭示 PR4 仅凭高文档召回放弃 BM25 在未见测试集上掩盖了长章节内部的块级漏召回，是系统当前最首要瓶颈。
+2. **规划维度（跨文档查询规划漏源 · `test_15_compare_vector_vs_traditional_db`，Group D）**：云端参照 D 仅有的 2 例程序失败之一。D 组规划查询集中命中了向量数据库讲义 4 个高分块却未对第二份限定文档 `rag_ch03_index_optimization` 补检，违反 `min_sources >= 2`；后续可在 `doc_scope` 含多文档时加入确定性文档覆盖检查。
+3. **引用与公式/数值维度（故障恢复后丢求和号与倍数误算 · `test_57` & `test_11`）**：本地 8B 在 `test_57` 中从检索超时成功重试恢复，但 RRF 公式丢失多路求和符号 `Σ`；在 `test_11` 中将 Mistral-7B GQA（`N_q=32, N_kv=8`）的 KV Cache 压缩比误算为“缩小 32 倍”（实为 4 倍），暴露量化 8B 在 `think=false` 下公式与算术推理的脆弱性（云端 D 组两题全对）。
+4. **语义校验维度（`check_support` 假阴性漏检 · `test_12_compare_encoder_decoder_only`，C-v2）**：C-v2 输出的 4 条架构对比断言在盲评中全部判为 `unsupported`（夹带参数扩写与概念错误），但本地 8B 自校验全部误判 `supported` 未触发 T4。结合 672 条测试集校准（Recall `35.4%`），小模型自校验适合作为高保守前哨（误报仅 `2.0%`），但难以单独封堵隐蔽常识扩写，未来需引入异构 NLI/交叉编码器校验。
+5. **路由与尾延迟维度（v1 漏检 vs v2 T4 尾延迟与检索上限 · `test_44_plan_3day_rag_retrieval_opt`）**：C-v1 在 60 题中 0 次升级；C-v2 通过 `v2_T4` 精准检出本题本地无据引用并升级云端（支持断言 `1/3 → 2/3`），但串行校验-修复-升级链路使单题耗时达 `168.2 s`（推高 P95 至 `161.3 s`），且因上游检索缺失重排序/压缩讲义，云端严守“不编造”底线未能端到端成功。
+6. **预算与云端稳定性维度（三级预算拦截与 TLS 异常 · `test_19` 消融二 & `test_35` 重复测试 D 组）**：在 `test_19` 上，`cap=0` 连续两次被 `request_cap_reached` 零外网拦截（`¥0.00`）；`cap=1` 允许 T5 升级 1 次（`¥0.0102`, `53.8 s`）；`cap=2` 允许 T5+T4 二次修复（`¥0.0185`）达成 4/4 全支持；另在 `repeat_group_d` 的 `test_35` 中出现真实 TLS 异常（`SSLV3_ALERT_BAD_RECORD_MAC`），预算账本按保守预留 `¥0.026142` 正确入账并显式失败，凸显纯云端对外部网络稳定性的依赖。
+
+---
+
+## 7. 复现命令与下阶段计划
+
+完整复现指南见 [`docs/REPRODUCIBILITY.md`](https://github.com/Sj295/local-study-agent/blob/v0.5/docs/REPRODUCIBILITY.md)：
 
 ```bash
-# 离线核心复现（无需任何 API 密钥）
+# 离线零密钥验签、一键重算 PR5 全部汇总表与 4 张图表，并运行全部 70 项单元测试
 uv sync --frozen
-./scripts/start_local_model.sh
-uv run python scripts/doctor.py
 uv run python scripts/freeze_config.py --verify
-uv run python scripts/ingest.py --input data/sample
-uv run python scripts/ask.py --query "缩放点积注意力为什么要除以根号 d_k？"
-uv run python scripts/demo_pr4.py --mock
+uv run python scripts/eval_pr5.py --recompute --charts
 uv run pytest
 
-# 本地 100 条校验器评测（纯离线 Ollama，¥0.00）
-uv run python scripts/eval.py --config configs/eval.yaml --group support-eval
-
-# 启用 .env 后复现 PR4 路由 v2 实机验证、演示与 30 题开发集 B/C-v1/C-v2 对比
-uv run python scripts/demo_pr4.py
-uv run python scripts/eval.py --config configs/eval.yaml --group router-v2-verify
-uv run python scripts/eval.py --config configs/eval.yaml --group pr4-all
-uv run python scripts/eval.py --config configs/eval.yaml --group pr4-compare-only
-uv run streamlit run app.py
+# （可选，需本地 Ollama 与 .env）从头复现 PR5 全部 13 组冻结实机实验（支持逐题断点续跑，累计云端费用约 ¥1.61）
+uv run python scripts/eval_pr5.py --run main-all
+uv run python scripts/eval_pr5.py --run ablations-all
+uv run python scripts/eval_pr5.py --run repeats-all
+uv run python scripts/eval_pr5.py --posthoc-support
 ```
 
-### 后续阶段计划（计划）
+### 下一阶段计划（PR6 / `v1.0`，计划）
 
-- **PR5（`v0.5`，计划）**：严格使用本次冻结的 `configs/frozen_pr5.yaml`（SHA-256 `292b182f1971...`）在 PR2 已冻结的 60 题测试集（SHA-256 `9b7ce7385eb8...`）上执行 A/B/C-v1/C-v2/D 主实验与三项消融（去修复 / 云端预算 0-1-2 / 路由 v1 vs v2），开展人工盲评以获取真实端到端成功率与人工引用支持率，并深入分析至少 5 个代表性失败案例。
-- **PR6（`v1.0`，计划）**：功能冻结、在全新虚拟环境中按 README 完成端到端复现验证、录制 3–5 分钟完整 Demo 视频、定稿最终课程报告并提交最终课程 PR。
+- **功能冻结与干净环境复现验证**：在全新独立虚拟环境中按 README 从零验证安装、离线样例导入、本地任务、导出、UI 与 `eval_pr5.py --recompute`；
+- **3–5 分钟完整 Demo 录屏**：展示“资料导入 → 跨资料任务 → 引用溯源与 Markdown 导出 → 路由 v2 升级与预算硬拦截”；
+- **最终报告定稿与课程最终 PR**：汇总六阶段完整迭代记录、评分项证据表、局限与改进方向（BM25 混合检索、多源确定性补检、异构 NLI 校验），提交最终作业 PR6。
 
 ---
 
-## 9. 参考资料
+## 8. 参考资料
 
 1. 课程仓库 2026 总要求与方向 08 说明：`CAI-testbooks/LLM-Course/LLM-Course-Assignments-2026`
 2. Datawhale 开源课程教程（CC BY-NC-SA 4.0）：`datawhalechina/happy-llm`、`datawhalechina/all-in-rag`、`datawhalechina/hello-agents`
