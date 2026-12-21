@@ -21,8 +21,6 @@ CrazyTask 在 Gazebo 仿真中将自然语言指令转换为可执行的无人�
 | **阶段 2 · Jevol-0.6B 与 Qwen** | Jevol 根据实时画面提出转向和位移，一次橙色盒子试验执行了三次导航动作并返航降落。该次完成判定来自 Qwen 的纯文本复核，缺少独立视觉证据。其他试验还出现任务改写错误、Qwen 复核达到 120 秒超时和飞行掉高。无模型的脚本试飞也记录过掉高。 |
 | **阶段 3 · CrazyTask V3** | 在上游无人机语义搜索项目的基础上加入结构化子目标计划、动作结果回传、按结果推进或终止，以及目标旁地面降落与触地验证。区域搜索用于直接扫描未确认目标的情况，当前仍在开发。 |
 
-早期本地日志　`medkit-live-2026-12-12.json`、`medkit-search-left-image-skip.json`、`live-text-review.json`、`general-missions.jsonl`。
-
 参考工作　[Spatial-Semantic Reasoning using Large Language Models for Efficient UAV Search Operations（ECMR 2025）](https://doi.org/10.1109/ECMR65884.2025.11163229) · [上游 UAV-LLM-Semantic Reasoning 仓库](https://github.com/larics/UAV-LLM-semantic-reasoning)。
 
 ## 二、V3 感知、规划与工具执行
@@ -58,7 +56,11 @@ CrazyTask 在 Gazebo 仿真中将自然语言指令转换为可执行的无人�
 | 找到斑马玩偶并在床面降落 | **0／4 完整满足原指令** | 两次完成地面降落均为 **8** | 两次确认玩偶并在附近地面降落。另一次获得两次有效命中后未能确认玩偶，随后返航并验证触地。还有一次日志在扫描阶段结束。系统曾将地面降落误报为床面降落。 |
 | 寻找场景中不存在的吉他并检查 | **0／2 正确执行原指令** | 完整搜索 **70**，提前结束的运行 **2** | 两次均将吉他误解析为 `giraffe`，且遗漏检查动作。其中一次走完区域搜索流程，放弃任务并验证恢复降落。该结果用于分析任务理解、区域搜索与恢复流程。 |
 
-代表性本地日志　香蕉 `v3_banana_demo_20261221_034019.log`，斑马玩偶 `v3_banana_demo_20261221_043457.log` 与 `v3_banana_demo_20261221_045918.log`，吉他 `v3_banana_demo_20261221_051928.log`。香蕉与斑马玩偶验证了同一房间内的跨目标识别。跨房间泛化仍需实验验证。
+**运行日志与数据。** [V3 运行日志索引](https://github.com/Horma-mohamed/CrazyTask/blob/V3/Crazy%20Task%20Version%203/evaluation/run-logs/README.md)汇总 16 次已保存的尝试，其中 15 次进入起飞阶段。[逐次运行 CSV](https://github.com/Horma-mohamed/CrazyTask/blob/V3/Crazy%20Task%20Version%203/evaluation/run-logs/v3-attempts.csv)记录批次、任务、步数、任务结果与恢复结果；[运行日志摘录](https://github.com/Horma-mohamed/CrazyTask/blob/V3/Crazy%20Task%20Version%203/evaluation/run-logs/v3-excerpts.md)列出各次运行的可核对事件。上表的成功率仍使用 12 月 21 日的 12 次报告批次。
+
+[早期 SmolVLM、Jevol 与无模型脚本控制日志摘录](https://github.com/Horma-mohamed/CrazyTask/blob/V3/Crazy%20Task%20Version%203/evaluation/run-logs/prototype-excerpts.md)供查阅原型实验及失败原因。早期原型不计入 V3 成功率。
+
+香蕉与斑马玩偶验证了同一房间内的跨目标识别。跨房间泛化仍需实验验证。
 
 ## 四、区域搜索的现状与下一步
 
