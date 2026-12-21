@@ -8,7 +8,7 @@
 | 项目标题 | 鲁棒 CLIP 推理：多起点反攻防御 |
 | 报告版本 | v1（2026-12-18） |
 | 代码快照 | 本地已整理：`B:\DKGF\Robust-CLIP-Inference`（2026 课程版 v1） |
-| 独立代码仓库 | https://github.com/Pennyjpge/Robust-CLIP-Inference（本地仓库已整理，远程仓库待创建/推送） |
+| 独立代码仓库 | https://github.com/Pennyjpge/Robust-CLIP-Inference |
 
 > 说明：本报告是第一版进度报告，主要完成 E02 代码的整理、复现与安全评测，尚未在本版中提出新的算法组件。后续版本会补充多种子验证、自适应攻击测试和独立代码仓库的公开推送。
 
