@@ -52,6 +52,14 @@
       "mode": "hybrid",
       "group": "main",
       "expand": true
+    },
+    "rag_hc": {
+      "use_rag": true,
+      "top_k": 4,
+      "mode": "hybrid",
+      "group": "main",
+      "expand": true,
+      "strict_citations": true
     }
   },
   "chosen_v2": {

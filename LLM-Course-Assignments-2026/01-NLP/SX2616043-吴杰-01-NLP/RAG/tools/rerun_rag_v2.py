@@ -33,7 +33,7 @@ from evaluate import (  # noqa: E402
 )
 from rag_chat import ECGRAGChat  # noqa: E402
 
-ORDER = ["baseline", "rag_v1", "rag_v2", "rag_qe", "rag_hybrid", "ablation"]
+ORDER = ["baseline", "rag_v1", "rag_v2", "rag_qe", "rag_hybrid", "rag_hc", "ablation"]
 
 
 def main() -> int:

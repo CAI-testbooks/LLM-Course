@@ -81,6 +81,7 @@ SHORT_LABELS = {
     "rag_v2": "RAG-v2",
     "rag_qe": "RAG-QE",
     "rag_hybrid": "RAG-H",
+    "rag_hc": "RAG-HC",
     "ablation": "Ablation",
 }
 
@@ -147,7 +148,7 @@ def plot_groups(rows: list[dict]) -> Path:
 
 def plot_refusal_by_source() -> Path:
     recs = [json.loads(l) for l in (RESULTS_DIR / "evaluation_details.jsonl").open(encoding="utf-8")]
-    groups = [g for g in ("rag_v1", "rag_v2", "rag_qe", "rag_hybrid", "ablation")
+    groups = [g for g in ("rag_v1", "rag_v2", "rag_qe", "rag_hybrid", "rag_hc", "ablation")
               if any(r["group"] == g for r in recs)]
     stat = defaultdict(lambda: defaultdict(lambda: [0, 0]))
     for r in recs:
@@ -164,8 +165,8 @@ def plot_refusal_by_source() -> Path:
     x = range(len(order))
     width = 0.8 / max(1, len(groups))
     colors = {"rag_v1": "#2e86de", "rag_v2": "#27ae60", "rag_qe": "#8172b2",
-              "rag_hybrid": "#16a085", "ablation": "#e17055"}
-    fig, ax = plt.subplots(figsize=(8.0, 4.3), dpi=150)
+              "rag_hybrid": "#16a085", "rag_hc": "#c0392b", "ablation": "#e17055"}
+    fig, ax = plt.subplots(figsize=(9.5, 4.5), dpi=150)
     for i, g in enumerate(groups):
         vals = [stat[g][s][1] / max(1, stat[g][s][0]) for s in order]
         offsets = [v + (i - (len(groups) - 1) / 2) * width for v in x]

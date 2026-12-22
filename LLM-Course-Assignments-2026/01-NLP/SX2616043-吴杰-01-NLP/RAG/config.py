@@ -75,6 +75,11 @@ QUERY_EXPANSION = os.environ.get("RAG_QUERY_EXPANSION", "1").strip().lower() not
     "0", "false", "off", "no", "",
 )
 
+# 引用约束：Prompt 要求只引用回答实际使用的片段，避免把全部参考资料都列上。
+STRICT_CITATIONS = os.environ.get("RAG_STRICT_CITATIONS", "1").strip().lower() not in (
+    "0", "false", "off", "no", "",
+)
+
 # ---------------------------------------------------------------- 生成模型
 # 本机 2GB 显存无法加载 DeepSeek 开源权重，生成侧走 DeepSeek 官方 API。
 # 支持两种协议：OpenAI 兼容（/v1）与 Anthropic 兼容（/anthropic）。

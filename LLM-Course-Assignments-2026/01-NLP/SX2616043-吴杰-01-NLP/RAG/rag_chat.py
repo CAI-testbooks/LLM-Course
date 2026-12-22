@@ -46,6 +46,7 @@ from config import (
     REASONING_EFFORT,
     REFUSAL_SENTENCE,
     REFUSAL_TEXT,
+    STRICT_CITATIONS,
     TEMPERATURE,
     model_path,
 )
@@ -58,6 +59,24 @@ RAG_PROMPT_TEMPLATE = """你是心电专科问答助手。
 1. 使用中文回答用户；
 2. 如果参考资料没有相关信息，直接回复【我无法回答该问题，现有资料没有相关内容】，禁止编造；
 3. 回答末尾附上引用的来源片段编号，格式：【引用：#1 / #2】；
+4. 不要输出和问题无关的内容。
+
+参考资料：
+{context}
+
+对话历史：
+{chat_history}
+
+用户问题：
+{question}"""
+
+# 引用约束版 RAG Prompt：只允许引用回答中实际用到的片段，避免把 4 条资料全部列上
+RAG_PROMPT_TEMPLATE_CITATION = """你是心电专科问答助手。
+你只能根据下面给出的参考资料回答用户问题，参考资料是英文临床心电病历文本。
+要求：
+1. 使用中文回答用户；
+2. 如果参考资料没有相关信息，直接回复【我无法回答该问题，现有资料没有相关内容】，禁止编造；
+3. 回答末尾只列出直接支持你回答中具体结论的来源片段编号，格式：【引用：#1 / #2】；没有被回答实际使用的片段不要列入，不要为了凑数引用全部资料；
 4. 不要输出和问题无关的内容。
 
 参考资料：
@@ -587,7 +606,8 @@ class ECGRAGChat:
 
     def __init__(self, group: str = "main", top_k: int = DEFAULT_TOP_K,
                  retrieval_mode: str = DEFAULT_RETRIEVAL_MODE, load_llm: bool = True,
-                 verbose: bool = True, use_query_expansion: bool | None = None):
+                 verbose: bool = True, use_query_expansion: bool | None = None,
+                 strict_citations: bool | None = None):
         from transformers import AutoTokenizer
 
         self.top_k = top_k
@@ -596,6 +616,8 @@ class ECGRAGChat:
         self.verbose = verbose
         self.use_query_expansion = (QUERY_EXPANSION if use_query_expansion is None
                                     else bool(use_query_expansion))
+        self.strict_citations = (STRICT_CITATIONS if strict_citations is None
+                                 else bool(strict_citations))
         self._retrievers: dict[str, Retriever] = {}
         self._llm: DeepSeekClient | AnthropicClient | None = None
         # 评测并发时保护 CPU 编码与 Chroma 查询（LLM 调用本身可并发）
@@ -670,16 +692,20 @@ class ECGRAGChat:
                group: str | None = None, top_k: int | None = None,
                retrieval_mode: str | None = None,
                max_new_tokens: int = MAX_NEW_TOKENS,
-               generate_fn=None, use_query_expansion: bool | None = None) -> dict:
+               generate_fn=None, use_query_expansion: bool | None = None,
+               strict_citations: bool | None = None) -> dict:
         question = (question or "").strip()
         expand = (self.use_query_expansion if use_query_expansion is None
                   else bool(use_query_expansion))
+        strict_cite = (self.strict_citations if strict_citations is None
+                       else bool(strict_citations))
         if not question:
             return {"answer": "请输入有效问题后再发送。", "sources": [], "cited": [],
                     "warnings": ["空输入，未触发检索"], "refused": False,
                     "prompt_tokens_est": 0, "usage": {}, "model_id": self.llm.model_id if self._llm else "",
                     "group": group or self.group, "use_rag": use_rag,
                     "retrieval_mode": retrieval_mode or self.retrieval_mode,
+                    "strict_citations": bool(use_rag and strict_cite),
                     "query_expansion": {"enabled": bool(use_rag and expand), "matched": [],
                                         "query": question}}
 
@@ -723,7 +749,11 @@ class ECGRAGChat:
         if len(trimmed_history) < len(list(history or [])):
             warnings.append(f"历史已截断：{len(list(history or []))} → {len(trimmed_history)} 条")
 
-        prompt = (RAG_PROMPT_TEMPLATE if use_rag else BASELINE_PROMPT_TEMPLATE).format(
+        if use_rag:
+            template = RAG_PROMPT_TEMPLATE_CITATION if strict_cite else RAG_PROMPT_TEMPLATE
+        else:
+            template = BASELINE_PROMPT_TEMPLATE
+        prompt = template.format(
             context=context,
             chat_history=history_text,
             question=question,
@@ -756,6 +786,7 @@ class ECGRAGChat:
             "group": group,
             "use_rag": use_rag,
             "retrieval_mode": mode,
+            "strict_citations": bool(use_rag and strict_cite),
             "query_expansion": {
                 "enabled": bool(use_rag and expand),
                 "matched": [{"zh": h["zh"], "en": h["en"]} for h in expansion_hits],
@@ -794,6 +825,8 @@ def main(argv=None) -> int:
     parser.add_argument("--no-rag", action="store_true", help="基线模式：不检索直接回答")
     parser.add_argument("--no-expand", action="store_true",
                         help="关闭中英术语扩展（只用原始中文 query 检索，供对照）")
+    parser.add_argument("--no-strict-citations", action="store_true",
+                        help="使用旧版引用要求（不限制只引用实际用到的片段）")
     parser.add_argument("--max-new-tokens", type=int, default=MAX_NEW_TOKENS, help="生成最大 token")
     parser.add_argument("--retrieval-only", action="store_true", help="只检索并打印 chunk，不调用 LLM")
     parser.add_argument("--json", action="store_true", help="以 JSON 输出结果")
@@ -802,7 +835,8 @@ def main(argv=None) -> int:
     try:
         chat = ECGRAGChat(group=args.group, top_k=args.top_k, retrieval_mode=args.mode,
                           load_llm=not args.retrieval_only,
-                          use_query_expansion=not args.no_expand)
+                          use_query_expansion=not args.no_expand,
+                          strict_citations=not args.no_strict_citations)
     except IndexMissingError as exc:
         print(f"[错误] {exc}")
         return 2

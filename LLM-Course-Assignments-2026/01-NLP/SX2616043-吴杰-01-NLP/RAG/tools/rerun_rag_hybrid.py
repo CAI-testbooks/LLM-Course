@@ -34,7 +34,7 @@ from rag_chat import ECGRAGChat  # noqa: E402
 from plot_results import plot_refusal_by_source  # noqa: E402
 
 GROUP = "rag_hybrid"
-ORDER = ["baseline", "rag_v1", "rag_v2", "rag_qe", "rag_hybrid", "ablation"]
+ORDER = ["baseline", "rag_v1", "rag_v2", "rag_qe", "rag_hybrid", "rag_hc", "ablation"]
 CFG = {"use_rag": True, "top_k": 4, "mode": "hybrid", "group": "main", "expand": True}
 
 
