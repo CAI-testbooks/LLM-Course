@@ -1,0 +1,13 @@
+# 模型权重与向量库等可再生的大文件（超过 GitHub 单文件 100MB 限制，不纳入版本管理）
+models/
+RAG/chroma_db/
+RAG/cache/
+RAG/logs/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/
+.vscode/
