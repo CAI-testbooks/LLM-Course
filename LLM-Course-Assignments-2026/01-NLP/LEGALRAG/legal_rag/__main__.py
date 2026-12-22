@@ -6,12 +6,14 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
+from .knowledge_graph import RELATIONS, build_graph, neighborhood, open_graph
 from .qa import ModelError, ask
 from .retrieval import RANKERS, search
 from .store import OFFICIAL_PORTAL, build, graph, open_database, stats
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATABASE = ROOT / "data" / "legal.sqlite3"
+DEFAULT_GRAPH = ROOT / "data" / "knowledge.sqlite3"
 DEFAULT_DATASET = ROOT / "data" / "chinese-law-dataset"
 DEFAULT_MODEL = "qwen2.5:3b"
 DEFAULT_OLLAMA = "http://127.0.0.1:11434"
@@ -40,8 +42,16 @@ def parser():
     commands.add_parser("stats", help="统计独立法条与引用关系")
     query = commands.add_parser("search", help="检索法条")
     query.add_argument("--graph", action="store_true", help="补充被明确引用的法条")
-    neighborhood = commands.add_parser("graph", help="输出指定法条的归属与引用邻居")
-    neighborhood.add_argument("article_id")
+    article_graph = commands.add_parser("graph", help="输出指定法条的归属与引用邻居")
+    article_graph.add_argument("article_id")
+    kg_build = commands.add_parser("kg-build", help="从已有索引构建独立的法律知识图谱")
+    kg_show = commands.add_parser("kg-show", help="查询图谱节点的入边、出边和证据")
+    for command in (kg_build, kg_show):
+        command.add_argument("--graph-db", type=Path, default=DEFAULT_GRAPH, help="知识图谱 SQLite 路径")
+    kg_show.add_argument("node", help="带类型的节点 ID，例如 concept:押金")
+    kg_show.add_argument("--relation", choices=RELATIONS)
+    kg_show.add_argument("--limit", type=bounded_limit, default=10)
+    kg_show.add_argument("--offset", type=int, default=0, help="跳过前几条关系")
     qa = commands.add_parser("ask", help="使用本地 Ollama 生成带法条引用的回答")
     qa.add_argument("--no-graph", action="store_true", help="仅使用直接检索结果")
     qa.add_argument("--model", default=os.getenv("OLLAMA_MODEL") or DEFAULT_MODEL)
@@ -84,6 +94,13 @@ def print_answer(result):
 def main():
     args = parser().parse_args()
     try:
+        if args.command == "kg-build":
+            print_json(build_graph(args.db, args.graph_db))
+            return 0
+        if args.command == "kg-show":
+            with closing(open_graph(args.graph_db)) as db:
+                print_json(neighborhood(db, args.node, args.relation, args.limit, args.offset))
+            return 0
         if args.command == "build":
             build(args.dataset, args.db)
         with closing(open_database(args.db)) as db:

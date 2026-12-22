@@ -1,10 +1,13 @@
 import json
+import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
+from legal_rag.knowledge_graph import build_graph, neighborhood, open_graph
 from legal_rag.qa import ModelError, ask, validated_sections
 from legal_rag.retrieval import search
 from legal_rag.store import build, graph, open_database, stats
@@ -48,6 +51,39 @@ class SmokeTest(unittest.TestCase):
         self.assertEqual([row["related_id"] for row in neighbors], ["contract-1", "contract-2"])
         self.assertIn("合同法第一条、第二条", neighbors[1]["evidence"])
         self.assertEqual(search(self.db, "住房租赁条例第一条", expand_graph=True)[1]["match"], "citation")
+
+    def test_knowledge_graph_build_and_traversal(self):
+        output = self.database.with_name("knowledge.sqlite3")
+        report = build_graph(self.database, output)
+        self.assertEqual(report["edges"], {"contains": 4, "classified_as": 2, "mentions": 2, "cites": 2})
+        self.assertEqual(build_graph(self.database, output), report)
+        with closing(open_graph(output)) as db:
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+            first = neighborhood(db, "concept:押金", "mentions", limit=1)
+            second = neighborhood(db, "concept:押金", "mentions", limit=1, offset=1)
+            self.assertTrue(first["has_more"])
+            self.assertFalse(second["has_more"])
+            self.assertEqual(first["edges"][0]["evidence"], "当事人应当依约返还押金。")
+            self.assertTrue(first["edges"][0]["neighbor_url"].endswith("/laws/contract.json"))
+            article_id = second["edges"][0]["source"]
+            self.assertEqual(article_id, "article:rent-1")
+            outgoing = neighborhood(db, article_id, "cites")["edges"]
+            self.assertEqual([edge["target"] for edge in outgoing], ["article:contract-1", "article:contract-2"])
+            self.assertIn("合同法第一条", outgoing[0]["evidence"])
+            owner = neighborhood(db, article_id, "contains")["edges"][0]["source"]
+            self.assertEqual(neighborhood(db, owner, "classified_as")["edges"][0]["target"], "category:法律")
+            with self.assertRaises(ValueError):
+                neighborhood(db, "article:pending-1")
+
+    def test_graph_build_protects_existing_files(self):
+        with self.assertRaises(ValueError):
+            build_graph(self.database, self.database)
+        self.assertEqual(stats(self.db)["articles"], 4)
+        other = self.database.with_name("notes.txt")
+        other.write_text("保留", encoding="utf-8")
+        with self.assertRaises((ValueError, sqlite3.DatabaseError)):
+            build_graph(self.database, other)
+        self.assertEqual(other.read_text(encoding="utf-8"), "保留")
 
     def test_ollama_round_trip(self):
         requests = []

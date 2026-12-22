@@ -51,7 +51,32 @@ python -X utf8 -m legal_rag search '房东不退押金怎么办' --ranker bm25 -
 python -X utf8 -m legal_rag search '房东不退押金怎么办' --ranker tfidf --limit 5
 ```
 
-本地烟雾测试通过模拟 Ollama HTTP 接口验证问答和引用校验。运行测试无需下载模型或访问外网。
+## 知识图谱构建与查询
+
+`kg-build` 只读打开已有的法条索引，把实体和有向关系写入独立文件 `data/knowledge.sqlite3`。可直接使用上一版的法条索引。图谱保留语料提交号，以及法律、法条所属文件的来源链接。构建和查询仅依赖 Python 标准库。更换语料或概念词表后，重新运行构建命令即可。
+
+| 起点 | 关系 | 终点 | 构建依据 |
+| --- | --- | --- | --- |
+| 法律文件 | `classified_as` | 法规类别 | 语料的类别字段 |
+| 法律文件 | `contains` | 法条 | 法条所属的文件 ID |
+| 法条 | `cites` | 法条 | 法条索引中已解析的有向引用，保留用于匹配的文本 |
+| 法条 | `mentions` | 法律概念 | 正文包含词表中的字面表达，保留首次命中附近的原文，每对节点只连一次 |
+
+在上述语料快照上，图谱包含 1,510 个法律文件、55,938 条法条、8 种类别和 10 个概念。66,093 条关系中有 7,635 条法条引用和 1,010 条概念提及。概念词表在 `legal_rag/knowledge_graph.py` 的 `CONCEPTS` 中维护。字面匹配可能遗漏同义表述；`mentions` 供发现候选条文，具体适用条件仍需阅读条文。问答的图谱扩展继续沿 `cites` 关系补充证据。
+
+例如，“押金”命中 21 条法条。先找提到押金的条文，再查看其中《电子商务法》第七十八条引用的法条。查询结果会列出边的起点、终点、邻居名称和可用证据。
+
+```powershell
+python -X utf8 -m legal_rag kg-build
+python -X utf8 -m legal_rag kg-show 'concept:押金' --relation mentions --limit 2
+python -X utf8 -m legal_rag kg-show 'article:e-commerce-law-0078' --relation cites
+```
+
+每页默认输出 10 条关系。`has_more` 为真时，使用相同的 `--limit` 并将 `--offset` 增加一页的条数。构建时可以用全局参数 `--db` 指定输入索引，构建和查询均可用子命令参数 `--graph-db` 指定图谱文件。
+
+## 本地验证
+
+测试覆盖图谱重建、概念证据、引用方向、分页和已有文件保护。问答与引用校验通过模拟 Ollama HTTP 接口验证。运行测试无需下载模型或访问外网。
 
 ```powershell
 python -X utf8 -m unittest discover -s tests -v
