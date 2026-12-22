@@ -1,0 +1,2 @@
+# Added to the already accepted PR05-03B runtime; no model download.
+opencc-python-reimplemented==0.1.7

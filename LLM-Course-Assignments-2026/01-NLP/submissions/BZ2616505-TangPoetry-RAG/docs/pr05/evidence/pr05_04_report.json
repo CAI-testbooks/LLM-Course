@@ -1,0 +1,66 @@
+{
+  "stage": "PR05-04",
+  "status": "PASSED",
+  "generated_at": "2026-12-21T22:46:33.674639+00:00",
+  "input_pins": {
+    "method": "pr05-04-hybrid-v1",
+    "corpus_report_sha256": "e62876d382588eb43339509b284a40b5e3c184efd72a16cf917662dd873eeeef",
+    "documents_sha256": "289f615320cb090c8af2233329eaac5ebde78d3a36848588afee6b69e06f8e3f",
+    "chunks_sha256": "ebbf4329b9087abcce48b5c39f6d302d57aca82ba3e458da1dae32a2d582276c",
+    "pr05_03b_report_sha256": "bf9313799242992b797df8fc7f23f972ceab408004170ea1fddc0c196f378332",
+    "upstream_index_sha256": {
+      "vectors.sqlite3": "d3a2d8582b91edd763b4c1b3e32d8ec7c94a785873712f9d280a12e5db9607b4",
+      "vectors.faiss": "6ee16fff448fda9c25de3e0b548717efb09023cb13cbd9b15eae890608c7d884"
+    },
+    "model_sha256": "950f4a8e5e19477a6d3c26d2f162233c20002c601f75e4b002e3239997821167",
+    "server_sha256": "995f66222bbfe5118c35ebc4e4850e8569ac630770dfc80bc86acd95b14c7aa3",
+    "builder_sha256": "27f68fa0a627ec3d0ed7f2164b044c8dca12f229f403fb2789f21ea0296fb0a7",
+    "representation": "OpenCC t2s + NFKC + casefold + Unicode letters/numbers, search only",
+    "opencc_version": "0.1.7",
+    "bm25_weights": [
+      5.0,
+      3.0,
+      1.0
+    ],
+    "rrf_k": 60,
+    "channel_depth": 100
+  },
+  "counts": {
+    "documents": 149028,
+    "chunks": 150939,
+    "vectors": 130315,
+    "chunks_by_dataset": {
+      "openqts": 48898,
+      "chinese_poetry_b1": 58112,
+      "chinese_poetry_b2": 43929
+    }
+  },
+  "normalization_scope": "search_only",
+  "historical_adjudication_completed": false,
+  "all_source_chunks_preserved": true,
+  "faiss_reused_without_reembedding": true,
+  "retrieval_modes": [
+    "dense",
+    "bm25",
+    "structured",
+    "hybrid"
+  ],
+  "retrieval_fusion": "RRF",
+  "smoke_test": {
+    "string_token_cosine": 0.999815766498342,
+    "duplicate_cosine": 0.9998371228231222,
+    "related_cosine": 0.8996681356183726,
+    "unrelated_cosine": 0.2737888377108876
+  },
+  "diagnostic_cases": 6,
+  "diagnostic_status": "PASSED",
+  "channel_ablation_cases": 4,
+  "retrieval_accuracy_evaluated": false,
+  "source_inputs_unchanged": true,
+  "elapsed_seconds": 162.594,
+  "output_artifact_sha256": {
+    "hybrid.sqlite3": "5214ed86f5ae2b0529055adae444a8a5c6368e8f619fe27f2bf2e8179f789546",
+    "retrieval_diagnostics.json": "376b6a388ef948839aff7af789b19d96e3a975efea834dc2d3c90a7fa6dc0c7f"
+  },
+  "interpretation": "Persistent hybrid retrieval and evidence lineage verified. No RAG generation or gold benchmark yet."
+}

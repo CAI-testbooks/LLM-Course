@@ -1,0 +1,186 @@
+{
+  "mode": "dense_baseline",
+  "case": {
+    "case_id": "Q11",
+    "category": "QUOTE",
+    "question": "“无边落木萧萧下，不尽长江滚滚来”出自哪条唐诗记录？请提供原文和出处。",
+    "filters": {},
+    "gold_predicate": {
+      "quote": "无边落木萧萧下，不尽长江滚滚来"
+    },
+    "expected_decision": "SOURCE_RECORDS",
+    "normalized_predicate": {
+      "quote": "无边落木萧萧下不尽长江滚滚来"
+    },
+    "normalized_filters": {},
+    "source_match_count": 1,
+    "source_matches": [
+      {
+        "document_id": "RD-e1575000db20b156e40cbe9cd5d2283a5e524aad4aabccb96e83a63ff0f01070",
+        "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_227_090_01@index:11345::self",
+        "title_as_recorded": "登高",
+        "author_as_recorded": "杜甫",
+        "dataset": "openqts",
+        "source_text_sha256": "c0e124f60cf7258c2de65e57a315e217c6ebc472372c998f67be258182494719"
+      }
+    ],
+    "gold_relevant_document_ids": [
+      "RD-e1575000db20b156e40cbe9cd5d2283a5e524aad4aabccb96e83a63ff0f01070"
+    ],
+    "oracle_consistent": true
+  },
+  "pack": {
+    "schema_version": "1.0.0",
+    "method": "pr05-08-dense-only-evidence-ablation-v1",
+    "status": "NO_DIRECT_EVIDENCE",
+    "question": "“无边落木萧萧下，不尽长江滚滚来”出自哪条唐诗记录？请提供原文和出处。",
+    "filters": {},
+    "query_hints": {
+      "titles": [],
+      "quotes": [
+        "无边落木萧萧下不尽长江滚滚来"
+      ]
+    },
+    "initial_retrieval_top_vector_ids": [
+      47805,
+      116732,
+      19795,
+      114129,
+      80271,
+      127417,
+      76138,
+      42979,
+      66767,
+      12522,
+      44967,
+      77630,
+      123147,
+      31525,
+      52426,
+      123566,
+      101901,
+      67339,
+      57311,
+      73735,
+      101077,
+      30741,
+      111732,
+      87572,
+      125946,
+      24401,
+      112923,
+      42691,
+      25019,
+      85894,
+      43380,
+      101886,
+      12507,
+      28471,
+      123550,
+      84046,
+      123907,
+      40037,
+      40243,
+      123933,
+      73719,
+      85599,
+      115289,
+      101060,
+      26679,
+      115863,
+      120592,
+      61824,
+      15227,
+      126429
+    ],
+    "initial_retrieval_query_seconds": 0.1951,
+    "eligible_vector_count": 130315,
+    "direct_match_vector_groups": 0,
+    "considered_vector_groups": 50,
+    "direct_pool_truncated": false,
+    "candidate_witness_spans": 0,
+    "distinct_citation_spans": 0,
+    "selected_citation_count": 0,
+    "selected_passage_characters": 0,
+    "limits": {
+      "max_citations": 8,
+      "max_passage_characters": 2400,
+      "actual_qwen_token_budget_validated": false
+    },
+    "citations": [],
+    "model_context": [],
+    "evidence_summary": {
+      "recorded_author_names": [],
+      "recorded_author_names_as_recorded": [],
+      "author_name_comparison_scope": "search_normalized_only",
+      "distinct_passage_sha256_count": 0,
+      "distinct_search_normalized_passage_count": 0,
+      "source_datasets": [],
+      "candidate_conflict_flags": [],
+      "multiple_recorded_author_names": false,
+      "multiple_distinct_passages": false,
+      "scope": "Observed selected evidence only; different passages may be different poems, not necessarily variants."
+    },
+    "generation_policy": "ABSTAIN_NO_EVIDENCE",
+    "historical_adjudication_completed": false,
+    "interpretation": "Dense-only candidates; no full-index direct expansion.",
+    "elapsed_seconds": 0.2076
+  },
+  "trace": {
+    "question": "“无边落木萧萧下，不尽长江滚滚来”出自哪条唐诗记录？请提供原文和出处。",
+    "evidence_status": "NO_DIRECT_EVIDENCE",
+    "model_called": false,
+    "prompt_token_budget_validated": false,
+    "decision_origin": "DETERMINISTIC_NO_EVIDENCE",
+    "plan": {
+      "decision": "ABSTAIN",
+      "citation_ids": []
+    },
+    "answer": {
+      "decision": "ABSTAIN",
+      "refusal_reason": "NO_DIRECT_EVIDENCE",
+      "answer_text": "未检索到与指定题名或引文直接匹配的证据，不能据此给出确定答案。",
+      "citations": [],
+      "historical_adjudication_completed": false
+    },
+    "citation_integrity_validated": true
+  },
+  "answer": {
+    "decision": "ABSTAIN",
+    "refusal_reason": "NO_DIRECT_EVIDENCE",
+    "answer_text": "未检索到与指定题名或引文直接匹配的证据，不能据此给出确定答案。",
+    "citations": [],
+    "historical_adjudication_completed": false
+  },
+  "score": {
+    "case_id": "Q11",
+    "category": "QUOTE",
+    "expected_decision": "SOURCE_RECORDS",
+    "actual_decision": "ABSTAIN",
+    "answer_correct": false,
+    "unsupported_response_proxy": false,
+    "citation_counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "bad_spans": 0,
+      "predicted_witness_count": 0,
+      "gold_witness_count": 1
+    },
+    "evidence_pack_counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "bad_spans": 0,
+      "predicted_witness_count": 0,
+      "gold_witness_count": 1
+    },
+    "model_called": false,
+    "raw_model_plan_validated": null,
+    "guardrail_action": null,
+    "model_contract_error": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "elapsed_seconds": 0.208
+  }
+}

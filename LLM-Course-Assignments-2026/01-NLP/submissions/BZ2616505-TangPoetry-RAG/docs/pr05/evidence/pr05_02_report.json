@@ -1,0 +1,112 @@
+{
+  "stage": "PR05-02",
+  "method": "pr05-02-source-witness-corpus-v1",
+  "status": "PASSED",
+  "generated_at": "2026-12-21T14:35:52.899063+00:00",
+  "gate5_report_sha256": "e058604597c284e3090fabd4549315a0891aadbb3b9fff37ba293a32ed5a5bb7",
+  "inputs": {
+    "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\v1\\source_datasets.jsonl": "49072f1c63065e59044f07a4741b4f13fed219801bfa084d8e583ab41c8e569f",
+    "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\v1\\source_records.jsonl": "8bd7ae706690620616631b00fdef3abde625223bd14b7e2a2b32302ba1093c54",
+    "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\v1\\source_occurrences.jsonl": "012fe87596b298487ccbae282f02b715a114d5da00a3de90918557fb47f07ab0",
+    "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\v1\\text_versions.jsonl": "1bd7147933d37a71299ccc1c63098d7d3ffe25964784557e7064bf30594883d2",
+    "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\v1\\work_candidates.jsonl": "b2ffce620f057ccbf222bb196c10a0b67dd7a0e6a18579d7b91c83d1ce57cd48",
+    "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\pr04_gate5_20261218_000808_239251\\lineage\\source_witness_index.jsonl": "1133a8bf3db2383676eb9698dd96e807436ea6ea5d14c9d524422acfaa1f4960",
+    "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\pr04_gate5_20261218_000808_239251\\lineage\\candidate_entity_index.jsonl": "bac15850edc1d304f2702570b709203a357d2ff55cf0bd72c7d56c4f1dd2ecfb",
+    "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\pr04_gate5_20261218_000808_239251\\lineage\\noncandidate_exceptions.jsonl": "b603bd3bf5e84c61699e11a1296b65a3ccee2ccb8bfc68b904f5c3cdf387ecca",
+    "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\pr04_gate5_20261218_000808_239251\\gate5_report.json": "e058604597c284e3090fabd4549315a0891aadbb3b9fff37ba293a32ed5a5bb7"
+  },
+  "max_chunk_unicode_codepoints": 384,
+  "overlap_codepoints": 48,
+  "embedding_token_budget_validated": false,
+  "historical_adjudication_completed": false,
+  "source_occurrences": 149208,
+  "eligible_source_documents": 149028,
+  "candidate_groups": 107180,
+  "retrieval_chunks": 150939,
+  "documents_by_dataset": {
+    "openqts": 48300,
+    "chinese_poetry_b1": 57427,
+    "chinese_poetry_b2": 43301
+  },
+  "documents_by_provisional_work_type": {
+    "UNKNOWN_COMPOSITE": 148532,
+    "SINGLE_POEM": 496
+  },
+  "excluded_sources": 180,
+  "excluded_reasons": {
+    "PUNCTUATION_OR_NORMALIZATION_EMPTY": 176,
+    "EMPTY_OR_WHITESPACE": 4
+  },
+  "documents_with_multiple_chunks": 1262,
+  "max_observed_chunk_chars": 384,
+  "whitespace_only_chunks": 0,
+  "source_inputs_unchanged": true,
+  "output_audit": {
+    "documents": 149028,
+    "chunks": 150939,
+    "excluded_sources": 180,
+    "documents_by_dataset": {
+      "openqts": 48300,
+      "chinese_poetry_b1": 57427,
+      "chinese_poetry_b2": 43301
+    },
+    "exact_chunk_coverage": true
+  },
+  "samples": {
+    "openqts": {
+      "document_id": "RD-59142dfbb051b67590aeda6a9bd32f7efcb4222b7e48666c069087179f2e98a2",
+      "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_001_001_01@index:0::self",
+      "title_as_recorded": "帝京篇十首 一",
+      "author_as_recorded": "李世民",
+      "source_file_path": "data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json",
+      "occurrence_locator": {
+        "json_pointer": "/0/poem",
+        "fragment_index_zero_based": null,
+        "fragment_field_name": "poem",
+        "source_sequence_label": "1",
+        "source_title_as_recorded": "帝京篇十首 一",
+        "source_volume_as_recorded": 1
+      },
+      "text_preview": "秦川雄帝宅\n函谷壯皇居\n綺殿千尋起\n離宮百雉餘\n連甍遙接漢\n飛觀迥凌虛\n雲日隱層闕\n風煙出綺疏"
+    },
+    "chinese_poetry_b1": {
+      "document_id": "RD-91cfecffeaedf07c686369f297f1220dd87086445087cc46d13bc5f3f8fe892b",
+      "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.0.json#3ad6d468-7ff1-4a7b-8b24-a27d70d00ed4@index:0::self",
+      "title_as_recorded": "帝京篇十首 一",
+      "author_as_recorded": "太宗皇帝",
+      "source_file_path": "data/raw/chinese-poetry/全唐诗/poet.tang.0.json",
+      "occurrence_locator": {
+        "json_pointer": "/0/paragraphs",
+        "fragment_index_zero_based": null,
+        "fragment_field_name": "paragraphs",
+        "source_sequence_label": null,
+        "source_title_as_recorded": "帝京篇十首 一",
+        "source_volume_as_recorded": null
+      },
+      "text_preview": "秦川雄帝宅，函谷壯皇居。\n綺殿千尋起，離宮百雉餘。\n連甍遙接漢，飛觀迥凌虛。\n雲日隱層闕，風煙出綺疎。"
+    },
+    "chinese_poetry_b2": {
+      "document_id": "RD-af83544ced5a261a5af2f41633609dbc1b7cdffa5f797808350b78d0c2a2cc8d",
+      "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/001.json#no-native-id@index:0::self",
+      "title_as_recorded": "帝京篇十首",
+      "author_as_recorded": "李世民",
+      "source_file_path": "data/raw/chinese-poetry/御定全唐詩/json/001.json",
+      "occurrence_locator": {
+        "json_pointer": "/0/paragraphs",
+        "fragment_index_zero_based": null,
+        "fragment_field_name": "paragraphs",
+        "source_sequence_label": "1",
+        "source_title_as_recorded": "帝京篇十首",
+        "source_volume_as_recorded": "卷一"
+      },
+      "text_preview": "秦川雄帝宅，函谷壯皇居。綺殿千尋起，離宮百雉餘。\n連薨遙接漢，飛觀迥淩虛。雲日隱層闕，風煙出綺疏。\n岩廊罷機務，崇文聊駐輦。玉匣啟龍圖，金繩披鳳篆。\n韋編斷仍續，縹帙舒還卷。對此乃淹留，欹案觀墳典。\n"
+    }
+  },
+  "output_artifact_sha256": {
+    "documents.jsonl": "289f615320cb090c8af2233329eaac5ebde78d3a36848588afee6b69e06f8e3f",
+    "chunks.jsonl": "ebbf4329b9087abcce48b5c39f6d302d57aca82ba3e458da1dae32a2d582276c",
+    "excluded_sources.jsonl": "7e5cd5750b4a4a04a370552d159704037d8657916b17023dd4c50dc3c6821729"
+  },
+  "interpretation": "Per-source witnesses, not distinct historically confirmed poems. Chunk boundaries are retrieval windows only.",
+  "elapsed_seconds": 35.09
+}

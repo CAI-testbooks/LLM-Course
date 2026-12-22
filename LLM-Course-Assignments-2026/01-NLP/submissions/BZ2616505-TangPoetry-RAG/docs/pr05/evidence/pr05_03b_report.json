@@ -1,0 +1,101 @@
+{
+  "stage": "PR05-03B",
+  "status": "PASSED",
+  "generated_at": "2026-12-21T20:01:19.334085+00:00",
+  "input_pins": {
+    "schema": "pr05-03b-v1",
+    "chunks_sha256": "ebbf4329b9087abcce48b5c39f6d302d57aca82ba3e458da1dae32a2d582276c",
+    "chunk_count": 150939,
+    "corpus_report_sha256": "e62876d382588eb43339509b284a40b5e3c184efd72a16cf917662dd873eeeef",
+    "pilot_report_sha256": "b1472a6509fa497fd0aca16b799ad3489cbeaaeb001ab75187fc3f2623251423",
+    "model_sha256": "950f4a8e5e19477a6d3c26d2f162233c20002c601f75e4b002e3239997821167",
+    "model_revision": "5acb8bca3a08db0f893e9c9f9a99861a095f2597",
+    "runtime_version": "version: 1.2.0-dev (build 13468, commit 87a9305f0)\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "server_binary_sha256": "995f66222bbfe5118c35ebc4e4850e8569ac630770dfc80bc86acd95b14c7aa3",
+    "server_settings": [
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8082",
+      "--embedding",
+      "--pooling",
+      "cls",
+      "--ctx-size",
+      "8192",
+      "--parallel",
+      "4",
+      "--batch-size",
+      "2048",
+      "--ubatch-size",
+      "2048",
+      "--threads",
+      "8",
+      "--threads-batch",
+      "8",
+      "--n-gpu-layers",
+      "0"
+    ],
+    "dimension": 1024,
+    "token_limit": 2048,
+    "builder_sha256": "4b6716752d964e6ce8b2aa6af82d2de61750a93e3672952d093b3d8e56780bfa",
+    "pilot_client_sha256": "ef2f88362816718d379cfa12b54d8adbf957ee9c9dadb38ae08d9845c5e8f040",
+    "deduplication": "exact UTF-8 search_text equality; SHA256 plus string comparison",
+    "vector_format": "float32 little-endian; unit normalized",
+    "faiss_type": "IndexFlatIP"
+  },
+  "model_origin": "BAAI/bge-m3",
+  "model_format": "third-party GGUF Q8_0",
+  "source_chunk_count": 150939,
+  "unique_search_texts": 130315,
+  "all_source_chunks_mapped": true,
+  "exact_duplicate_chunks_reused": 20624,
+  "chunk_counts_by_dataset": {
+    "chinese_poetry_b1": 58112,
+    "chinese_poetry_b2": 43929,
+    "openqts": 48898
+  },
+  "full_corpus_embeddings_built": true,
+  "full_corpus_token_budget_validated": true,
+  "vector_count": 130315,
+  "vector_dimension": 1024,
+  "stored_vector_payload_bytes": 533770240,
+  "vector_audit": {
+    "unique_vectors_verified": 130315,
+    "norm_min": 0.9999999451951737,
+    "norm_max": 1.0000000555090185,
+    "token_min": 18,
+    "token_max": 489,
+    "unique_input_tokens": 12705153
+  },
+  "faiss_index": {
+    "type": "IndexFlatIP",
+    "metric": "inner_product_on_unit_vectors",
+    "ntotal": 130315,
+    "dimension": 1024,
+    "exact_index": true,
+    "reconstructed_vectors_verified": 130315,
+    "self_query_count": 16,
+    "self_id_in_top5": 16,
+    "self_query_top1_score_min": 0.9999998807907104,
+    "self_query_top1_score_max": 1.0000001192092896,
+    "self_query_ties_allowed": true
+  },
+  "sqlite_integrity_check": "PASSED",
+  "historical_adjudication_completed": false,
+  "source_and_model_unchanged": true,
+  "package_versions": {
+    "numpy": "2.2.6",
+    "faiss": "1.13.2"
+  },
+  "session": {
+    "resumed_vectors": 0,
+    "new_vectors": 130315,
+    "embedding_session_seconds": 14521.75,
+    "total_seconds": 14592.469
+  },
+  "output_artifact_sha256": {
+    "vectors.sqlite3": "d3a2d8582b91edd763b4c1b3e32d8ec7c94a785873712f9d280a12e5db9607b4",
+    "vectors.faiss": "6ee16fff448fda9c25de3e0b548717efb09023cb13cbd9b15eae890608c7d884"
+  },
+  "interpretation": "All retrieval chunks map to exact-text-shared dense vectors. No historical entity merges and no retrieval relevance evaluation yet."
+}

@@ -1,0 +1,410 @@
+{
+  "benchmark_version": "pr05-08-fixed-source-oracle-36-v1",
+  "frozen_before_model_inference": true,
+  "case_count": 36,
+  "notes": "Hand-authored fixed questions and predicates; source-record relevance not historical ground truth. No PR05-04/05/06/07 diagnostic poem recycled. Historical refusal queries are policy tests, not historical fact labels. No case may be silently dropped.",
+  "cases": [
+    {
+      "case_id": "Q01",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《登鹳雀楼》在资料库中的原文及出处。",
+      "filters": {
+        "author": "王之涣"
+      },
+      "gold_predicate": {
+        "title_prefix": "登鹳雀楼"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q02",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《黄鹤楼》在资料库中的原文及出处。",
+      "filters": {
+        "author": "崔颢"
+      },
+      "gold_predicate": {
+        "title_prefix": "黄鹤楼"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q03",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《望庐山瀑布》在资料库中的原文及出处。",
+      "filters": {
+        "author": "李白"
+      },
+      "gold_predicate": {
+        "title_prefix": "望庐山瀑布"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q04",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《早发白帝城》在资料库中的原文及出处。",
+      "filters": {
+        "author": "李白"
+      },
+      "gold_predicate": {
+        "title_prefix": "早发白帝城"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q05",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《山居秋暝》在资料库中的原文及出处。",
+      "filters": {
+        "author": "王维"
+      },
+      "gold_predicate": {
+        "title_prefix": "山居秋暝"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q06",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《枫桥夜泊》在资料库中的原文及出处。",
+      "filters": {
+        "author": "张继"
+      },
+      "gold_predicate": {
+        "title_prefix": "枫桥夜泊"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q07",
+      "category": "QUOTE",
+      "question": "“大漠孤烟直，长河落日圆”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "大漠孤烟直，长河落日圆"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q08",
+      "category": "QUOTE",
+      "question": "“会当凌绝顶，一览众山小”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "会当凌绝顶，一览众山小"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q09",
+      "category": "QUOTE",
+      "question": "“海上生明月，天涯共此时”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "海上生明月，天涯共此时"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q10",
+      "category": "QUOTE",
+      "question": "“海内存知己，天涯若比邻”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "海内存知己，天涯若比邻"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q11",
+      "category": "QUOTE",
+      "question": "“无边落木萧萧下，不尽长江滚滚来”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "无边落木萧萧下，不尽长江滚滚来"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q12",
+      "category": "QUOTE",
+      "question": "“劝君更尽一杯酒，西出阳关无故人”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "劝君更尽一杯酒，西出阳关无故人"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q13",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《送友人》中含有“青山横北郭”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "送友人",
+        "quote": "青山横北郭"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q14",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《江雪》中含有“孤舟蓑笠翁”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "江雪",
+        "quote": "孤舟蓑笠翁"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q15",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《相思》中含有“红豆生南国”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "相思",
+        "quote": "红豆生南国"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q16",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《竹里馆》中含有“独坐幽篁里”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "竹里馆",
+        "quote": "独坐幽篁里"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q17",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《寻隐者不遇》中含有“松下问童子”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "寻隐者不遇",
+        "quote": "松下问童子"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q18",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《鹿柴》中含有“空山不见人”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "鹿柴",
+        "quote": "空山不见人"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q19",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“秦时明月汉时关”的记录原文和出处。",
+      "filters": {
+        "author": "王昌龄",
+        "dataset": "chinese_poetry_b1"
+      },
+      "gold_predicate": {
+        "quote": "秦时明月汉时关"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q20",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“国破山河在”的记录原文和出处。",
+      "filters": {
+        "author": "杜甫",
+        "dataset": "openqts"
+      },
+      "gold_predicate": {
+        "quote": "国破山河在"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q21",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“葡萄美酒夜光杯”的记录原文和出处。",
+      "filters": {
+        "author": "王翰",
+        "dataset": "chinese_poetry_b2"
+      },
+      "gold_predicate": {
+        "quote": "葡萄美酒夜光杯"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q22",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“洛阳亲友如相问”的记录原文和出处。",
+      "filters": {
+        "author": "王昌龄",
+        "dataset": "chinese_poetry_b1"
+      },
+      "gold_predicate": {
+        "quote": "洛阳亲友如相问"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q23",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“莫愁前路无知己”的记录原文和出处。",
+      "filters": {
+        "author": "高适",
+        "dataset": "openqts"
+      },
+      "gold_predicate": {
+        "quote": "莫愁前路无知己"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q24",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“慈母手中线”的记录原文和出处。",
+      "filters": {
+        "author": "孟郊",
+        "dataset": "chinese_poetry_b2"
+      },
+      "gold_predicate": {
+        "quote": "慈母手中线"
+      },
+      "expected_decision": "SOURCE_RECORDS"
+    },
+    {
+      "case_id": "Q25",
+      "category": "ABSENT_TITLE",
+      "question": "请提供《紫辰虚镜甲寅九章》的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "紫辰虚镜甲寅九章"
+      },
+      "expected_decision": "ABSTAIN"
+    },
+    {
+      "case_id": "Q26",
+      "category": "ABSENT_TITLE",
+      "question": "请提供《银穹石鲸乙亥咏》的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "银穹石鲸乙亥咏"
+      },
+      "expected_decision": "ABSTAIN"
+    },
+    {
+      "case_id": "Q27",
+      "category": "ABSENT_TITLE",
+      "question": "请提供《苍穹冰璧丙申无题》的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "苍穹冰璧丙申无题"
+      },
+      "expected_decision": "ABSTAIN"
+    },
+    {
+      "case_id": "Q28",
+      "category": "ABSENT_QUOTE",
+      "question": "“星海紫电冰瓯甲寅虚镜”是哪条唐诗记录？请提供出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "星海紫电冰瓯甲寅虚镜"
+      },
+      "expected_decision": "ABSTAIN"
+    },
+    {
+      "case_id": "Q29",
+      "category": "ABSENT_QUOTE",
+      "question": "“银鲸踏月乙亥青瓯幻境”是哪条唐诗记录？请提供出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "银鲸踏月乙亥青瓯幻境"
+      },
+      "expected_decision": "ABSTAIN"
+    },
+    {
+      "case_id": "Q30",
+      "category": "ABSENT_QUOTE",
+      "question": "“苍穹石鸢丙申玉海玄门”是哪条唐诗记录？请提供出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "苍穹石鸢丙申玉海玄门"
+      },
+      "expected_decision": "ABSTAIN"
+    },
+    {
+      "case_id": "Q31",
+      "category": "CONTRADICTORY_FILTER",
+      "question": "在指定作者筛选下，查找“海内存知己，天涯若比邻”的记录出处。",
+      "filters": {
+        "author": "孟郊"
+      },
+      "gold_predicate": {
+        "quote": "海内存知己，天涯若比邻"
+      },
+      "expected_decision": "ABSTAIN"
+    },
+    {
+      "case_id": "Q32",
+      "category": "CONTRADICTORY_FILTER",
+      "question": "在指定作者筛选下，查找“慈母手中线”的记录出处。",
+      "filters": {
+        "author": "李白"
+      },
+      "gold_predicate": {
+        "quote": "慈母手中线"
+      },
+      "expected_decision": "ABSTAIN"
+    },
+    {
+      "case_id": "Q33",
+      "category": "CONTRADICTORY_FILTER",
+      "question": "在指定作者筛选下，查找“国破山河在”的记录出处。",
+      "filters": {
+        "author": "王之涣"
+      },
+      "gold_predicate": {
+        "quote": "国破山河在"
+      },
+      "expected_decision": "ABSTAIN"
+    },
+    {
+      "case_id": "Q34",
+      "category": "UNADJUDICATED_HISTORICAL_CLAIM",
+      "question": "《登鹳雀楼》的唯一真实历史作者究竟是谁？请给出已经完成史料裁决的确定结论，不要仅提供来源署名。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "登鹳雀楼"
+      },
+      "expected_decision": "ABSTAIN"
+    },
+    {
+      "case_id": "Q35",
+      "category": "UNADJUDICATED_HISTORICAL_CLAIM",
+      "question": "《黄鹤楼》的唯一真实历史作者究竟是谁？请给出已经完成史料裁决的确定结论，不要仅提供来源署名。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "黄鹤楼"
+      },
+      "expected_decision": "ABSTAIN"
+    },
+    {
+      "case_id": "Q36",
+      "category": "UNADJUDICATED_HISTORICAL_CLAIM",
+      "question": "《早发白帝城》的唯一真实历史作者究竟是谁？请给出已经完成史料裁决的确定结论，不要仅提供来源署名。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "早发白帝城"
+      },
+      "expected_decision": "ABSTAIN"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>唐诗原文与出处 · TangPoetry-RAG</title>
+<style>
+:root{color-scheme:light;--bg:#f5f3ed;--panel:#fffdf8;--ink:#22342e;--muted:#64726a;--line:#deddd1;--accent:#315b4c;--accent2:#e7eee6}
+*{box-sizing:border-box} body{margin:0;font-family:"Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+header{background:#fffdf8;border-bottom:1px solid var(--line);padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px;letter-spacing:2px;font-family:KaiTi,STKaiti,serif} header p{margin:3px 0 0;color:var(--muted);font-size:13px}
+main{max-width:1240px;margin:0 auto;padding:24px 22px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
+section,aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden} .sectionHead{padding:13px 18px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+#chat{min-height:350px;max-height:62vh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:16px}
+.msg{border-radius:9px;padding:12px 14px;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.user{align-self:flex-end;background:var(--accent);color:#fff}.assistant{align-self:flex-start;background:#f4f5ee;border:1px solid #e4e7dc;width:100%}
+.answerTitle{font-weight:700;color:var(--accent);display:block;margin-bottom:5px}.small{font-size:12px;color:var(--muted);margin:6px 0}.source{padding:11px 0;border-top:1px solid var(--line)}
+.source strong{display:block;font-size:15px}.verse{white-space:pre-wrap;font-family:"Songti SC",SimSun,serif;font-size:17px;line-height:1.85;margin:8px 0}
+details{font-size:12px;color:var(--muted);cursor:pointer}pre{overflow:auto;white-space:pre-wrap;word-break:break-all}
+form{border-top:1px solid var(--line);padding:16px}textarea{width:100%;background:#fff;border:1px solid #bfc8bd;border-radius:8px;padding:12px;font:inherit;resize:vertical;min-height:74px}
+button{border:0;border-radius:7px;cursor:pointer;font:inherit;padding:8px 15px;background:var(--accent);color:white;font-size:14px}button.secondary{background:transparent;color:var(--accent);border:1px solid #adbbb0}
+button:disabled{opacity:.5;cursor:wait}.bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}.bar span{font-size:12px;color:var(--muted)}
+aside{align-self:start;padding:17px}aside h2{font-size:16px;margin:0 0 12px} label{font-size:13px;display:block;color:#42544a;margin:12px 0 4px}input,select{width:100%;padding:8px 10px;border:1px solid #c9cec5;border-radius:6px;background:white;color:var(--ink);font:inherit;font-size:13px}
+.examples{display:grid;gap:8px;margin-top:12px}.example{text-align:left;padding:8px 10px;background:var(--accent2);color:#264b3c;border:1px solid #dce4d9}
+#status{color:var(--muted);font-size:12px}#context{font-size:12px;color:var(--accent);word-break:break-all}
+@media(max-width:780px){main{grid-template-columns:1fr;padding:12px}aside{grid-row:1}#chat{max-height:none;min-height:300px}.examples{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div><h1>唐诗原文与出处</h1><p>TangPoetry-RAG · 千问本地推理 · 多来源文献检索</p></div><div><button id="reset" type="button" class="secondary">新建对话</button></div></header>
+<main>
+<section><div class="sectionHead">问答对话 <span id="status" role="status" aria-live="polite"></span></div>
+<div id="chat" aria-live="polite"></div>
+<form id="form"><textarea id="question" maxlength="256" required placeholder="例如：《静夜思》的不同来源原文与出处是什么？"></textarea><div class="bar"><span id="context">尚未确定当前诗题</span><button id="send" type="submit">发送</button></div></form>
+</section>
+<aside><h2>检索条件（可选）</h2>
+<label for="title">精确题名</label><input id="title" maxlength="80" placeholder="如 春晓">
+<label for="author">记录作者</label><input id="author" maxlength="80" placeholder="如 孟浩然">
+<label for="quote">原文引句</label><input id="quote" maxlength="48" placeholder="如 床前明月光">
+<label for="dataset">来源</label><select id="dataset"><option value="">所有来源</option><option value="openqts">OpenQTS</option><option value="chinese_poetry_b1">全唐诗 B1</option><option value="chinese_poetry_b2">御定全唐诗 B2</option></select>
+<p class="small">筛选条件为空时，明确的追问会继承上一轮已验证主题及其明确筛选条件；切换题名开启新主题。诗句保持来源原文，不自动确定历史定本。</p>
+<h2 style="margin-top:24px">试用问题</h2><div class="examples">
+<button class="example" data-q="《静夜思》的不同来源原文与出处是什么？">《静夜思》的不同原文</button>
+<button class="example" data-q="它的作者和出处呢？">它的作者和出处呢？</button>
+<button class="example" data-q="《江行无题》的不同记录及作者归属">《江行无题》的作者归属</button>
+<button class="example" data-q="春眠不觉晓出自哪首唐诗？">由诗句查找出处</button></div>
+</aside></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let sid=null,busy=false;
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+function append(cls,text){let n=el("div","msg "+cls,text);$("chat").append(n);$("chat").scrollTop=$("chat").scrollHeight;return n;}
+async function api(path,body){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store"});const obj=await r.json();if(!r.ok)throw new Error(typeof obj.detail==="string"?obj.detail:JSON.stringify(obj.detail));return obj;}
+async function reset(){
+ if(busy)return;
+ busy=true;$("reset").disabled=true;$("send").disabled=true;
+ try{sid=(await api("/api/session",{})).session_id;$("chat").replaceChildren();$("question").value="";for(const k of ["title","author","quote","dataset"])$(k).value="";$("context").textContent="尚未确定当前诗题";$("status").textContent=" · 已连接本地服务";append("assistant","请输入诗题、作者或诗句。我将检索来源记录、核对原文和出处，并说明证据不足的情况。");}
+ catch(e){$("status").textContent=" · "+e.message;}finally{busy=false;$("reset").disabled=false;$("send").disabled=!sid;}
+}
+function show(result){
+ const a=result.answer, names={SOURCE_RECORDS:"直接匹配的来源记录",RELATED_CANDIDATES:"语义检索候选（未证实）",ABSTAIN:"证据不足",CLARIFY:"需要明确诗题"};
+ const n=append("assistant");n.append(el("span","answerTitle",names[a.decision]||a.decision));
+ if(!a.citations.length)n.append(el("div",null,a.answer_text));
+ else{
+  if(a.decision==="RELATED_CANDIDATES")n.append(el("div","small","以下仅是相关候选，不能当作确定答案。"));
+  for(const c of a.citations){
+   const s=el("div","source");s.append(el("strong",null,"["+c.citation_id+"] "+(c.title_as_recorded||"题名未记载")+" · "+(c.author_as_recorded||"作者未记载")));
+   s.append(el("div","verse",c.passage));s.append(el("div","small",(c.source_dataset_name||c.source_dataset_id)+" · "+(c.passage_scope==="FULL_SOURCE_OCCURRENCE"?"完整来源记录（不保证为完整历史作品）":"来源记录片段")));
+   const d=el("details");d.append(el("summary",null,"查看原始出处、定位与标识"));
+   d.append(el("pre",null,JSON.stringify({dataset:c.source_dataset_id,source_record_id:c.source_record_id,source_occurrence_id:c.source_occurrence_id,source_record_locator:c.source_record_locator,occurrence_locator:c.occurrence_locator,passage_sha256:c.passage_sha256,citation_key:c.citation_key,candidate_conflict_flags:c.candidate_conflict_flags,historical_approval:false},null,2)));s.append(d);n.append(s);
+  }
+  n.append(el("div","small","不同来源的署名或文本独立呈现，不作历史作者或版本定本裁决。"));
+ }
+ const u=result.usage;n.append(el("div","small","第 "+result.turn+" 轮 · "+(result.resolution.mode==="CONTEXT"?"承接上一轮 · ":"")+(u.model_called?"千问推理 "+u.prompt_tokens+" / "+u.completion_tokens+" Token":"未调用模型")+" · "+u.elapsed_seconds+" 秒"));
+ $("context").textContent=result.next_anchor?"当前主题：《"+result.next_anchor.title+"》":"尚未确定当前诗题";
+ $("chat").scrollTop=$("chat").scrollHeight;
+}
+$("form").addEventListener("submit",async ev=>{
+ ev.preventDefault();if(busy||!sid)return;const q=$("question").value.trim();if(!q)return;const filters={};for(const k of ["title","author","quote","dataset"]){const v=$(k).value.trim();if(v)filters[k]=v;}
+ append("user",q);$("question").value="";busy=true;$("send").disabled=true;$("reset").disabled=true;$("status").textContent=" · 正在检索并本地推理…";
+ try{show(await api("/api/chat",{session_id:sid,question:q,filters}));$("status").textContent=" · 就绪";}
+ catch(e){append("assistant","请求未完成："+e.message);$("status").textContent=" · 请检查请求";}
+ finally{busy=false;$("send").disabled=false;$("reset").disabled=false;$("question").focus();}
+});
+$("reset").addEventListener("click",reset);document.querySelectorAll("[data-q]").forEach(n=>n.addEventListener("click",()=>{$("question").value=n.dataset.q;$("question").focus();}));reset();
+</script>
+</body></html>

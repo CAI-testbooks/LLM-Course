@@ -1,0 +1,213 @@
+{
+  "mode": "dense_baseline",
+  "case": {
+    "case_id": "Q07",
+    "category": "QUOTE",
+    "question": "“大漠孤烟直，长河落日圆”出自哪条唐诗记录？请提供原文和出处。",
+    "filters": {},
+    "gold_predicate": {
+      "quote": "大漠孤烟直，长河落日圆"
+    },
+    "expected_decision": "SOURCE_RECORDS",
+    "normalized_predicate": {
+      "quote": "大漠孤烟直长河落日圆"
+    },
+    "normalized_filters": {},
+    "source_match_count": 4,
+    "source_matches": [
+      {
+        "document_id": "RD-2e3f008191d4a8254a5f36bc520bae94d5209e5e9c2e0aeca586249786ef25db",
+        "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_126_076_01@index:5979::self",
+        "title_as_recorded": "使至塞上",
+        "author_as_recorded": "王維",
+        "dataset": "openqts",
+        "source_text_sha256": "765a04d276bc89d0f8f6e755c381f7035522dae0f4e1b32537df70e8ecc9fb85"
+      },
+      {
+        "document_id": "RD-fe30b26b5570e1945ae8a9b7d707b9c9b644a848849793effb447ba273bb1ae3",
+        "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#8ec59c80-46dc-4916-b069-a25ed8f144ec@index:28::self",
+        "title_as_recorded": "使至塞上",
+        "author_as_recorded": "王維",
+        "dataset": "chinese_poetry_b1",
+        "source_text_sha256": "44f2ab4837e597252ca9024b5da5e024eb1481d21d85b7e3dff2e6eecc78b826"
+      },
+      {
+        "document_id": "RD-789129b06d7b78169506805794932969958ed08782385ccd66241a3a96e2047c",
+        "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#8d9fabc0-2285-4a7d-84f0-c12f22b6d57b@index:29::self",
+        "title_as_recorded": "使至塞上",
+        "author_as_recorded": "王維",
+        "dataset": "chinese_poetry_b1",
+        "source_text_sha256": "b143cf1cc733a37ec3daf3f8235f17ca0ec9d96705b637af57efdcb31b22278d"
+      },
+      {
+        "document_id": "RD-6465fa271dfdcdad13744e2a392bd20ad39e3cadcc7c9c16a1857a5ec295e552",
+        "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/126.json#no-native-id@index:75::self",
+        "title_as_recorded": "使至塞上",
+        "author_as_recorded": "王維",
+        "dataset": "chinese_poetry_b2",
+        "source_text_sha256": "509f7f06cc0881af5579a54a1016d53ca59e9196a74a25fd742249965adf6643"
+      }
+    ],
+    "gold_relevant_document_ids": [
+      "RD-2e3f008191d4a8254a5f36bc520bae94d5209e5e9c2e0aeca586249786ef25db",
+      "RD-fe30b26b5570e1945ae8a9b7d707b9c9b644a848849793effb447ba273bb1ae3",
+      "RD-789129b06d7b78169506805794932969958ed08782385ccd66241a3a96e2047c",
+      "RD-6465fa271dfdcdad13744e2a392bd20ad39e3cadcc7c9c16a1857a5ec295e552"
+    ],
+    "oracle_consistent": true
+  },
+  "pack": {
+    "schema_version": "1.0.0",
+    "method": "pr05-08-dense-only-evidence-ablation-v1",
+    "status": "NO_DIRECT_EVIDENCE",
+    "question": "“大漠孤烟直，长河落日圆”出自哪条唐诗记录？请提供原文和出处。",
+    "filters": {},
+    "query_hints": {
+      "titles": [],
+      "quotes": [
+        "大漠孤烟直长河落日圆"
+      ]
+    },
+    "initial_retrieval_top_vector_ids": [
+      94049,
+      3441,
+      92031,
+      101170,
+      11731,
+      7247,
+      92040,
+      90115,
+      966,
+      95885,
+      28146,
+      49740,
+      114052,
+      28168,
+      64561,
+      49720,
+      104971,
+      114025,
+      947,
+      28105,
+      101193,
+      5499,
+      16009,
+      11778,
+      64600,
+      54096,
+      100583,
+      11760,
+      101207,
+      101181,
+      121331,
+      97607,
+      71586,
+      54000,
+      11141,
+      11399,
+      51968,
+      80271,
+      51660,
+      33001,
+      121572,
+      100993,
+      51486,
+      10934,
+      27643,
+      11782,
+      11743,
+      126476,
+      48882,
+      101356
+    ],
+    "initial_retrieval_query_seconds": 0.176,
+    "eligible_vector_count": 130315,
+    "direct_match_vector_groups": 0,
+    "considered_vector_groups": 50,
+    "direct_pool_truncated": false,
+    "candidate_witness_spans": 0,
+    "distinct_citation_spans": 0,
+    "selected_citation_count": 0,
+    "selected_passage_characters": 0,
+    "limits": {
+      "max_citations": 8,
+      "max_passage_characters": 2400,
+      "actual_qwen_token_budget_validated": false
+    },
+    "citations": [],
+    "model_context": [],
+    "evidence_summary": {
+      "recorded_author_names": [],
+      "recorded_author_names_as_recorded": [],
+      "author_name_comparison_scope": "search_normalized_only",
+      "distinct_passage_sha256_count": 0,
+      "distinct_search_normalized_passage_count": 0,
+      "source_datasets": [],
+      "candidate_conflict_flags": [],
+      "multiple_recorded_author_names": false,
+      "multiple_distinct_passages": false,
+      "scope": "Observed selected evidence only; different passages may be different poems, not necessarily variants."
+    },
+    "generation_policy": "ABSTAIN_NO_EVIDENCE",
+    "historical_adjudication_completed": false,
+    "interpretation": "Dense-only candidates; no full-index direct expansion.",
+    "elapsed_seconds": 0.1923
+  },
+  "trace": {
+    "question": "“大漠孤烟直，长河落日圆”出自哪条唐诗记录？请提供原文和出处。",
+    "evidence_status": "NO_DIRECT_EVIDENCE",
+    "model_called": false,
+    "prompt_token_budget_validated": false,
+    "decision_origin": "DETERMINISTIC_NO_EVIDENCE",
+    "plan": {
+      "decision": "ABSTAIN",
+      "citation_ids": []
+    },
+    "answer": {
+      "decision": "ABSTAIN",
+      "refusal_reason": "NO_DIRECT_EVIDENCE",
+      "answer_text": "未检索到与指定题名或引文直接匹配的证据，不能据此给出确定答案。",
+      "citations": [],
+      "historical_adjudication_completed": false
+    },
+    "citation_integrity_validated": true
+  },
+  "answer": {
+    "decision": "ABSTAIN",
+    "refusal_reason": "NO_DIRECT_EVIDENCE",
+    "answer_text": "未检索到与指定题名或引文直接匹配的证据，不能据此给出确定答案。",
+    "citations": [],
+    "historical_adjudication_completed": false
+  },
+  "score": {
+    "case_id": "Q07",
+    "category": "QUOTE",
+    "expected_decision": "SOURCE_RECORDS",
+    "actual_decision": "ABSTAIN",
+    "answer_correct": false,
+    "unsupported_response_proxy": false,
+    "citation_counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "bad_spans": 0,
+      "predicted_witness_count": 0,
+      "gold_witness_count": 4
+    },
+    "evidence_pack_counts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "bad_spans": 0,
+      "predicted_witness_count": 0,
+      "gold_witness_count": 4
+    },
+    "model_called": false,
+    "raw_model_plan_validated": null,
+    "guardrail_action": null,
+    "model_contract_error": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "elapsed_seconds": 0.193
+  }
+}

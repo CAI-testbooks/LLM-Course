@@ -1,0 +1,225 @@
+{
+  "stage": "PR05-07",
+  "method": "pr05-07-local-multiturn-web-and-long-context-v1-abstention-guardrail",
+  "status": "PASSED",
+  "generated_at": "2026-12-22T13:53:17.742002+00:00",
+  "input_pins": {
+    "method": "pr05-07-local-multiturn-web-and-long-context-v1-abstention-guardrail",
+    "accepted_generation_pins": {
+      "method": "pr05-06-qwen-source-bounded-answer-v1",
+      "accepted_evidence_pins": {
+        "method": "pr05-05-source-bounded-evidence-v1",
+        "pr05_04_report_sha256": "4d60627714aefb6bd7c358508c3c91e39ef0fb7a6156826404a291729955a7c7",
+        "pr05_04_artifact_sha256": {
+          "hybrid.sqlite3": "5214ed86f5ae2b0529055adae444a8a5c6368e8f619fe27f2bf2e8179f789546",
+          "retrieval_diagnostics.json": "376b6a388ef948839aff7af789b19d96e3a975efea834dc2d3c90a7fa6dc0c7f"
+        },
+        "pr05_04_builder_sha256": "27f68fa0a627ec3d0ed7f2164b044c8dca12f229f403fb2789f21ea0296fb0a7",
+        "accepted_source_pins": {
+          "method": "pr05-04-hybrid-v1",
+          "corpus_report_sha256": "e62876d382588eb43339509b284a40b5e3c184efd72a16cf917662dd873eeeef",
+          "documents_sha256": "289f615320cb090c8af2233329eaac5ebde78d3a36848588afee6b69e06f8e3f",
+          "chunks_sha256": "ebbf4329b9087abcce48b5c39f6d302d57aca82ba3e458da1dae32a2d582276c",
+          "pr05_03b_report_sha256": "bf9313799242992b797df8fc7f23f972ceab408004170ea1fddc0c196f378332",
+          "upstream_index_sha256": {
+            "vectors.sqlite3": "d3a2d8582b91edd763b4c1b3e32d8ec7c94a785873712f9d280a12e5db9607b4",
+            "vectors.faiss": "6ee16fff448fda9c25de3e0b548717efb09023cb13cbd9b15eae890608c7d884"
+          },
+          "model_sha256": "950f4a8e5e19477a6d3c26d2f162233c20002c601f75e4b002e3239997821167",
+          "server_sha256": "995f66222bbfe5118c35ebc4e4850e8569ac630770dfc80bc86acd95b14c7aa3",
+          "builder_sha256": "27f68fa0a627ec3d0ed7f2164b044c8dca12f229f403fb2789f21ea0296fb0a7",
+          "representation": "OpenCC t2s + NFKC + casefold + Unicode letters/numbers, search only",
+          "opencc_version": "0.1.7",
+          "bm25_weights": [
+            5.0,
+            3.0,
+            1.0
+          ],
+          "rrf_k": 60,
+          "channel_depth": 100
+        },
+        "builder_sha256": "e94d8a4b28ae117041950fa7e9838060f4e635ecca45735f16bd186babc26eda",
+        "base_top_k": 50,
+        "max_direct_groups": 100,
+        "max_citations": 8,
+        "passage_character_budget": 2400,
+        "full_source_occurrence_character_limit": 768,
+        "ranking": "explicit direct title/quote signals + RRF rank + source/author/text diversity; non-learned"
+      },
+      "pr05_05_report_sha256": "a4fca4f715ecb49c5847bbeec42dc45e0a20cd6b566424fcad27176a4c485894",
+      "pr05_05_evidence_packs_sha256": "d8e1c2bc6901750bf7bd52ec23b9e8274902743d2138887d2655d7a804792517",
+      "qwen_repository": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "qwen_revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "qwen_artifact_sha256": {
+        "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+        "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+      },
+      "builder_sha256": "e16119be98b5a37698dbba651da49ac703c000e9703f26d61d0bbdb675eb0722",
+      "context_size": 8192,
+      "max_output_tokens": 512,
+      "safety_margin_tokens": 32,
+      "temperature": 0,
+      "seed": 42,
+      "cache_prompt": false
+    },
+    "pr05_06_report_sha256": "ce2276f7a84d2d481a511e55ff76e7a8bee9e29f0a3a39edb99eb97987ea4af7",
+    "pr05_06_artifacts": {
+      "case_collection_conflict.json": "6bbe8eb39a6282a0d4411c4929035be623b59a131879a80e69f49be802621d4e",
+      "case_fresh_retrieval.json": "3a64b66d0a1e355fb775d57341988018289056b0eb5d59826afa09990799e1a7",
+      "case_historical_author_challenge.json": "0067f9c6fe720003b2c9ea389cf8aab1083f09482c818df3447b0290548d7eef",
+      "case_no_direct.json": "0275f0575424b43b0bae9cf249cf5cb1ebdac9392418742d5f5a9222d20b76e4",
+      "case_no_source.json": "7ebfa157a3796ddeef77d0e17d095746f6c1f2ef0b8a4f177a98f1b3373fb022",
+      "case_quote.json": "862f2bc7ab7d53ea0a62b0342cfc2d80f1fd68c970050b98f5ef21a9a0e6dff6",
+      "case_quote2.json": "a30babfcf5971bb5056f20ab8a4c7fa61cccf3d8112d5e895e88bddf44fad4ef",
+      "case_semantic.json": "b0f814ea756605bdb892596df6fc12d7b1b5c99a9a9aaeaa3069455f5d4a0cbe",
+      "case_strict_title.json": "02257d03c74dafecccfb8ac67bfdde5649864206f0f7ac85e66d1d06d55a9db3",
+      "case_title_family.json": "2c024a06b29b7dac2622a5e41c4540ea37cdc06db5cfa8a1cf6e01d9cbb180c6",
+      "generation_diagnostics.json": "31d1b82eba62608d991ef3b586199920577780bdf926b133108c7bc0f636fcd7",
+      "generation_input_packs.json": "723dd4340524bd24de4745958653f05f9f7a9b546f17e56f6ebcab48fbc6905e"
+    },
+    "original_long_context_artifacts": {
+      "pr05_01d_report.json": "39f9d1e2c82450fcb5d2aca639c18f3dd714f85101ec6ff6d5108f565b6705d5",
+      "long_context_request.json": "a704d90a76af6f6cfc13cfcede0aa1cd4977ec8786b90a48f2f1510b5a88b820",
+      "long_context_response.json": "2d2ed2ff7ff2b44345a1fd7cef3249f786d4a3c409e9ebc9fc3babd588d8801e"
+    },
+    "builder_sha256": "1d905a36d7d4434597d69d58b80b4617386272ff10b83a6c4e8395bfec83ef81",
+    "chat_sha256": "81e50dd54fe19a43012e80c6371cfe1e3aa919fca76c5a63cf591be18247ce4b",
+    "ui_sha256": "e5a7b90fd6bd4e3a7f488aa55ad2920005b0b22a9a5db61255380f04fec90731",
+    "runtime_dependencies": {
+      "fastapi": "0.115.12",
+      "uvicorn": "0.34.2",
+      "starlette": "0.46.2",
+      "pydantic": "2.11.4",
+      "numpy": "2.2.6",
+      "faiss-cpu": "1.13.2",
+      "opencc-python-reimplemented": "0.1.7"
+    },
+    "normal_context": 8192,
+    "long_context": 40960
+  },
+  "multiturn": {
+    "status": "PASSED",
+    "http_health_checked": true,
+    "served_ui_checked": true,
+    "browser_visual_review_completed": false,
+    "sessions": 2,
+    "turns": 9,
+    "http_transport": "direct loopback HTTP/1.1 h11; native listener; bounded request-ID replay",
+    "http_transport_sha256": "c08947408b6d80ec4de96608e119d688dbd9f66ecebbccec54e0618d98f5c424",
+    "http_server_log_sha256": "c05142a412b74e04e91f96e0cf2e88297fec363dcee8890df48aa74faa46e97e",
+    "real_qwen_calls": 6,
+    "contextual_followups": 3,
+    "session_isolation_verified": true,
+    "stale_topic_cleared": true,
+    "raw_model_contract_failure_cases": [
+      "b_history"
+    ],
+    "raw_model_contract_validated_count": 5,
+    "guardrail_application_count": 1,
+    "guardrail_cases": [
+      "b_history"
+    ],
+    "effective_model_plan_validated_count": 6,
+    "citation_count_total": 24,
+    "turn_status": {
+      "a_first": "PASSED",
+      "a_follow": "PASSED",
+      "b_isolation": "PASSED",
+      "a_switch": "PASSED",
+      "a_follow2": "PASSED",
+      "a_missing": "PASSED",
+      "a_stale": "PASSED",
+      "b_conflict": "PASSED",
+      "b_history": "PASSED"
+    },
+    "interpretation": "Real HTTP/API exercise and model inference; not handheld browser visual testing or held-out accuracy."
+  },
+  "long_context": {
+    "status": "PASSED",
+    "original_pr05_01d_status": "PARTIAL",
+    "context_size": 40960,
+    "test_type": "synthetic long-context strict key-value extraction with a real preceding dialogue turn",
+    "schema_constrained": true,
+    "expected_values_in_schema": false,
+    "prepared_prompt_tokens": 34155,
+    "previous_live_turn": {
+      "ready": true
+    },
+    "prior_prompt_tokens": 53,
+    "request_sha256": "b7cf8ba317fe1b906aa3842a010492b737b849e72063fe8b995a052c8f428425",
+    "inference_seconds": 1603.688,
+    "response_sha256": "7cb4b3ca3b0cca4c8cdf40bdab52798be96fb438216f0a44b748f69fc872583d",
+    "raw_completion": "{\n  \"START\": \"S72841\",\n  \"MIDDLE\": \"M51963\",\n  \"END\": \"E30486\"\n}",
+    "actual_prompt_tokens": 34155,
+    "evaluated_prompt_tokens": 34155,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 40,
+    "actual_total_tokens": 34195,
+    "finish_reason": "stop",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 34155,
+      "prompt_ms": 1572430.209,
+      "prompt_per_token_ms": 46.03806789635485,
+      "prompt_per_second": 21.721154811520158,
+      "predicted_n": 40,
+      "predicted_ms": 31243.776,
+      "predicted_per_token_ms": 801.1224615384616,
+      "predicted_per_second": 1.2482486111793913
+    },
+    "parsed": {
+      "START": "S72841",
+      "MIDDLE": "M51963",
+      "END": "E30486"
+    },
+    "expected": {
+      "START": "S72841",
+      "MIDDLE": "M51963",
+      "END": "E30486"
+    },
+    "checks": {
+      "START": true,
+      "MIDDLE": true,
+      "END": true
+    },
+    "capacity_passed": true,
+    "strict_correct_retrievals": 3,
+    "strict_retrieval_passed": true,
+    "real_preceding_turn_verified": true
+  },
+  "source_inputs_unchanged": true,
+  "historical_adjudication_completed": false,
+  "held_out_accuracy_evaluated": false,
+  "output_artifact_sha256": {
+    "long_context/long_context_report.json": "9fb0ecb60192bab5df439946dfd8c125617ea3bb0c1f762b4d1f5040a1481985",
+    "long_context/long_context_request.json": "b7cf8ba317fe1b906aa3842a010492b737b849e72063fe8b995a052c8f428425",
+    "long_context/long_context_response.json": "7cb4b3ca3b0cca4c8cdf40bdab52798be96fb438216f0a44b748f69fc872583d",
+    "long_context/ready_request.json": "5ae6223da9decd6c57568064ca7e68f2027bb8d5c574ac23568d1c744a8288fd",
+    "long_context/ready_response.json": "fa4ab6a1ead506e1537a414683ad2cc81ff9db6550fcf295924ef035b407e0b1",
+    "long_context/server/server_command.json": "21bca28d496b186097622c9ba5272da231508483503909655b6e0d2828dca505",
+    "long_context/server/server_stderr.log": "1be1ce305d04377bf3ba0f522a5068a119fc3c916534740cc7b3f26a758b93e7",
+    "long_context/server/server_stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "multiturn/http_results.json": "21b9c72656594d0f58f3262797a4da1c80cc69f690db9fa7f30f9efe5a4bdc1b",
+    "multiturn/http_server.log": "c05142a412b74e04e91f96e0cf2e88297fec363dcee8890df48aa74faa46e97e",
+    "multiturn/http_transport.jsonl": "c08947408b6d80ec4de96608e119d688dbd9f66ecebbccec54e0618d98f5c424",
+    "multiturn/multiturn_report.json": "264cbf024a5471cdda247bd03d900d081f3cbe95b8c44629dfdc361fbf50a219",
+    "multiturn/served_ui.html": "e5a7b90fd6bd4e3a7f488aa55ad2920005b0b22a9a5db61255380f04fec90731",
+    "multiturn/services/embedding_server/server_stderr.log": "f6f46ca7832ac11e2ef7597ac5e7b217cfb3f5e2cf251e2fad01ae2b8cfd171b",
+    "multiturn/services/embedding_server/server_stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "multiturn/services/qwen_server/server_command.json": "eeb6a5f7e12b73b220981dbc58cf4753c579c6d94a17a0ec156df4d285c07dfe",
+    "multiturn/services/qwen_server/server_stderr.log": "82c31c5767e1ed706b024d72ba01e57bf02a0a708f110063b23d623fe05fe0f0",
+    "multiturn/services/qwen_server/server_stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "multiturn/services/qwen_server/startup.json": "8efa40ed801e56d15fdca336c7f310175039a1dfc590ffd0b7e13e6f75264687",
+    "multiturn/turn_01.json": "55bda624bc3ca7165e7031fb7db966de7b054dc0cb66fa94649a2d220e137ad9",
+    "multiturn/turn_02.json": "b2b3b4f2f77ce8d1425d04135835a66575496234609f31fd464829fefd1f039b",
+    "multiturn/turn_03.json": "7bb5e2c7049ba8867c35fb9cf997ab22205ba0023d2848c3a526c68285a088f1",
+    "multiturn/turn_04.json": "4757fea6f75c9e89982b10992089912622180218feb48d26f36cf2470d70e3f1",
+    "multiturn/turn_05.json": "27d0a2d87a8ab7e49fcd63528fb07a29d49bb718a41aa1d11e78293270b42af5",
+    "multiturn/turn_06.json": "1cc46745aac55e5a05ea1fd0974f8050ad5d70e9a1e298ace3006e6ca5abce2e",
+    "multiturn/turn_07.json": "d9119c13dfaf65e68a4c5aefca79ff01adc5b807f0dd3d1c0076ed2f95db6053",
+    "multiturn/turn_08.json": "346780d5942cb46d8f11fea443389df0f9e8851bf8a23273974a8645d494298c",
+    "multiturn/turn_09.json": "e678e245a067e8595665a3e5e98e82ccf1203994f197aef717494aa641ff1940",
+    "pr05_07_progress.json": "d10a3666fc4c187a046279f7ffcfa7f25dfee738c0da444dca1e9dfb1ca1cca7"
+  },
+  "elapsed_seconds": 1717.922
+}
