@@ -1,0 +1,75 @@
+{
+  "stage": "PR05-05",
+  "status": "PASSED",
+  "generated_at": "2026-12-21T22:58:41.980527+00:00",
+  "input_pins": {
+    "method": "pr05-05-source-bounded-evidence-v1",
+    "pr05_04_report_sha256": "4d60627714aefb6bd7c358508c3c91e39ef0fb7a6156826404a291729955a7c7",
+    "pr05_04_artifact_sha256": {
+      "hybrid.sqlite3": "5214ed86f5ae2b0529055adae444a8a5c6368e8f619fe27f2bf2e8179f789546",
+      "retrieval_diagnostics.json": "376b6a388ef948839aff7af789b19d96e3a975efea834dc2d3c90a7fa6dc0c7f"
+    },
+    "pr05_04_builder_sha256": "27f68fa0a627ec3d0ed7f2164b044c8dca12f229f403fb2789f21ea0296fb0a7",
+    "accepted_source_pins": {
+      "method": "pr05-04-hybrid-v1",
+      "corpus_report_sha256": "e62876d382588eb43339509b284a40b5e3c184efd72a16cf917662dd873eeeef",
+      "documents_sha256": "289f615320cb090c8af2233329eaac5ebde78d3a36848588afee6b69e06f8e3f",
+      "chunks_sha256": "ebbf4329b9087abcce48b5c39f6d302d57aca82ba3e458da1dae32a2d582276c",
+      "pr05_03b_report_sha256": "bf9313799242992b797df8fc7f23f972ceab408004170ea1fddc0c196f378332",
+      "upstream_index_sha256": {
+        "vectors.sqlite3": "d3a2d8582b91edd763b4c1b3e32d8ec7c94a785873712f9d280a12e5db9607b4",
+        "vectors.faiss": "6ee16fff448fda9c25de3e0b548717efb09023cb13cbd9b15eae890608c7d884"
+      },
+      "model_sha256": "950f4a8e5e19477a6d3c26d2f162233c20002c601f75e4b002e3239997821167",
+      "server_sha256": "995f66222bbfe5118c35ebc4e4850e8569ac630770dfc80bc86acd95b14c7aa3",
+      "builder_sha256": "27f68fa0a627ec3d0ed7f2164b044c8dca12f229f403fb2789f21ea0296fb0a7",
+      "representation": "OpenCC t2s + NFKC + casefold + Unicode letters/numbers, search only",
+      "opencc_version": "0.1.7",
+      "bm25_weights": [
+        5.0,
+        3.0,
+        1.0
+      ],
+      "rrf_k": 60,
+      "channel_depth": 100
+    },
+    "builder_sha256": "e94d8a4b28ae117041950fa7e9838060f4e635ecca45735f16bd186babc26eda",
+    "base_top_k": 50,
+    "max_direct_groups": 100,
+    "max_citations": 8,
+    "passage_character_budget": 2400,
+    "full_source_occurrence_character_limit": 768,
+    "ranking": "explicit direct title/quote signals + RRF rank + source/author/text diversity; non-learned"
+  },
+  "evidence_cases": 8,
+  "evidence_diagnostic_status": "PASSED",
+  "diagnostic_case_status": {
+    "title_family": "DIRECT_EVIDENCE_RETRIEVED",
+    "strict_title": "DIRECT_EVIDENCE_RETRIEVED",
+    "quote": "DIRECT_EVIDENCE_RETRIEVED",
+    "quote2": "DIRECT_EVIDENCE_RETRIEVED",
+    "collection_conflict": "DIRECT_EVIDENCE_RETRIEVED",
+    "semantic": "RETRIEVAL_CANDIDATES_ONLY",
+    "no_source": "NO_ELIGIBLE_SOURCE",
+    "no_direct": "NO_DIRECT_EVIDENCE"
+  },
+  "citation_count_total": 28,
+  "citation_provenance_validated": true,
+  "source_inputs_unchanged": true,
+  "learned_reranker_used": false,
+  "historical_adjudication_completed": false,
+  "generation_evaluated": false,
+  "held_out_accuracy_evaluated": false,
+  "actual_qwen_token_budget_validated": false,
+  "smoke_test": {
+    "string_token_cosine": 0.999815766498342,
+    "duplicate_cosine": 0.9998371228231222,
+    "related_cosine": 0.8996681356183726,
+    "unrelated_cosine": 0.2737888377108876
+  },
+  "elapsed_seconds": 15.047,
+  "output_artifact_sha256": {
+    "evidence_packs.json": "d8e1c2bc6901750bf7bd52ec23b9e8274902743d2138887d2655d7a804792517"
+  },
+  "interpretation": "Citation and source-aware evidence selection validated; no model answer generation yet."
+}

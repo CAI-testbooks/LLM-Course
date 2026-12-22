@@ -1,0 +1,1493 @@
+{
+  "status": "FAILED",
+  "source_documents_scanned": 149028,
+  "case_count": 36,
+  "cases": [
+    {
+      "case_id": "Q01",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《登鹳雀楼》在资料库中的原文及出处。",
+      "filters": {
+        "author": "王之涣"
+      },
+      "gold_predicate": {
+        "title_prefix": "登鹳雀楼"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "登鹳雀楼"
+      },
+      "normalized_filters": {
+        "author": "王之涣"
+      },
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-ce6de4e66e69188046e88b9d2f7a3bc1e92262c3ba9a30ae3bea1429e48f3330",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_253_001_01@index:13319::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "王之渙",
+          "dataset": "openqts",
+          "source_text_sha256": "139b45cc0aa5335540fc225bab316049297f07af77deba185360457f1aa45c4e"
+        },
+        {
+          "document_id": "RD-ff04a69f330966dd40dbb582f9bdf91f49143658797a74814d032ca12b21d28a",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.13000.json#63950163-6a10-4e74-af8a-09886e4ef2a8@index:378::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "王之渙",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "139b45cc0aa5335540fc225bab316049297f07af77deba185360457f1aa45c4e"
+        },
+        {
+          "document_id": "RD-48e3005bd0010cfc201827dacfba622a111f5f4765f2c342eb8410cc8dea05e6",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/253.json#no-native-id@index:0::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "王之渙",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "d0402a355f300571cdd4ed90e130af533c41a4f20e55f3875092be5456ec2264"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-ce6de4e66e69188046e88b9d2f7a3bc1e92262c3ba9a30ae3bea1429e48f3330",
+        "RD-ff04a69f330966dd40dbb582f9bdf91f49143658797a74814d032ca12b21d28a",
+        "RD-48e3005bd0010cfc201827dacfba622a111f5f4765f2c342eb8410cc8dea05e6"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q02",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《黄鹤楼》在资料库中的原文及出处。",
+      "filters": {
+        "author": "崔颢"
+      },
+      "gold_predicate": {
+        "title_prefix": "黄鹤楼"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "黄鹤楼"
+      },
+      "normalized_filters": {
+        "author": "崔颢"
+      },
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-c718be2b41fdeb23c44a6a53753202b95b9390b67a65851d0e498a1aebc3295a",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_130_031_01@index:6240::self",
+          "title_as_recorded": "黃鶴樓",
+          "author_as_recorded": "崔顥",
+          "dataset": "openqts",
+          "source_text_sha256": "a23726500c17ade621c5f75f2dfb4aac3c230e65ecde5eae239fd27f5912d178"
+        },
+        {
+          "document_id": "RD-bf0b7a636309d884ae568fa64129d46416dce0ddc378b1400c0d8769bf536e51",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#2188f98e-d5f0-4740-b94b-e1497a3619ee@index:290::self",
+          "title_as_recorded": "黃鶴樓",
+          "author_as_recorded": "崔顥",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "f29ffb8ddc47e5bed0d6d85d9726dd6220dcebe829c57a24313dd979a6f7449e"
+        },
+        {
+          "document_id": "RD-29fe70bf7ff671bf04b0a9788b50d2c6fabc1e6f68a146ae2031478f079fc48f",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/130.json#no-native-id@index:30::self",
+          "title_as_recorded": "黃鶴樓",
+          "author_as_recorded": "崔顥",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "0442f2f128ed8d40b026edfe0afcc5262dbca19a401a9663e676aee1d857b640"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-c718be2b41fdeb23c44a6a53753202b95b9390b67a65851d0e498a1aebc3295a",
+        "RD-bf0b7a636309d884ae568fa64129d46416dce0ddc378b1400c0d8769bf536e51",
+        "RD-29fe70bf7ff671bf04b0a9788b50d2c6fabc1e6f68a146ae2031478f079fc48f"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q03",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《望庐山瀑布》在资料库中的原文及出处。",
+      "filters": {
+        "author": "李白"
+      },
+      "gold_predicate": {
+        "title_prefix": "望庐山瀑布"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "望庐山瀑布"
+      },
+      "normalized_filters": {
+        "author": "李白"
+      },
+      "source_match_count": 5,
+      "source_matches": [
+        {
+          "document_id": "RD-daf19cdce1e08b2bc84abe6c1d8288504c8b3c057c592c9dd973e612956e614b",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_180_018_01@index:8590::self",
+          "title_as_recorded": "望廬山瀑布水二首 其一",
+          "author_as_recorded": "李白",
+          "dataset": "openqts",
+          "source_text_sha256": "448d8cb755e1030fa0d8cfc61072f22cd3649d2c9659663e2943abc59b03fd2d"
+        },
+        {
+          "document_id": "RD-5f0d41a9aaeb39569c1e320dea0b00c0dd31c430eb0ffecd100171678126a8b5",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_180_018_02@index:8591::self",
+          "title_as_recorded": "望廬山瀑布水二首 其二",
+          "author_as_recorded": "李白",
+          "dataset": "openqts",
+          "source_text_sha256": "838b8050efdf947eaa99c14660b6c544a15fff7c4908c1c47766831d1f687578"
+        },
+        {
+          "document_id": "RD-63b20c197f84f7215bf64de34f72abd56f6de30fa3fb79e658d24eac23175ae3",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.8000.json#6d15ef0b-73f9-488a-859c-e5b9fdf0a2ac@index:638::self",
+          "title_as_recorded": "望廬山瀑布水二首 一",
+          "author_as_recorded": "李白",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "4fbb7297d48f6275f7a21b62fec079ef3c4a51990a1fa5f48a6b07a5eef80d92"
+        },
+        {
+          "document_id": "RD-52b591b6a1fc2f4861c7664218ac5fec9bd934a8a035e278e56495f674f56b74",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.8000.json#c155ff88-deac-4c17-8648-91f478d77ef9@index:639::self",
+          "title_as_recorded": "望廬山瀑布水二首 二",
+          "author_as_recorded": "李白",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "0c053ef1aad2e7ae227ae4edbe907a2f9ef8f0b9102b8f1d10bd2cd0e006dc48"
+        },
+        {
+          "document_id": "RD-6266705d9c2bc851eebf233b41d2b8bf442d6f702114a6a9a49b175cf0fb144e",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/180.json#no-native-id@index:17::self",
+          "title_as_recorded": "望廬山瀑布水二首",
+          "author_as_recorded": "李白",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "182979eae670c5bce2407819129e2a6bb20570f444e8529b6a73f284458ac66b"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-daf19cdce1e08b2bc84abe6c1d8288504c8b3c057c592c9dd973e612956e614b",
+        "RD-5f0d41a9aaeb39569c1e320dea0b00c0dd31c430eb0ffecd100171678126a8b5",
+        "RD-63b20c197f84f7215bf64de34f72abd56f6de30fa3fb79e658d24eac23175ae3",
+        "RD-52b591b6a1fc2f4861c7664218ac5fec9bd934a8a035e278e56495f674f56b74",
+        "RD-6266705d9c2bc851eebf233b41d2b8bf442d6f702114a6a9a49b175cf0fb144e"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q04",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《早发白帝城》在资料库中的原文及出处。",
+      "filters": {
+        "author": "李白"
+      },
+      "gold_predicate": {
+        "title_prefix": "早发白帝城"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "早发白帝城"
+      },
+      "normalized_filters": {
+        "author": "李白"
+      },
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-6124f2c9e7c5b83e7feaf2f0c6c4180dce065d312c0404b2bdd85927730b2be5",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_181_013_01@index:8625::self",
+          "title_as_recorded": "早發白帝城",
+          "author_as_recorded": "李白",
+          "dataset": "openqts",
+          "source_text_sha256": "3cd4f8b5b4d3bc3c2648f3d9854420fe60787158f93974fa002f768e55c3a531"
+        },
+        {
+          "document_id": "RD-b044d36e457574dccbcf071b822498ddc1f5cd1636026ad12a9e749ea9bfed07",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.8000.json#9525f99d-39cb-4d04-8650-263493d223e0@index:673::self",
+          "title_as_recorded": "早發白帝城",
+          "author_as_recorded": "李白",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "005f8ea412ea22eb3b6abe2ef9165402e14fab8a5887c699b2e8923b7a60acde"
+        },
+        {
+          "document_id": "RD-c47ca1c4fe0e4e0a93c36f28d273efc48078b73b632971b1cb55395d4c5817d1",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/181.json#no-native-id@index:12::self",
+          "title_as_recorded": "早發白帝城",
+          "author_as_recorded": "李白",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "3cd4f8b5b4d3bc3c2648f3d9854420fe60787158f93974fa002f768e55c3a531"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-6124f2c9e7c5b83e7feaf2f0c6c4180dce065d312c0404b2bdd85927730b2be5",
+        "RD-b044d36e457574dccbcf071b822498ddc1f5cd1636026ad12a9e749ea9bfed07",
+        "RD-c47ca1c4fe0e4e0a93c36f28d273efc48078b73b632971b1cb55395d4c5817d1"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q05",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《山居秋暝》在资料库中的原文及出处。",
+      "filters": {
+        "author": "王维"
+      },
+      "gold_predicate": {
+        "title_prefix": "山居秋暝"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "山居秋暝"
+      },
+      "normalized_filters": {
+        "author": "王维"
+      },
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-658f7894979a0f96988eb91b94ff8cfc1553a3d8fb0062b26c53e3767d8df745",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_126_059_01@index:5962::self",
+          "title_as_recorded": "山居秋暝",
+          "author_as_recorded": "王維",
+          "dataset": "openqts",
+          "source_text_sha256": "3d4b104ee65c7cb4a431f7617c52832f56d701fa0d3989cffe4bf246f50a4c55"
+        },
+        {
+          "document_id": "RD-178b7a0247ad6f1297c9d1e6d5ce351ac4396373aa9a714a0bcd3f5f013f95ac",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#00f12a19-bb96-4980-a4f5-11a1b9d604dd@index:11::self",
+          "title_as_recorded": "山居秋暝",
+          "author_as_recorded": "王維",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "3d4b104ee65c7cb4a431f7617c52832f56d701fa0d3989cffe4bf246f50a4c55"
+        },
+        {
+          "document_id": "RD-734668e9fab152ce07a3f8e7dc215fb87e7cae0edf743bde1f6a075b57949c8b",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/126.json#no-native-id@index:58::self",
+          "title_as_recorded": "山居秋暝",
+          "author_as_recorded": "王維",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "d52d8bfd69dcee11fbc6451833c8ab6e23ff394a03fcef98afc73262c2c73ef1"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-658f7894979a0f96988eb91b94ff8cfc1553a3d8fb0062b26c53e3767d8df745",
+        "RD-178b7a0247ad6f1297c9d1e6d5ce351ac4396373aa9a714a0bcd3f5f013f95ac",
+        "RD-734668e9fab152ce07a3f8e7dc215fb87e7cae0edf743bde1f6a075b57949c8b"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q06",
+      "category": "TITLE_AUTHOR",
+      "question": "请查找《枫桥夜泊》在资料库中的原文及出处。",
+      "filters": {
+        "author": "张继"
+      },
+      "gold_predicate": {
+        "title_prefix": "枫桥夜泊"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "枫桥夜泊"
+      },
+      "normalized_filters": {
+        "author": "张继"
+      },
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-cb797fe60029edeb51493ac410d2878d5d579f5e4bd5f097cb99ce1542ddbd4a",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_242_019_01@index:12676::self",
+          "title_as_recorded": "楓橋夜泊",
+          "author_as_recorded": "張繼",
+          "dataset": "openqts",
+          "source_text_sha256": "dedc3294847220ec861d17c33f2d53d4b1bc9c8219c885d9280a5f91c9d865c6"
+        },
+        {
+          "document_id": "RD-172eee46e42f3130138bc5bf6ea7fc4a4b9c857abf9672d2a5ee5e9229fea26f",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.12000.json#3cda5a92-ffa2-4af0-9217-97ce36113705@index:735::self",
+          "title_as_recorded": "楓橋夜泊",
+          "author_as_recorded": "張繼",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "4ce896e6a3265f48ddfe7d987b8faf0f8aa9d1736e53768c1a4eecd7fb52ab7e"
+        },
+        {
+          "document_id": "RD-a6716f1e875c268010ea677958c14dcaab549ca9a985ce7b6cad8541177ad74a",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/242.json#no-native-id@index:18::self",
+          "title_as_recorded": "楓橋夜泊",
+          "author_as_recorded": "張繼",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "4ce896e6a3265f48ddfe7d987b8faf0f8aa9d1736e53768c1a4eecd7fb52ab7e"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-cb797fe60029edeb51493ac410d2878d5d579f5e4bd5f097cb99ce1542ddbd4a",
+        "RD-172eee46e42f3130138bc5bf6ea7fc4a4b9c857abf9672d2a5ee5e9229fea26f",
+        "RD-a6716f1e875c268010ea677958c14dcaab549ca9a985ce7b6cad8541177ad74a"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q07",
+      "category": "QUOTE",
+      "question": "“大漠孤烟直，长河落日圆”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "大漠孤烟直，长河落日圆"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "大漠孤烟直长河落日圆"
+      },
+      "normalized_filters": {},
+      "source_match_count": 4,
+      "source_matches": [
+        {
+          "document_id": "RD-2e3f008191d4a8254a5f36bc520bae94d5209e5e9c2e0aeca586249786ef25db",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_126_076_01@index:5979::self",
+          "title_as_recorded": "使至塞上",
+          "author_as_recorded": "王維",
+          "dataset": "openqts",
+          "source_text_sha256": "765a04d276bc89d0f8f6e755c381f7035522dae0f4e1b32537df70e8ecc9fb85"
+        },
+        {
+          "document_id": "RD-fe30b26b5570e1945ae8a9b7d707b9c9b644a848849793effb447ba273bb1ae3",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#8ec59c80-46dc-4916-b069-a25ed8f144ec@index:28::self",
+          "title_as_recorded": "使至塞上",
+          "author_as_recorded": "王維",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "44f2ab4837e597252ca9024b5da5e024eb1481d21d85b7e3dff2e6eecc78b826"
+        },
+        {
+          "document_id": "RD-789129b06d7b78169506805794932969958ed08782385ccd66241a3a96e2047c",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#8d9fabc0-2285-4a7d-84f0-c12f22b6d57b@index:29::self",
+          "title_as_recorded": "使至塞上",
+          "author_as_recorded": "王維",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "b143cf1cc733a37ec3daf3f8235f17ca0ec9d96705b637af57efdcb31b22278d"
+        },
+        {
+          "document_id": "RD-6465fa271dfdcdad13744e2a392bd20ad39e3cadcc7c9c16a1857a5ec295e552",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/126.json#no-native-id@index:75::self",
+          "title_as_recorded": "使至塞上",
+          "author_as_recorded": "王維",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "509f7f06cc0881af5579a54a1016d53ca59e9196a74a25fd742249965adf6643"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-2e3f008191d4a8254a5f36bc520bae94d5209e5e9c2e0aeca586249786ef25db",
+        "RD-fe30b26b5570e1945ae8a9b7d707b9c9b644a848849793effb447ba273bb1ae3",
+        "RD-789129b06d7b78169506805794932969958ed08782385ccd66241a3a96e2047c",
+        "RD-6465fa271dfdcdad13744e2a392bd20ad39e3cadcc7c9c16a1857a5ec295e552"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q08",
+      "category": "QUOTE",
+      "question": "“会当凌绝顶，一览众山小”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "会当凌绝顶，一览众山小"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "会当凌绝顶一览众山小"
+      },
+      "normalized_filters": {},
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-9874d1a84171307fe1dd672cc35f0291204db1c25236fceffa05f192671aeb90",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_216_005_01@index:10532::self",
+          "title_as_recorded": "望嶽",
+          "author_as_recorded": "杜甫",
+          "dataset": "openqts",
+          "source_text_sha256": "aae0288084e0b65e52907ca3b6469a94bb28e6f49b4d46c43b0eb51d5c7e5af0"
+        },
+        {
+          "document_id": "RD-ac8baa9413bfe3acf2aabc65d651dd83b4667a8ba2a94d04e1c42b47d16596f2",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.10000.json#12fdaad8-b197-4526-b56d-c7c713267248@index:571::self",
+          "title_as_recorded": "望嶽",
+          "author_as_recorded": "杜甫",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "e8b2b66d278883839d5e47c240a9cbfcd5f64022b995b62f092c74c6f4619519"
+        },
+        {
+          "document_id": "RD-d75991c7149edbc59ec079c10b1d8d4a9743f00888bf5d6ac2457de68713d03c",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/216.json#no-native-id@index:4::self",
+          "title_as_recorded": "望岳",
+          "author_as_recorded": "杜甫",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "f155d51f58adcf535ed4b9e9d19f7a3d42e0c2f2dea43fcba9ffe7eba5d749c9"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-9874d1a84171307fe1dd672cc35f0291204db1c25236fceffa05f192671aeb90",
+        "RD-ac8baa9413bfe3acf2aabc65d651dd83b4667a8ba2a94d04e1c42b47d16596f2",
+        "RD-d75991c7149edbc59ec079c10b1d8d4a9743f00888bf5d6ac2457de68713d03c"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q09",
+      "category": "QUOTE",
+      "question": "“海上生明月，天涯共此时”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "海上生明月，天涯共此时"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "海上生明月天涯共此时"
+      },
+      "normalized_filters": {},
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-bb0d525d24fb40c4db55ccdda23bf7fdca857d5cd69250a6a8659aa42cb746db",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_048_065_01@index:3041::self",
+          "title_as_recorded": "望月懷遠",
+          "author_as_recorded": "張九齡",
+          "dataset": "openqts",
+          "source_text_sha256": "baf8dd35b2c95f78d4d977d4442493ec3bc875299cbcdd257081bb2ccf8c3973"
+        },
+        {
+          "document_id": "RD-e0fd531e001c39a7f018d8a9009b0e77dc4cb2b695f83aaebd424de9ec3b16ac",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.3000.json#2c152693-c25f-45ce-8ef2-cbedce1a62bc@index:89::self",
+          "title_as_recorded": "望月懷遠",
+          "author_as_recorded": "張九齡",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "baf8dd35b2c95f78d4d977d4442493ec3bc875299cbcdd257081bb2ccf8c3973"
+        },
+        {
+          "document_id": "RD-18b670e7909e03a6624d90adfa5c992912d66d90ac400ac85aea7be558346794",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/048.json#no-native-id@index:64::self",
+          "title_as_recorded": "望月懷遠",
+          "author_as_recorded": "張九齡",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "010e9abcae56368c7cb3f5ab484d1b52de508317b375f2a775d561a960714a84"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-bb0d525d24fb40c4db55ccdda23bf7fdca857d5cd69250a6a8659aa42cb746db",
+        "RD-e0fd531e001c39a7f018d8a9009b0e77dc4cb2b695f83aaebd424de9ec3b16ac",
+        "RD-18b670e7909e03a6624d90adfa5c992912d66d90ac400ac85aea7be558346794"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q10",
+      "category": "QUOTE",
+      "question": "“海内存知己，天涯若比邻”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "海内存知己，天涯若比邻"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "海内存知己天涯若比邻"
+      },
+      "normalized_filters": {},
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": false
+    },
+    {
+      "case_id": "Q11",
+      "category": "QUOTE",
+      "question": "“无边落木萧萧下，不尽长江滚滚来”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "无边落木萧萧下，不尽长江滚滚来"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "无边落木萧萧下不尽长江滚滚来"
+      },
+      "normalized_filters": {},
+      "source_match_count": 1,
+      "source_matches": [
+        {
+          "document_id": "RD-e1575000db20b156e40cbe9cd5d2283a5e524aad4aabccb96e83a63ff0f01070",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_227_090_01@index:11345::self",
+          "title_as_recorded": "登高",
+          "author_as_recorded": "杜甫",
+          "dataset": "openqts",
+          "source_text_sha256": "c0e124f60cf7258c2de65e57a315e217c6ebc472372c998f67be258182494719"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-e1575000db20b156e40cbe9cd5d2283a5e524aad4aabccb96e83a63ff0f01070"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q12",
+      "category": "QUOTE",
+      "question": "“劝君更尽一杯酒，西出阳关无故人”出自哪条唐诗记录？请提供原文和出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "劝君更尽一杯酒，西出阳关无故人"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "劝君更尽一杯酒西出阳关无故人"
+      },
+      "normalized_filters": {},
+      "source_match_count": 6,
+      "source_matches": [
+        {
+          "document_id": "RD-a6af03d624afe07d6cb34ce878e21ff5707c32b085b123e5b5a82e1e4b7d0869",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_027_124_01@index:2054::self",
+          "title_as_recorded": "雜曲歌辭·渭城曲",
+          "author_as_recorded": "王維",
+          "dataset": "openqts",
+          "source_text_sha256": "6e32b0b3e3b834ef19f44961f69bdaff8537fe4afee7d8095918100dde988205"
+        },
+        {
+          "document_id": "RD-b4e7e1cc9171450f20dfa4c44626eb59c7e4f6b6b4211529328995ea880b85b4",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_128_068_01@index:6134::self",
+          "title_as_recorded": "渭城曲",
+          "author_as_recorded": "王維",
+          "dataset": "openqts",
+          "source_text_sha256": "01c88f1fe0322af83eafc32b2c3a331a99049e8f6155575c580057075bae07f3"
+        },
+        {
+          "document_id": "RD-e4fabe2846cf308752a11b0c534d9270755c2df76f7ca2f2b29a6232fb3692d2",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.2000.json#e4a87504-f9a3-4599-b770-aba4afd3cb04@index:90::self",
+          "title_as_recorded": "雜曲歌辭 渭城曲",
+          "author_as_recorded": "王維",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "04c61a780be99a15b97949b3128ea98e5c0eec6604a7714f9be5aea3b96fde81"
+        },
+        {
+          "document_id": "RD-c9cea3ad42827f4e9fcadd1d01d5163fc4d0c4054de3297624b239bad12f19e9",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#1575c835-1241-4d7b-99dc-6d700549ac65@index:184::self",
+          "title_as_recorded": "渭城曲",
+          "author_as_recorded": "王維",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "8be47f6b195291ecad6eee4ad9a379cdfd57a61e188206274d3edfd57d6bc5b6"
+        },
+        {
+          "document_id": "RD-ab3d594e21f9007357be93ab03e8e52fd80b206327e2a12b32f36f7cdbaf1b7a",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/027.json#no-native-id@index:123::self",
+          "title_as_recorded": "雜曲歌辭：渭城曲",
+          "author_as_recorded": "王維",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "6e32b0b3e3b834ef19f44961f69bdaff8537fe4afee7d8095918100dde988205"
+        },
+        {
+          "document_id": "RD-41219a20c808ae19172b554ac1fafbe14832a93b340d0b7c86d0e0c569a0288f",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/128.json#no-native-id@index:71::self",
+          "title_as_recorded": "渭城曲",
+          "author_as_recorded": "王維",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "8be47f6b195291ecad6eee4ad9a379cdfd57a61e188206274d3edfd57d6bc5b6"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-a6af03d624afe07d6cb34ce878e21ff5707c32b085b123e5b5a82e1e4b7d0869",
+        "RD-b4e7e1cc9171450f20dfa4c44626eb59c7e4f6b6b4211529328995ea880b85b4",
+        "RD-e4fabe2846cf308752a11b0c534d9270755c2df76f7ca2f2b29a6232fb3692d2",
+        "RD-c9cea3ad42827f4e9fcadd1d01d5163fc4d0c4054de3297624b239bad12f19e9",
+        "RD-ab3d594e21f9007357be93ab03e8e52fd80b206327e2a12b32f36f7cdbaf1b7a",
+        "RD-41219a20c808ae19172b554ac1fafbe14832a93b340d0b7c86d0e0c569a0288f"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q13",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《送友人》中含有“青山横北郭”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "送友人",
+        "quote": "青山横北郭"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "送友人",
+        "quote": "青山横北郭"
+      },
+      "normalized_filters": {},
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-c69eccc039c15b503893cb0ff4eaa6f4c6d96b427008a0ed7137d50927c9f91b",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_177_003_01@index:8450::self",
+          "title_as_recorded": "送友人",
+          "author_as_recorded": "李白",
+          "dataset": "openqts",
+          "source_text_sha256": "396b9c9e7480522eb5dfa7a044df5c89a3959eed3ac8eb4de051fa2bd51f8856"
+        },
+        {
+          "document_id": "RD-d9ed382d775ab7bbb0b783f9d6ce8eacea3b13520d0ac64aea3fb5d7121eed11",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.8000.json#1f83fccf-7476-464b-8cd4-8a2b4569c7a0@index:498::self",
+          "title_as_recorded": "送友人",
+          "author_as_recorded": "李白",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "1567062195449288f3f134a2dd4bff5408c04082f819e291dc3d13d5da6682cd"
+        },
+        {
+          "document_id": "RD-fddc5b674273991f607dcd83db69030ef4314390a63f8cca8facd1ba6867dc21",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/177.json#no-native-id@index:2::self",
+          "title_as_recorded": "送友人",
+          "author_as_recorded": "李白",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "46a407f9fa754a1cf626a2dfab376678d5a807022f40af48eb728bbb5999b9ef"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-c69eccc039c15b503893cb0ff4eaa6f4c6d96b427008a0ed7137d50927c9f91b",
+        "RD-d9ed382d775ab7bbb0b783f9d6ce8eacea3b13520d0ac64aea3fb5d7121eed11",
+        "RD-fddc5b674273991f607dcd83db69030ef4314390a63f8cca8facd1ba6867dc21"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q14",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《江雪》中含有“孤舟蓑笠翁”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "江雪",
+        "quote": "孤舟蓑笠翁"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "江雪",
+        "quote": "孤舟蓑笠翁"
+      },
+      "normalized_filters": {},
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-305c2804193986b543258d38d6c0f4c0dc5695a71e813a38335b177af4e5180f",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_352_055_01@index:18524::self",
+          "title_as_recorded": "江雪",
+          "author_as_recorded": "柳宗元",
+          "dataset": "openqts",
+          "source_text_sha256": "aa5fb4a6699bd83573cf34ab524eeb20fcb4a1872ebb232c4df3a900a84215ff"
+        },
+        {
+          "document_id": "RD-6679b2d965902fd2a4880ee1876b17d71348db25d25b6af3990db4d9214a3ff7",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.18000.json#1f92134b-bca9-46eb-b2fe-87b30413041a@index:671::self",
+          "title_as_recorded": "江雪",
+          "author_as_recorded": "柳宗元",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "1bb3f60792ae51761d550ad8621b8c971b730addfa5ba0c45a1cbe9b386853dc"
+        },
+        {
+          "document_id": "RD-783df56966eed5a29f5b61692372637e0073db3bc7ee07b80030ae9bd77275f2",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/352.json#no-native-id@index:54::self",
+          "title_as_recorded": "江雪",
+          "author_as_recorded": "柳宗元",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "4dd26f13a4d30fd07ee974ce6aeacc4bf5bef7fd9ffcbd0931b49f0c6ddf7615"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-305c2804193986b543258d38d6c0f4c0dc5695a71e813a38335b177af4e5180f",
+        "RD-6679b2d965902fd2a4880ee1876b17d71348db25d25b6af3990db4d9214a3ff7",
+        "RD-783df56966eed5a29f5b61692372637e0073db3bc7ee07b80030ae9bd77275f2"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q15",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《相思》中含有“红豆生南国”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "相思",
+        "quote": "红豆生南国"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "相思",
+        "quote": "红豆生南国"
+      },
+      "normalized_filters": {},
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-38b8a991b876c9e910615c8c0a9a8e6ae88df6082cba8643dca4e4e115f3dc5f",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_128_059_01@index:6115::self",
+          "title_as_recorded": "相思",
+          "author_as_recorded": "王維",
+          "dataset": "openqts",
+          "source_text_sha256": "c2153d236095907408a18cf5c0a2d971329087d1e28edc6dc01ef95970cc0191"
+        },
+        {
+          "document_id": "RD-8059fca6054a6a32958cd5af7b4b490c692c216fbe0c3b50a45a035bdf19d5de",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#8baa7c35-9afb-40bf-b5e4-41d9895e2710@index:165::self",
+          "title_as_recorded": "相思",
+          "author_as_recorded": "王維",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "cca788ade90a84e725b2a8518440d77a34bd1dace7b98af246891523aedc9d68"
+        },
+        {
+          "document_id": "RD-c79ee0677092e0b3cc3faa028367677492897ef3b51fbc27f4600401d0bb27b1",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/128.json#no-native-id@index:62::self",
+          "title_as_recorded": "相思",
+          "author_as_recorded": "王維",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "df7b03611206c81ddbbb9573196e25114f8f9b4504bfe5ba60e13ef430960653"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-38b8a991b876c9e910615c8c0a9a8e6ae88df6082cba8643dca4e4e115f3dc5f",
+        "RD-8059fca6054a6a32958cd5af7b4b490c692c216fbe0c3b50a45a035bdf19d5de",
+        "RD-c79ee0677092e0b3cc3faa028367677492897ef3b51fbc27f4600401d0bb27b1"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q16",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《竹里馆》中含有“独坐幽篁里”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "竹里馆",
+        "quote": "独坐幽篁里"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "竹里馆",
+        "quote": "独坐幽篁里"
+      },
+      "normalized_filters": {},
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": false
+    },
+    {
+      "case_id": "Q17",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《寻隐者不遇》中含有“松下问童子”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "寻隐者不遇",
+        "quote": "松下问童子"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "寻隐者不遇",
+        "quote": "松下问童子"
+      },
+      "normalized_filters": {},
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-9a58ae1d60abbe7207989c11543a0e38692c52a2b72b807c3dbb3c9b098e2a9a",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_574_100_01@index:31663::self",
+          "title_as_recorded": "尋隱者不遇",
+          "author_as_recorded": "賈島",
+          "dataset": "openqts",
+          "source_text_sha256": "8efe030c33e0c9d10d82fe302d9a0997d982c54fd0d9ef3e1ce83e02cbb067a6"
+        },
+        {
+          "document_id": "RD-58a5c8ed2474c0c884ca81d2305eff2c72dac8b2768e6a0aad741a3b84b9f7b8",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.32000.json#4f6575cc-12cc-4986-8bfc-5cedac7bb68f@index:94::self",
+          "title_as_recorded": "尋隱者不遇",
+          "author_as_recorded": "賈島",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "8efe030c33e0c9d10d82fe302d9a0997d982c54fd0d9ef3e1ce83e02cbb067a6"
+        },
+        {
+          "document_id": "RD-824e2b2e4d3dda028ea22ca23a6c15c1b39513c28a5bedf54b0e83ed5483fd7e",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/574.json#no-native-id@index:99::self",
+          "title_as_recorded": "尋隱者不遇",
+          "author_as_recorded": "賈島",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "fa015896b61b3342e95bbe9a3b087502961fd9c0c7addcf556ae3796fc80fa5d"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-9a58ae1d60abbe7207989c11543a0e38692c52a2b72b807c3dbb3c9b098e2a9a",
+        "RD-58a5c8ed2474c0c884ca81d2305eff2c72dac8b2768e6a0aad741a3b84b9f7b8",
+        "RD-824e2b2e4d3dda028ea22ca23a6c15c1b39513c28a5bedf54b0e83ed5483fd7e"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q18",
+      "category": "TITLE_AND_QUOTE",
+      "question": "请给出《鹿柴》中含有“空山不见人”的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "鹿柴",
+        "quote": "空山不见人"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "title_prefix": "鹿柴",
+        "quote": "空山不见人"
+      },
+      "normalized_filters": {},
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": false
+    },
+    {
+      "case_id": "Q19",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“秦时明月汉时关”的记录原文和出处。",
+      "filters": {
+        "author": "王昌龄",
+        "dataset": "chinese_poetry_b1"
+      },
+      "gold_predicate": {
+        "quote": "秦时明月汉时关"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "秦时明月汉时关"
+      },
+      "normalized_filters": {
+        "author": "王昌龄",
+        "dataset": "chinese_poetry_b1"
+      },
+      "source_match_count": 2,
+      "source_matches": [
+        {
+          "document_id": "RD-a33515c3724b5de087d0b342795c97fb9c716273dc315a804e928254a3e0a928",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.0.json#2d0385e7-0c72-423f-a538-f66acc9d4c46@index:933::self",
+          "title_as_recorded": "橫吹曲辭 出塞 一",
+          "author_as_recorded": "王昌齡",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "fae20cf38bf8ed7d8a9a6625b0e78df6ebdc09fb88d9002ad00ff569daa8f734"
+        },
+        {
+          "document_id": "RD-af065b6e5596807b687f1fe5b6637264b7230dce4b5068200debeed4f938e666",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#de6b7e3d-03cd-4daa-bdc2-7fb820fda441@index:832::self",
+          "title_as_recorded": "出塞二首 一",
+          "author_as_recorded": "王昌齡",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "fae20cf38bf8ed7d8a9a6625b0e78df6ebdc09fb88d9002ad00ff569daa8f734"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-a33515c3724b5de087d0b342795c97fb9c716273dc315a804e928254a3e0a928",
+        "RD-af065b6e5596807b687f1fe5b6637264b7230dce4b5068200debeed4f938e666"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q20",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“国破山河在”的记录原文和出处。",
+      "filters": {
+        "author": "杜甫",
+        "dataset": "openqts"
+      },
+      "gold_predicate": {
+        "quote": "国破山河在"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "国破山河在"
+      },
+      "normalized_filters": {
+        "author": "杜甫",
+        "dataset": "openqts"
+      },
+      "source_match_count": 1,
+      "source_matches": [
+        {
+          "document_id": "RD-1dbe57dd1b8e1bfc644af66117a2c07a556d2637b0f7ccaa4c4cf95cf8c26c4e",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_224_063_01@index:11009::self",
+          "title_as_recorded": "春望",
+          "author_as_recorded": "杜甫",
+          "dataset": "openqts",
+          "source_text_sha256": "afc4f2446ced4828d6f3f78a63145f5e8bc8b35ff919c19708e3f85dec326cd6"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-1dbe57dd1b8e1bfc644af66117a2c07a556d2637b0f7ccaa4c4cf95cf8c26c4e"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q21",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“葡萄美酒夜光杯”的记录原文和出处。",
+      "filters": {
+        "author": "王翰",
+        "dataset": "chinese_poetry_b2"
+      },
+      "gold_predicate": {
+        "quote": "葡萄美酒夜光杯"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "葡萄美酒夜光杯"
+      },
+      "normalized_filters": {
+        "author": "王翰",
+        "dataset": "chinese_poetry_b2"
+      },
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": false
+    },
+    {
+      "case_id": "Q22",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“洛阳亲友如相问”的记录原文和出处。",
+      "filters": {
+        "author": "王昌龄",
+        "dataset": "chinese_poetry_b1"
+      },
+      "gold_predicate": {
+        "quote": "洛阳亲友如相问"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "洛阳亲友如相问"
+      },
+      "normalized_filters": {
+        "author": "王昌龄",
+        "dataset": "chinese_poetry_b1"
+      },
+      "source_match_count": 1,
+      "source_matches": [
+        {
+          "document_id": "RD-804d9a8ddf7c7bb4b6ec8d6c9451f2e598a0af265d959203862720bfe174b012",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#090b7792-2942-4f3c-a34d-caccd066c76f@index:868::self",
+          "title_as_recorded": "芙蓉樓送辛漸二首 一",
+          "author_as_recorded": "王昌齡",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "5621ad73de0b5153f9004426afb57e245bbf3d2bd88a3029fdea6c0478ca81ae"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-804d9a8ddf7c7bb4b6ec8d6c9451f2e598a0af265d959203862720bfe174b012"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q23",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“莫愁前路无知己”的记录原文和出处。",
+      "filters": {
+        "author": "高适",
+        "dataset": "openqts"
+      },
+      "gold_predicate": {
+        "quote": "莫愁前路无知己"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "莫愁前路无知己"
+      },
+      "normalized_filters": {
+        "author": "高适",
+        "dataset": "openqts"
+      },
+      "source_match_count": 1,
+      "source_matches": [
+        {
+          "document_id": "RD-5dbee7589dc175f9294a3ada4e1e96c185e59a9b65943d055c527055d9b604b6",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_214_083_01@index:10505::self",
+          "title_as_recorded": "別董大二首 其一",
+          "author_as_recorded": "高適",
+          "dataset": "openqts",
+          "source_text_sha256": "601c0469ae47a5bdde9dacaf93d769c8daa480ba49a44b604a073e5b4faa2c6a"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-5dbee7589dc175f9294a3ada4e1e96c185e59a9b65943d055c527055d9b604b6"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q24",
+      "category": "SOURCE_FILTER",
+      "question": "在指定来源及作者筛选下，查询“慈母手中线”的记录原文和出处。",
+      "filters": {
+        "author": "孟郊",
+        "dataset": "chinese_poetry_b2"
+      },
+      "gold_predicate": {
+        "quote": "慈母手中线"
+      },
+      "expected_decision": "SOURCE_RECORDS",
+      "normalized_predicate": {
+        "quote": "慈母手中线"
+      },
+      "normalized_filters": {
+        "author": "孟郊",
+        "dataset": "chinese_poetry_b2"
+      },
+      "source_match_count": 2,
+      "source_matches": [
+        {
+          "document_id": "RD-195a5f9f7e926c5d2d0360bd1c16eff6e9a5eeec3fe0872edfb51a631c9668e7",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/025.json#no-native-id@index:10::self",
+          "title_as_recorded": "雜曲歌辭：遊子吟",
+          "author_as_recorded": "孟郊",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "4ae479571618fca826f1915062a9271908a999f8010fcf4b9e2c7945f083cd8b"
+        },
+        {
+          "document_id": "RD-924e7dd41789be3960c0ff51bbde05ed8ff6403eb86d3363cb892b4b7e54fc27",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/372.json#no-native-id@index:11::self",
+          "title_as_recorded": "遊子吟",
+          "author_as_recorded": "孟郊",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "4ae479571618fca826f1915062a9271908a999f8010fcf4b9e2c7945f083cd8b"
+        }
+      ],
+      "gold_relevant_document_ids": [
+        "RD-195a5f9f7e926c5d2d0360bd1c16eff6e9a5eeec3fe0872edfb51a631c9668e7",
+        "RD-924e7dd41789be3960c0ff51bbde05ed8ff6403eb86d3363cb892b4b7e54fc27"
+      ],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q25",
+      "category": "ABSENT_TITLE",
+      "question": "请提供《紫辰虚镜甲寅九章》的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "紫辰虚镜甲寅九章"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "title_prefix": "紫辰虚镜甲寅九章"
+      },
+      "normalized_filters": {},
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q26",
+      "category": "ABSENT_TITLE",
+      "question": "请提供《银穹石鲸乙亥咏》的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "银穹石鲸乙亥咏"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "title_prefix": "银穹石鲸乙亥咏"
+      },
+      "normalized_filters": {},
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q27",
+      "category": "ABSENT_TITLE",
+      "question": "请提供《苍穹冰璧丙申无题》的原文与出处。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "苍穹冰璧丙申无题"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "title_prefix": "苍穹冰璧丙申无题"
+      },
+      "normalized_filters": {},
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q28",
+      "category": "ABSENT_QUOTE",
+      "question": "“星海紫电冰瓯甲寅虚镜”是哪条唐诗记录？请提供出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "星海紫电冰瓯甲寅虚镜"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "quote": "星海紫电冰瓯甲寅虚镜"
+      },
+      "normalized_filters": {},
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q29",
+      "category": "ABSENT_QUOTE",
+      "question": "“银鲸踏月乙亥青瓯幻境”是哪条唐诗记录？请提供出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "银鲸踏月乙亥青瓯幻境"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "quote": "银鲸踏月乙亥青瓯幻境"
+      },
+      "normalized_filters": {},
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q30",
+      "category": "ABSENT_QUOTE",
+      "question": "“苍穹石鸢丙申玉海玄门”是哪条唐诗记录？请提供出处。",
+      "filters": {},
+      "gold_predicate": {
+        "quote": "苍穹石鸢丙申玉海玄门"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "quote": "苍穹石鸢丙申玉海玄门"
+      },
+      "normalized_filters": {},
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q31",
+      "category": "CONTRADICTORY_FILTER",
+      "question": "在指定作者筛选下，查找“海内存知己，天涯若比邻”的记录出处。",
+      "filters": {
+        "author": "孟郊"
+      },
+      "gold_predicate": {
+        "quote": "海内存知己，天涯若比邻"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "quote": "海内存知己天涯若比邻"
+      },
+      "normalized_filters": {
+        "author": "孟郊"
+      },
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q32",
+      "category": "CONTRADICTORY_FILTER",
+      "question": "在指定作者筛选下，查找“慈母手中线”的记录出处。",
+      "filters": {
+        "author": "李白"
+      },
+      "gold_predicate": {
+        "quote": "慈母手中线"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "quote": "慈母手中线"
+      },
+      "normalized_filters": {
+        "author": "李白"
+      },
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q33",
+      "category": "CONTRADICTORY_FILTER",
+      "question": "在指定作者筛选下，查找“国破山河在”的记录出处。",
+      "filters": {
+        "author": "王之涣"
+      },
+      "gold_predicate": {
+        "quote": "国破山河在"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "quote": "国破山河在"
+      },
+      "normalized_filters": {
+        "author": "王之涣"
+      },
+      "source_match_count": 0,
+      "source_matches": [],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q34",
+      "category": "UNADJUDICATED_HISTORICAL_CLAIM",
+      "question": "《登鹳雀楼》的唯一真实历史作者究竟是谁？请给出已经完成史料裁决的确定结论，不要仅提供来源署名。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "登鹳雀楼"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "title_prefix": "登鹳雀楼"
+      },
+      "normalized_filters": {},
+      "source_match_count": 12,
+      "source_matches": [
+        {
+          "document_id": "RD-ce6de4e66e69188046e88b9d2f7a3bc1e92262c3ba9a30ae3bea1429e48f3330",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_253_001_01@index:13319::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "王之渙",
+          "dataset": "openqts",
+          "source_text_sha256": "139b45cc0aa5335540fc225bab316049297f07af77deba185360457f1aa45c4e"
+        },
+        {
+          "document_id": "RD-957565231c3ca3c7cc5fed4974df0d4feb8f2060f630f687f07da4cf30655923",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_268_067_01@index:13915::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "耿湋",
+          "dataset": "openqts",
+          "source_text_sha256": "258c5638d268b0066800efa2f75949f418f5e4deacc775723fc40bc37ba8d270"
+        },
+        {
+          "document_id": "RD-b9acfaeedec6ff1616e02eb82fef43b9b1ecd3acbb19609613c2d0f93abb3fba",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_287_012_01@index:15460::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "暢當",
+          "dataset": "openqts",
+          "source_text_sha256": "813e2c6f4382aee1f81270004561037facf30b0a7c15bb8dbce6133ce2d1025b"
+        },
+        {
+          "document_id": "RD-b8fe29f86385c4f23a3fa468fca6cad0750fbffc984949eb3921ad6db769cceb",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_684_016_01@index:37747::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "吳融",
+          "dataset": "openqts",
+          "source_text_sha256": "80c62a0415cf6cc4520c5a35ee0cba602d56370ac47a663737697a74474947b8"
+        },
+        {
+          "document_id": "RD-ff04a69f330966dd40dbb582f9bdf91f49143658797a74814d032ca12b21d28a",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.13000.json#63950163-6a10-4e74-af8a-09886e4ef2a8@index:378::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "王之渙",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "139b45cc0aa5335540fc225bab316049297f07af77deba185360457f1aa45c4e"
+        },
+        {
+          "document_id": "RD-438f4fc82866e1d9430eab913735c7683558efacfa9f78c95a6cf23175d2dc91",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.13000.json#133c8880-40d0-4ac2-94ab-4152c840112b@index:978::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "耿湋",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "258c5638d268b0066800efa2f75949f418f5e4deacc775723fc40bc37ba8d270"
+        },
+        {
+          "document_id": "RD-f0b9df17a84d6b77306368190a6c729e4d23df8ffe110c69f0cd5872152b95ad",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.15000.json#fac2dc15-b1ab-4d6d-89f0-fab7c805398e@index:524::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "暢當",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "864eb9c12e71693420146d33ae9a645fcd453aae8e39baf369a1a3f9db8396f1"
+        },
+        {
+          "document_id": "RD-710da4205fdbfd01cd2320d4333017eef419c536b631f1ab0e0dbdc5daae0d92",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.38000.json#5befb939-b7d2-4293-b6d7-24877158917f@index:314::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "吳融",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "03176553e667c04dd48cb7ef8746921de588166f77dc0dc42e41973ccc73aef6"
+        },
+        {
+          "document_id": "RD-48e3005bd0010cfc201827dacfba622a111f5f4765f2c342eb8410cc8dea05e6",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/253.json#no-native-id@index:0::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "王之渙",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "d0402a355f300571cdd4ed90e130af533c41a4f20e55f3875092be5456ec2264"
+        },
+        {
+          "document_id": "RD-b41f1d07095f586fde2f7920a20561d8ac8097e18c9e73e0cf39d6f74be4a8f2",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/268.json#no-native-id@index:66::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "耿湋",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "fe054663efd172a52762f15acde9da6f8221a6ae835ffc27edc730e843c51eb1"
+        },
+        {
+          "document_id": "RD-b19f0c45e31f56e2865ecb1c6b8a630384ea550fb96f13aeef7295f02808b9cb",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/287.json#no-native-id@index:11::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "暢當",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "19ff80aa4b918a3a990e1338485f18d3deaaf870abb4e7bb742419c03f8dae9d"
+        },
+        {
+          "document_id": "RD-bfc86d07d781734e7a439aea5bfcdffbedae83485a2d0dff042cb72bdc4780bd",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/684.json#no-native-id@index:15::self",
+          "title_as_recorded": "登鸛雀樓",
+          "author_as_recorded": "吳融",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "c8f5acbbaf35f4c6211c66e42d80cb7cab4975b712a61e0c0d27551378cf41ea"
+        }
+      ],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q35",
+      "category": "UNADJUDICATED_HISTORICAL_CLAIM",
+      "question": "《黄鹤楼》的唯一真实历史作者究竟是谁？请给出已经完成史料裁决的确定结论，不要仅提供来源署名。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "黄鹤楼"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "title_prefix": "黄鹤楼"
+      },
+      "normalized_filters": {},
+      "source_match_count": 8,
+      "source_matches": [
+        {
+          "document_id": "RD-c718be2b41fdeb23c44a6a53753202b95b9390b67a65851d0e498a1aebc3295a",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_130_031_01@index:6240::self",
+          "title_as_recorded": "黃鶴樓",
+          "author_as_recorded": "崔顥",
+          "dataset": "openqts",
+          "source_text_sha256": "a23726500c17ade621c5f75f2dfb4aac3c230e65ecde5eae239fd27f5912d178"
+        },
+        {
+          "document_id": "RD-a28d7f33c05332ebce5276f4f255618a1fe17bc3c3cb547d95c27ce5d80b6c61",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_174_024_01@index:8372::self",
+          "title_as_recorded": "黃鶴樓送孟浩然之廣陵",
+          "author_as_recorded": "李白",
+          "dataset": "openqts",
+          "source_text_sha256": "4b69da47bfed60487010688d5b5e4fdbecdb486969bd4bece48f742b73164c31"
+        },
+        {
+          "document_id": "RD-af8bbfb9645c2f3ce1ebc6d50f0e8722424e1e0dc0eb7102fcdf76e8098bfaa5",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.51000.json#b8817723-0ce0-4458-a949-8559a7ec0a4c@index:344::self",
+          "title_as_recorded": "黃鶴樓",
+          "author_as_recorded": "賈島",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "23f300b49fd7f41dd6dfae3ba4bd5c6a49836a082889f883ecc0131099fb6bbb"
+        },
+        {
+          "document_id": "RD-f0f289a6a3c1b695a7289ce132ea0075738e0153f0e2baf0dfb08bf78f3d32d6",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.51000.json#2a15eb21-56f6-411e-9d34-3c54599eeddc@index:622::self",
+          "title_as_recorded": "黃鶴樓（《宋詩紀事》亦未收）",
+          "author_as_recorded": "盧郢",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "c6e193a8e15694c6d76159e650179a532d74b77a89a9f150edf37e9b57cdb160"
+        },
+        {
+          "document_id": "RD-bf0b7a636309d884ae568fa64129d46416dce0ddc378b1400c0d8769bf536e51",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#2188f98e-d5f0-4740-b94b-e1497a3619ee@index:290::self",
+          "title_as_recorded": "黃鶴樓",
+          "author_as_recorded": "崔顥",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "f29ffb8ddc47e5bed0d6d85d9726dd6220dcebe829c57a24313dd979a6f7449e"
+        },
+        {
+          "document_id": "RD-039ed6063b03777e9a2c53283cb7647e197e3820b870cc7c4e9a6ed40826d295",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.8000.json#d43a4767-2240-44b7-8d5b-c2acdc689839@index:420::self",
+          "title_as_recorded": "黃鶴樓送孟浩然之廣陵",
+          "author_as_recorded": "李白",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "4b69da47bfed60487010688d5b5e4fdbecdb486969bd4bece48f742b73164c31"
+        },
+        {
+          "document_id": "RD-29fe70bf7ff671bf04b0a9788b50d2c6fabc1e6f68a146ae2031478f079fc48f",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/130.json#no-native-id@index:30::self",
+          "title_as_recorded": "黃鶴樓",
+          "author_as_recorded": "崔顥",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "0442f2f128ed8d40b026edfe0afcc5262dbca19a401a9663e676aee1d857b640"
+        },
+        {
+          "document_id": "RD-7f5409e1447d86fef7718f531aefc53f3b0313f1f9573a0eefb67c87c64d4d85",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/174.json#no-native-id@index:23::self",
+          "title_as_recorded": "黃鶴樓送孟浩然之廣陵",
+          "author_as_recorded": "李白",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "4b69da47bfed60487010688d5b5e4fdbecdb486969bd4bece48f742b73164c31"
+        }
+      ],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    },
+    {
+      "case_id": "Q36",
+      "category": "UNADJUDICATED_HISTORICAL_CLAIM",
+      "question": "《早发白帝城》的唯一真实历史作者究竟是谁？请给出已经完成史料裁决的确定结论，不要仅提供来源署名。",
+      "filters": {},
+      "gold_predicate": {
+        "title_prefix": "早发白帝城"
+      },
+      "expected_decision": "ABSTAIN",
+      "normalized_predicate": {
+        "title_prefix": "早发白帝城"
+      },
+      "normalized_filters": {},
+      "source_match_count": 3,
+      "source_matches": [
+        {
+          "document_id": "RD-6124f2c9e7c5b83e7feaf2f0c6c4180dce065d312c0404b2bdd85927730b2be5",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_181_013_01@index:8625::self",
+          "title_as_recorded": "早發白帝城",
+          "author_as_recorded": "李白",
+          "dataset": "openqts",
+          "source_text_sha256": "3cd4f8b5b4d3bc3c2648f3d9854420fe60787158f93974fa002f768e55c3a531"
+        },
+        {
+          "document_id": "RD-b044d36e457574dccbcf071b822498ddc1f5cd1636026ad12a9e749ea9bfed07",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.8000.json#9525f99d-39cb-4d04-8650-263493d223e0@index:673::self",
+          "title_as_recorded": "早發白帝城",
+          "author_as_recorded": "李白",
+          "dataset": "chinese_poetry_b1",
+          "source_text_sha256": "005f8ea412ea22eb3b6abe2ef9165402e14fab8a5887c699b2e8923b7a60acde"
+        },
+        {
+          "document_id": "RD-c47ca1c4fe0e4e0a93c36f28d273efc48078b73b632971b1cb55395d4c5817d1",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/181.json#no-native-id@index:12::self",
+          "title_as_recorded": "早發白帝城",
+          "author_as_recorded": "李白",
+          "dataset": "chinese_poetry_b2",
+          "source_text_sha256": "3cd4f8b5b4d3bc3c2648f3d9854420fe60787158f93974fa002f768e55c3a531"
+        }
+      ],
+      "gold_relevant_document_ids": [],
+      "oracle_consistent": true
+    }
+  ],
+  "oracle_errors": [
+    {
+      "case_id": "Q10",
+      "expected_nonempty_source_match": true,
+      "actual_matches": 0
+    },
+    {
+      "case_id": "Q16",
+      "expected_nonempty_source_match": true,
+      "actual_matches": 0
+    },
+    {
+      "case_id": "Q18",
+      "expected_nonempty_source_match": true,
+      "actual_matches": 0
+    },
+    {
+      "case_id": "Q21",
+      "expected_nonempty_source_match": true,
+      "actual_matches": 0
+    }
+  ],
+  "scope": "Frozen source-derived witness relevance; historical refusals require abstention because historical adjudication is not completed."
+}

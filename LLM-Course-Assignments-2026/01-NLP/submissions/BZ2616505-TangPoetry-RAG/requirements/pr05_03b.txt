@@ -1,0 +1,4 @@
+# Tested by the target-machine preflight before the full index build.
+numpy==2.2.6
+faiss-cpu==1.13.2
+packaging==25.0

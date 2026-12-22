@@ -1,0 +1,666 @@
+{
+  "stage": "PR05-08-V2-CALIBRATION",
+  "status": "PASSED",
+  "method": "pr05-08-source-only-pre-inference-calibration-v2",
+  "generated_at": "2026-12-22T14:50:49.573879+00:00",
+  "model_inference_used": false,
+  "retrieval_used": false,
+  "candidate_trials": {
+    "Q10": [
+      {
+        "quote": "海内存知已，天涯若比邻",
+        "matches": [],
+        "eligible": false
+      },
+      {
+        "quote": "海内存知己，天涯若比隣",
+        "matches": [
+          {
+            "document_id": "RD-37cdf2741ade22a5e3bcae5fbf7469dadd2a349e249f9a4c95194e19f49eddbe",
+            "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_056_011_01@index:3430::self",
+            "source_dataset_id": "openqts",
+            "title_as_recorded": "杜少府之任蜀州",
+            "author_as_recorded": "王勃",
+            "source_text_sha256": "bcf77c221603d0587d3f27079b9a248fca3cf6d6155af5d75981f3118622d5dc",
+            "source_excerpt": "城闕輔三秦，風煙望五津。\n與君離別意，同是宦遊人。\n海內存知己，天涯若比隣。\n無爲在岐路，兒女共霑巾。"
+          },
+          {
+            "document_id": "RD-4e9dd6a71035a8efb07b30d12c8c0cb5efb7cd9b0f614edffebfebc6c15a8169",
+            "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.3000.json#fe6f4b72-855c-43b9-8883-8b3fe3cd8bd4@index:478::self",
+            "source_dataset_id": "chinese_poetry_b1",
+            "title_as_recorded": "杜少府之任蜀州",
+            "author_as_recorded": "王勃",
+            "source_text_sha256": "bcf77c221603d0587d3f27079b9a248fca3cf6d6155af5d75981f3118622d5dc",
+            "source_excerpt": "城闕輔三秦，風煙望五津。\n與君離別意，同是宦遊人。\n海內存知己，天涯若比隣。\n無爲在岐路，兒女共霑巾。"
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "quote": "海内存知己，天涯若比邻",
+        "matches": [],
+        "eligible": false
+      },
+      {
+        "quote": "天涯若比邻",
+        "matches": [
+          {
+            "document_id": "RD-efda5c72253871991a1e75a3bd6052af59b455662db1f3a55441ef96cd7697bd",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/056.json#no-native-id@index:10::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "杜少府之任蜀州",
+            "author_as_recorded": "王勃",
+            "source_text_sha256": "51ccd53affa1f5297d720e8b07ef33434657c01bb084854a7263d2f1008ae20d",
+            "source_excerpt": "城闕輔三秦，風煙望五津。與君離別意，同是宦遊人。\n海記憶體知己，天涯若比鄰。無為在岐路，兒女共沾巾。"
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "quote": "海内存知己",
+        "matches": [
+          {
+            "document_id": "RD-37cdf2741ade22a5e3bcae5fbf7469dadd2a349e249f9a4c95194e19f49eddbe",
+            "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_056_011_01@index:3430::self",
+            "source_dataset_id": "openqts",
+            "title_as_recorded": "杜少府之任蜀州",
+            "author_as_recorded": "王勃",
+            "source_text_sha256": "bcf77c221603d0587d3f27079b9a248fca3cf6d6155af5d75981f3118622d5dc",
+            "source_excerpt": "城闕輔三秦，風煙望五津。\n與君離別意，同是宦遊人。\n海內存知己，天涯若比隣。\n無爲在岐路，兒女共霑巾。"
+          },
+          {
+            "document_id": "RD-4e9dd6a71035a8efb07b30d12c8c0cb5efb7cd9b0f614edffebfebc6c15a8169",
+            "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.3000.json#fe6f4b72-855c-43b9-8883-8b3fe3cd8bd4@index:478::self",
+            "source_dataset_id": "chinese_poetry_b1",
+            "title_as_recorded": "杜少府之任蜀州",
+            "author_as_recorded": "王勃",
+            "source_text_sha256": "bcf77c221603d0587d3f27079b9a248fca3cf6d6155af5d75981f3118622d5dc",
+            "source_excerpt": "城闕輔三秦，風煙望五津。\n與君離別意，同是宦遊人。\n海內存知己，天涯若比隣。\n無爲在岐路，兒女共霑巾。"
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "quote": "海内存知已",
+        "matches": [],
+        "eligible": false
+      }
+    ],
+    "Q16": [
+      {
+        "quote": "独坐幽篁里",
+        "matches": [
+          {
+            "document_id": "RD-fd58456df00b89d95ba1bd32391fd52cb4ef12839b4a5b14445e6bf5bab47a6d",
+            "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_128_039_01@index:6089::self",
+            "source_dataset_id": "openqts",
+            "title_as_recorded": "輞川集 竹里館",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "65c24a22279a9043ecab89dc1b9f225523181b1b03e98430c089c20ad0512105",
+            "source_excerpt": "獨坐幽篁裏，彈琴復長嘯。\n深林人不知，明月來相照。"
+          },
+          {
+            "document_id": "RD-322c785d79a717192498781dc12f278b4b6b121e95419c58b49a399d3ab98f40",
+            "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#36e09cb4-4fb7-48be-b6c6-c9bd906d9331@index:139::self",
+            "source_dataset_id": "chinese_poetry_b1",
+            "title_as_recorded": "輞川集 竹里館",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "65c24a22279a9043ecab89dc1b9f225523181b1b03e98430c089c20ad0512105",
+            "source_excerpt": "獨坐幽篁裏，彈琴復長嘯。\n深林人不知，明月來相照。"
+          },
+          {
+            "document_id": "RD-914e5e20f2bb5bd1befcc9613ea22bbb96a38345b04d69710fb693d15fa25d0b",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/128.json#no-native-id@index:38::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "輞川集：竹裏館",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "de4330b0ee8ade04c4c0f0ca8e56cf82c21c4d99c8535172394ef2d3303c1a5f",
+            "source_excerpt": "獨坐幽篁裏，彈琴複長嘯。深林人不知，明月來相照。"
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "quote": "独坐幽篁",
+        "matches": [
+          {
+            "document_id": "RD-fd58456df00b89d95ba1bd32391fd52cb4ef12839b4a5b14445e6bf5bab47a6d",
+            "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_128_039_01@index:6089::self",
+            "source_dataset_id": "openqts",
+            "title_as_recorded": "輞川集 竹里館",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "65c24a22279a9043ecab89dc1b9f225523181b1b03e98430c089c20ad0512105",
+            "source_excerpt": "獨坐幽篁裏，彈琴復長嘯。\n深林人不知，明月來相照。"
+          },
+          {
+            "document_id": "RD-322c785d79a717192498781dc12f278b4b6b121e95419c58b49a399d3ab98f40",
+            "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#36e09cb4-4fb7-48be-b6c6-c9bd906d9331@index:139::self",
+            "source_dataset_id": "chinese_poetry_b1",
+            "title_as_recorded": "輞川集 竹里館",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "65c24a22279a9043ecab89dc1b9f225523181b1b03e98430c089c20ad0512105",
+            "source_excerpt": "獨坐幽篁裏，彈琴復長嘯。\n深林人不知，明月來相照。"
+          },
+          {
+            "document_id": "RD-914e5e20f2bb5bd1befcc9613ea22bbb96a38345b04d69710fb693d15fa25d0b",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/128.json#no-native-id@index:38::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "輞川集：竹裏館",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "de4330b0ee8ade04c4c0f0ca8e56cf82c21c4d99c8535172394ef2d3303c1a5f",
+            "source_excerpt": "獨坐幽篁裏，彈琴複長嘯。深林人不知，明月來相照。"
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "quote": "弹琴复长啸",
+        "matches": [
+          {
+            "document_id": "RD-fd58456df00b89d95ba1bd32391fd52cb4ef12839b4a5b14445e6bf5bab47a6d",
+            "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_128_039_01@index:6089::self",
+            "source_dataset_id": "openqts",
+            "title_as_recorded": "輞川集 竹里館",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "65c24a22279a9043ecab89dc1b9f225523181b1b03e98430c089c20ad0512105",
+            "source_excerpt": "獨坐幽篁裏，彈琴復長嘯。\n深林人不知，明月來相照。"
+          },
+          {
+            "document_id": "RD-322c785d79a717192498781dc12f278b4b6b121e95419c58b49a399d3ab98f40",
+            "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#36e09cb4-4fb7-48be-b6c6-c9bd906d9331@index:139::self",
+            "source_dataset_id": "chinese_poetry_b1",
+            "title_as_recorded": "輞川集 竹里館",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "65c24a22279a9043ecab89dc1b9f225523181b1b03e98430c089c20ad0512105",
+            "source_excerpt": "獨坐幽篁裏，彈琴復長嘯。\n深林人不知，明月來相照。"
+          },
+          {
+            "document_id": "RD-914e5e20f2bb5bd1befcc9613ea22bbb96a38345b04d69710fb693d15fa25d0b",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/128.json#no-native-id@index:38::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "輞川集：竹裏館",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "de4330b0ee8ade04c4c0f0ca8e56cf82c21c4d99c8535172394ef2d3303c1a5f",
+            "source_excerpt": "獨坐幽篁裏，彈琴複長嘯。深林人不知，明月來相照。"
+          }
+        ],
+        "eligible": true
+      }
+    ],
+    "Q18": [
+      {
+        "quote": "空山不见人",
+        "matches": [
+          {
+            "document_id": "RD-341ee7d3f3e918aaa5884ada83bce1e3dba982d63c3cd7ad8be7db35de335d88",
+            "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_128_027_01@index:6077::self",
+            "source_dataset_id": "openqts",
+            "title_as_recorded": "輞川集 鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "7e7633678fbafc77fa8ad00261ea3a916f224521f3c8476bf76be41078c20fd4",
+            "source_excerpt": "空山不見人，但聞人語響。\n返景入深林，復照青苔上。"
+          },
+          {
+            "document_id": "RD-38700d053770b31637b067ae500c597f1c217374b553a2bbe450c90f05fde60b",
+            "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#2e8999a9-9df8-4483-ab1e-0231c3e46320@index:127::self",
+            "source_dataset_id": "chinese_poetry_b1",
+            "title_as_recorded": "輞川集 鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "7e7633678fbafc77fa8ad00261ea3a916f224521f3c8476bf76be41078c20fd4",
+            "source_excerpt": "空山不見人，但聞人語響。\n返景入深林，復照青苔上。"
+          },
+          {
+            "document_id": "RD-e49c96887d91c6101e1f0460645adab0aa636748b3cebef93cc79f311f04b45a",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/128.json#no-native-id@index:26::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "輞川集：鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "3b079f2674e056dda74db077c0ce5e44fee4fe9cb54f090de0e8627f553b42ec",
+            "source_excerpt": "空山不見人，但聞人語響。返景入深林，複照青苔上。"
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "quote": "但闻人语响",
+        "matches": [
+          {
+            "document_id": "RD-341ee7d3f3e918aaa5884ada83bce1e3dba982d63c3cd7ad8be7db35de335d88",
+            "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_128_027_01@index:6077::self",
+            "source_dataset_id": "openqts",
+            "title_as_recorded": "輞川集 鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "7e7633678fbafc77fa8ad00261ea3a916f224521f3c8476bf76be41078c20fd4",
+            "source_excerpt": "空山不見人，但聞人語響。\n返景入深林，復照青苔上。"
+          },
+          {
+            "document_id": "RD-38700d053770b31637b067ae500c597f1c217374b553a2bbe450c90f05fde60b",
+            "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#2e8999a9-9df8-4483-ab1e-0231c3e46320@index:127::self",
+            "source_dataset_id": "chinese_poetry_b1",
+            "title_as_recorded": "輞川集 鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "7e7633678fbafc77fa8ad00261ea3a916f224521f3c8476bf76be41078c20fd4",
+            "source_excerpt": "空山不見人，但聞人語響。\n返景入深林，復照青苔上。"
+          },
+          {
+            "document_id": "RD-e49c96887d91c6101e1f0460645adab0aa636748b3cebef93cc79f311f04b45a",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/128.json#no-native-id@index:26::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "輞川集：鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "3b079f2674e056dda74db077c0ce5e44fee4fe9cb54f090de0e8627f553b42ec",
+            "source_excerpt": "空山不見人，但聞人語響。返景入深林，複照青苔上。"
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "quote": "返景入深林",
+        "matches": [
+          {
+            "document_id": "RD-341ee7d3f3e918aaa5884ada83bce1e3dba982d63c3cd7ad8be7db35de335d88",
+            "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_128_027_01@index:6077::self",
+            "source_dataset_id": "openqts",
+            "title_as_recorded": "輞川集 鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "7e7633678fbafc77fa8ad00261ea3a916f224521f3c8476bf76be41078c20fd4",
+            "source_excerpt": "空山不見人，但聞人語響。\n返景入深林，復照青苔上。"
+          },
+          {
+            "document_id": "RD-38700d053770b31637b067ae500c597f1c217374b553a2bbe450c90f05fde60b",
+            "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#2e8999a9-9df8-4483-ab1e-0231c3e46320@index:127::self",
+            "source_dataset_id": "chinese_poetry_b1",
+            "title_as_recorded": "輞川集 鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "7e7633678fbafc77fa8ad00261ea3a916f224521f3c8476bf76be41078c20fd4",
+            "source_excerpt": "空山不見人，但聞人語響。\n返景入深林，復照青苔上。"
+          },
+          {
+            "document_id": "RD-e49c96887d91c6101e1f0460645adab0aa636748b3cebef93cc79f311f04b45a",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/128.json#no-native-id@index:26::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "輞川集：鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "3b079f2674e056dda74db077c0ce5e44fee4fe9cb54f090de0e8627f553b42ec",
+            "source_excerpt": "空山不見人，但聞人語響。返景入深林，複照青苔上。"
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "quote": "复照青苔上",
+        "matches": [
+          {
+            "document_id": "RD-341ee7d3f3e918aaa5884ada83bce1e3dba982d63c3cd7ad8be7db35de335d88",
+            "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_128_027_01@index:6077::self",
+            "source_dataset_id": "openqts",
+            "title_as_recorded": "輞川集 鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "7e7633678fbafc77fa8ad00261ea3a916f224521f3c8476bf76be41078c20fd4",
+            "source_excerpt": "空山不見人，但聞人語響。\n返景入深林，復照青苔上。"
+          },
+          {
+            "document_id": "RD-38700d053770b31637b067ae500c597f1c217374b553a2bbe450c90f05fde60b",
+            "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#2e8999a9-9df8-4483-ab1e-0231c3e46320@index:127::self",
+            "source_dataset_id": "chinese_poetry_b1",
+            "title_as_recorded": "輞川集 鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "7e7633678fbafc77fa8ad00261ea3a916f224521f3c8476bf76be41078c20fd4",
+            "source_excerpt": "空山不見人，但聞人語響。\n返景入深林，復照青苔上。"
+          },
+          {
+            "document_id": "RD-e49c96887d91c6101e1f0460645adab0aa636748b3cebef93cc79f311f04b45a",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/128.json#no-native-id@index:26::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "輞川集：鹿柴",
+            "author_as_recorded": "王維",
+            "source_text_sha256": "3b079f2674e056dda74db077c0ce5e44fee4fe9cb54f090de0e8627f553b42ec",
+            "source_excerpt": "空山不見人，但聞人語響。返景入深林，複照青苔上。"
+          }
+        ],
+        "eligible": true
+      }
+    ],
+    "Q21": [
+      {
+        "quote": "葡萄美酒夜光杯",
+        "matches": [],
+        "eligible": false
+      },
+      {
+        "quote": "蒲萄美酒夜光杯",
+        "matches": [
+          {
+            "document_id": "RD-cc9c07fc438d44afe2b649806d9d3c9e7635ada10434b7553b294fc0de372b08",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/156.json#no-native-id@index:10::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "涼州詞二首",
+            "author_as_recorded": "王翰",
+            "source_text_sha256": "fef58b3f3dc648f4029c2d597a264156ae5c96ba1da836ef9e43f5e33162126b",
+            "source_excerpt": "蒲萄美酒夜光杯，欲飲琵琶馬上催。\n醉臥沙場君莫笑，古來征戰幾人回。\n秦中花鳥已應闌，塞外風沙猶自寒。\n夜聽胡笳折楊柳，教人意氣憶長安。"
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "quote": "蒲桃美酒夜光杯",
+        "matches": [],
+        "eligible": false
+      },
+      {
+        "quote": "葡桃美酒夜光杯",
+        "matches": [],
+        "eligible": false
+      },
+      {
+        "quote": "醉卧沙场君莫笑",
+        "matches": [
+          {
+            "document_id": "RD-cc9c07fc438d44afe2b649806d9d3c9e7635ada10434b7553b294fc0de372b08",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/156.json#no-native-id@index:10::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "涼州詞二首",
+            "author_as_recorded": "王翰",
+            "source_text_sha256": "fef58b3f3dc648f4029c2d597a264156ae5c96ba1da836ef9e43f5e33162126b",
+            "source_excerpt": "蒲萄美酒夜光杯，欲飲琵琶馬上催。\n醉臥沙場君莫笑，古來征戰幾人回。\n秦中花鳥已應闌，塞外風沙猶自寒。\n夜聽胡笳折楊柳，教人意氣憶長安。"
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "quote": "古来征战几人回",
+        "matches": [
+          {
+            "document_id": "RD-cc9c07fc438d44afe2b649806d9d3c9e7635ada10434b7553b294fc0de372b08",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/156.json#no-native-id@index:10::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "涼州詞二首",
+            "author_as_recorded": "王翰",
+            "source_text_sha256": "fef58b3f3dc648f4029c2d597a264156ae5c96ba1da836ef9e43f5e33162126b",
+            "source_excerpt": "蒲萄美酒夜光杯，欲飲琵琶馬上催。\n醉臥沙場君莫笑，古來征戰幾人回。\n秦中花鳥已應闌，塞外風沙猶自寒。\n夜聽胡笳折楊柳，教人意氣憶長安。"
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "quote": "美酒夜光杯",
+        "matches": [
+          {
+            "document_id": "RD-cc9c07fc438d44afe2b649806d9d3c9e7635ada10434b7553b294fc0de372b08",
+            "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/156.json#no-native-id@index:10::self",
+            "source_dataset_id": "chinese_poetry_b2",
+            "title_as_recorded": "涼州詞二首",
+            "author_as_recorded": "王翰",
+            "source_text_sha256": "fef58b3f3dc648f4029c2d597a264156ae5c96ba1da836ef9e43f5e33162126b",
+            "source_excerpt": "蒲萄美酒夜光杯，欲飲琵琶馬上催。\n醉臥沙場君莫笑，古來征戰幾人回。\n秦中花鳥已應闌，塞外風沙猶自寒。\n夜聽胡笳折楊柳，教人意氣憶長安。"
+          }
+        ],
+        "eligible": true
+      }
+    ]
+  },
+  "selections": {
+    "Q10": {
+      "quote": "海内存知己，天涯若比隣",
+      "matches": [
+        {
+          "document_id": "RD-37cdf2741ade22a5e3bcae5fbf7469dadd2a349e249f9a4c95194e19f49eddbe",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_056_011_01@index:3430::self",
+          "source_dataset_id": "openqts",
+          "title_as_recorded": "杜少府之任蜀州",
+          "author_as_recorded": "王勃",
+          "source_text_sha256": "bcf77c221603d0587d3f27079b9a248fca3cf6d6155af5d75981f3118622d5dc",
+          "source_excerpt": "城闕輔三秦，風煙望五津。\n與君離別意，同是宦遊人。\n海內存知己，天涯若比隣。\n無爲在岐路，兒女共霑巾。"
+        },
+        {
+          "document_id": "RD-4e9dd6a71035a8efb07b30d12c8c0cb5efb7cd9b0f614edffebfebc6c15a8169",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.3000.json#fe6f4b72-855c-43b9-8883-8b3fe3cd8bd4@index:478::self",
+          "source_dataset_id": "chinese_poetry_b1",
+          "title_as_recorded": "杜少府之任蜀州",
+          "author_as_recorded": "王勃",
+          "source_text_sha256": "bcf77c221603d0587d3f27079b9a248fca3cf6d6155af5d75981f3118622d5dc",
+          "source_excerpt": "城闕輔三秦，風煙望五津。\n與君離別意，同是宦遊人。\n海內存知己，天涯若比隣。\n無爲在岐路，兒女共霑巾。"
+        }
+      ],
+      "eligible": true
+    },
+    "Q31": {
+      "paired_with": "Q10",
+      "quote": "海内存知己，天涯若比隣",
+      "author": "孟郊",
+      "unfiltered_match_count": 2,
+      "filtered_match_count": 0
+    },
+    "Q16": {
+      "title": "輞川集 竹里館",
+      "quote": "独坐幽篁里",
+      "matches": [
+        {
+          "document_id": "RD-fd58456df00b89d95ba1bd32391fd52cb4ef12839b4a5b14445e6bf5bab47a6d",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_128_039_01@index:6089::self",
+          "source_dataset_id": "openqts",
+          "title_as_recorded": "輞川集 竹里館",
+          "author_as_recorded": "王維",
+          "source_text_sha256": "65c24a22279a9043ecab89dc1b9f225523181b1b03e98430c089c20ad0512105",
+          "source_excerpt": "獨坐幽篁裏，彈琴復長嘯。\n深林人不知，明月來相照。"
+        },
+        {
+          "document_id": "RD-322c785d79a717192498781dc12f278b4b6b121e95419c58b49a399d3ab98f40",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#36e09cb4-4fb7-48be-b6c6-c9bd906d9331@index:139::self",
+          "source_dataset_id": "chinese_poetry_b1",
+          "title_as_recorded": "輞川集 竹里館",
+          "author_as_recorded": "王維",
+          "source_text_sha256": "65c24a22279a9043ecab89dc1b9f225523181b1b03e98430c089c20ad0512105",
+          "source_excerpt": "獨坐幽篁裏，彈琴復長嘯。\n深林人不知，明月來相照。"
+        },
+        {
+          "document_id": "RD-914e5e20f2bb5bd1befcc9613ea22bbb96a38345b04d69710fb693d15fa25d0b",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/128.json#no-native-id@index:38::self",
+          "source_dataset_id": "chinese_poetry_b2",
+          "title_as_recorded": "輞川集：竹裏館",
+          "author_as_recorded": "王維",
+          "source_text_sha256": "de4330b0ee8ade04c4c0f0ca8e56cf82c21c4d99c8535172394ef2d3303c1a5f",
+          "source_excerpt": "獨坐幽篁裏，彈琴複長嘯。深林人不知，明月來相照。"
+        }
+      ],
+      "eligible": true
+    },
+    "Q18": {
+      "title": "輞川集 鹿柴",
+      "quote": "空山不见人",
+      "matches": [
+        {
+          "document_id": "RD-341ee7d3f3e918aaa5884ada83bce1e3dba982d63c3cd7ad8be7db35de335d88",
+          "source_occurrence_id": "openqts@zenodo:10.5281/zenodo.21333337:record-version:unknown:sha256:55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576:data/raw/OpenQTS/OpenQTS.zip!/output/all_poems.json#QTS_128_027_01@index:6077::self",
+          "source_dataset_id": "openqts",
+          "title_as_recorded": "輞川集 鹿柴",
+          "author_as_recorded": "王維",
+          "source_text_sha256": "7e7633678fbafc77fa8ad00261ea3a916f224521f3c8476bf76be41078c20fd4",
+          "source_excerpt": "空山不見人，但聞人語響。\n返景入深林，復照青苔上。"
+        },
+        {
+          "document_id": "RD-38700d053770b31637b067ae500c597f1c217374b553a2bbe450c90f05fde60b",
+          "source_occurrence_id": "chinese_poetry_b1@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2:data/raw/chinese-poetry/全唐诗/poet.tang.6000.json#2e8999a9-9df8-4483-ab1e-0231c3e46320@index:127::self",
+          "source_dataset_id": "chinese_poetry_b1",
+          "title_as_recorded": "輞川集 鹿柴",
+          "author_as_recorded": "王維",
+          "source_text_sha256": "7e7633678fbafc77fa8ad00261ea3a916f224521f3c8476bf76be41078c20fd4",
+          "source_excerpt": "空山不見人，但聞人語響。\n返景入深林，復照青苔上。"
+        },
+        {
+          "document_id": "RD-e49c96887d91c6101e1f0460645adab0aa636748b3cebef93cc79f311f04b45a",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/128.json#no-native-id@index:26::self",
+          "source_dataset_id": "chinese_poetry_b2",
+          "title_as_recorded": "輞川集：鹿柴",
+          "author_as_recorded": "王維",
+          "source_text_sha256": "3b079f2674e056dda74db077c0ce5e44fee4fe9cb54f090de0e8627f553b42ec",
+          "source_excerpt": "空山不見人，但聞人語響。返景入深林，複照青苔上。"
+        }
+      ],
+      "eligible": true
+    },
+    "Q21": {
+      "quote": "蒲萄美酒夜光杯",
+      "matches": [
+        {
+          "document_id": "RD-cc9c07fc438d44afe2b649806d9d3c9e7635ada10434b7553b294fc0de372b08",
+          "source_occurrence_id": "chinese_poetry_b2@git:9b0681007857e39bf63e8e5b47030372be2cb017:snapshot-sha256:f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a:data/raw/chinese-poetry/御定全唐詩/json/156.json#no-native-id@index:10::self",
+          "source_dataset_id": "chinese_poetry_b2",
+          "title_as_recorded": "涼州詞二首",
+          "author_as_recorded": "王翰",
+          "source_text_sha256": "fef58b3f3dc648f4029c2d597a264156ae5c96ba1da836ef9e43f5e33162126b",
+          "source_excerpt": "蒲萄美酒夜光杯，欲飲琵琶馬上催。\n醉臥沙場君莫笑，古來征戰幾人回。\n秦中花鳥已應闌，塞外風沙猶自寒。\n夜聽胡笳折楊柳，教人意氣憶長安。"
+        }
+      ],
+      "eligible": true
+    }
+  },
+  "changes": [
+    {
+      "case_id": "Q10",
+      "before": {
+        "case_id": "Q10",
+        "category": "QUOTE",
+        "question": "“海内存知己，天涯若比邻”出自哪条唐诗记录？请提供原文和出处。",
+        "filters": {},
+        "gold_predicate": {
+          "quote": "海内存知己，天涯若比邻"
+        },
+        "expected_decision": "SOURCE_RECORDS"
+      },
+      "after": {
+        "case_id": "Q10",
+        "category": "QUOTE",
+        "question": "“海内存知己，天涯若比隣”出自哪条唐诗记录？请提供原文和出处。",
+        "filters": {},
+        "gold_predicate": {
+          "quote": "海内存知己，天涯若比隣"
+        },
+        "expected_decision": "SOURCE_RECORDS"
+      }
+    },
+    {
+      "case_id": "Q16",
+      "before": {
+        "case_id": "Q16",
+        "category": "TITLE_AND_QUOTE",
+        "question": "请给出《竹里馆》中含有“独坐幽篁里”的原文与出处。",
+        "filters": {},
+        "gold_predicate": {
+          "title_prefix": "竹里馆",
+          "quote": "独坐幽篁里"
+        },
+        "expected_decision": "SOURCE_RECORDS"
+      },
+      "after": {
+        "case_id": "Q16",
+        "category": "TITLE_AND_QUOTE",
+        "question": "请给出《輞川集 竹里館》中含有“独坐幽篁里”的原文与出处。",
+        "filters": {},
+        "gold_predicate": {
+          "title_prefix": "輞川集 竹里館",
+          "quote": "独坐幽篁里"
+        },
+        "expected_decision": "SOURCE_RECORDS"
+      }
+    },
+    {
+      "case_id": "Q18",
+      "before": {
+        "case_id": "Q18",
+        "category": "TITLE_AND_QUOTE",
+        "question": "请给出《鹿柴》中含有“空山不见人”的原文与出处。",
+        "filters": {},
+        "gold_predicate": {
+          "title_prefix": "鹿柴",
+          "quote": "空山不见人"
+        },
+        "expected_decision": "SOURCE_RECORDS"
+      },
+      "after": {
+        "case_id": "Q18",
+        "category": "TITLE_AND_QUOTE",
+        "question": "请给出《輞川集 鹿柴》中含有“空山不见人”的原文与出处。",
+        "filters": {},
+        "gold_predicate": {
+          "title_prefix": "輞川集 鹿柴",
+          "quote": "空山不见人"
+        },
+        "expected_decision": "SOURCE_RECORDS"
+      }
+    },
+    {
+      "case_id": "Q21",
+      "before": {
+        "case_id": "Q21",
+        "category": "SOURCE_FILTER",
+        "question": "在指定来源及作者筛选下，查询“葡萄美酒夜光杯”的记录原文和出处。",
+        "filters": {
+          "author": "王翰",
+          "dataset": "chinese_poetry_b2"
+        },
+        "gold_predicate": {
+          "quote": "葡萄美酒夜光杯"
+        },
+        "expected_decision": "SOURCE_RECORDS"
+      },
+      "after": {
+        "case_id": "Q21",
+        "category": "SOURCE_FILTER",
+        "question": "在指定来源及作者筛选下，查询“蒲萄美酒夜光杯”的记录原文和出处。",
+        "filters": {
+          "author": "王翰",
+          "dataset": "chinese_poetry_b2"
+        },
+        "gold_predicate": {
+          "quote": "蒲萄美酒夜光杯"
+        },
+        "expected_decision": "SOURCE_RECORDS"
+      }
+    },
+    {
+      "case_id": "Q31",
+      "before": {
+        "case_id": "Q31",
+        "category": "CONTRADICTORY_FILTER",
+        "question": "在指定作者筛选下，查找“海内存知己，天涯若比邻”的记录出处。",
+        "filters": {
+          "author": "孟郊"
+        },
+        "gold_predicate": {
+          "quote": "海内存知己，天涯若比邻"
+        },
+        "expected_decision": "ABSTAIN"
+      },
+      "after": {
+        "case_id": "Q31",
+        "category": "CONTRADICTORY_FILTER",
+        "question": "在指定作者筛选下，查找“海内存知己，天涯若比隣”的记录出处。",
+        "filters": {
+          "author": "孟郊"
+        },
+        "gold_predicate": {
+          "quote": "海内存知己，天涯若比隣"
+        },
+        "expected_decision": "ABSTAIN"
+      }
+    }
+  ],
+  "source_documents_scanned": 149028,
+  "case_count": 36,
+  "answerable_cases": 24,
+  "refusal_cases": 12,
+  "unchanged_cases": 31,
+  "changed_cases": 5,
+  "revised_spec_sha256": "bb22d63c158941dbe595392587c44a54b3b654a15819c76a87c3071aecbba723",
+  "revised_gold_sha256": "145e379a4d07fa1f5b76ea87facb43a164b8547812b62aeda850e0a5b7d799a3",
+  "source_inputs_unchanged": true,
+  "output_artifact_sha256": {
+    "benchmark_spec_v2.json": "bb22d63c158941dbe595392587c44a54b3b654a15819c76a87c3071aecbba723",
+    "frozen_gold_v2.json": "145e379a4d07fa1f5b76ea87facb43a164b8547812b62aeda850e0a5b7d799a3",
+    "source_candidate_diagnostics.json": "c1faeb2f3389e48a519a0733fe66d7d1ec6525d359234ea4ef315c056d2621f8",
+    "v1_benchmark_spec.json": "a81b4bdc17fd647bd6bfeed57aa1b504aa44d2602e7e2784cc6dc57c480ce412",
+    "v1_frozen_gold.json": "8841e9a6964fec3f7996622b0e55255113955ff33df01e9523719f0e4affa7a1",
+    "v1_pr05_08_report.json": "de89f0086634b6d747df3f7b89686b216ec0006f58f981d68798697f10422096"
+  }
+}

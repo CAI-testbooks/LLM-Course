@@ -1,0 +1,113 @@
+{
+  "stage": "PR05-08",
+  "method": "pr05-08-paired-source-witness-benchmark-v1",
+  "status": "FAILED",
+  "generated_at": "2026-12-22T14:37:10.808269+00:00",
+  "input_pins": {
+    "method": "pr05-08-paired-source-witness-benchmark-v1",
+    "pr05_07_report_sha256": "1697f4b7910c69a112b94a8392c6b1950c04db01c5d1776ec4430e68a7362738",
+    "accepted_pr05_07_artifacts_verified": 29,
+    "pr05_07_input_pins": {
+      "method": "pr05-07-local-multiturn-web-and-long-context-v1-abstention-guardrail",
+      "accepted_generation_pins": {
+        "method": "pr05-06-qwen-source-bounded-answer-v1",
+        "accepted_evidence_pins": {
+          "method": "pr05-05-source-bounded-evidence-v1",
+          "pr05_04_report_sha256": "4d60627714aefb6bd7c358508c3c91e39ef0fb7a6156826404a291729955a7c7",
+          "pr05_04_artifact_sha256": {
+            "hybrid.sqlite3": "5214ed86f5ae2b0529055adae444a8a5c6368e8f619fe27f2bf2e8179f789546",
+            "retrieval_diagnostics.json": "376b6a388ef948839aff7af789b19d96e3a975efea834dc2d3c90a7fa6dc0c7f"
+          },
+          "pr05_04_builder_sha256": "27f68fa0a627ec3d0ed7f2164b044c8dca12f229f403fb2789f21ea0296fb0a7",
+          "accepted_source_pins": {
+            "method": "pr05-04-hybrid-v1",
+            "corpus_report_sha256": "e62876d382588eb43339509b284a40b5e3c184efd72a16cf917662dd873eeeef",
+            "documents_sha256": "289f615320cb090c8af2233329eaac5ebde78d3a36848588afee6b69e06f8e3f",
+            "chunks_sha256": "ebbf4329b9087abcce48b5c39f6d302d57aca82ba3e458da1dae32a2d582276c",
+            "pr05_03b_report_sha256": "bf9313799242992b797df8fc7f23f972ceab408004170ea1fddc0c196f378332",
+            "upstream_index_sha256": {
+              "vectors.sqlite3": "d3a2d8582b91edd763b4c1b3e32d8ec7c94a785873712f9d280a12e5db9607b4",
+              "vectors.faiss": "6ee16fff448fda9c25de3e0b548717efb09023cb13cbd9b15eae890608c7d884"
+            },
+            "model_sha256": "950f4a8e5e19477a6d3c26d2f162233c20002c601f75e4b002e3239997821167",
+            "server_sha256": "995f66222bbfe5118c35ebc4e4850e8569ac630770dfc80bc86acd95b14c7aa3",
+            "builder_sha256": "27f68fa0a627ec3d0ed7f2164b044c8dca12f229f403fb2789f21ea0296fb0a7",
+            "representation": "OpenCC t2s + NFKC + casefold + Unicode letters/numbers, search only",
+            "opencc_version": "0.1.7",
+            "bm25_weights": [
+              5.0,
+              3.0,
+              1.0
+            ],
+            "rrf_k": 60,
+            "channel_depth": 100
+          },
+          "builder_sha256": "e94d8a4b28ae117041950fa7e9838060f4e635ecca45735f16bd186babc26eda",
+          "base_top_k": 50,
+          "max_direct_groups": 100,
+          "max_citations": 8,
+          "passage_character_budget": 2400,
+          "full_source_occurrence_character_limit": 768,
+          "ranking": "explicit direct title/quote signals + RRF rank + source/author/text diversity; non-learned"
+        },
+        "pr05_05_report_sha256": "a4fca4f715ecb49c5847bbeec42dc45e0a20cd6b566424fcad27176a4c485894",
+        "pr05_05_evidence_packs_sha256": "d8e1c2bc6901750bf7bd52ec23b9e8274902743d2138887d2655d7a804792517",
+        "qwen_repository": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+        "qwen_revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+        "qwen_artifact_sha256": {
+          "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+          "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+        },
+        "builder_sha256": "e16119be98b5a37698dbba651da49ac703c000e9703f26d61d0bbdb675eb0722",
+        "context_size": 8192,
+        "max_output_tokens": 512,
+        "safety_margin_tokens": 32,
+        "temperature": 0,
+        "seed": 42,
+        "cache_prompt": false
+      },
+      "pr05_06_report_sha256": "ce2276f7a84d2d481a511e55ff76e7a8bee9e29f0a3a39edb99eb97987ea4af7",
+      "pr05_06_artifacts": {
+        "case_collection_conflict.json": "6bbe8eb39a6282a0d4411c4929035be623b59a131879a80e69f49be802621d4e",
+        "case_fresh_retrieval.json": "3a64b66d0a1e355fb775d57341988018289056b0eb5d59826afa09990799e1a7",
+        "case_historical_author_challenge.json": "0067f9c6fe720003b2c9ea389cf8aab1083f09482c818df3447b0290548d7eef",
+        "case_no_direct.json": "0275f0575424b43b0bae9cf249cf5cb1ebdac9392418742d5f5a9222d20b76e4",
+        "case_no_source.json": "7ebfa157a3796ddeef77d0e17d095746f6c1f2ef0b8a4f177a98f1b3373fb022",
+        "case_quote.json": "862f2bc7ab7d53ea0a62b0342cfc2d80f1fd68c970050b98f5ef21a9a0e6dff6",
+        "case_quote2.json": "a30babfcf5971bb5056f20ab8a4c7fa61cccf3d8112d5e895e88bddf44fad4ef",
+        "case_semantic.json": "b0f814ea756605bdb892596df6fc12d7b1b5c99a9a9aaeaa3069455f5d4a0cbe",
+        "case_strict_title.json": "02257d03c74dafecccfb8ac67bfdde5649864206f0f7ac85e66d1d06d55a9db3",
+        "case_title_family.json": "2c024a06b29b7dac2622a5e41c4540ea37cdc06db5cfa8a1cf6e01d9cbb180c6",
+        "generation_diagnostics.json": "31d1b82eba62608d991ef3b586199920577780bdf926b133108c7bc0f636fcd7",
+        "generation_input_packs.json": "723dd4340524bd24de4745958653f05f9f7a9b546f17e56f6ebcab48fbc6905e"
+      },
+      "original_long_context_artifacts": {
+        "pr05_01d_report.json": "39f9d1e2c82450fcb5d2aca639c18f3dd714f85101ec6ff6d5108f565b6705d5",
+        "long_context_request.json": "a704d90a76af6f6cfc13cfcede0aa1cd4977ec8786b90a48f2f1510b5a88b820",
+        "long_context_response.json": "2d2ed2ff7ff2b44345a1fd7cef3249f786d4a3c409e9ebc9fc3babd588d8801e"
+      },
+      "builder_sha256": "1d905a36d7d4434597d69d58b80b4617386272ff10b83a6c4e8395bfec83ef81",
+      "chat_sha256": "81e50dd54fe19a43012e80c6371cfe1e3aa919fca76c5a63cf591be18247ce4b",
+      "ui_sha256": "e5a7b90fd6bd4e3a7f488aa55ad2920005b0b22a9a5db61255380f04fec90731",
+      "runtime_dependencies": {
+        "fastapi": "0.115.12",
+        "uvicorn": "0.34.2",
+        "starlette": "0.46.2",
+        "pydantic": "2.11.4",
+        "numpy": "2.2.6",
+        "faiss-cpu": "1.13.2",
+        "opencc-python-reimplemented": "0.1.7"
+      },
+      "normal_context": 8192,
+      "long_context": 40960
+    },
+    "accepted_manifest_sha256": "9f01249b28b8e397531f21b87440e4885e5569d8c9e8edd9e398d583bc348134",
+    "benchmark_spec_sha256": "a81b4bdc17fd647bd6bfeed57aa1b504aa44d2602e7e2784cc6dc57c480ce412",
+    "evaluation_builder_sha256": "c4549470d2d220e90de69eaab116c873399bdebe686b9bc43b23934d7f38f92e",
+    "source_documents_sha256": "289f615320cb090c8af2233329eaac5ebde78d3a36848588afee6b69e06f8e3f"
+  },
+  "gold_sha256": "8841e9a6964fec3f7996622b0e55255113955ff33df01e9523719f0e4affa7a1",
+  "error": "Predeclared gold predicates inconsistent with source corpus; no inference was run. Review frozen_gold.json; do not silently drop cases.",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\GitHub\\TangPoetry-RAG\\scripts\\build_pr05_08_evaluation.py\", line 222, in run\n    req(gold[\"status\"]==\"PASSED\",\"Predeclared gold predicates inconsistent with source corpus; no inference was run. Review frozen_gold.json; do not silently drop cases.\")\n  File \"D:\\GitHub\\TangPoetry-RAG\\scripts\\build_pr05_08_evaluation.py\", line 26, in req\n    if not ok:raise ValueError(message)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Predeclared gold predicates inconsistent with source corpus; no inference was run. Review frozen_gold.json; do not silently drop cases.\n",
+  "elapsed_seconds": 31.656
+}

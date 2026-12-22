@@ -1,0 +1,142 @@
+{
+  "status": "PASSED",
+  "method": "pr04-gate5-full-source-bounded-v1",
+  "baseline_commit": "e450729d7d894fcf4a835f22caba63cb88704b4d",
+  "generated_at": "2026-12-17T16:08:08.239767+00:00",
+  "input_directory": "D:\\GitHub\\TangPoetry-RAG\\data\\processed\\v1",
+  "full_v1_0_input_sha256": {
+    "source_datasets.jsonl": "49072f1c63065e59044f07a4741b4f13fed219801bfa084d8e583ab41c8e569f",
+    "source_records.jsonl": "8bd7ae706690620616631b00fdef3abde625223bd14b7e2a2b32302ba1093c54",
+    "source_occurrences.jsonl": "012fe87596b298487ccbae282f02b715a114d5da00a3de90918557fb47f07ab0",
+    "text_versions.jsonl": "1bd7147933d37a71299ccc1c63098d7d3ffe25964784557e7064bf30594883d2",
+    "work_candidates.jsonl": "b2ffce620f057ccbf222bb196c10a0b67dd7a0e6a18579d7b91c83d1ce57cd48"
+  },
+  "gate4_report_sha256": "5698b415a59882e93ce439d874ddade468c8884e7a1163baa009aa93e8e37f39",
+  "raw_snapshot_sha256": {
+    "chinese_poetry_b1": "8415fab70543abd2999d862059c03f6d440f59336399cf063ac01f2b1dd15ba2",
+    "chinese_poetry_b2": "f3e8fc707b5cfed34d0479f93e960d944ab7a7f81157cbdef34860b4a31a800a",
+    "openqts": "55639d1bd2fd54bc1d0d86e4f783203b212e48a80e97c1bb7831c578dfa6e576"
+  },
+  "raw_source_record_counts": {
+    "chinese_poetry_b1": 57607,
+    "chinese_poetry_b2": 43103,
+    "openqts": 48300
+  },
+  "indexed_v1_0_counts": {
+    "source_datasets": 3,
+    "source_records": 149010,
+    "source_occurrences": 149208,
+    "text_versions": 298416,
+    "work_candidates": 107180
+  },
+  "source_audit": {
+    "source_record_counts": {
+      "openqts": 48300,
+      "chinese_poetry_b1": 57607,
+      "chinese_poetry_b2": 43103
+    },
+    "source_occurrence_counts": {
+      "openqts": 48300,
+      "chinese_poetry_b1": 57607,
+      "chinese_poetry_b2": 43301
+    },
+    "source_records": 149010,
+    "source_occurrences": 149208,
+    "text_versions": 298416,
+    "noncandidate_classification": {
+      "PUNCTUATION_OR_NORMALIZATION_EMPTY": 176,
+      "EMPTY_OR_WHITESPACE": 4
+    },
+    "missing_metadata": {
+      "MISSING_TITLE": 178
+    }
+  },
+  "output_counts": {
+    "evidence": 256456,
+    "candidate_decisions": 107180,
+    "work_entities": 107184,
+    "text_segments": 628458,
+    "segmentation_decisions": 149208,
+    "attribution_assertions": 149208,
+    "title_assertions": 149030,
+    "work_versions": 149028,
+    "work_version_text_links": 149028,
+    "collection_memberships": 400,
+    "author_names": 4009,
+    "candidate_relations": 61,
+    "work_relations": 61
+  },
+  "candidate_groups": 107180,
+  "candidate_memberships": 149028,
+  "candidate_conflict_counts": {
+    "SINGLE_SOURCE_ONLY": 75825,
+    "TEXT_VARIANT": 12466,
+    "TITLE_VARIANT": 8442,
+    "AUTHOR_METADATA_CONFLICT": 2603,
+    "CROSS_SEQUENCE_ALIGNMENT": 1294
+  },
+  "candidate_priority_counts": {
+    "MEDIUM": 75766,
+    "LOW": 27968,
+    "HIGH": 3446
+  },
+  "metrics": {
+    "empty_segment_slots_skipped": 0,
+    "source_occurrences_covered": 149208,
+    "noncandidate_exceptions": 180
+  },
+  "work_type_counts": {
+    "SINGLE_POEM": 205,
+    "UNKNOWN_COMPOSITE": 106975,
+    "POEM_SEQUENCE": 4
+  },
+  "reference_audit": {
+    "status": "PASSED",
+    "schemas_checked": 18,
+    "v1_0_schemas_checked": 5,
+    "v1_1_files_loaded": 13,
+    "v1_1_records": 1849311,
+    "references_checked": 6299136,
+    "records_semantically_checked": 1849311,
+    "schema_invalid_count": 0,
+    "errors": 0,
+    "warnings": 0,
+    "method": "disk-backed full snapshot schema, primary-key and reference audit with independently recomputed V1.0 lineage"
+  },
+  "gate4_regression_witnesses_remapped": 400,
+  "gate4_collections_remapped": 4,
+  "gate4_direct_candidate_relations_preserved": 61,
+  "gate4_direct_work_relations_preserved": 61,
+  "source_release_id_changed_witnesses": 400,
+  "historical_adjudication_completed": false,
+  "approved_candidate_decisions": 0,
+  "confirmed_candidate_relations": 0,
+  "confirmed_work_relations": 0,
+  "author_entities_created": 0,
+  "canonical_titles_selected": 0,
+  "inputs_unchanged": true,
+  "elapsed_seconds": 849.478,
+  "output_artifact_sha256": {
+    "gate5_audit_samples.json": "d77fdc87a81ada675c1c798d3220c7d30cc720d6f8953eb0280db5c174bef34d",
+    "gate5_integrity_audit.json": "e7e4bf4ba60cfd2170373f7fcc0e00bb6d1dbce96065c3891c0a24c3045e781b",
+    "lineage/candidate_entity_index.jsonl": "bac15850edc1d304f2702570b709203a357d2ff55cf0bd72c7d56c4f1dd2ecfb",
+    "lineage/gate4_relation_evidence_mapping.jsonl": "8e42c3d552f4987f14d4fb77bd74471c0763860deb69533efa60fbf0d795a151",
+    "lineage/gate4_witness_mapping.jsonl": "6c055aeecad2fbe4eca8def0e35dbd2609577dff8fb6ae8f2571a1f401aacd49",
+    "lineage/noncandidate_exceptions.jsonl": "b603bd3bf5e84c61699e11a1296b65a3ccee2ccb8bfc68b904f5c3cdf387ecca",
+    "lineage/source_witness_index.jsonl": "1133a8bf3db2383676eb9698dd96e807436ea6ea5d14c9d524422acfaa1f4960",
+    "v1_1/attribution_assertions.jsonl": "4d7838adfdd7d4d7d78efee3b2f204b722a9625acc83ed2009a242c8281d28dd",
+    "v1_1/author_names.jsonl": "3e041c5b5123f78665967a16ed5b4026f78eb30331fd77c79f62b9848a00e5e2",
+    "v1_1/candidate_decisions.jsonl": "e4341a83724afdd2dfe957bcc5ef0cb213e6d1eba58a8208472b31bffdea8a30",
+    "v1_1/candidate_relations.jsonl": "0315346f95f65a8b1d2ace5b3a4ba7dd040a0e0146ed3243ce7529806eb0e705",
+    "v1_1/collection_memberships.jsonl": "f52c9ecf421a2cad829abbf294c6948ee4f533d3c590546e4e4535df8be55cbf",
+    "v1_1/evidence.jsonl": "3887ecf9fabfc96d5bc5b5ea3eaa1afeea645c1293e5a7f1cb13b2228fdbf145",
+    "v1_1/segmentation_decisions.jsonl": "9db2f143446ac785c13c05f9a520a77c4ebab13ae712bad4118362961b0d2ee0",
+    "v1_1/text_segments.jsonl": "4a27b67ba6e81376d55ecde378a3436173fd536cb837e8272341bf3ae6f6b9d2",
+    "v1_1/title_assertions.jsonl": "057a008d654491a9d47cbb34518f3332789c1e27d92846c96f71e62bb87aad54",
+    "v1_1/work_entities.jsonl": "7d9c3fc5758e40c1423b02ed234b4a018e097536a5ab3ed86ae2f6622560faab",
+    "v1_1/work_relations.jsonl": "3a758cde9ae13abaa4891a3f5a38ffb8337675db8d34188381f88797f9d8e1b8",
+    "v1_1/work_version_text_links.jsonl": "4edf22ec1791c4baf72f60322cc1b9e3fb88f6c7ce46612665d42013894a23f2",
+    "v1_1/work_versions.jsonl": "67c39daec4d8d9912d4178e11a7fc184720e41e67d7e337dbeae046e58daba6a"
+  },
+  "interpretation": "All source records audited; exact normalized groups are provisional only. No new fuzzy links or unverified collection segmentation. Noncandidate sources preserved without fabricating work entities."
+}

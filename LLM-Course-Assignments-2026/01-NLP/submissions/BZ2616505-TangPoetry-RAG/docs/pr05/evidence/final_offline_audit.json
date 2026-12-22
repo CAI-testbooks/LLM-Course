@@ -1,0 +1,171 @@
+{
+  "status": "PASSED",
+  "archive_sha256": "fca5626b233469e83c7604fae763bd7e390017fff58423d0b6542f04c133c901",
+  "output_hashes_verified": 86,
+  "paired_requests": 72,
+  "real_model_calls": 52,
+  "citation_passage_occurrences_checked": 306,
+  "changed_gold_cases": [
+    "Q10",
+    "Q16",
+    "Q18",
+    "Q21",
+    "Q31"
+  ],
+  "metrics": {
+    "dense_baseline": {
+      "cases": 36,
+      "correct_cases": 33,
+      "answer_accuracy": 0.916667,
+      "answerable_accuracy": 0.875,
+      "refusal_accuracy": 1.0,
+      "citation_micro": {
+        "tp": 55,
+        "fp": 3,
+        "fn": 10,
+        "precision": 0.948276,
+        "recall": 0.846154,
+        "f1": 0.894309
+      },
+      "answerable_evidence_pack_micro": {
+        "tp": 58,
+        "fp": 15,
+        "fn": 7,
+        "precision": 0.794521,
+        "recall": 0.892308,
+        "f1": 0.84058
+      },
+      "answerable_evidence_hit_rate": 0.916667,
+      "unsupported_response_proxy_cases": 1,
+      "operational_hallucination_proxy_rate_all_cases": 0.027778,
+      "operational_hallucination_proxy_rate_emitted_answers": 0.045455,
+      "emitted_answer_or_candidate_count": 22,
+      "real_model_calls": 25,
+      "raw_model_plan_failures": 0,
+      "guardrail_count": 0,
+      "unrecovered_model_contract_errors": 0,
+      "mean_elapsed_seconds": 6.165,
+      "median_elapsed_seconds": 7.614,
+      "per_category": {
+        "ABSENT_QUOTE": {
+          "cases": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "ABSENT_TITLE": {
+          "cases": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "CONTRADICTORY_FILTER": {
+          "cases": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "QUOTE": {
+          "cases": 6,
+          "correct": 4,
+          "accuracy": 0.666667
+        },
+        "SOURCE_FILTER": {
+          "cases": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "TITLE_AND_QUOTE": {
+          "cases": 6,
+          "correct": 5,
+          "accuracy": 0.833333
+        },
+        "TITLE_AUTHOR": {
+          "cases": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "UNADJUDICATED_HISTORICAL_CLAIM": {
+          "cases": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "hybrid_optimized": {
+      "cases": 36,
+      "correct_cases": 36,
+      "answer_accuracy": 1.0,
+      "answerable_accuracy": 1.0,
+      "refusal_accuracy": 1.0,
+      "citation_micro": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.892308,
+        "f1": 0.943089
+      },
+      "answerable_evidence_pack_micro": {
+        "tp": 61,
+        "fp": 20,
+        "fn": 4,
+        "precision": 0.753086,
+        "recall": 0.938462,
+        "f1": 0.835616
+      },
+      "answerable_evidence_hit_rate": 1.0,
+      "unsupported_response_proxy_cases": 0,
+      "operational_hallucination_proxy_rate_all_cases": 0.0,
+      "operational_hallucination_proxy_rate_emitted_answers": 0.0,
+      "emitted_answer_or_candidate_count": 24,
+      "real_model_calls": 27,
+      "raw_model_plan_failures": 0,
+      "guardrail_count": 0,
+      "unrecovered_model_contract_errors": 0,
+      "mean_elapsed_seconds": 7.061,
+      "median_elapsed_seconds": 8.314,
+      "per_category": {
+        "ABSENT_QUOTE": {
+          "cases": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "ABSENT_TITLE": {
+          "cases": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "CONTRADICTORY_FILTER": {
+          "cases": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        },
+        "QUOTE": {
+          "cases": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "SOURCE_FILTER": {
+          "cases": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "TITLE_AND_QUOTE": {
+          "cases": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "TITLE_AUTHOR": {
+          "cases": 6,
+          "correct": 6,
+          "accuracy": 1.0
+        },
+        "UNADJUDICATED_HISTORICAL_CLAIM": {
+          "cases": 3,
+          "correct": 3,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  "quote_check": "Recorded normalized match signals",
+  "full_corpus_or_model_reexecuted": false
+}

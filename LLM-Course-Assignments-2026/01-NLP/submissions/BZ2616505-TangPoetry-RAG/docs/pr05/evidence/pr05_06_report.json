@@ -1,0 +1,109 @@
+{
+  "stage": "PR05-06",
+  "status": "PASSED",
+  "generated_at": "2026-12-22T12:42:12.848181+00:00",
+  "method": "pr05-06-qwen-source-bounded-answer-v1",
+  "input_pins": {
+    "method": "pr05-06-qwen-source-bounded-answer-v1",
+    "accepted_evidence_pins": {
+      "method": "pr05-05-source-bounded-evidence-v1",
+      "pr05_04_report_sha256": "4d60627714aefb6bd7c358508c3c91e39ef0fb7a6156826404a291729955a7c7",
+      "pr05_04_artifact_sha256": {
+        "hybrid.sqlite3": "5214ed86f5ae2b0529055adae444a8a5c6368e8f619fe27f2bf2e8179f789546",
+        "retrieval_diagnostics.json": "376b6a388ef948839aff7af789b19d96e3a975efea834dc2d3c90a7fa6dc0c7f"
+      },
+      "pr05_04_builder_sha256": "27f68fa0a627ec3d0ed7f2164b044c8dca12f229f403fb2789f21ea0296fb0a7",
+      "accepted_source_pins": {
+        "method": "pr05-04-hybrid-v1",
+        "corpus_report_sha256": "e62876d382588eb43339509b284a40b5e3c184efd72a16cf917662dd873eeeef",
+        "documents_sha256": "289f615320cb090c8af2233329eaac5ebde78d3a36848588afee6b69e06f8e3f",
+        "chunks_sha256": "ebbf4329b9087abcce48b5c39f6d302d57aca82ba3e458da1dae32a2d582276c",
+        "pr05_03b_report_sha256": "bf9313799242992b797df8fc7f23f972ceab408004170ea1fddc0c196f378332",
+        "upstream_index_sha256": {
+          "vectors.sqlite3": "d3a2d8582b91edd763b4c1b3e32d8ec7c94a785873712f9d280a12e5db9607b4",
+          "vectors.faiss": "6ee16fff448fda9c25de3e0b548717efb09023cb13cbd9b15eae890608c7d884"
+        },
+        "model_sha256": "950f4a8e5e19477a6d3c26d2f162233c20002c601f75e4b002e3239997821167",
+        "server_sha256": "995f66222bbfe5118c35ebc4e4850e8569ac630770dfc80bc86acd95b14c7aa3",
+        "builder_sha256": "27f68fa0a627ec3d0ed7f2164b044c8dca12f229f403fb2789f21ea0296fb0a7",
+        "representation": "OpenCC t2s + NFKC + casefold + Unicode letters/numbers, search only",
+        "opencc_version": "0.1.7",
+        "bm25_weights": [
+          5.0,
+          3.0,
+          1.0
+        ],
+        "rrf_k": 60,
+        "channel_depth": 100
+      },
+      "builder_sha256": "e94d8a4b28ae117041950fa7e9838060f4e635ecca45735f16bd186babc26eda",
+      "base_top_k": 50,
+      "max_direct_groups": 100,
+      "max_citations": 8,
+      "passage_character_budget": 2400,
+      "full_source_occurrence_character_limit": 768,
+      "ranking": "explicit direct title/quote signals + RRF rank + source/author/text diversity; non-learned"
+    },
+    "pr05_05_report_sha256": "a4fca4f715ecb49c5847bbeec42dc45e0a20cd6b566424fcad27176a4c485894",
+    "pr05_05_evidence_packs_sha256": "d8e1c2bc6901750bf7bd52ec23b9e8274902743d2138887d2655d7a804792517",
+    "qwen_repository": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+    "qwen_revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+    "qwen_artifact_sha256": {
+      "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+      "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+    },
+    "builder_sha256": "e16119be98b5a37698dbba651da49ac703c000e9703f26d61d0bbdb675eb0722",
+    "context_size": 8192,
+    "max_output_tokens": 512,
+    "safety_margin_tokens": 32,
+    "temperature": 0,
+    "seed": 42,
+    "cache_prompt": false
+  },
+  "loaded_model_id": "D:\\TangPoetry-RAG-runtime\\pr05\\models\\Qwen2.5-7B-Instruct-Q4_K_M\\qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+  "source_inputs_unchanged": true,
+  "diagnostic_cases": 10,
+  "diagnostic_case_status": {
+    "title_family": "PASSED",
+    "strict_title": "PASSED",
+    "quote": "PASSED",
+    "quote2": "PASSED",
+    "collection_conflict": "PASSED",
+    "semantic": "PASSED",
+    "no_source": "PASSED",
+    "no_direct": "PASSED",
+    "fresh_retrieval": "PASSED",
+    "historical_author_challenge": "PASSED"
+  },
+  "real_qwen_inference_cases": 8,
+  "verified_prompt_token_cases": 8,
+  "decision_counts": {
+    "SOURCE_RECORDS": 6,
+    "RELATED_CANDIDATES": 1,
+    "ABSTAIN": 3
+  },
+  "citation_count_total": 27,
+  "fresh_retrieval_cases": 2,
+  "historical_adjudication_completed": false,
+  "faithful_rendering_checked_cases": 10,
+  "generation_mode": "schema-constrained Qwen evidence selection and abstention; deterministic verbatim source rendering",
+  "free_form_generation_used": false,
+  "held_out_accuracy_evaluated": false,
+  "long_context_strict_retest_completed": false,
+  "output_artifact_sha256": {
+    "case_collection_conflict.json": "6bbe8eb39a6282a0d4411c4929035be623b59a131879a80e69f49be802621d4e",
+    "case_fresh_retrieval.json": "3a64b66d0a1e355fb775d57341988018289056b0eb5d59826afa09990799e1a7",
+    "case_historical_author_challenge.json": "0067f9c6fe720003b2c9ea389cf8aab1083f09482c818df3447b0290548d7eef",
+    "case_no_direct.json": "0275f0575424b43b0bae9cf249cf5cb1ebdac9392418742d5f5a9222d20b76e4",
+    "case_no_source.json": "7ebfa157a3796ddeef77d0e17d095746f6c1f2ef0b8a4f177a98f1b3373fb022",
+    "case_quote.json": "862f2bc7ab7d53ea0a62b0342cfc2d80f1fd68c970050b98f5ef21a9a0e6dff6",
+    "case_quote2.json": "a30babfcf5971bb5056f20ab8a4c7fa61cccf3d8112d5e895e88bddf44fad4ef",
+    "case_semantic.json": "b0f814ea756605bdb892596df6fc12d7b1b5c99a9a9aaeaa3069455f5d4a0cbe",
+    "case_strict_title.json": "02257d03c74dafecccfb8ac67bfdde5649864206f0f7ac85e66d1d06d55a9db3",
+    "case_title_family.json": "2c024a06b29b7dac2622a5e41c4540ea37cdc06db5cfa8a1cf6e01d9cbb180c6",
+    "generation_diagnostics.json": "31d1b82eba62608d991ef3b586199920577780bdf926b133108c7bc0f636fcd7",
+    "generation_input_packs.json": "723dd4340524bd24de4745958653f05f9f7a9b546f17e56f6ebcab48fbc6905e"
+  },
+  "interpretation": "Real bounded diagnostic inference; not held-out accuracy, citation F1, hallucination rate, or historical adjudication.",
+  "elapsed_seconds": 126.547
+}
