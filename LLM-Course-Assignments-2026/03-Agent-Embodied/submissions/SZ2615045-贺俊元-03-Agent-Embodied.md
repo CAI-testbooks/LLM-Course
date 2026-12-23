@@ -130,3 +130,41 @@ OpenCV 按 HSV 提取黄块和绿垫，用深度和相机位姿反投影到 odom
 已验证受限中文任务的工具选择、执行反馈与连续投放。长程任务仍以规则调度为主。下一阶段计划固定代码和种子对比规则与 Agent，统计任务完成率、耗时、回退次数及重复轨迹，加入多轮指令修订和动态失败重规划，再进行三轮 HIL 整体验证。ACT、VLA 和真机部署均未完成。
 
 本阶段使用 AI 编程助手辅助代码开发、排障、实验整理和文字起草。结论以所列实验范围和证据为限。
+
+---
+
+## V0.4–V0.5.1 阶段进展 · 多轮智能对话、自由 ReAct 与轻量 3D 场景图（2026 年 12 月 23 日）
+
+贺俊元（SZ2615045）& 万成超（sx2615036）· 03-Agent-Embodied
+
+- **成员与贡献分工**：
+  - 贺俊元（SZ2615045）：系统架构设计与核心代码构建（MuJoCo/ROS 2/Nav2/PPO/STM32 底层闭环、MCP 工具协议、Basalt 35B / Ollama 7B 自由 ReAct 与 RGB-D 3D 场景图实现）。
+  - 万成超（sx2615036）：实验测试与数据整理、文档校对与环境复现性检查。
+
+[独立仓库](https://github.com/Atelas-loyce/Embodied-Robot-HIL) · [V0.5.1 代码快照](https://github.com/Atelas-loyce/Embodied-Robot-HIL/tree/cad1e708a4089121cc3179f769d4857234a9967b) · [V0.3 → V0.5.1 差异](https://github.com/Atelas-loyce/Embodied-Robot-HIL/compare/8900ecc...cad1e70) · [多轮对话运行说明](https://github.com/Atelas-loyce/Embodied-Robot-HIL/blob/cad1e708a4089121cc3179f769d4857234a9967b/lekiwi/docs/CHAT.md)
+
+[Basalt 35B 自由 ReAct 联调日志](https://github.com/Atelas-loyce/Embodied-Robot-HIL/blob/cad1e708a4089121cc3179f769d4857234a9967b/lekiwi/docs/evidence/chat-basalt-35b-sil.txt) · [3D 场景图建图与地标导航日志](https://github.com/Atelas-loyce/Embodied-Robot-HIL/blob/cad1e708a4089121cc3179f769d4857234a9967b/lekiwi/docs/evidence/chat-scenegraph-sil.txt) · [运行中插话取消日志](https://github.com/Atelas-loyce/Embodied-Robot-HIL/blob/cad1e708a4089121cc3179f769d4857234a9967b/lekiwi/docs/evidence/chat-interrupt.txt)
+
+### 架构升级：从受限状态机到感知—决策一体化 ReAct
+
+1. **MCP 工具协议与常驻多轮对话（V0.4.2–V0.4.4）**：基于 stdio MCP 暴露 13 个只读与动作工具；新增 `--chat` 常驻对话模式、一键启动脚本 `run_chat.ps1` 与四层上下文记忆（对话、空间含首次发现序号 `discovery_rank`、情景与指代焦点、执行轨迹），支持独立抓稳后停留在 `HOLD` 等待指令，以及运行中随时插话 `cancel_task` 取消并继续对话。保留既有 `--agent`、`--react`、`--collect`、`--explore`、`--survey-collect`、PPO 29/9 接口、软件 PID 与 `--stm32 COM5` 路径。
+2. **双引擎自由 ReAct 与实时空间感知入环（V0.5.0）**：针对早期 `Qwen2.5-VL 3B` 在开放多步 ReAct 中易遗忘目标、被迫依赖阶段门控的问题，新增双引擎统一后端 `llm_backend.py`，支持本地 **Basalt（`Qwen4-35B-A3B-NVFP4`，32K 上下文 + GPU 动态视觉）** 与 **Ollama（`qwen2.5vl:7b`）** 切换；彻底移除硬编码策略门控，每步直接向模型注入前置摄像头实时 RGB 图像、位姿 `(x, y, yaw)`、360° 激光雷达四向净空距离（前/左/右/后）与真实工具执行轨迹，由模型通过原生 Function Calling 自主规划与纠错。
+3. **轨迹去重与轻量 RGB-D 3D 场景图（V0.5.1）**：针对同一方块远近视角分裂及投放滚开后产生重复轨迹（3 件数成 4 件）的问题，在 `semantic_memory.py` 中实现最近邻 + 22 cm 容差、绿色回收区 36 cm 投放落点吸附与 18 cm 漂移合并；同时基于现有 RGB-D 深度反投影构建零额外显存占用的 3D 场景图，对棕色大圆柱（`pillar`）、蓝灰障碍箱（`crate`）和长台（`bench`）做 55 cm 空间去重并暴露给决策层。
+
+### 本阶段验证结果与算力记录
+
+| 验证项 | 结果 | 证据与说明 |
+|---|---|---|
+| 核心单测与 MCP 协议回归 | 全部 PASS | `check_mission`、`check_actions`、`check_context`、`check_mcp`、`check_action_mcp` |
+| RGB-D 3D 场景图与去重验证 | PASS，柱子定位误差约 1.3 cm | `check_memory`：两根棕色大圆柱定位 `(1.855, ±0.863)`（真实 `(1.85, ±0.85)`），零墙面误报 |
+| 真实 stdio MCP 5 轮自由 ReAct | PASS，核验回收 1/1 | `check_chat_mcp`（Basalt `Qwen4-35B-A3B`），第 4 轮“先拿着别放”零幻觉保持夹持 |
+| Basalt 35B 感知—决策一体化 SIL | 163.2 s，核验回收 1/1 | [chat-basalt-35b-sil.txt](https://github.com/Atelas-loyce/Embodied-Robot-HIL/blob/cad1e708a4089121cc3179f769d4857234a9967b/lekiwi/docs/evidence/chat-basalt-35b-sil.txt)：看图+记忆联合描述；左移 0.5 m 受阻后自主缩步为 0.3 m 到达 `(0.00, 0.29)`；择近回收 2 号方块并准确复盘全过程 |
+| 3D 场景图建图与地标导航 SIL | 建图精准、自主算安全停靠点 | [chat-scenegraph-sil.txt](https://github.com/Atelas-loyce/Embodied-Robot-HIL/blob/cad1e708a4089121cc3179f769d4857234a9967b/lekiwi/docs/evidence/chat-scenegraph-sil.txt)：报出圆柱 `(1.86,-0.85)`、`(1.85,0.88)` 及 3 个障碍箱坐标；自主用单位向量计算柱前 0.6 m 安全停靠点 `(1.32,-0.60)` |
+| 运行中插话取消 SIL | 20.6 s，正常回 `IDLE` | [chat-interrupt.txt](https://github.com/Atelas-loyce/Embodied-Robot-HIL/blob/cad1e708a4089121cc3179f769d4857234a9967b/lekiwi/docs/evidence/chat-interrupt.txt)：`SEARCH` 途中自动 `cancel_task` 并继续对话 |
+| 算力资源记录 | RTX 5070 Ti 12 GB + 32 GB RAM | Basalt `Qwen4-35B-A3B` 常驻 8.5 GB 显存，与 MuJoCo + PyTorch PPO + OpenCV 同卡稳定并行，仿真 RTF 约 0.85–0.98 |
+
+### 当前局限与下一步
+
+尚未在相同随机种子下完成规则基线、Ollama 7B 与 Basalt 35B 的批量对照统计；跨未建图房间的地标穿门导航、三轮完整实板 HIL 与实体部署尚未验证。后续计划补充多种子量化成功率对照表、导出标准 JSONL 合成轨迹数据集、录制新版多轮对话演示视频，并完善最终课程实验报告。
+
+本阶段使用 AI 编程助手辅助代码开发、排障、实验整理和文字起草。结论以所列实验范围和证据为限。
