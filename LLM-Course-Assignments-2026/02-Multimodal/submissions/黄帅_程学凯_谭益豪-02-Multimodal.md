@@ -46,8 +46,6 @@
 | 程学凯 | 阶段二 | 核对五档预算 128 题、独立留出集、多轮缓存与调度轨迹的数据口径；整理并核对 13 份专题报告、实验登记表、一页答辩与答辩 PPT 中的数字与结论；整理全部进度文档 | `phase2-sglang/results/experiment_register.csv`、`reports/CHARTQA_*.md`、`reports/VISUAL_CHAT_MVP.md`、`slides/PHASE2_DEFENSE_ONE_PAGE.md`、`slides/output/Hybrid-学术答辩.pptx` |
 | 谭益豪 | 阶段二 | 实现客户端图像像素预算模块、自适应规则与 12 月低中间档；实现多轮会话与每会话独立 Radix Cache 命名空间、Prefill 代价预测、代价信号与老化调度；实现 Hybrid 多用户浏览器 Demo、流式响应与停止生成；完成单卡功能验收与线上部署 | `phase2-sglang/preprocessing/image_budget.py`、`analysis/chartqa_prefill_prediction.py`、`reports/CHARTQA_PREFILL_SIGNALS.md`、`reports/CHARTQA_SCHEDULE_COMPARE.md`、`frontend/chat_app.py`、`reports/VISUAL_CHAT_MVP.md` |
 
-> 工具辅助说明：本项目由小组成员确定任务、模型、实验阶段并提供 GPU 服务器；Codex 辅助实现代码、运行实验、复核输出并整理文档。课程上游对独立完成有要求，署名与工具使用边界已按课程通知核实。
-
 ---
 
 ## 2. 任务与技术选择
