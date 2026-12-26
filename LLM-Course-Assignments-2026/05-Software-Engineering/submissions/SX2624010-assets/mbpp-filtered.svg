@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="366" viewBox="0 0 1120 366" role="img" aria-labelledby="title desc">
+  <title id="title">规格审查额外过滤的 39 条测试</title>
+  <desc id="desc">参考实现通过 18 条，未通过 21 条。模型评审拒绝的 28 条中有 12 条通过参考实现，静态规则拦截的 11 条中有 6 条通过。</desc>
+  <rect width="1120" height="366" fill="#F6F9FB"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#122D42">
+    <text x="36" y="51" font-size="27" font-weight="700">规格审查额外过滤的 39 条测试</text>
+    <text x="1082" y="48" font-size="18" fill="#486074" text-anchor="end">MBPP / 511–600　 ·　 seed 42</text>
+    <text x="37" y="92" font-size="19" fill="#355065">每个圆点代表一条生成测试，按过滤原因分组</text>
+    <circle cx="692" cy="86" r="8" fill="#097865"/>
+    <text x="710" y="93" font-size="19" fill="#097865">参考实现通过 18 条</text>
+    <circle cx="912" cy="86" r="8" fill="#C25928"/>
+    <text x="930" y="93" font-size="19" fill="#A74418">未通过 21 条</text>
+    <path d="M36 118H1084 M36 190H1084 M36 262H1084" stroke="#D2DFE7" stroke-width="1"/>
+    <text x="36" y="161" font-size="20" font-weight="500">模型评审拒绝</text>
+    <text x="248" y="161" font-size="20" fill="#52677A" text-anchor="end">28 条</text>
+    <g transform="translate(286 154)">
+      <circle cx="0" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="22" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="44" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="66" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="88" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="110" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="132" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="154" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="176" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="198" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="220" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="242" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="264" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="286" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="308" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="330" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="352" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="374" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="396" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="418" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="440" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="462" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="484" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="506" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="528" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="550" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="572" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="594" cy="0" r="8.5" fill="#C25928"/>
+    </g>
+    <text x="1080" y="161" font-size="19" text-anchor="end"><tspan fill="#097865">12 通过</tspan><tspan fill="#8095A5">  /  </tspan><tspan fill="#A74418">16 未通过</tspan></text>
+    <text x="36" y="233" font-size="20" font-weight="500">参数含非字面量</text>
+    <text x="248" y="233" font-size="20" fill="#52677A" text-anchor="end">6 条</text>
+    <g transform="translate(286 226)">
+      <circle cx="0" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="22" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="44" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="66" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="88" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="110" cy="0" r="8.5" fill="#C25928"/>
+    </g>
+    <text x="1080" y="233" font-size="19" text-anchor="end"><tspan fill="#097865">4 通过</tspan><tspan fill="#8095A5">  /  </tspan><tspan fill="#A74418">2 未通过</tspan></text>
+    <text x="36" y="305" font-size="20" font-weight="500">期望值含非字面量</text>
+    <text x="248" y="305" font-size="20" fill="#52677A" text-anchor="end">5 条</text>
+    <g transform="translate(286 298)">
+      <circle cx="0" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="22" cy="0" r="8.5" fill="#097865"/>
+      <circle cx="44" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="66" cy="0" r="8.5" fill="#C25928"/>
+      <circle cx="88" cy="0" r="8.5" fill="#C25928"/>
+    </g>
+    <text x="1080" y="305" font-size="19" text-anchor="end"><tspan fill="#097865">2 通过</tspan><tspan fill="#8095A5">  /  </tspan><tspan fill="#A74418">3 未通过</tspan></text>
+  </g>
+</svg>
