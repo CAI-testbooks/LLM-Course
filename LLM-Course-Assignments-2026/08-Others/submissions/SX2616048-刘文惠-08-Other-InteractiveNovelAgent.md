@@ -1,3 +1,39 @@
+# 结题进展：基于角色记忆与剧情状态约束的交互式小说模拟系统
+
+- 课程方向：08-Other；提交人：刘文惠（SX2616048）；更新日期：2026-12-26。
+- [团队最终代码（固定版本）](https://github.com/yuchao1516/interactive-novel-agent/tree/8926a05a4d86b97e79abcf868c84588c4e0c3c5a) · [团队合并 PR #13](https://github.com/yuchao1516/interactive-novel-agent/pull/13) · [结题报告](https://github.com/yuchao1516/interactive-novel-agent/blob/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/docs/final-report-20261226.md) · [演示和复现](https://github.com/yuchao1516/interactive-novel-agent/blob/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/docs/final-demo-20261226.md)
+
+## 项目与实现
+
+构建可交互小说 Agent，通过角色可见记忆检索、剧情规则校验、反馈修正和存档，降低故事中遗忘经历、知识越界与事实不一致。三个原创世界支持网页交互；艾琳支线支持长期记忆、合作态度变化和时间线分叉。自由台词默认逐字核验，实验性语义核验需显式启用；当候选未通过时可由程序兜底，不能把兜底计为模型自主正确回答。
+
+项目覆盖数据构建、模型调用与 QLoRA 微调、基线和实验评估、Web 部署。微调适配器已归档但未接入游戏，剧情态度由规则更新而非人格参数训练。
+
+## 三人工作与合并状态
+
+| 成员 | 可核验工作 | 状态 |
+| --- | --- | --- |
+| 陈煜超（SX2616021，yuchao1516） | 原型、南航模型接入与关系状态实验；本周复跑独立套件并整理复现及演示交接。 | 相关工作已进入 main；[本周交接](https://github.com/yuchao1516/interactive-novel-agent/blob/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/docs/week-20261221.md) |
+| 张兴磊（SX2616022，M20Xing） | 长期记忆、角色一致性、知识边界与时间线隔离的 16 例鲁棒性套件及南航模型对照。 | [PR #12](https://github.com/yuchao1516/interactive-novel-agent/pull/12) 已合入 main；真实逐轮原始文件仍待作者归档。 |
+| 刘文惠（SX2616048，lwh） | 艾琳支线、长期记忆与自由台词证据约束；qwen-plus 真实模型对照；原创数据 QLoRA 微调及结题整理。 | [PR #13](https://github.com/yuchao1516/interactive-novel-agent/pull/13) 已合入 main；开发与实验整理有 Codex 辅助。 |
+
+## 主要结果和边界
+
+- 工程验证：本地 84 项 pytest、16 条 Mock HTTP 支线路径通过；Mock 是程序流程验证。
+- 自由台词：新原创事实配对中，有共同证据时两种方案均为 6/6 命中目标答案；私人证据题逐字方案 2/6 明确拒答，实验语义方案 6/6，其中 5 次为程序兜底。两方案同时改变提示和核验，不能推断单因素因果。语义核验仍有漏检和误拒。[逐轮及失败分析](https://github.com/yuchao1516/interactive-novel-agent/blob/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/docs/grounded-dialogue-final-20261226.md)
+- QLoRA：原创数据 140/24/40 条训练/验证/测试，在 Kaggle T4 对固定版本 Qwen2.5-1.5B-Instruct 进行 4-bit QLoRA。无证据正确拒答 0/20 → 20/20；有证据时引用和答案均正确 9/20 → 8/20，微调后 12/20 有证据题被拒答。整题 24 题改善、5 题退步。私有事实已在输入前过滤，该实验不能证明模型看到秘密后仍能保密。[训练代码和 Notebook](https://github.com/yuchao1516/interactive-novel-agent/tree/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/experiments/qlora_eileen) · [40 题与退步案例](https://github.com/yuchao1516/interactive-novel-agent/blob/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/experiments/qlora_eileen/results/20261226/report.md)
+- 张兴磊报告中南航模型 single/feedback 两组各 20 个回合的最终自动合规均为 20/20，但 K01/T02 的自由台词仍暴露语义问题。该指标按其报告引用，真实逐轮原始文件尚未随报告归档。
+
+## 复现和未完成项
+
+按[演示与复现文档](https://github.com/yuchao1516/interactive-novel-agent/blob/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/docs/final-demo-20261226.md)安装依赖并以 Mock 启动；运行 pytest 和 `python -X utf8 -m scripts.evaluate_eileen`。执行 `python -X utf8 experiments/qlora_eileen/audit_result.py experiments/qlora_eileen/results/20261226` 可验证已存数据与评分，不会重新训练。训练需 GPU、联网及对应模型下载；真实模型复测需自备兼容接口。
+
+尚需独立真人双人盲评、更大及跨作者的新测试集、队友原始逐轮记录，以及验证微调误拒的改进。现有生成器与语义核验器共用 qwen-plus，且 QLoRA 样本规模小、模板相似、单次训练，不能证明普遍能力或实际玩家体验。
+
+---
+
+# 历史阶段记录
+
 # 基于角色记忆与剧情状态约束的交互式小说模拟系统
 
 - 课程方向 08-Other · 提交人 刘文惠（SX2616048）
