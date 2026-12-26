@@ -9,13 +9,19 @@
 
 项目覆盖数据构建、模型调用与 QLoRA 微调、基线和实验评估、Web 部署。微调适配器已归档但未接入游戏，剧情态度由规则更新而非人格参数训练。
 
-## 三人工作与合并状态
+## 提交人刘文惠的主要贡献（SX2616048，lwh）
 
-| 成员 | 可核验工作 | 状态 |
-| --- | --- | --- |
-| 陈煜超（SX2616021，yuchao1516） | 原型、南航模型接入与关系状态实验；本周复跑独立套件并整理复现及演示交接。 | 相关工作已进入 main；[本周交接](https://github.com/yuchao1516/interactive-novel-agent/blob/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/docs/week-20261221.md) |
-| 张兴磊（SX2616022，M20Xing） | 长期记忆、角色一致性、知识边界与时间线隔离的 16 例鲁棒性套件及南航模型对照。 | [PR #12](https://github.com/yuchao1516/interactive-novel-agent/pull/12) 已合入 main；真实逐轮原始文件仍待作者归档。 |
-| 刘文惠（SX2616048，lwh） | 艾琳支线、长期记忆与自由台词证据约束；qwen-plus 真实模型对照；原创数据 QLoRA 微调及结题整理。 | [PR #13](https://github.com/yuchao1516/interactive-novel-agent/pull/13) 已合入 main；开发与实验整理有 Codex 辅助。 |
+本报告重点呈现本人在团队项目中的工作。开发、实验与材料整理有 Codex 辅助；以下内容均对应已归档代码、运行记录和报告。
+
+1. **角色长期记忆与支线**：在团队原型和关系状态实现的基础上，构建艾琳「缺失的一行」支线，设计按角色和时间线过滤的共同经历、带来源回忆与合作态度变化，并完成延迟追问对照。[团队 PR #9](https://github.com/yuchao1516/interactive-novel-agent/pull/9) · [实验报告](https://github.com/yuchao1516/interactive-novel-agent/blob/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/docs/verification/eileen-memory-comparison/qwen-report.md)
+2. **自由台词证据约束**：针对 K01 无依据细节和 T02 角色知识越界，实现可见证据选择、候选检查、反馈与兜底，并对语义核验的漏检、误拒和成本进行真实模型对照分析。[实现与逐题结果](https://github.com/yuchao1516/interactive-novel-agent/blob/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/docs/grounded-dialogue-final-20261226.md)
+3. **模型微调与评测**：构造原创训练、验证和测试数据，在 Kaggle T4 完成 Qwen2.5-1.5B 的 QLoRA 实验，归档 Notebook、适配器、训练日志和 40 题微调前后对照，分析拒答改善与有证据题误拒。[实验材料](https://github.com/yuchao1516/interactive-novel-agent/tree/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/experiments/qlora_eileen)
+4. **复现与交付**：复核 84 项自动测试和 16 条离线路径，整理结题报告、演示流程和课程 PR，并记录实验局限。[团队 PR #13](https://github.com/yuchao1516/interactive-novel-agent/pull/13) 已合入 main。
+
+## 队友贡献与合并状态
+
+- **陈煜超（SX2616021，yuchao1516）**：完成项目原型、南航模型接入与关系状态实验，复跑独立套件并整理复现及演示交接。相关工作已进入 main；见[团队交接](https://github.com/yuchao1516/interactive-novel-agent/blob/8926a05a4d86b97e79abcf868c84588c4e0c3c5a/docs/week-20261221.md)。
+- **张兴磊（SX2616022，M20Xing）**：完成覆盖长期记忆、角色一致性、知识边界和时间线隔离的 16 例鲁棒性套件及南航模型对照。[PR #12](https://github.com/yuchao1516/interactive-novel-agent/pull/12) 已合入 main；真实逐轮原始文件仍待作者归档。
 
 ## 主要结果和边界
 
