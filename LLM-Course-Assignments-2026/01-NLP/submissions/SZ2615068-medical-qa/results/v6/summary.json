@@ -1,0 +1,1216 @@
+{
+  "ranking": {
+    "字符词频": {
+      "hit": [
+        42,
+        47,
+        54,
+        57,
+        62,
+        64,
+        65,
+        68,
+        70,
+        70
+      ],
+      "mrr": 0.5072
+    },
+    "初版 TF-IDF": {
+      "hit": [
+        59,
+        66,
+        70,
+        73,
+        76,
+        77,
+        77,
+        78,
+        79,
+        79
+      ],
+      "mrr": 0.6657
+    },
+    "扩库 TF-IDF": {
+      "hit": [
+        57,
+        69,
+        71,
+        72,
+        75,
+        78,
+        78,
+        79,
+        79,
+        80
+      ],
+      "mrr": 0.6617
+    },
+    "BM25": {
+      "hit": [
+        58,
+        65,
+        68,
+        71,
+        74,
+        75,
+        75,
+        77,
+        78,
+        78
+      ],
+      "mrr": 0.6506
+    },
+    "混合 0.4": {
+      "hit": [
+        69,
+        78,
+        82,
+        86,
+        89,
+        92,
+        92,
+        93,
+        94,
+        95
+      ],
+      "mrr": 0.7763
+    },
+    "混合 0.1": {
+      "hit": [
+        79,
+        85,
+        88,
+        93,
+        94,
+        95,
+        95,
+        97,
+        98,
+        98
+      ],
+      "mrr": 0.8514
+    },
+    "BGE": {
+      "hit": [
+        80,
+        83,
+        87,
+        94,
+        94,
+        95,
+        97,
+        97,
+        99,
+        99
+      ],
+      "mrr": 0.8535
+    }
+  },
+  "history": {
+    "dialogues": {
+      "baseline": {
+        "n": 34,
+        "correct": 22,
+        "accuracy": 0.6470588235294118,
+        "citation_tp": 13,
+        "citation_fp": 10,
+        "citation_fn": 9,
+        "citation_f1": 0.5777777777777777,
+        "unsupported_assertions": 10,
+        "assertions": 23,
+        "hallucination_proxy": 0.43478260869565216,
+        "answerable": 22,
+        "missed_answer": 0,
+        "answered_unanswerable": 1
+      },
+      "optimized": {
+        "n": 34,
+        "correct": 30,
+        "accuracy": 0.8823529411764706,
+        "citation_tp": 19,
+        "citation_fp": 2,
+        "citation_fn": 3,
+        "citation_f1": 0.8837209302325582,
+        "unsupported_assertions": 2,
+        "assertions": 21,
+        "hallucination_proxy": 0.09523809523809523,
+        "answerable": 22,
+        "missed_answer": 2,
+        "answered_unanswerable": 1
+      }
+    },
+    "release-regression": {
+      "release": {
+        "n": 34,
+        "correct": 31,
+        "accuracy": 0.9117647058823529,
+        "citation_tp": 19,
+        "citation_fp": 1,
+        "citation_fn": 3,
+        "citation_f1": 0.9047619047619048,
+        "unsupported_assertions": 1,
+        "assertions": 20,
+        "hallucination_proxy": 0.05,
+        "answerable": 22,
+        "missed_answer": 2,
+        "answered_unanswerable": 0
+      }
+    },
+    "fusion-guide": {
+      "release": {
+        "n": 34,
+        "correct": 31,
+        "accuracy": 0.9117647058823529,
+        "citation_tp": 19,
+        "citation_fp": 1,
+        "citation_fn": 3,
+        "citation_f1": 0.9047619047619048,
+        "unsupported_assertions": 1,
+        "assertions": 20,
+        "hallucination_proxy": 0.05,
+        "answerable": 22,
+        "missed_answer": 2,
+        "answered_unanswerable": 0
+      },
+      "fusion": {
+        "n": 34,
+        "correct": 31,
+        "accuracy": 0.9117647058823529,
+        "citation_tp": 19,
+        "citation_fp": 1,
+        "citation_fn": 3,
+        "citation_f1": 0.9047619047619048,
+        "unsupported_assertions": 1,
+        "assertions": 20,
+        "hallucination_proxy": 0.05,
+        "answerable": 22,
+        "missed_answer": 2,
+        "answered_unanswerable": 0
+      }
+    },
+    "fusion-service": {
+      "fusion": {
+        "n": 12,
+        "correct": 12,
+        "accuracy": 1.0,
+        "citation_tp": 9,
+        "citation_fp": 0,
+        "citation_fn": 0,
+        "citation_f1": 1.0,
+        "unsupported_assertions": 0,
+        "assertions": 9,
+        "hallucination_proxy": 0.0,
+        "answerable": 9,
+        "missed_answer": 0,
+        "answered_unanswerable": 0
+      }
+    },
+    "development": {
+      "baseline": {
+        "n": 34,
+        "correct": 23,
+        "accuracy": 0.6764705882352942,
+        "citation_tp": 14,
+        "citation_fp": 11,
+        "citation_fn": 8,
+        "citation_f1": 0.5957446808510638,
+        "unsupported_assertions": 11,
+        "assertions": 25,
+        "hallucination_proxy": 0.44,
+        "answerable": 22,
+        "missed_answer": 0,
+        "answered_unanswerable": 3
+      },
+      "optimized-v1": {
+        "n": 34,
+        "correct": 17,
+        "accuracy": 0.5,
+        "citation_tp": 5,
+        "citation_fp": 4,
+        "citation_fn": 17,
+        "citation_f1": 0.3225806451612903,
+        "unsupported_assertions": 4,
+        "assertions": 9,
+        "hallucination_proxy": 0.4444444444444444,
+        "answerable": 22,
+        "missed_answer": 13,
+        "answered_unanswerable": 0
+      },
+      "optimized": {
+        "n": 34,
+        "correct": 32,
+        "accuracy": 0.9411764705882353,
+        "citation_tp": 20,
+        "citation_fp": 2,
+        "citation_fn": 2,
+        "citation_f1": 0.9090909090909091,
+        "unsupported_assertions": 2,
+        "assertions": 22,
+        "hallucination_proxy": 0.09090909090909091,
+        "answerable": 22,
+        "missed_answer": 0,
+        "answered_unanswerable": 0
+      }
+    },
+    "iteration-before": {
+      "conversations": {
+        "n": 60,
+        "correct": 19,
+        "followups": 48,
+        "followups_correct": 15,
+        "citation_f1": 0.3562,
+        "unsupported": 8,
+        "assertions": 21,
+        "unanswerable_with_citation": 1,
+        "average_answer_chars": 49.2
+      },
+      "transfer": {
+        "n": 24,
+        "correct": 6,
+        "followups": 18,
+        "followups_correct": 5,
+        "citation_f1": 0.1538,
+        "unsupported": 5,
+        "assertions": 7,
+        "unanswerable_with_citation": 1,
+        "average_answer_chars": 39.1
+      },
+      "additional": {
+        "n": 20,
+        "correct": 9,
+        "followups": 15,
+        "followups_correct": 7,
+        "citation_f1": 0.4762,
+        "unsupported": 1,
+        "assertions": 6,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 44.7
+      },
+      "heldout": {
+        "n": 34,
+        "correct": 31,
+        "followups": 8,
+        "followups_correct": 8,
+        "citation_f1": 0.9048,
+        "unsupported": 1,
+        "assertions": 20,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 43.5
+      },
+      "service": {
+        "n": 12,
+        "correct": 12,
+        "followups": 1,
+        "followups_correct": 1,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 9,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 70.0
+      }
+    },
+    "iteration-after": {
+      "conversations": {
+        "n": 60,
+        "correct": 60,
+        "followups": 48,
+        "followups_correct": 48,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 52,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 81.4
+      },
+      "transfer": {
+        "n": 24,
+        "correct": 17,
+        "followups": 18,
+        "followups_correct": 12,
+        "citation_f1": 0.7059,
+        "unsupported": 3,
+        "assertions": 15,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 78.6
+      },
+      "heldout": {
+        "n": 34,
+        "correct": 34,
+        "followups": 8,
+        "followups_correct": 8,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 22,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 78.1
+      },
+      "service": {
+        "n": 12,
+        "correct": 12,
+        "followups": 1,
+        "followups_correct": 1,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 9,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 70.0
+      },
+      "suggestions": {
+        "n": 60,
+        "correct": 60,
+        "followups": 0,
+        "followups_correct": 0,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 60,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 79.8
+      }
+    },
+    "iteration-replay": {
+      "conversations": {
+        "n": 60,
+        "correct": 60,
+        "followups": 48,
+        "followups_correct": 48,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 52,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 81.4
+      },
+      "transfer": {
+        "n": 24,
+        "correct": 24,
+        "followups": 18,
+        "followups_correct": 18,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 19,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 78.6
+      },
+      "additional": {
+        "n": 20,
+        "correct": 19,
+        "followups": 15,
+        "followups_correct": 14,
+        "citation_f1": 0.9655,
+        "unsupported": 0,
+        "assertions": 14,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 82.4
+      },
+      "heldout": {
+        "n": 34,
+        "correct": 34,
+        "followups": 8,
+        "followups_correct": 8,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 22,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 78.1
+      },
+      "service": {
+        "n": 12,
+        "correct": 12,
+        "followups": 1,
+        "followups_correct": 1,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 9,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 70.0
+      },
+      "suggestions": {
+        "n": 60,
+        "correct": 60,
+        "followups": 0,
+        "followups_correct": 0,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 60,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 79.8
+      }
+    },
+    "iteration-final": {
+      "conversations": {
+        "n": 60,
+        "correct": 60,
+        "followups": 48,
+        "followups_correct": 48,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 52,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 81.4
+      },
+      "transfer": {
+        "n": 24,
+        "correct": 24,
+        "followups": 18,
+        "followups_correct": 18,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 19,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 78.6
+      },
+      "additional": {
+        "n": 20,
+        "correct": 19,
+        "followups": 15,
+        "followups_correct": 14,
+        "citation_f1": 0.9655,
+        "unsupported": 0,
+        "assertions": 14,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 82.4
+      },
+      "heldout": {
+        "n": 34,
+        "correct": 34,
+        "followups": 8,
+        "followups_correct": 8,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 22,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 78.1
+      },
+      "service": {
+        "n": 12,
+        "correct": 12,
+        "followups": 1,
+        "followups_correct": 1,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 9,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 70.0
+      },
+      "suggestions": {
+        "n": 60,
+        "correct": 60,
+        "followups": 0,
+        "followups_correct": 0,
+        "citation_f1": 1.0,
+        "unsupported": 0,
+        "assertions": 60,
+        "unanswerable_with_citation": 0,
+        "average_answer_chars": 79.8
+      }
+    },
+    "v3-previous": {
+      "v2": {
+        "n": 60,
+        "correct": 19,
+        "answered": 24,
+        "final_turns_with_model": 25
+      },
+      "v3_mixed": {
+        "n": 20,
+        "correct": 7
+      },
+      "additional": {
+        "n": 20,
+        "correct": 19
+      },
+      "heldout": {
+        "n": 34,
+        "correct": 34
+      },
+      "service": {
+        "n": 12,
+        "correct": 12
+      }
+    },
+    "v3-evaluation": {
+      "auto_hybrid": {
+        "n": 60,
+        "correct": 58,
+        "answered": 47,
+        "final_turns_with_model": 47
+      },
+      "disease_baseline": {
+        "n": 60,
+        "correct": 31,
+        "answered": 20,
+        "final_turns_with_model": 20,
+        "citation_f1": 0.3878,
+        "answerable": 49,
+        "mismatched": 1
+      },
+      "disease_hybrid": {
+        "n": 60,
+        "correct": 58,
+        "answered": 47,
+        "final_turns_with_model": 47,
+        "citation_f1": 0.9592,
+        "answerable": 49,
+        "mismatched": 0
+      },
+      "v3_mixed": {
+        "n": 20,
+        "correct": 20
+      },
+      "additional": {
+        "n": 20,
+        "correct": 20
+      },
+      "heldout": {
+        "n": 34,
+        "correct": 34
+      },
+      "service": {
+        "n": 12,
+        "correct": 12
+      }
+    },
+    "team-v4-v3": {
+      "顺序专项": {
+        "n": 32,
+        "correct": 10,
+        "answerable": 20,
+        "answered": 8,
+        "citation_f1": 0.2,
+        "unexpected_citations": 4,
+        "partial": 0
+      },
+      "整合专项": {
+        "n": 24,
+        "correct": 8,
+        "answerable": 18,
+        "answered": 10,
+        "citation_f1": 0.3333,
+        "unexpected_citations": 3,
+        "partial": 0
+      }
+    },
+    "team-v4-peer": {
+      "顺序专项": {
+        "n": 32,
+        "correct": 32,
+        "answerable": 20,
+        "answered": 20,
+        "citation_f1": 1.0,
+        "unexpected_citations": 0,
+        "partial": 0
+      },
+      "整合专项": {
+        "n": 24,
+        "correct": 10,
+        "answerable": 18,
+        "answered": 9,
+        "citation_f1": 0.3333,
+        "unexpected_citations": 2,
+        "partial": 0
+      }
+    },
+    "team-v4-team": {
+      "顺序专项": {
+        "n": 32,
+        "correct": 32,
+        "answerable": 20,
+        "answered": 20,
+        "citation_f1": 1.0,
+        "unexpected_citations": 0,
+        "partial": 0
+      },
+      "整合专项": {
+        "n": 24,
+        "correct": 24,
+        "answerable": 18,
+        "answered": 18,
+        "citation_f1": 1.0,
+        "unexpected_citations": 0,
+        "partial": 0
+      }
+    },
+    "v5/dev-v4": {
+      "groups": {
+        "病名纠错": [
+          0,
+          15
+        ],
+        "正确输入": [
+          10,
+          10
+        ],
+        "边界": [
+          7,
+          10
+        ],
+        "连续对话": [
+          0,
+          5
+        ]
+      },
+      "passed": 17,
+      "n": 40,
+      "final_passed": 19,
+      "top3": null,
+      "interrupted": [
+        0,
+        10
+      ],
+      "premature": [
+        6,
+        24
+      ],
+      "citation_f1": 0.4286,
+      "answerable": 28,
+      "requests": 45,
+      "median_ms": 0.44,
+      "p95_ms": 193.35
+    },
+    "v5/dev-char": {
+      "groups": {
+        "病名纠错": [
+          13,
+          15
+        ],
+        "正确输入": [
+          10,
+          10
+        ],
+        "边界": [
+          10,
+          10
+        ],
+        "连续对话": [
+          3,
+          5
+        ]
+      },
+      "passed": 36,
+      "n": 40,
+      "final_passed": 37,
+      "top3": [
+        13,
+        15
+      ],
+      "interrupted": [
+        0,
+        10
+      ],
+      "premature": [
+        3,
+        24
+      ],
+      "citation_f1": 0.8929,
+      "answerable": 28,
+      "requests": 58,
+      "median_ms": 8.84,
+      "p95_ms": 165.83
+    },
+    "v5/dev-phonetic": {
+      "groups": {
+        "病名纠错": [
+          15,
+          15
+        ],
+        "正确输入": [
+          10,
+          10
+        ],
+        "边界": [
+          10,
+          10
+        ],
+        "连续对话": [
+          5,
+          5
+        ]
+      },
+      "passed": 40,
+      "n": 40,
+      "final_passed": 40,
+      "top3": [
+        15,
+        15
+      ],
+      "interrupted": [
+        0,
+        10
+      ],
+      "premature": [
+        0,
+        24
+      ],
+      "citation_f1": 1.0,
+      "answerable": 28,
+      "requests": 62,
+      "median_ms": 8.37,
+      "p95_ms": 161.67
+    },
+    "v6/v5-dev": {
+      "groups": {
+        "病名纠错": [
+          15,
+          15
+        ],
+        "正确输入": [
+          10,
+          10
+        ],
+        "边界": [
+          10,
+          10
+        ],
+        "连续对话": [
+          5,
+          5
+        ]
+      },
+      "passed": 40,
+      "n": 40,
+      "final_passed": 40,
+      "top3": [
+        15,
+        15
+      ],
+      "interrupted": [
+        0,
+        10
+      ],
+      "premature": [
+        0,
+        24
+      ],
+      "citation_f1": 1.0,
+      "answerable": 28,
+      "requests": 62,
+      "median_ms": 10.4,
+      "p95_ms": 173.22
+    },
+    "v5/heldout-v4": {
+      "groups": {
+        "病名纠错": [
+          0,
+          20
+        ],
+        "正确输入": [
+          15,
+          15
+        ],
+        "边界": [
+          10,
+          15
+        ],
+        "连续对话": [
+          0,
+          10
+        ]
+      },
+      "passed": 25,
+      "n": 60,
+      "final_passed": 29,
+      "top3": null,
+      "interrupted": [
+        0,
+        15
+      ],
+      "premature": [
+        1,
+        37
+      ],
+      "citation_f1": 0.425,
+      "answerable": 40,
+      "requests": 70,
+      "median_ms": 0.34,
+      "p95_ms": 208.02
+    },
+    "v5/heldout-char": {
+      "groups": {
+        "病名纠错": [
+          15,
+          20
+        ],
+        "正确输入": [
+          15,
+          15
+        ],
+        "边界": [
+          15,
+          15
+        ],
+        "连续对话": [
+          7,
+          10
+        ]
+      },
+      "passed": 52,
+      "n": 60,
+      "final_passed": 54,
+      "top3": [
+        15,
+        20
+      ],
+      "interrupted": [
+        0,
+        15
+      ],
+      "premature": [
+        1,
+        37
+      ],
+      "citation_f1": 0.85,
+      "answerable": 40,
+      "requests": 90,
+      "median_ms": 5.8,
+      "p95_ms": 153.32
+    },
+    "v5/heldout-phonetic": {
+      "groups": {
+        "病名纠错": [
+          19,
+          20
+        ],
+        "正确输入": [
+          15,
+          15
+        ],
+        "边界": [
+          15,
+          15
+        ],
+        "连续对话": [
+          10,
+          10
+        ]
+      },
+      "passed": 59,
+      "n": 60,
+      "final_passed": 59,
+      "top3": [
+        19,
+        20
+      ],
+      "interrupted": [
+        0,
+        15
+      ],
+      "premature": [
+        0,
+        37
+      ],
+      "citation_f1": 0.975,
+      "answerable": 40,
+      "requests": 96,
+      "median_ms": 7.25,
+      "p95_ms": 499.01
+    },
+    "v6/v5-heldout": {
+      "groups": {
+        "病名纠错": [
+          20,
+          20
+        ],
+        "正确输入": [
+          15,
+          15
+        ],
+        "边界": [
+          15,
+          15
+        ],
+        "连续对话": [
+          10,
+          10
+        ]
+      },
+      "passed": 60,
+      "n": 60,
+      "final_passed": 60,
+      "top3": [
+        20,
+        20
+      ],
+      "interrupted": [
+        0,
+        15
+      ],
+      "premature": [
+        0,
+        37
+      ],
+      "citation_f1": 1.0,
+      "answerable": 40,
+      "requests": 97,
+      "median_ms": 10.25,
+      "p95_ms": 173.63
+    },
+    "v6/phonetic": {
+      "groups": {
+        "近音": [
+          0,
+          12
+        ],
+        "正确名称": [
+          12,
+          12
+        ],
+        "换题": [
+          0,
+          8
+        ],
+        "未知主题": [
+          0,
+          8
+        ],
+        "边界": [
+          8,
+          8
+        ]
+      },
+      "passed": 20,
+      "n": 48,
+      "final_passed": 20,
+      "premature": [
+        0,
+        14
+      ],
+      "citation_f1": 0.375,
+      "answerable": 32,
+      "requests": 64,
+      "median_ms": 119.39,
+      "p95_ms": 173.61,
+      "target_offered": [
+        0,
+        12
+      ],
+      "false_suggestion": [
+        0,
+        12
+      ],
+      "old_source": [
+        8,
+        8
+      ],
+      "unsupported_turns": [
+        10,
+        38
+      ]
+    },
+    "v6/guarded": {
+      "groups": {
+        "近音": [
+          12,
+          12
+        ],
+        "正确名称": [
+          12,
+          12
+        ],
+        "换题": [
+          8,
+          8
+        ],
+        "未知主题": [
+          8,
+          8
+        ],
+        "边界": [
+          8,
+          8
+        ]
+      },
+      "passed": 48,
+      "n": 48,
+      "final_passed": 48,
+      "premature": [
+        0,
+        14
+      ],
+      "citation_f1": 1.0,
+      "answerable": 32,
+      "requests": 76,
+      "median_ms": 128.97,
+      "p95_ms": 164.56,
+      "target_offered": [
+        12,
+        12
+      ],
+      "false_suggestion": [
+        0,
+        12
+      ],
+      "old_source": [
+        0,
+        8
+      ],
+      "unsupported_turns": [
+        0,
+        48
+      ]
+    },
+    "v6/regression": {
+      "disease": [
+        60,
+        60
+      ],
+      "v3_mixed": [
+        20,
+        20
+      ],
+      "additional": [
+        20,
+        20
+      ],
+      "heldout": [
+        34,
+        34
+      ],
+      "service": [
+        12,
+        12
+      ],
+      "顺序专项": [
+        32,
+        32
+      ],
+      "整合专项": [
+        24,
+        24
+      ],
+      "boundaries": [
+        12,
+        12
+      ],
+      "literature": [
+        18,
+        18
+      ]
+    }
+  },
+  "long_context": {
+    "第四版": [
+      {
+        "tokens": 146,
+        "seconds": 0.136,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 8158,
+        "seconds": 0.712,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 16158,
+        "seconds": 2.363,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 24158,
+        "seconds": 4.401,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 34158,
+        "seconds": 8.74,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      }
+    ],
+    "第五版": [
+      {
+        "tokens": 146,
+        "seconds": 0.14,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 8158,
+        "seconds": 0.925,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 16158,
+        "seconds": 3.38,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 24158,
+        "seconds": 5.852,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 34158,
+        "seconds": 13.901,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      }
+    ],
+    "第六版": [
+      {
+        "tokens": 146,
+        "seconds": 0.124,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 8158,
+        "seconds": 0.795,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 16158,
+        "seconds": 2.835,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 24158,
+        "seconds": 5.752,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      },
+      {
+        "tokens": 34158,
+        "seconds": 12.5,
+        "ids": [
+          "ref-3/传播"
+        ],
+        "correct": true
+      }
+    ]
+  }
+}

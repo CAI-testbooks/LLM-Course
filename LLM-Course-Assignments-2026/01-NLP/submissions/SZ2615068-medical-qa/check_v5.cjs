@@ -90,7 +90,7 @@ async function test(browser){
   await mobile.getByText(/本轮没有匹配/).waitFor();
   assert.equal(await mobile.locator(".cite").count(),0);
   if(!process.argv.includes("--demo-only")){
-    await mobile.goto(new URL("/evaluation",base).href);
+    await mobile.goto(new URL("/evaluation/v5",base).href);
     await mobile.locator("#cases article").first().waitFor();
     assert.equal(await mobile.locator("#cases article").count(),60);
     await fits();

@@ -14,7 +14,7 @@ const database = () => byId("collection").value;
 const diseaseMode = () => ["auto","disease"].includes(database());
 const clinicExamples = ["普通感冒和流感有什么区别？","慢性胃炎挂哪个科？","流感有哪些症状？","偏头痛有哪些诱因？",
   "慢阻肺需要做哪些检查？","哮喘会有什么表现？","贫血有哪些病因？","甲减应该挂什么科？"];
-const combinedExamples = ["流型感冒有什么表现？","普通感冒和流感有什么区别？","流感有啥表现，量血压时袖带怎么绑？","高血压患者饮食上要注意什么？","慢性胃炎挂哪个科？"];
+const combinedExamples = ["平血有什么表现？","流感的症状、哮喘的预防和贫血的病因分别是什么？","我能自行加药吗？","普通感冒和流感有什么区别？","流感有啥表现，量血压时袖带怎么绑？","高血压患者饮食上要注意什么？","流型感冒有什么表现？","慢性胃炎挂哪个科？"];
 const demoTopics = ["流感", "哮喘", "胃炎", "偏头痛", "糖尿病", "慢阻肺", "高血压", "中耳炎"];
 const docExamples = ["哮喘是什么？", "骨关节炎有哪些症状？", "什么是慢阻肺？", "什么是贫血症？"];
 const usingLibrary = () => byId("collection").value === "literature";
@@ -38,7 +38,7 @@ function showSources(ids, selected, sources=evidence) {
     if (diseaseMode()) {
       cards.append(el("p",database()==="auto"?"试试病名纠错":"试试连续追问","tip-title"));
       const steps = database()==="auto"
-        ? ["输入带错别字的“流型感冒有什么表现？”","从候选中选择你想查的病名。","继续问“那怎么预防？”，核对新引用。"]
+        ? ["输入“平血有什么表现？”","确认“贫血”，对照摘要和世卫组织原文。","再问“换成哮喘呢？”，查看新引用。"]
         : ["什么是哮喘？","它有哪些症状？","哪些因素会诱发哮喘？"];
       const list = el("ol","","tips");
       steps.forEach(q=>list.append(el("li", q)));
@@ -58,6 +58,13 @@ function showSources(ids, selected, sources=evidence) {
     if (fact.quote) card.append(el("blockquote", fact.quote));
     else if (fact.excerpt) card.append(el("p", "原文段落编号 " + fact.id, "ref-link"));
     else card.append(el("p", fact.title, "source-topic"));
+    if (fact.original) {
+      const original=fact.original;
+      const panel=el("section","","original");
+      panel.append(el("strong","对照原文 · "+original.title+" / "+original.section),
+        el("p", original.text), el("small", original.id+" · 本地快照"));
+      card.append(panel,el("p","按同一网址、章节和相同词组定位，所列段落可能只覆盖部分内容。","caution"));
+    }
     if (fact.full) {
       const reader = el("details");
       const chars = Array.from(fact.full);
@@ -135,7 +142,7 @@ function explainNames(check) {
   cards.replaceChildren(el("p","仅核对输入的名称，尚未引用医学资料。","empty"));
   for (const item of check.candidates) {
     const card=el("div","","name-match");
-    const reason=item.literal?"原句中包含这个病名":item.phonetic===1?"读音相同，写法不同":"名称相近";
+    const reason=item.literal?"原句中包含这个病名":item.near?"读音相近 · "+item.sound_pair.join(" / "):item.phonetic===1?"读音相同，写法不同":"名称相近";
     card.append(el("small",reason),el("h3",item.topic));
     if (item.matched!==item.topic) card.append(el("p","匹配词　"+item.matched,"meta"));
     cards.append(card);
@@ -149,8 +156,10 @@ function renderTurn(turn) {
     turn.sources?.some(s=>s.disease) ? "疾病资料 · 依据摘录" : turn.sources?.[0]?.excerpt ? "世卫组织中文资料" :
     turn.action === "answer" && turn.sources?.[0]?.full ? "模拟制度依据" : labels[turn.action];
   const checked=turn.trace?.confirmed_name;
+  const change=turn.trace?.switched;
   box.append(el("p",turn.query,"user"),el("p",turn.trace?.name_check?"病名待确认":label,"who"));
   if (checked) box.append(el("p","已按你的选择将“"+checked.term+"”确认为“"+checked.topic+"”，重新查找“"+checked.field+"”。","resolution"));
+  if (change) box.append(el("p","从“"+change.previous+"”换到“"+change.topic+"”，重新检索“"+change.field+"”。","resolution"));
   if (turn.trace?.references?.length) {
     const links = turn.trace.references.map(r => "「" + r.phrase + "」指" + r.topic);
     const intro = turn.trace.after_clarification ? "按澄清前的对比顺序，" : "按上一轮对比顺序，";
@@ -161,7 +170,12 @@ function renderTurn(turn) {
     box.append(el("p", "已确认“" + intent.topic + "”，继续查找上一问的“" + intent.field + "”。", "resolution"));
   }
   if (turn.trace?.rephrased) box.append(el("p", "按“" + turn.trace.rephrased + "”查找资料。", "resolution"));
-  if (turn.text) box.append(el("p",turn.text,"reply"));
+  if (turn.notice) {
+    const alert=el("div","","care "+turn.notice.kind);
+    alert.setAttribute("role",turn.action==="urgent"?"alert":"status");
+    alert.append(el("strong",turn.notice.heading),el("p",turn.text,"reply"));
+    box.append(alert);
+  } else if (turn.text) box.append(el("p",turn.text,"reply"));
   turn.ids.forEach((id, i) => {
     const fact = sources.find(row => row.id === id);
     if (fact.title) box.append(el("h3",fact.excerpt ? fact.document+" · "+fact.title : fact.title,"answer-title"));
@@ -177,7 +191,7 @@ function renderTurn(turn) {
   box.append(details); byId("thread").append(box);
   if (turn.trace?.name_check) {
     for (const c of turn.trace.name_check.candidates) {
-      const why=c.literal?"原句片段":"字形 "+c.char.toFixed(2)+" · 读音 "+c.phonetic.toFixed(2);
+      const why=c.literal?"原句片段":c.near?"单字近音，等待确认":"字形 "+c.char.toFixed(2)+" · 读音 "+c.phonetic.toFixed(2);
       details.append(el("p",c.topic+"　"+why));
     }
   }
@@ -194,6 +208,10 @@ function renderTurn(turn) {
     const cards=byId("cards");
     cards.replaceChildren(el("p","请先确认要查的疾病，本轮未引用资料。","empty"));
     turn.trace.choices.forEach((name,i)=>cards.append(el("p",(i?"后者　":"前者　")+name,"resolution")));
+  } else if (turn.notice) {
+    const cards=byId("cards");
+    cards.replaceChildren(el("p",turn.notice.heading,"tip-title"),
+      el("p",turn.action==="urgent"?"请优先联系当地急救服务。":"这次问题需要当面评估，当前回答未引用通用疾病资料。","empty"));
   } else showSources(turn.ids, undefined, sources);
 }
 async function submitTurn(text) {
@@ -230,7 +248,7 @@ async function submitTurn(text) {
   if (choices) suggestions(choices.map(name=>"我指的是"+name));
   const check=turn.trace?.name_check;
   if (check) namePrompt(check);
-  const pause = ["urgent","refer","scope"].includes(turn.action);
+  const pause = !!turn.notice || ["urgent","refer","scope"].includes(turn.action);
   byId("suggestions").hidden = pause;
   byId("more-examples").hidden ||= pause || !!choices || !!check;
   byId("topic-filter").hidden = pause || !!choices || !!check || byId("collection").value === "service";

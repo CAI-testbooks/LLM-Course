@@ -8,11 +8,12 @@ from dialogue import choose_card, guide_choices, split_questions, state_for
 
 class DialogueTests(unittest.TestCase):
     def test_personal_advice_never_uses_community_answers(self):
+        diagnosis = "我最近测量血压160 100，是不是病了？"
         cases = [
             ("我最近总是口渴，是糖尿病吗？", "refer"),
             ("我想把降压药停了", "refer"),
             ("我的血糖是7.9，是否正常？", "insufficient"),
-            ("我最近测量血压160 100，是不是病了？", "insufficient"),
+            (diagnosis, "refer"),
             ("我爸突然胸痛，用不用停药？", "urgent"),
             ("我妈正在透析，能吃低钠盐吗？", "scope"),
             ("十二岁也可以这样运动吗？", "scope"),
@@ -25,6 +26,16 @@ class DialogueTests(unittest.TestCase):
                     response = rag.answer(question)
                     self.assertEqual(response["action"], action)
                     self.assertFalse(response["ids"])
+                    if question == diagnosis:
+                        self.assertEqual(response["notice"]["kind"], "refer")
+                        self.assertIn("医院", response["text"])
+                        self.assertEqual(response["sources"], [])
+                        self.assertEqual(response["suggestions"], [])
+
+            # The v5 strategy did not yet have the v6 referral notice.
+            legacy = rag.answer(diagnosis, name_method="phonetic")
+            self.assertEqual(legacy["action"], "insufficient")
+            self.assertEqual(legacy["ids"], [])
 
     def test_previous_subject_is_restored(self):
         history = ["我爸六十五岁，家里怎么测血压？", "我姐姐怀孕了", "她也适合吗？"]

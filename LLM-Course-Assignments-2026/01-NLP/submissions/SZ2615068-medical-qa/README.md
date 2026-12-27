@@ -1,5 +1,49 @@
 # 医疗领域 RAG 问答系统
 
+<a id="v6"></a>
+## 第六次迭代 · 复杂问答与就医分流
+
+提交人　SZ2615068 冒鑫焱<br>
+小组成员　SZ2615068 冒鑫焱 / SZ2615067 高子豪 / SX2615016 张慧垄 / SZ2615044 李传良
+
+[最终报告 · Markdown](../SZ2615068-冒鑫焱-01-NLP.md) · [最终报告 · PDF](../SZ2615068-冒鑫焱-01-NLP.pdf) · [第六轮实验记录](../SZ2615068-冒鑫焱-01-NLP-第六次迭代.md) · [六轮记录](../SZ2615068-冒鑫焱-01-NLP-迭代日志.md) · [演示视频](./results/v6/demo.webm) · [逐题对照](./results/v6/report.html)
+
+[本机运行步骤](#在本机运行)包括 Python 依赖、数据准备、建库、模型服务和 FastAPI。启动后打开 [问答页面](http://127.0.0.1:8000/) 或 [第六轮评测](http://127.0.0.1:8000/evaluation)。仅限课程演示，具体诊断、检查和用药由医生判断。
+
+- 输入“平血有什么表现？”并确认“贫血”，再问“换成哮喘呢？”。观察右侧摘要和原文对照。
+- 输入“流感的症状、哮喘的预防和贫血的病因分别是什么？”，点击三个来源逐项核对。
+- 追问“我能自己多吃一片药吗？”，此时会停止输出疾病条目并建议到医院就诊。
+
+![并列问题逐项检索](./results/v6/complex.png)
+
+### 先核对报告中的数字
+
+在本目录运行 [`python verify_final.py`](./verify_final.py)。脚本只用 Python 3.12 标准库，不启动模型、不联网、不改文件。它从 `results/` 中读取归档排名和逐轮记录，检查两组用例的题集校验值，并对照报告第 5.3 和 5.4 节。`phonetic` 对应第五版策略，`guarded` 对应第六版策略。
+
+- BGE 的 100 道题中，80 题首位命中，94 题进入前五，97 题进入前七。
+- 48 组对话中的标注外引用为 10/38 轮与 0/48 轮。分母是实际给出引用的轮数。
+- 24 道复杂题中动作与有序引用通过 11 题与 24 题。其中 16 道就医或紧急题的提示检查通过 2 题与 16 题。这里复核归档的判分标记，重新生成回答请按下节步骤运行。
+
+### 复现第六轮
+
+在本目录执行。复用第五轮的完整索引和依赖即可。新环境需先按下方步骤建库。评测时保持模型和网页服务运行，历史记录随代码提供。以下命令只更新第六轮结果。
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py -m unittest discover -v
+node check.cjs
+& $py evaluate_v6.py
+& $py complex_v6.py
+& $py spoken_v6.py
+& $py audit_v6.py --regression
+& $py report_v6.py
+& $py final_figures.py
+```
+
+如需复现浏览器截图，另装 Node.js 并在本地运行 `npm install --no-save --package-lock=false playwright`、`npx playwright install chromium`，再运行 `node check_v6.cjs http://127.0.0.1:8000 --record`。可用环境变量 `BROWSER_EXE` 指定 Edge 或 Chrome。网页默认展示第六轮对照，前几轮在 `/evaluation/v5`、`/evaluation/v4`、`/evaluation/v3`。
+
+本轮复用了此前的真实测量记录。两套策略由同一进程切换，比较近音与换题专项 48 组、复杂及就医问题 24 题。旧保留集因为已用于分析，复测按回归记录。请不要把各组样本总数相加作为临床准确率。下文保留各轮链接，历史版本的模型、参数和结果以对应报告为准。
+
 <a id="v5"></a>
 ## 第五次迭代 · 病名写错时先确认，再接着回答
 
@@ -20,7 +64,7 @@
 
 ### 复现第五版
 
-首次运行按[在本机运行](#在本机运行)安装依赖、构建索引并启动 Qwen 与 FastAPI。从第四版升级可复用原索引，先停止网页服务，运行 `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` 安装新增的 pypinyin 和 RapidFuzz，再重启网页服务。访问 [本机 Demo](http://127.0.0.1:8000/) 或 [第五版评测页](http://127.0.0.1:8000/evaluation)。
+首次运行按[在本机运行](#在本机运行)安装依赖、构建索引并启动 Qwen 与 FastAPI。从第四版升级可复用原索引，先停止网页服务，运行 `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` 安装新增的 pypinyin 和 RapidFuzz，再重启网页服务。访问 [本机 Demo](http://127.0.0.1:8000/) 或 [第五版评测页](http://127.0.0.1:8000/evaluation/v5)。
 
 以下命令在[独立仓库](https://github.com/mao04-min/medical-rag-qa)完整克隆的根目录运行。三组回放需要 Git 历史中的 `d4f7f26`。课程子目录或 ZIP 不含这段历史，可在两条 `evaluate_v5.py` 命令后分别加 `--version phonetic` 只跑当前策略。生成完整对照页需要相同题集、模型与索引的三组输出。不同电脑的响应时间会有差异。
 

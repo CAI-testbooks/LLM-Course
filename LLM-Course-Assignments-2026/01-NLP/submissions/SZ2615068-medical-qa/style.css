@@ -31,6 +31,12 @@ nav a { font-size:14px; color:var(--green); text-underline-offset:4px; }
 .tips li::marker { color:#448256; }
 .caution { color:#7d531a; margin:10px 0; font-size:13px; line-height:1.7; }
 .card blockquote { line-height:1.7; font-size:14px; overflow-wrap:anywhere; }
+.original { padding:14px 16px; background:#edf5f4; color:#214d50; border-radius:10px; line-height:1.65; font-size:14px; overflow-wrap:anywhere; }
+.original p { margin:6px 0; }
+.original small { color:#466767; }
+.care { padding:15px 18px; background:#fff4df; color:#6c4107; border-left:4px solid #b87a22; border-radius:8px; }
+.care.urgent { color:#852e28; border-color:#bd5148; background:#fff1ed; }
+.care .reply { color:inherit; margin:5px 0; }
 .workspace:has(.turn) .section-head { padding-block: 14px; }
 .workspace:has(.turn) h1 { font-size: 23px; }
 .workspace:has(.turn) .eyebrow { display: none; }

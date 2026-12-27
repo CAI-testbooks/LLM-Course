@@ -11,6 +11,7 @@ from disease import status as disease_status
 
 ROOT=Path(__file__).resolve().parent
 V5_REPORT = ROOT / "results/v5/report.html"
+V6_REPORT = ROOT / "results/v6/report.html"
 V4_REPORT = ROOT / "results/team-v4-report.html"
 V3_REPORT = ROOT / "results/v3-report.html"
 app=FastAPI(title="医疗领域 RAG 问答系统")
@@ -29,7 +30,7 @@ class Turn(BaseModel):
 @app.get("/api/mode")
 def mode():
     return {"model":MODEL, "guides":len(FACTS), "library":counts(), "disease":disease_status(),
-            "report":any(path.is_file() for path in (V5_REPORT, V4_REPORT, V3_REPORT)),
+            "report":any(path.is_file() for path in (V6_REPORT, V5_REPORT, V4_REPORT, V3_REPORT)),
             "topics":[row[0] for row in catalog().values()]}
 
 
@@ -53,6 +54,13 @@ def home():
 
 @app.get("/evaluation")
 def evaluation():
+    if V6_REPORT.is_file():
+        return FileResponse(V6_REPORT)
+    return fifth_evaluation()
+
+
+@app.get("/evaluation/v5")
+def fifth_evaluation():
     if V5_REPORT.is_file():
         return FileResponse(V5_REPORT)
     return fourth_evaluation()

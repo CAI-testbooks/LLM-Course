@@ -35,6 +35,18 @@ def sounds(term):
     return tuple(syllable(c) for c in term)
 
 
+def near_pair(a, b):
+    """Allow exactly one initial or nasal-final substitution, never both."""
+    if a == b:
+        return False
+    for x, y in ((a, b), (b, a)):
+        if x.endswith(("an", "en", "in")) and x + "g" == y:
+            return True
+        if x.startswith(("z", "c", "s")) and x[0] + "h" + x[1:] == y:
+            return True
+    return False
+
+
 def extract(text):
     """Restrict matching to short, single-topic education questions."""
     s = normalize(text).rstrip(" .!?。")
@@ -67,11 +79,12 @@ class NameResolver:
 
     def rank(self, term, field, method="phonetic"):
         """Return at most three canonical names, aggregating alternative spellings."""
-        if method not in ("char", "phonetic"):
+        if method not in ("char", "phonetic", "guarded"):
             raise ValueError("Unknown name matcher")
         length = len(term)
         chars, py = frozenset(term), sounds(term)
         best = {}
+        near = {}
         for size in range(max(2, length-1), length+2):
             for key, topic, syllables, letters in self.buckets.get(size, ()):
                 if (field not in self.lib.facets[topic] or not chars.intersection(letters)
@@ -84,6 +97,12 @@ class NameResolver:
                 width = max(size, length)
                 shape = 1 - dc / width
                 sound = 1 - dp / width
+                if method == "guarded" and size == length == 2 and dc == dp == 1:
+                    i = int(term[0] == key[0])
+                    if near_pair(py[i], syllables[i]):
+                        near.setdefault(topic, dict(topic=topic, matched=key, char=shape,
+                                        phonetic=sound, near=True, sound_pair=[py[i], syllables[i]]))
+                    continue
                 if method == "char":
                     if dc > 1 or shape < 0.66:
                         continue
@@ -104,7 +123,13 @@ class NameResolver:
                     best[topic] = row
         ranked = sorted(best.values(), key=lambda r: (-r["score"], -r["char"], r["topic"]))[:3]
         # Drop distant alternatives when one spelling is a much stronger match.
-        return [r for r in ranked if r["score"] >= ranked[0]["score"] - .10]
+        ranked = [r for r in ranked if r["score"] >= ranked[0]["score"] - .10]
+        # A homophone can be a different disease. Keep it first, but allow a
+        # unique alternative in the remaining space. Both need confirmation.
+        other = [row for topic,row in near.items() if topic not in best]
+        if len(ranked) < 3 and len(other) == 1:
+            ranked.extend(other)
+        return ranked
 
     def suggest(self, question, method="phonetic"):
         extracted = extract(question)
@@ -126,7 +151,7 @@ class NameResolver:
             # Avoid converting a valid name with a conversational modifier into
             # a new diagnosis. Keep the shorter literal reading available.
             alternatives = [r for r in results if len(r["matched"]) >= len(term)
-                            and r["score"] >= .69]
+                            and not r.get("near") and r["score"] >= .69]
             if not alternatives:
                 return None
             results = alternatives[:2]

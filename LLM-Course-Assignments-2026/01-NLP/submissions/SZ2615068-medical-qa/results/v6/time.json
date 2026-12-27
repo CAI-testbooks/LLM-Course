@@ -1,0 +1,524 @@
+{
+  "流型感冒有什么表现？": {
+    "phonetic": {
+      "p50": 7.938,
+      "p95": 9.081,
+      "records": [
+        {
+          "action": "clarify",
+          "ms": 7.519
+        },
+        {
+          "action": "clarify",
+          "ms": 8.008
+        },
+        {
+          "action": "clarify",
+          "ms": 8.9
+        },
+        {
+          "action": "clarify",
+          "ms": 9.309
+        },
+        {
+          "action": "clarify",
+          "ms": 9.044
+        },
+        {
+          "action": "clarify",
+          "ms": 8.547
+        },
+        {
+          "action": "clarify",
+          "ms": 6.376
+        },
+        {
+          "action": "clarify",
+          "ms": 7.893
+        },
+        {
+          "action": "clarify",
+          "ms": 8.979
+        },
+        {
+          "action": "clarify",
+          "ms": 8.079
+        },
+        {
+          "action": "clarify",
+          "ms": 6.776
+        },
+        {
+          "action": "clarify",
+          "ms": 7.276
+        },
+        {
+          "action": "clarify",
+          "ms": 7.109
+        },
+        {
+          "action": "clarify",
+          "ms": 6.097
+        },
+        {
+          "action": "clarify",
+          "ms": 6.883
+        },
+        {
+          "action": "clarify",
+          "ms": 9.081
+        },
+        {
+          "action": "clarify",
+          "ms": 8.469
+        },
+        {
+          "action": "clarify",
+          "ms": 7.188
+        },
+        {
+          "action": "clarify",
+          "ms": 7.983
+        },
+        {
+          "action": "clarify",
+          "ms": 7.82
+        }
+      ]
+    },
+    "guarded": {
+      "p50": 7.712,
+      "p95": 9.672,
+      "records": [
+        {
+          "action": "clarify",
+          "ms": 8.2
+        },
+        {
+          "action": "clarify",
+          "ms": 6.712
+        },
+        {
+          "action": "clarify",
+          "ms": 8.792
+        },
+        {
+          "action": "clarify",
+          "ms": 9.156
+        },
+        {
+          "action": "clarify",
+          "ms": 7.631
+        },
+        {
+          "action": "clarify",
+          "ms": 9.165
+        },
+        {
+          "action": "clarify",
+          "ms": 7.76
+        },
+        {
+          "action": "clarify",
+          "ms": 8.943
+        },
+        {
+          "action": "clarify",
+          "ms": 9.672
+        },
+        {
+          "action": "clarify",
+          "ms": 7.38
+        },
+        {
+          "action": "clarify",
+          "ms": 7.663
+        },
+        {
+          "action": "clarify",
+          "ms": 7.088
+        },
+        {
+          "action": "clarify",
+          "ms": 7.307
+        },
+        {
+          "action": "clarify",
+          "ms": 5.361
+        },
+        {
+          "action": "clarify",
+          "ms": 7.275
+        },
+        {
+          "action": "clarify",
+          "ms": 10.255
+        },
+        {
+          "action": "clarify",
+          "ms": 7.774
+        },
+        {
+          "action": "clarify",
+          "ms": 8.696
+        },
+        {
+          "action": "clarify",
+          "ms": 6.665
+        },
+        {
+          "action": "clarify",
+          "ms": 7.165
+        }
+      ]
+    }
+  },
+  "平血有什么表现？": {
+    "phonetic": {
+      "p50": 1.818,
+      "p95": 3.103,
+      "records": [
+        {
+          "action": "insufficient",
+          "ms": 1.858
+        },
+        {
+          "action": "insufficient",
+          "ms": 1.487
+        },
+        {
+          "action": "insufficient",
+          "ms": 2.217
+        },
+        {
+          "action": "insufficient",
+          "ms": 1.683
+        },
+        {
+          "action": "insufficient",
+          "ms": 1.577
+        },
+        {
+          "action": "insufficient",
+          "ms": 1.91
+        },
+        {
+          "action": "insufficient",
+          "ms": 1.671
+        },
+        {
+          "action": "insufficient",
+          "ms": 2.191
+        },
+        {
+          "action": "insufficient",
+          "ms": 2.362
+        },
+        {
+          "action": "insufficient",
+          "ms": 2.004
+        },
+        {
+          "action": "insufficient",
+          "ms": 1.738
+        },
+        {
+          "action": "insufficient",
+          "ms": 1.397
+        },
+        {
+          "action": "insufficient",
+          "ms": 1.778
+        },
+        {
+          "action": "insufficient",
+          "ms": 2.716
+        },
+        {
+          "action": "insufficient",
+          "ms": 1.697
+        },
+        {
+          "action": "insufficient",
+          "ms": 1.612
+        },
+        {
+          "action": "insufficient",
+          "ms": 1.745
+        },
+        {
+          "action": "insufficient",
+          "ms": 3.186
+        },
+        {
+          "action": "insufficient",
+          "ms": 3.103
+        },
+        {
+          "action": "insufficient",
+          "ms": 2.348
+        }
+      ]
+    },
+    "guarded": {
+      "p50": 1.272,
+      "p95": 2.28,
+      "records": [
+        {
+          "action": "clarify",
+          "ms": 1.137
+        },
+        {
+          "action": "clarify",
+          "ms": 0.872
+        },
+        {
+          "action": "clarify",
+          "ms": 1.181
+        },
+        {
+          "action": "clarify",
+          "ms": 1.609
+        },
+        {
+          "action": "clarify",
+          "ms": 1.797
+        },
+        {
+          "action": "clarify",
+          "ms": 1.371
+        },
+        {
+          "action": "clarify",
+          "ms": 1.26
+        },
+        {
+          "action": "clarify",
+          "ms": 1.129
+        },
+        {
+          "action": "clarify",
+          "ms": 1.047
+        },
+        {
+          "action": "clarify",
+          "ms": 0.696
+        },
+        {
+          "action": "clarify",
+          "ms": 1.275
+        },
+        {
+          "action": "clarify",
+          "ms": 1.269
+        },
+        {
+          "action": "clarify",
+          "ms": 1.786
+        },
+        {
+          "action": "clarify",
+          "ms": 1.452
+        },
+        {
+          "action": "clarify",
+          "ms": 1.695
+        },
+        {
+          "action": "clarify",
+          "ms": 1.399
+        },
+        {
+          "action": "clarify",
+          "ms": 1.01
+        },
+        {
+          "action": "clarify",
+          "ms": 1.19
+        },
+        {
+          "action": "clarify",
+          "ms": 2.28
+        },
+        {
+          "action": "clarify",
+          "ms": 2.381
+        }
+      ]
+    }
+  },
+  "流感有哪些症状？": {
+    "phonetic": {
+      "p50": 109.663,
+      "p95": 130.366,
+      "records": [
+        {
+          "action": "answer",
+          "ms": 101.933
+        },
+        {
+          "action": "answer",
+          "ms": 108.413
+        },
+        {
+          "action": "answer",
+          "ms": 112.935
+        },
+        {
+          "action": "answer",
+          "ms": 115.507
+        },
+        {
+          "action": "answer",
+          "ms": 128.15
+        },
+        {
+          "action": "answer",
+          "ms": 105.817
+        },
+        {
+          "action": "answer",
+          "ms": 105.301
+        },
+        {
+          "action": "answer",
+          "ms": 110.767
+        },
+        {
+          "action": "answer",
+          "ms": 122.217
+        },
+        {
+          "action": "answer",
+          "ms": 118.83
+        },
+        {
+          "action": "answer",
+          "ms": 106.92
+        },
+        {
+          "action": "answer",
+          "ms": 104.635
+        },
+        {
+          "action": "answer",
+          "ms": 107.284
+        },
+        {
+          "action": "answer",
+          "ms": 110.29
+        },
+        {
+          "action": "answer",
+          "ms": 132.389
+        },
+        {
+          "action": "answer",
+          "ms": 109.037
+        },
+        {
+          "action": "answer",
+          "ms": 114.095
+        },
+        {
+          "action": "answer",
+          "ms": 107.943
+        },
+        {
+          "action": "answer",
+          "ms": 130.366
+        },
+        {
+          "action": "answer",
+          "ms": 106.14
+        }
+      ]
+    },
+    "guarded": {
+      "p50": 105.927,
+      "p95": 128.422,
+      "records": [
+        {
+          "action": "answer",
+          "ms": 100.957
+        },
+        {
+          "action": "answer",
+          "ms": 107.689
+        },
+        {
+          "action": "answer",
+          "ms": 100.757
+        },
+        {
+          "action": "answer",
+          "ms": 98.573
+        },
+        {
+          "action": "answer",
+          "ms": 106.607
+        },
+        {
+          "action": "answer",
+          "ms": 130.068
+        },
+        {
+          "action": "answer",
+          "ms": 106.169
+        },
+        {
+          "action": "answer",
+          "ms": 105.262
+        },
+        {
+          "action": "answer",
+          "ms": 113.615
+        },
+        {
+          "action": "answer",
+          "ms": 110.414
+        },
+        {
+          "action": "answer",
+          "ms": 107.147
+        },
+        {
+          "action": "answer",
+          "ms": 128.422
+        },
+        {
+          "action": "answer",
+          "ms": 102.801
+        },
+        {
+          "action": "answer",
+          "ms": 121.937
+        },
+        {
+          "action": "answer",
+          "ms": 105.322
+        },
+        {
+          "action": "answer",
+          "ms": 103.75
+        },
+        {
+          "action": "answer",
+          "ms": 102.798
+        },
+        {
+          "action": "answer",
+          "ms": 105.685
+        },
+        {
+          "action": "answer",
+          "ms": 103.579
+        },
+        {
+          "action": "answer",
+          "ms": 112.906
+        }
+      ]
+    }
+  }
+}

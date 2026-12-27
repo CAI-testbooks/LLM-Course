@@ -8,6 +8,8 @@ import numpy as np
 from dialogue import answer_guide, split_questions, state_for, update_state
 from .followup import ORDER, pending_field, resolve_order, resume_field, verified_pair
 from .resolve_name import CANCEL, SELECTION, extract, previous_request, resolver
+from .context_switch import switched_field, new_subject, separate_fields
+from .source_match import match_paragraph
 from .retrieval import EMERGENCY, RISK, REFUSALS, Library, kinds_for, normalize
 
 # Explicit tasks in the original course material take priority over broad disease names.
@@ -116,7 +118,7 @@ def suggestions(lib, topics, seen):
 
 
 def combined(question, history, memory, facts, index, select, background, mode, only=False,
-             name_method="phonetic"):
+             name_method="guarded"):
     if mode not in ("baseline", "hybrid"):
         raise ValueError("未知检索策略")
     state, profiles = state_for(history, memory, facts)
@@ -162,6 +164,13 @@ def combined(question, history, memory, facts, index, select, background, mode, 
     query = question
     text = normalize(question).rstrip("。?! ")
     selected = SELECTION.fullmatch(text)
+    if name_method == "guarded":
+        switch = switched_field(lib, text, history, memory)
+        if switch is False:
+            return finish("clarify", "请写明要换到的病名和想了解的方面，例如“哮喘有哪些症状？”")
+        if switch:
+            query = switch["topic"] + "的" + switch["field"]
+            trace["switched"] = switch
     if text in CANCEL:
         trace["cancelled"] = True
         return finish("clarify", "已取消选择。请重新输入病名和想了解的方面。")
@@ -184,6 +193,8 @@ def combined(question, history, memory, facts, index, select, background, mode, 
             return finish("clarify", f"请确认“{suggestion['term']}”指的是哪种疾病。确认后会继续查找“{suggestion['field']}”。")
         # An unrecognised new disease should not inherit the last disease's citation.
         requested = extract(question)
+        if name_method == "guarded" and previous and new_subject(lib, requested):
+            return decline("uncertain")
         if (requested and not lib.find_topics(requested[0]) and
                 re.search(r"(病|炎|症|综合征|癌|障碍|感染|肿瘤)$", requested[0])):
             return decline("uncertain")
@@ -198,6 +209,8 @@ def combined(question, history, memory, facts, index, select, background, mode, 
         query = previous[0] + "如何预防"
         trace["rephrased"] = query
     parts = split_questions(query)
+    if name_method == "guarded":
+        parts = separate_fields(lib, parts)
     if len(parts) > 3:
         return finish("clarify", "每轮最多问三个具体问题，请分开提问。")
     resolution = resolve_order(lib, parts, history, memory)
@@ -213,7 +226,7 @@ def combined(question, history, memory, facts, index, select, background, mode, 
     if references:
         trace["references"] = references
     if only:
-        routes = [(part, True) for part in parts] if references else [(query, True)]
+        routes = [(part, True) for part in parts] if references or name_method=="guarded" else [(query, True)]
     else:
         routes = routes_for(lib, parts, previous)
     if not any(disease for _, disease in routes):
@@ -284,6 +297,10 @@ def combined(question, history, memory, facts, index, select, background, mode, 
             if result != "1":
                 missed.append(part)
                 continue
+            if name_method == "guarded" and not doc["line"]:
+                original = match_paragraph(source["url"], doc["kind"], doc["text"])
+                if original:
+                    source["original"] = original
             chosen[source["id"]] = source
             seen.add((doc["name"], doc["kind"]))
         prompts.extend(suggestions(lib, plan.topics, seen))

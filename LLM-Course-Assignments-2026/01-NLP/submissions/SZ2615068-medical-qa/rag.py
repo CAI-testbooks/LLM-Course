@@ -128,7 +128,25 @@ def service_answer(question, history, background, expanded=False):
 
 
 def answer(question,history=(),version="expanded",background="",collection="guide",history_ids=(),
-           strategy="hybrid",name_method="phonetic"):
+           strategy="hybrid",name_method="guarded"):
+    current = name_method == "guarded" and version == "expanded"
+    if current:
+        from care import route, notice
+        from disease.retrieval import EMERGENCY
+        kind = route(question)
+        if EMERGENCY.search(question) or re.search(r"胸口.{0,3}(痛|疼)|突然.{0,8}(无力|说不清|说话不清|嘴歪|麻木|剧烈头痛|言语不清)",question):
+            kind = "urgent"
+        if kind:
+            return notice(dict(query=question,action="insufficient" if kind=="reading" else kind,
+                               state={"population":context(history,question)[0],"topic":""},
+                               trace={"mode":"care","reason":kind}),kind)
+    result = _answer(question,history,version,background,collection,history_ids,strategy,name_method)
+    if current and result["action"] in {"urgent","refer","scope"}:
+        return notice(result,result["action"])
+    return result
+
+
+def _answer(question,history,version,background,collection,history_ids,strategy,name_method):
     fusion = version=="fusion"
     release=version in ("release","fusion")
     if release:

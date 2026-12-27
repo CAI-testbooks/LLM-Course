@@ -8,8 +8,8 @@ from evaluate_team_v4 import cases
 from verify_team_v4 import verify as previous
 
 
-def verify(url):
-    out = RESULTS / "v5" / "regression"
+def verify(url, out=None):
+    out = out or RESULTS / "v5" / "regression"
     previous(url, output=out)
     client = build_opener(ProxyHandler({}))
     scores = {}
