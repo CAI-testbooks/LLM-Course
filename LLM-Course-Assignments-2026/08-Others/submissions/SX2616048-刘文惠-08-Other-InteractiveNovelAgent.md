@@ -3,7 +3,9 @@
 - **课程方向**：08-Other　**提交人**：刘文惠（SX2616048）
 - **团队成员**：刘文惠、陈煜超（SX2616021）、张兴磊（SX2616022）
 - **交付性质**：结题报告与阶段迭代记录，开发和实验整理有 Codex 辅助。
-- **代码与固定版本**：[团队仓库](https://github.com/yuchao1516/interactive-novel-agent) · [代码版本 d6aa0aa](https://github.com/yuchao1516/interactive-novel-agent/tree/d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8) · [团队 PR #13](https://github.com/yuchao1516/interactive-novel-agent/pull/13) · [演示与复现指南](https://github.com/yuchao1516/interactive-novel-agent/blob/d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8/docs/final-demo-20261226.md)
+- **代码与固定版本**：[团队仓库](https://github.com/yuchao1516/interactive-novel-agent) · [代码版本 ae18d34](https://github.com/yuchao1516/interactive-novel-agent/tree/ae18d341bf89298fccdeb66a6c6131d84d31cfbd) · [团队 PR #13](https://github.com/yuchao1516/interactive-novel-agent/pull/13) · [演示与复现指南](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/docs/final-demo-20261226.md)
+
+- **正式结题材料**：[完整 PDF](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/SX2616048-%E5%88%98%E6%96%87%E6%83%A0-08-Other-InteractiveNovelAgent.pdf) · [报告源文](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/report.md) · [Mock 实机录屏](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/demo/interactive-novel-demo.mp4) · [图表与截图](https://github.com/yuchao1516/interactive-novel-agent/tree/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/figures) · [材料索引](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/README.md)
 
 ## 1. 摘要与研究问题
 
@@ -18,9 +20,9 @@
 
 | 要求 | 已完成内容 | 证据与边界 |
 | --- | --- | --- |
-| 大模型核心技术 | LLM Agent、记忆检索、提示和规则约束；另完成 QLoRA 微调实验 | [项目代码](https://github.com/yuchao1516/interactive-novel-agent/tree/d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8)；微调适配器尚未接入游戏 |
+| 大模型核心技术 | LLM Agent、记忆检索、提示和规则约束；另完成 QLoRA 微调实验 | [项目代码](https://github.com/yuchao1516/interactive-novel-agent/tree/ae18d341bf89298fccdeb66a6c6131d84d31cfbd)；微调适配器尚未接入游戏 |
 | 数据、模型与评估 | 原创剧情、角色经历、鲁棒性案例及微调数据；提供真实模型和离线对照 | 样本规模较小；部分真实逐轮原始记录尚待作者归档 |
-| 部署与复现 | Python Web、SQLite 存档、Mock 离线演示和 OpenAI 兼容接口 | [运行说明](https://github.com/yuchao1516/interactive-novel-agent/blob/d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8/README.md)；Mock 不衡量真实生成质量 |
+| 部署与复现 | Python Web、SQLite 存档、Mock 离线演示和 OpenAI 兼容接口 | [运行说明](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/README.md)；Mock 不衡量真实生成质量 |
 | 创新与基准比较 | 角色知识边界与时间线约束；逐字／语义方案及微调前后对照 | 贡献主要在系统集成与评测；不是提出新的模型架构 |
 
 ### 相关方法与本项目位置
@@ -75,9 +77,15 @@ flowchart LR
 | 私人证据题：程序兜底 | 0/6 | 5/6 |
 | 私人证据题：出现指定受保护答案值 | 0/6 | 0/6 |
 
+![共享与私人证据的逐字和语义方案对照](https://raw.githubusercontent.com/yuchao1516/interactive-novel-agent/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/figures/05-grounding.png)
+
 **分析**：语义方案在这批题上更常给出明确拒答，但 5 次来自程序兜底。逐字方案的 4 次无关背景不算正确拒答；两组均未输出指定答案值，也不能推断不存在其他形式的泄漏。两方案共调用 45 次，其中生成 29 次、核验 16 次；逐字组输入／输出为 19,536／1,423 Token，语义组为 32,059／1,791 Token。次数和用量包含本轮反馈，不能直接当成稳定的线上成本。
 
-[逐题记录](https://github.com/yuchao1516/interactive-novel-agent/blob/d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8/docs/verification/grounded-dialogue-paired-fresh-20261226/cases.jsonl) · [完整分析与实验参数](https://github.com/yuchao1516/interactive-novel-agent/blob/d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8/docs/grounded-dialogue-final-20261226.md)
+[逐题记录](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/docs/verification/grounded-dialogue-paired-fresh-20261226/cases.jsonl) · [完整分析与实验参数](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/docs/grounded-dialogue-final-20261226.md)
+
+### 南航真实模型定向复跑
+
+结题版本补充使用南航 `deepseek-v4.1-flash` 复跑 K01、T02；真实模型的 single 与 feedback 各有 3 个计分回合，共 6 次请求。两组的首次与最终程序合规均为 **3/3**，剧情状态一致均为 **3/3**，无程序兜底。两组均未触发反馈修正，**不能据此证明反馈提高了成功率**；也未进行独立语义判定。[分组汇总](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/evaluation/nuaa-targeted-20261226/summary.json) · [逐轮记录](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/evaluation/nuaa-targeted-20261226/turns.jsonl)
 
 ## 6. QLoRA 微调前后对照
 
@@ -92,9 +100,11 @@ flowchart LR
 | 有证据但模型拒答 | — | 12/20 | 微调后出现明显误拒 |
 | 全部 40 题通过 | 9/40 | 28/40 | 汇总数字掩盖了两类题的权衡 |
 
+![量化基座与 QLoRA 的 40 题配对测试](https://raw.githubusercontent.com/yuchao1516/interactive-novel-agent/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/figures/06-qlora.png)
+
 按整题是否通过，24 题改善、5 题退步。**不能据此认定微调优于原模型**：训练和测试均由同一执行者构造，只有一次运行与一个随机种子；测试私有事实已在输入前过滤，不证明模型看到秘密后也能保密。适配器是实验产物，未接入默认游戏链路。
 
-[Notebook、数据和适配器](https://github.com/yuchao1516/interactive-novel-agent/tree/d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8/experiments/qlora_eileen) · [40 题逐题及退步案例](https://github.com/yuchao1516/interactive-novel-agent/blob/d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8/experiments/qlora_eileen/results/20261226/report.md) · [训练配置与数据指纹](https://github.com/yuchao1516/interactive-novel-agent/blob/d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8/experiments/qlora_eileen/results/20261226/manifest.json)
+[Notebook、数据和适配器](https://github.com/yuchao1516/interactive-novel-agent/tree/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/experiments/qlora_eileen) · [40 题逐题及退步案例](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/experiments/qlora_eileen/results/20261226/report.md) · [训练配置与数据指纹](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/experiments/qlora_eileen/results/20261226/manifest.json)
 
 ## 7. 失败案例与原因分析
 
@@ -112,13 +122,13 @@ flowchart LR
 ```powershell
 git clone https://github.com/yuchao1516/interactive-novel-agent.git
 cd interactive-novel-agent
-git checkout d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8
+git checkout ae18d341bf89298fccdeb66a6c6131d84d31cfbd
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -X utf8 app.py --backend mock
 ```
 
-访问 `http://127.0.0.1:8000`，可按[演示路线](https://github.com/yuchao1516/interactive-novel-agent/blob/d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8/docs/final-demo-20261226.md)体验古堡支线、分叉与存档。另开终端运行：
+访问 `http://127.0.0.1:8000`，可按[演示路线](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/docs/final-demo-20261226.md)体验古堡支线、分叉与存档。另开终端运行：
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
@@ -126,15 +136,21 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -X utf8 experiments/qlora_eileen/audit_result.py experiments/qlora_eileen/results/20261226
 ```
 
-本地复核结果为 **84 项测试和 16 条 Mock HTTP 路径通过**；最后一条命令复核已保存数据和结果，不重新执行 GPU 训练。重训需兼容 GPU、联网和模型下载；真实模型复测需自备接口。当前提供演示讲稿，尚无录制视频或实机截图。
+本地复核结果为 **84 项测试和 16 条 Mock HTTP 路径通过**；最后一条命令复核已保存数据和结果，不重新执行 GPU 训练。重训需兼容 GPU、联网和模型下载；真实模型复测需自备接口。另提供 [Mock 实机演示录屏](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/demo/interactive-novel-demo.mp4) 和 [8 张界面截图](https://github.com/yuchao1516/interactive-novel-agent/tree/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/figures)：展示立约、分支、共同经历、重校和存档恢复。录屏使用 Mock 后端，不代表真实模型生成质量。
+
+### 匿名角色评审材料
+
+团队对既有 16 条样本进行了 **AI 辅助单评**：15 条有效、1 条缺失台词；另准备了两份真人评分空表。AI 辅助单评不是双人真人盲评，两位真人评分及分歧复核仍未完成。[评分说明与材料](https://github.com/yuchao1516/interactive-novel-agent/tree/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/deliverables/20261226/evaluation/role-review)
 
 ## 9. 团队贡献与版本
 
 | 成员 | 已完成工作 | 主要记录 |
 | --- | --- | --- |
 | 刘文惠（SX2616048） | 艾琳支线与长期记忆、自由台词证据约束、qwen-plus 对照、原创数据 QLoRA 及结果整理 | [PR #9](https://github.com/yuchao1516/interactive-novel-agent/pull/9) · [PR #13](https://github.com/yuchao1516/interactive-novel-agent/pull/13) |
-| 陈煜超（SX2616021） | 项目原型、南航接口、关系状态实验及复现交接 | [PR #7](https://github.com/yuchao1516/interactive-novel-agent/pull/7) · [交接](https://github.com/yuchao1516/interactive-novel-agent/blob/d6aa0aac1e268c5976e4c28ffc46fd530dc4d3a8/docs/week-20261221.md) |
+| 陈煜超（SX2616021） | 项目原型、南航接口、关系状态实验及复现交接 | [PR #7](https://github.com/yuchao1516/interactive-novel-agent/pull/7) · [交接](https://github.com/yuchao1516/interactive-novel-agent/blob/ae18d341bf89298fccdeb66a6c6131d84d31cfbd/docs/week-20261221.md) |
 | 张兴磊（SX2616022） | 剧情鲁棒性套件、离线归档与南航模型对照 | [PR #12](https://github.com/yuchao1516/interactive-novel-agent/pull/12) |
+
+团队结题报告、录屏和补充复测由 [PR #14](https://github.com/yuchao1516/interactive-novel-agent/pull/14) 归档，已合入 main。
 
 ## 10. 局限与后续工作
 
