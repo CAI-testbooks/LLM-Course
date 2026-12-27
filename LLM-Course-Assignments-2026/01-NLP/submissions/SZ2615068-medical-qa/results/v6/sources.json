@@ -1,0 +1,340 @@
+{
+  "total": 56,
+  "linked": 27,
+  "rows": [
+    {
+      "id": "ref-1/概述",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+      "paragraph": "WHO-22f9c005d13537-012",
+      "section": "概述",
+      "shared": 14
+    },
+    {
+      "id": "ref-1/症状",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+      "paragraph": "WHO-22f9c005d13537-016",
+      "section": "症状",
+      "shared": 14
+    },
+    {
+      "id": "ref-1/预防",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+      "paragraph": "WHO-22f9c005d13537-034",
+      "section": "预防",
+      "shared": 8
+    },
+    {
+      "id": "ref-1/饮食",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+      "paragraph": null
+    },
+    {
+      "id": "ref-1/病因",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+      "paragraph": null
+    },
+    {
+      "id": "ref-1/检查",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+      "paragraph": null
+    },
+    {
+      "id": "ref-1/并发症",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+      "paragraph": "WHO-22f9c005d13537-037",
+      "section": "不控制高血压可能会带来的并发症",
+      "shared": 4
+    },
+    {
+      "id": "ref-1/运动",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/hypertension",
+      "paragraph": null
+    },
+    {
+      "id": "ref-2/概述",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+      "paragraph": "WHO-2d63523d5ee0f1-007",
+      "section": "概述",
+      "shared": 17
+    },
+    {
+      "id": "ref-2/症状",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+      "paragraph": "WHO-2d63523d5ee0f1-012",
+      "section": "症状",
+      "shared": 10
+    },
+    {
+      "id": "ref-2/检查",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+      "paragraph": "WHO-2d63523d5ee0f1-030",
+      "section": "诊断和治疗",
+      "shared": 5
+    },
+    {
+      "id": "ref-2/病因",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+      "paragraph": null
+    },
+    {
+      "id": "ref-2/预防",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+      "paragraph": "WHO-2d63523d5ee0f1-028",
+      "section": "预防",
+      "shared": 7
+    },
+    {
+      "id": "ref-2/饮食",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+      "paragraph": null
+    },
+    {
+      "id": "ref-2/并发症",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/diabetes",
+      "paragraph": null
+    },
+    {
+      "id": "ref-3/概述",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "paragraph": "WHO-e669dda5bff6e0-005",
+      "section": "概述",
+      "shared": 13
+    },
+    {
+      "id": "ref-3/症状",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "paragraph": "WHO-e669dda5bff6e0-015",
+      "section": "体征和症状",
+      "shared": 10
+    },
+    {
+      "id": "ref-3/病因",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "paragraph": null
+    },
+    {
+      "id": "ref-3/传播",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "paragraph": "WHO-e669dda5bff6e0-026",
+      "section": "传播",
+      "shared": 21
+    },
+    {
+      "id": "ref-3/预防",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "paragraph": "WHO-e669dda5bff6e0-036",
+      "section": "预防",
+      "shared": 8
+    },
+    {
+      "id": "ref-3/检查",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/influenza-(seasonal)",
+      "paragraph": "WHO-e669dda5bff6e0-030",
+      "section": "诊断",
+      "shared": 25
+    },
+    {
+      "id": "ref-4/概述",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
+      "paragraph": "WHO-38ab749c131dc9-008",
+      "section": "概述",
+      "shared": 7
+    },
+    {
+      "id": "ref-4/症状",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
+      "paragraph": "WHO-38ab749c131dc9-013",
+      "section": "症状",
+      "shared": 9
+    },
+    {
+      "id": "ref-4/病因",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
+      "paragraph": "WHO-38ab749c131dc9-017",
+      "section": "病因",
+      "shared": 4
+    },
+    {
+      "id": "ref-4/预防",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/asthma",
+      "paragraph": null
+    },
+    {
+      "id": "ref-5/概述",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/tuberculosis",
+      "paragraph": "WHO-f2b071a07284db-006",
+      "section": "概述",
+      "shared": 9
+    },
+    {
+      "id": "ref-5/传播",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/tuberculosis",
+      "paragraph": null
+    },
+    {
+      "id": "ref-5/症状",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/tuberculosis",
+      "paragraph": "WHO-f2b071a07284db-014",
+      "section": "症状",
+      "shared": 10
+    },
+    {
+      "id": "ref-5/预防",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/tuberculosis",
+      "paragraph": "WHO-f2b071a07284db-021",
+      "section": "预防",
+      "shared": 6
+    },
+    {
+      "id": "ref-5/检查",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/tuberculosis",
+      "paragraph": "WHO-f2b071a07284db-022",
+      "section": "诊断",
+      "shared": 14
+    },
+    {
+      "id": "ref-6/症状",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/headache-disorders",
+      "paragraph": null
+    },
+    {
+      "id": "ref-6/病因",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/headache-disorders",
+      "paragraph": null
+    },
+    {
+      "id": "ref-6/预防",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/headache-disorders",
+      "paragraph": null
+    },
+    {
+      "id": "ref-7/概述",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+      "paragraph": "WHO-28061f7a3600dc-005",
+      "section": "概述",
+      "shared": 11
+    },
+    {
+      "id": "ref-7/症状",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+      "paragraph": "WHO-28061f7a3600dc-009",
+      "section": "症状",
+      "shared": 5
+    },
+    {
+      "id": "ref-7/检查",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+      "paragraph": null
+    },
+    {
+      "id": "ref-7/预防",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+      "paragraph": null
+    },
+    {
+      "id": "ref-8/概述",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/anaemia",
+      "paragraph": "WHO-29bbdd391c0871-005",
+      "section": "概述",
+      "shared": 15
+    },
+    {
+      "id": "ref-8/症状",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/anaemia",
+      "paragraph": "WHO-29bbdd391c0871-013",
+      "section": "体征和症状",
+      "shared": 7
+    },
+    {
+      "id": "ref-8/病因",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/anaemia",
+      "paragraph": "WHO-29bbdd391c0871-017",
+      "section": "原因",
+      "shared": 8
+    },
+    {
+      "id": "ref-9/概述",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/dementia",
+      "paragraph": "WHO-084f6d8ab94dc4-006",
+      "section": "概述",
+      "shared": 12
+    },
+    {
+      "id": "ref-9/症状",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/dementia",
+      "paragraph": "WHO-084f6d8ab94dc4-012",
+      "section": "体征和症状",
+      "shared": 15
+    },
+    {
+      "id": "ref-10/概述",
+      "url": "https://www.cdc.gov/common-cold/about/index.html",
+      "paragraph": null
+    },
+    {
+      "id": "ref-10/症状",
+      "url": "https://www.cdc.gov/common-cold/about/index.html",
+      "paragraph": null
+    },
+    {
+      "id": "ref-10/病因",
+      "url": "https://www.cdc.gov/common-cold/about/index.html",
+      "paragraph": null
+    },
+    {
+      "id": "ref-11/概述",
+      "url": "https://www.niams.nih.gov/health-topics/gout",
+      "paragraph": null
+    },
+    {
+      "id": "ref-11/病因",
+      "url": "https://www.niams.nih.gov/health-topics/gout",
+      "paragraph": null
+    },
+    {
+      "id": "ref-11/症状",
+      "url": "https://www.niams.nih.gov/health-topics/gout",
+      "paragraph": null
+    },
+    {
+      "id": "ref-12/症状",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/symptoms-causes",
+      "paragraph": null
+    },
+    {
+      "id": "ref-13/症状",
+      "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+      "paragraph": null
+    },
+    {
+      "id": "ref-14/症状",
+      "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hypothyroidism",
+      "paragraph": null
+    },
+    {
+      "id": "ref-15/症状",
+      "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/cataracts",
+      "paragraph": null
+    },
+    {
+      "id": "ref-16/症状",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/pancreatitis/symptoms-causes",
+      "paragraph": null
+    },
+    {
+      "id": "ref-17/症状",
+      "url": "https://www.hopkinsmedicine.org/health/conditions-and-diseases/otitis-media-middle-ear-infection-in-adults",
+      "paragraph": null
+    },
+    {
+      "id": "ref-18/症状",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/gastritis-gastropathy/symptoms-causes",
+      "paragraph": null
+    },
+    {
+      "id": "ref-19/症状",
+      "url": "https://www.nhs.uk/conditions/allergic-rhinitis/",
+      "paragraph": null
+    }
+  ]
+}

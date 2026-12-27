@@ -1,0 +1,307 @@
+{
+  "index": {
+    "articles": 138,
+    "passages": 4317,
+    "questions": 1065049,
+    "references": 141
+  },
+  "question_probe_matches": {
+    "encyclopedia": 121,
+    "cmedqa2": 4,
+    "graph": 25
+  },
+  "probe_count": 10,
+  "n": 18,
+  "correct": 18,
+  "verified_passages": 18,
+  "cases": [
+    {
+      "query": "哮喘是什么？",
+      "expected": [
+        "哮喘",
+        "概述"
+      ],
+      "predicted": [
+        "哮喘",
+        "概述"
+      ],
+      "ids": [
+        "WHO-38ab749c131dc9-008"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "它有哪些症状？",
+      "expected": [
+        "哮喘",
+        "症状"
+      ],
+      "predicted": [
+        "哮喘",
+        "症状"
+      ],
+      "ids": [
+        "WHO-38ab749c131dc9-014"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "有哪些病因？",
+      "expected": [
+        "哮喘",
+        "病因"
+      ],
+      "predicted": [
+        "哮喘",
+        "病因"
+      ],
+      "ids": [
+        "WHO-38ab749c131dc9-017"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "什么是慢阻肺？",
+      "expected": [
+        "慢性阻塞性肺病",
+        "概述"
+      ],
+      "predicted": [
+        "慢性阻塞性肺病",
+        "概述"
+      ],
+      "ids": [
+        "WHO-28061f7a3600dc-005"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "常见症状是什么？",
+      "expected": [
+        "慢性阻塞性肺病",
+        "症状"
+      ],
+      "predicted": [
+        "慢性阻塞性肺病",
+        "症状"
+      ],
+      "ids": [
+        "WHO-28061f7a3600dc-009"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "它的起因呢？",
+      "expected": [
+        "慢性阻塞性肺病",
+        "起因"
+      ],
+      "predicted": [
+        "慢性阻塞性肺病",
+        "起因"
+      ],
+      "ids": [
+        "WHO-28061f7a3600dc-015"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "骨关节炎有哪些症状？",
+      "expected": [
+        "骨关节炎",
+        "症状和体征"
+      ],
+      "predicted": [
+        "骨关节炎",
+        "症状和体征"
+      ],
+      "ids": [
+        "WHO-aa9032249473ab-012"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "还有哪些风险因素？",
+      "expected": [
+        "骨关节炎",
+        "原因和风险因素"
+      ],
+      "predicted": [
+        "骨关节炎",
+        "原因和风险因素"
+      ],
+      "ids": [
+        "WHO-aa9032249473ab-019"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "怎么预防？",
+      "expected": [
+        "骨关节炎",
+        "预防和控制"
+      ],
+      "predicted": [
+        "骨关节炎",
+        "预防和控制"
+      ],
+      "ids": [
+        "WHO-aa9032249473ab-020"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "什么是贫血症？",
+      "expected": [
+        "贫血症",
+        "概述"
+      ],
+      "predicted": [
+        "贫血症",
+        "概述"
+      ],
+      "ids": [
+        "WHO-29bbdd391c0871-008"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "有什么表现？",
+      "expected": [
+        "贫血症",
+        "体征和症状"
+      ],
+      "predicted": [
+        "贫血症",
+        "体征和症状"
+      ],
+      "ids": [
+        "WHO-29bbdd391c0871-014"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "原因呢？",
+      "expected": [
+        "贫血症",
+        "原因"
+      ],
+      "predicted": [
+        "贫血症",
+        "原因"
+      ],
+      "ids": [
+        "WHO-29bbdd391c0871-018"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "腰痛的定义是什么？",
+      "expected": [
+        "腰痛",
+        "概述"
+      ],
+      "predicted": [
+        "腰痛",
+        "概述"
+      ],
+      "ids": [
+        "WHO-0abe196906dd79-008"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "常见体征有哪些？",
+      "expected": [
+        "腰痛",
+        "体征和症状"
+      ],
+      "predicted": [
+        "腰痛",
+        "体征和症状"
+      ],
+      "ids": [
+        "WHO-0abe196906dd79-018"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "有哪些原因？",
+      "expected": [
+        "腰痛",
+        "原因和高危因素"
+      ],
+      "predicted": [
+        "腰痛",
+        "原因和高危因素"
+      ],
+      "ids": [
+        "WHO-0abe196906dd79-022"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "血脂异常是什么？",
+      "expected": [
+        "血脂异常",
+        "概述"
+      ],
+      "predicted": [
+        "血脂异常",
+        "概述"
+      ],
+      "ids": [
+        "WHO-851dbb7cb07a20-007"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "危险因素有哪些？",
+      "expected": [
+        "血脂异常",
+        "病因和危险因素"
+      ],
+      "predicted": [
+        "血脂异常",
+        "病因和危险因素"
+      ],
+      "ids": [
+        "WHO-851dbb7cb07a20-012"
+      ],
+      "action": "answer",
+      "correct": true
+    },
+    {
+      "query": "怎么预防？",
+      "expected": [
+        "血脂异常",
+        "预防"
+      ],
+      "predicted": [
+        "血脂异常",
+        "预防"
+      ],
+      "ids": [
+        "WHO-851dbb7cb07a20-019"
+      ],
+      "action": "answer",
+      "correct": true
+    }
+  ]
+}

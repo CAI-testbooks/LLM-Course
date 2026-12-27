@@ -1,0 +1,4064 @@
+{
+  "eligible": 528,
+  "variants": 505,
+  "inputs": 505,
+  "metrics": {
+    "phonetic": {
+      "hits": 0,
+      "wrong_only": 1,
+      "empty": 504,
+      "unnecessary": 0
+    },
+    "guarded": {
+      "hits": 505,
+      "wrong_only": 0,
+      "empty": 0,
+      "unnecessary": 0
+    }
+  },
+  "rows": [
+    {
+      "input": "三气",
+      "intended": "疝气",
+      "phonetic": [],
+      "guarded": [
+        "疝气"
+      ]
+    },
+    {
+      "input": "丛积",
+      "intended": "虫积",
+      "phonetic": [],
+      "guarded": [
+        "虫积"
+      ]
+    },
+    {
+      "input": "丛臌",
+      "intended": "虫臌",
+      "phonetic": [],
+      "guarded": [
+        "虫臌"
+      ]
+    },
+    {
+      "input": "丛证",
+      "intended": "虫证",
+      "phonetic": [],
+      "guarded": [
+        "虫证"
+      ]
+    },
+    {
+      "input": "丧光",
+      "intended": "散光",
+      "phonetic": [],
+      "guarded": [
+        "散光"
+      ]
+    },
+    {
+      "input": "丧寒",
+      "intended": "伤寒",
+      "phonetic": [],
+      "guarded": [
+        "伤寒"
+      ]
+    },
+    {
+      "input": "丧痹",
+      "intended": "三痹",
+      "phonetic": [],
+      "guarded": [
+        "三痹"
+      ]
+    },
+    {
+      "input": "丧风",
+      "intended": "感冒",
+      "phonetic": [],
+      "guarded": [
+        "感冒"
+      ]
+    },
+    {
+      "input": "中分",
+      "intended": "中风",
+      "phonetic": [],
+      "guarded": [
+        "中风"
+      ]
+    },
+    {
+      "input": "中盲",
+      "intended": "中满",
+      "phonetic": [],
+      "guarded": [
+        "中满"
+      ]
+    },
+    {
+      "input": "中素",
+      "intended": "中暑",
+      "phonetic": [],
+      "guarded": [
+        "中暑"
+      ]
+    },
+    {
+      "input": "丸瘾",
+      "intended": "网瘾",
+      "phonetic": [],
+      "guarded": [
+        "网瘾"
+      ]
+    },
+    {
+      "input": "丹萨",
+      "intended": "丹痧",
+      "phonetic": [],
+      "guarded": [
+        "丹痧"
+      ]
+    },
+    {
+      "input": "主癣",
+      "intended": "足癣",
+      "phonetic": [],
+      "guarded": [
+        "足癣"
+      ]
+    },
+    {
+      "input": "乙肛",
+      "intended": "乙肝",
+      "phonetic": [],
+      "guarded": [
+        "乙肝"
+      ]
+    },
+    {
+      "input": "五刺",
+      "intended": "五迟",
+      "phonetic": [],
+      "guarded": [
+        "五迟"
+      ]
+    },
+    {
+      "input": "五阴",
+      "intended": "五硬",
+      "phonetic": [],
+      "guarded": [
+        "五硬"
+      ]
+    },
+    {
+      "input": "交产",
+      "intended": "交肠",
+      "phonetic": [],
+      "guarded": [
+        "交肠"
+      ]
+    },
+    {
+      "input": "交藏",
+      "intended": "交肠",
+      "phonetic": [],
+      "guarded": [
+        "交肠"
+      ]
+    },
+    {
+      "input": "产炎",
+      "intended": "肠炎",
+      "phonetic": [],
+      "guarded": [
+        "肠炎"
+      ]
+    },
+    {
+      "input": "产瘘",
+      "intended": "肠瘘",
+      "phonetic": [],
+      "guarded": [
+        "肠瘘"
+      ]
+    },
+    {
+      "input": "产癌",
+      "intended": "肠癌",
+      "phonetic": [],
+      "guarded": [
+        "肠癌"
+      ]
+    },
+    {
+      "input": "产结",
+      "intended": "肠结",
+      "phonetic": [],
+      "guarded": [
+        "肠结"
+      ]
+    },
+    {
+      "input": "产郁",
+      "intended": "肠郁",
+      "phonetic": [],
+      "guarded": [
+        "肠郁"
+      ]
+    },
+    {
+      "input": "产风",
+      "intended": "肠风",
+      "phonetic": [],
+      "guarded": [
+        "肠风"
+      ]
+    },
+    {
+      "input": "伏素",
+      "intended": "伏暑",
+      "phonetic": [],
+      "guarded": [
+        "伏暑"
+      ]
+    },
+    {
+      "input": "伏连",
+      "intended": "伏梁",
+      "phonetic": [],
+      "guarded": [
+        "伏梁"
+      ]
+    },
+    {
+      "input": "伤分",
+      "intended": "感冒",
+      "phonetic": [],
+      "guarded": [
+        "感冒"
+      ]
+    },
+    {
+      "input": "伤气",
+      "intended": "疝气",
+      "phonetic": [],
+      "guarded": [
+        "疝气"
+      ]
+    },
+    {
+      "input": "作痛",
+      "intended": "灼痛",
+      "phonetic": [],
+      "guarded": [
+        "灼痛"
+      ]
+    },
+    {
+      "input": "倒进",
+      "intended": "倒经",
+      "phonetic": [],
+      "guarded": [
+        "倒经"
+      ]
+    },
+    {
+      "input": "偏糖",
+      "intended": "偏瘫",
+      "phonetic": [],
+      "guarded": [
+        "偏瘫"
+      ]
+    },
+    {
+      "input": "僵食",
+      "intended": "僵汜",
+      "phonetic": [],
+      "guarded": [
+        "僵汜"
+      ]
+    },
+    {
+      "input": "兆产",
+      "intended": "早产",
+      "phonetic": [],
+      "guarded": [
+        "早产"
+      ]
+    },
+    {
+      "input": "兆孕",
+      "intended": "早孕",
+      "phonetic": [],
+      "guarded": [
+        "早孕"
+      ]
+    },
+    {
+      "input": "兆搏",
+      "intended": "早搏",
+      "phonetic": [],
+      "guarded": [
+        "早搏"
+      ]
+    },
+    {
+      "input": "兆泄",
+      "intended": "早泄",
+      "phonetic": [],
+      "guarded": [
+        "早泄"
+      ]
+    },
+    {
+      "input": "兆秃",
+      "intended": "早秃",
+      "phonetic": [],
+      "guarded": [
+        "早秃"
+      ]
+    },
+    {
+      "input": "内子",
+      "intended": "内痔",
+      "phonetic": [],
+      "guarded": [
+        "内痔"
+      ]
+    },
+    {
+      "input": "内死",
+      "intended": "内湿",
+      "phonetic": [],
+      "guarded": [
+        "内湿"
+      ]
+    },
+    {
+      "input": "冻丧",
+      "intended": "冻伤",
+      "phonetic": [],
+      "guarded": [
+        "冻伤"
+      ]
+    },
+    {
+      "input": "冻传",
+      "intended": "冻疮",
+      "phonetic": [],
+      "guarded": [
+        "冻疮"
+      ]
+    },
+    {
+      "input": "冻疝",
+      "intended": "冻伤",
+      "phonetic": [],
+      "guarded": [
+        "冻伤"
+      ]
+    },
+    {
+      "input": "冻间",
+      "intended": "冻僵",
+      "phonetic": [],
+      "guarded": [
+        "冻僵"
+      ]
+    },
+    {
+      "input": "凉兆",
+      "intended": "凉燥",
+      "phonetic": [],
+      "guarded": [
+        "凉燥"
+      ]
+    },
+    {
+      "input": "出死",
+      "intended": "猝死",
+      "phonetic": [],
+      "guarded": [
+        "猝死"
+      ]
+    },
+    {
+      "input": "分寒",
+      "intended": "风寒",
+      "phonetic": [],
+      "guarded": [
+        "风寒"
+      ]
+    },
+    {
+      "input": "分温",
+      "intended": "风温",
+      "phonetic": [],
+      "guarded": [
+        "风温"
+      ]
+    },
+    {
+      "input": "分疹",
+      "intended": "风疹",
+      "phonetic": [],
+      "guarded": [
+        "风疹"
+      ]
+    },
+    {
+      "input": "分秘",
+      "intended": "风秘",
+      "phonetic": [],
+      "guarded": [
+        "风秘"
+      ]
+    },
+    {
+      "input": "刺呆",
+      "intended": "痴呆",
+      "phonetic": [],
+      "guarded": [
+        "痴呆"
+      ]
+    },
+    {
+      "input": "刺痢",
+      "intended": "赤痢",
+      "phonetic": [],
+      "guarded": [
+        "赤痢"
+      ]
+    },
+    {
+      "input": "包进",
+      "intended": "包茎",
+      "phonetic": [],
+      "guarded": [
+        "包茎"
+      ]
+    },
+    {
+      "input": "厥增",
+      "intended": "厥证",
+      "phonetic": [],
+      "guarded": [
+        "厥证"
+      ]
+    },
+    {
+      "input": "厥疹",
+      "intended": "厥证",
+      "phonetic": [],
+      "guarded": [
+        "厥证"
+      ]
+    },
+    {
+      "input": "口样",
+      "intended": "口炎",
+      "phonetic": [],
+      "guarded": [
+        "口炎"
+      ]
+    },
+    {
+      "input": "吐死",
+      "intended": "吐失",
+      "phonetic": [],
+      "guarded": [
+        "吐失"
+      ]
+    },
+    {
+      "input": "呤病",
+      "intended": "淋病",
+      "phonetic": [],
+      "guarded": [
+        "淋病"
+      ]
+    },
+    {
+      "input": "呤证",
+      "intended": "淋证",
+      "phonetic": [],
+      "guarded": [
+        "淋证"
+      ]
+    },
+    {
+      "input": "周哺",
+      "intended": "走哺",
+      "phonetic": [],
+      "guarded": [
+        "走哺"
+      ]
+    },
+    {
+      "input": "周黄",
+      "intended": "走黄",
+      "phonetic": [],
+      "guarded": [
+        "走黄"
+      ]
+    },
+    {
+      "input": "咳手",
+      "intended": "咳嗽",
+      "phonetic": [],
+      "guarded": [
+        "咳嗽"
+      ]
+    },
+    {
+      "input": "咽样",
+      "intended": "咽炎",
+      "phonetic": [],
+      "guarded": [
+        "咽炎"
+      ]
+    },
+    {
+      "input": "哮疮",
+      "intended": "哮喘",
+      "phonetic": [],
+      "guarded": [
+        "哮喘"
+      ]
+    },
+    {
+      "input": "哮髌",
+      "intended": "哮病",
+      "phonetic": [],
+      "guarded": [
+        "哮病"
+      ]
+    },
+    {
+      "input": "唇分",
+      "intended": "唇风",
+      "phonetic": [],
+      "guarded": [
+        "唇风"
+      ]
+    },
+    {
+      "input": "唇样",
+      "intended": "唇炎",
+      "phonetic": [],
+      "guarded": [
+        "唇炎"
+      ]
+    },
+    {
+      "input": "唇髌",
+      "intended": "唇病",
+      "phonetic": [],
+      "guarded": [
+        "唇病"
+      ]
+    },
+    {
+      "input": "喉传",
+      "intended": "喉疮",
+      "phonetic": [],
+      "guarded": [
+        "喉疮"
+      ]
+    },
+    {
+      "input": "喉样",
+      "intended": "喉炎",
+      "phonetic": [],
+      "guarded": [
+        "喉炎"
+      ]
+    },
+    {
+      "input": "喉硬",
+      "intended": "喉喑",
+      "phonetic": [],
+      "guarded": [
+        "喉喑"
+      ]
+    },
+    {
+      "input": "喘增",
+      "intended": "喘证",
+      "phonetic": [],
+      "guarded": [
+        "喘证"
+      ]
+    },
+    {
+      "input": "喘疹",
+      "intended": "喘证",
+      "phonetic": [],
+      "guarded": [
+        "喘证"
+      ]
+    },
+    {
+      "input": "嗽癣",
+      "intended": "手癣",
+      "phonetic": [],
+      "guarded": [
+        "手癣"
+      ]
+    },
+    {
+      "input": "囊产",
+      "intended": "难产",
+      "phonetic": [],
+      "guarded": [
+        "难产"
+      ]
+    },
+    {
+      "input": "塞伤",
+      "intended": "晒伤",
+      "phonetic": [],
+      "guarded": [
+        "晒伤"
+      ]
+    },
+    {
+      "input": "增忡",
+      "intended": "怔忡",
+      "phonetic": [],
+      "guarded": [
+        "怔忡"
+      ]
+    },
+    {
+      "input": "增瘕",
+      "intended": "症瘕",
+      "phonetic": [],
+      "guarded": [
+        "症瘕"
+      ]
+    },
+    {
+      "input": "外子",
+      "intended": "外痔",
+      "phonetic": [],
+      "guarded": [
+        "外痔"
+      ]
+    },
+    {
+      "input": "夜进",
+      "intended": "夜惊",
+      "phonetic": [],
+      "guarded": [
+        "夜惊"
+      ]
+    },
+    {
+      "input": "头死",
+      "intended": "头虱",
+      "phonetic": [],
+      "guarded": [
+        "头虱"
+      ]
+    },
+    {
+      "input": "子房",
+      "intended": "子烦",
+      "phonetic": [],
+      "guarded": [
+        "子烦"
+      ]
+    },
+    {
+      "input": "子手",
+      "intended": "子嗽",
+      "phonetic": [],
+      "guarded": [
+        "子嗽"
+      ]
+    },
+    {
+      "input": "子核",
+      "intended": "痔核",
+      "phonetic": [],
+      "guarded": [
+        "痔核"
+      ]
+    },
+    {
+      "input": "子疔",
+      "intended": "指疔",
+      "phonetic": [],
+      "guarded": [
+        "指疔"
+      ]
+    },
+    {
+      "input": "子疣",
+      "intended": "跖疣",
+      "phonetic": [],
+      "guarded": [
+        "跖疣"
+      ]
+    },
+    {
+      "input": "子疮",
+      "intended": "痔疮",
+      "phonetic": [],
+      "guarded": [
+        "痔疮"
+      ]
+    },
+    {
+      "input": "子盲",
+      "intended": "子满",
+      "phonetic": [],
+      "guarded": [
+        "子满"
+      ]
+    },
+    {
+      "input": "子相",
+      "intended": "子痫",
+      "phonetic": [],
+      "guarded": [
+        "子痫"
+      ]
+    },
+    {
+      "input": "子硬",
+      "intended": "子喑",
+      "phonetic": [],
+      "guarded": [
+        "子喑"
+      ]
+    },
+    {
+      "input": "子糖",
+      "intended": "子痰",
+      "phonetic": [],
+      "guarded": [
+        "子痰"
+      ]
+    },
+    {
+      "input": "子萎",
+      "intended": "肢萎",
+      "phonetic": [],
+      "guarded": [
+        "肢萎"
+      ]
+    },
+    {
+      "input": "存炎",
+      "intended": "唇炎",
+      "phonetic": [],
+      "guarded": [
+        "唇炎"
+      ]
+    },
+    {
+      "input": "存病",
+      "intended": "唇病",
+      "phonetic": [],
+      "guarded": [
+        "唇病"
+      ]
+    },
+    {
+      "input": "存癌",
+      "intended": "唇癌",
+      "phonetic": [],
+      "guarded": [
+        "唇癌"
+      ]
+    },
+    {
+      "input": "存裂",
+      "intended": "唇裂",
+      "phonetic": [],
+      "guarded": [
+        "唇裂"
+      ]
+    },
+    {
+      "input": "存风",
+      "intended": "唇风",
+      "phonetic": [],
+      "guarded": [
+        "唇风"
+      ]
+    },
+    {
+      "input": "实疮",
+      "intended": "实喘",
+      "phonetic": [],
+      "guarded": [
+        "实喘"
+      ]
+    },
+    {
+      "input": "宿锥",
+      "intended": "宿醉",
+      "phonetic": [],
+      "guarded": [
+        "宿醉"
+      ]
+    },
+    {
+      "input": "尿进",
+      "intended": "尿精",
+      "phonetic": [],
+      "guarded": [
+        "尿精"
+      ]
+    },
+    {
+      "input": "巨色",
+      "intended": "巨舌",
+      "phonetic": [],
+      "guarded": [
+        "巨舌"
+      ]
+    },
+    {
+      "input": "干样",
+      "intended": "干眼",
+      "phonetic": [],
+      "guarded": [
+        "干眼"
+      ]
+    },
+    {
+      "input": "平血",
+      "intended": "贫血",
+      "phonetic": [],
+      "guarded": [
+        "贫血"
+      ]
+    },
+    {
+      "input": "弱子",
+      "intended": "弱智",
+      "phonetic": [],
+      "guarded": [
+        "弱智"
+      ]
+    },
+    {
+      "input": "弱死",
+      "intended": "弱视",
+      "phonetic": [],
+      "guarded": [
+        "弱视"
+      ]
+    },
+    {
+      "input": "弱进",
+      "intended": "弱精",
+      "phonetic": [],
+      "guarded": [
+        "弱精"
+      ]
+    },
+    {
+      "input": "心根",
+      "intended": "心肌梗死",
+      "phonetic": [],
+      "guarded": [
+        "心肌梗死"
+      ]
+    },
+    {
+      "input": "心病",
+      "intended": "性病",
+      "phonetic": [],
+      "guarded": [
+        "性病"
+      ]
+    },
+    {
+      "input": "心荡",
+      "intended": "心瘅",
+      "phonetic": [],
+      "guarded": [
+        "心瘅"
+      ]
+    },
+    {
+      "input": "怔丛",
+      "intended": "怔忡",
+      "phonetic": [],
+      "guarded": [
+        "怔忡"
+      ]
+    },
+    {
+      "input": "急呤",
+      "intended": "急淋",
+      "phonetic": [],
+      "guarded": [
+        "急淋"
+      ]
+    },
+    {
+      "input": "急环",
+      "intended": "急黄",
+      "phonetic": [],
+      "guarded": [
+        "急黄"
+      ]
+    },
+    {
+      "input": "性厥",
+      "intended": "心厥",
+      "phonetic": [],
+      "guarded": [
+        "心厥"
+      ]
+    },
+    {
+      "input": "性梗",
+      "intended": "心肌梗死",
+      "phonetic": [],
+      "guarded": [
+        "心肌梗死"
+      ]
+    },
+    {
+      "input": "性瘅",
+      "intended": "心瘅",
+      "phonetic": [],
+      "guarded": [
+        "心瘅"
+      ]
+    },
+    {
+      "input": "性衰",
+      "intended": "心力衰竭",
+      "phonetic": [],
+      "guarded": [
+        "心力衰竭"
+      ]
+    },
+    {
+      "input": "性髌",
+      "intended": "性病",
+      "phonetic": [],
+      "guarded": [
+        "性病"
+      ]
+    },
+    {
+      "input": "息崩",
+      "intended": "息贲",
+      "phonetic": [],
+      "guarded": [
+        "息贲"
+      ]
+    },
+    {
+      "input": "惊分",
+      "intended": "惊风",
+      "phonetic": [],
+      "guarded": [
+        "惊风"
+      ]
+    },
+    {
+      "input": "感廔",
+      "intended": "肛廔",
+      "phonetic": [],
+      "guarded": [
+        "肛廔"
+      ]
+    },
+    {
+      "input": "感瘘",
+      "intended": "肛瘘",
+      "phonetic": [],
+      "guarded": [
+        "肛瘘"
+      ]
+    },
+    {
+      "input": "感裂",
+      "intended": "肛裂",
+      "phonetic": [],
+      "guarded": [
+        "肛裂"
+      ]
+    },
+    {
+      "input": "截糖",
+      "intended": "截瘫",
+      "phonetic": [],
+      "guarded": [
+        "截瘫"
+      ]
+    },
+    {
+      "input": "择烂",
+      "intended": "褶烂",
+      "phonetic": [],
+      "guarded": [
+        "褶烂"
+      ]
+    },
+    {
+      "input": "敏癣",
+      "intended": "明癣",
+      "phonetic": [],
+      "guarded": [
+        "明癣"
+      ]
+    },
+    {
+      "input": "散管",
+      "intended": "散光",
+      "phonetic": [],
+      "guarded": [
+        "散光"
+      ]
+    },
+    {
+      "input": "斜死",
+      "intended": "斜视",
+      "phonetic": [],
+      "guarded": [
+        "斜视"
+      ]
+    },
+    {
+      "input": "斜进",
+      "intended": "斜颈",
+      "phonetic": [],
+      "guarded": [
+        "斜颈"
+      ]
+    },
+    {
+      "input": "早残",
+      "intended": "早产",
+      "phonetic": [],
+      "guarded": [
+        "早产"
+      ]
+    },
+    {
+      "input": "早肠",
+      "intended": "早产",
+      "phonetic": [],
+      "guarded": [
+        "早产"
+      ]
+    },
+    {
+      "input": "晒丧",
+      "intended": "晒伤",
+      "phonetic": [],
+      "guarded": [
+        "晒伤"
+      ]
+    },
+    {
+      "input": "晒疝",
+      "intended": "晒伤",
+      "phonetic": [],
+      "guarded": [
+        "晒伤"
+      ]
+    },
+    {
+      "input": "晕子",
+      "intended": "晕痣",
+      "phonetic": [],
+      "guarded": [
+        "晕痣"
+      ]
+    },
+    {
+      "input": "暂妄",
+      "intended": "谵妄",
+      "phonetic": [],
+      "guarded": [
+        "谵妄"
+      ]
+    },
+    {
+      "input": "暂寒",
+      "intended": "脏寒",
+      "phonetic": [],
+      "guarded": [
+        "脏寒"
+      ]
+    },
+    {
+      "input": "暂躁",
+      "intended": "脏躁",
+      "phonetic": [],
+      "guarded": [
+        "脏躁"
+      ]
+    },
+    {
+      "input": "暑再",
+      "intended": "暑瘵",
+      "phonetic": [],
+      "guarded": [
+        "暑瘵"
+      ]
+    },
+    {
+      "input": "暑死",
+      "intended": "暑湿",
+      "phonetic": [],
+      "guarded": [
+        "暑湿"
+      ]
+    },
+    {
+      "input": "栓胃",
+      "intended": "双胃",
+      "phonetic": [],
+      "guarded": [
+        "双胃"
+      ]
+    },
+    {
+      "input": "样丹",
+      "intended": "眼丹",
+      "phonetic": [],
+      "guarded": [
+        "眼丹"
+      ]
+    },
+    {
+      "input": "样溺",
+      "intended": "淹溺",
+      "phonetic": [],
+      "guarded": [
+        "淹溺"
+      ]
+    },
+    {
+      "input": "样炎",
+      "intended": "咽炎",
+      "phonetic": [],
+      "guarded": [
+        "咽炎"
+      ]
+    },
+    {
+      "input": "样病",
+      "intended": "眼病",
+      "phonetic": [],
+      "guarded": [
+        "眼病"
+      ]
+    },
+    {
+      "input": "森咳",
+      "intended": "肾咳",
+      "phonetic": [],
+      "guarded": [
+        "肾咳"
+      ]
+    },
+    {
+      "input": "森昏",
+      "intended": "神昏",
+      "phonetic": [],
+      "guarded": [
+        "神昏"
+      ]
+    },
+    {
+      "input": "森炎",
+      "intended": "肾炎",
+      "phonetic": [],
+      "guarded": [
+        "肾炎"
+      ]
+    },
+    {
+      "input": "森疳",
+      "intended": "肾疳",
+      "phonetic": [],
+      "guarded": [
+        "肾疳"
+      ]
+    },
+    {
+      "input": "森病",
+      "intended": "肾病",
+      "phonetic": [],
+      "guarded": [
+        "肾病"
+      ]
+    },
+    {
+      "input": "森痈",
+      "intended": "肾痈",
+      "phonetic": [],
+      "guarded": [
+        "肾痈"
+      ]
+    },
+    {
+      "input": "森癌",
+      "intended": "肾癌",
+      "phonetic": [],
+      "guarded": [
+        "肾癌"
+      ]
+    },
+    {
+      "input": "森虚",
+      "intended": "肾虚",
+      "phonetic": [],
+      "guarded": [
+        "肾虚"
+      ]
+    },
+    {
+      "input": "椒传",
+      "intended": "椒疮",
+      "phonetic": [],
+      "guarded": [
+        "椒疮"
+      ]
+    },
+    {
+      "input": "死厥",
+      "intended": "尸厥",
+      "phonetic": [],
+      "guarded": [
+        "尸厥"
+      ]
+    },
+    {
+      "input": "死喘",
+      "intended": "实喘",
+      "phonetic": [],
+      "guarded": [
+        "实喘"
+      ]
+    },
+    {
+      "input": "死疹",
+      "intended": "湿疹",
+      "phonetic": [],
+      "guarded": [
+        "湿疹"
+      ]
+    },
+    {
+      "input": "死病",
+      "intended": "虱病",
+      "phonetic": [],
+      "guarded": [
+        "虱病"
+      ]
+    },
+    {
+      "input": "死痹",
+      "intended": "湿痹",
+      "phonetic": [],
+      "guarded": [
+        "湿痹"
+      ]
+    },
+    {
+      "input": "死瘕",
+      "intended": "食瘕",
+      "phonetic": [],
+      "guarded": [
+        "食瘕"
+      ]
+    },
+    {
+      "input": "死眠",
+      "intended": "失眠",
+      "phonetic": [],
+      "guarded": [
+        "失眠"
+      ]
+    },
+    {
+      "input": "死荣",
+      "intended": "失荣",
+      "phonetic": [],
+      "guarded": [
+        "失荣"
+      ]
+    },
+    {
+      "input": "死阻",
+      "intended": "湿阻",
+      "phonetic": [],
+      "guarded": [
+        "湿阻"
+      ]
+    },
+    {
+      "input": "残证",
+      "intended": "颤证",
+      "phonetic": [],
+      "guarded": [
+        "颤证"
+      ]
+    },
+    {
+      "input": "毒硬",
+      "intended": "毒瘾",
+      "phonetic": [],
+      "guarded": [
+        "毒瘾"
+      ]
+    },
+    {
+      "input": "毛色",
+      "intended": "毛舌",
+      "phonetic": [],
+      "guarded": [
+        "毛舌"
+      ]
+    },
+    {
+      "input": "气三",
+      "intended": "气疝",
+      "phonetic": [],
+      "guarded": [
+        "气疝"
+      ]
+    },
+    {
+      "input": "气伤",
+      "intended": "气疝",
+      "phonetic": [],
+      "guarded": [
+        "气疝"
+      ]
+    },
+    {
+      "input": "气粘",
+      "intended": "气胀",
+      "phonetic": [],
+      "guarded": [
+        "气胀"
+      ]
+    },
+    {
+      "input": "气脏",
+      "intended": "气胀",
+      "phonetic": [],
+      "guarded": [
+        "气胀"
+      ]
+    },
+    {
+      "input": "气阴",
+      "intended": "气瘿",
+      "phonetic": [],
+      "guarded": [
+        "气瘿"
+      ]
+    },
+    {
+      "input": "水三",
+      "intended": "水疝",
+      "phonetic": [],
+      "guarded": [
+        "水疝"
+      ]
+    },
+    {
+      "input": "水伤",
+      "intended": "水疝",
+      "phonetic": [],
+      "guarded": [
+        "水疝"
+      ]
+    },
+    {
+      "input": "水综",
+      "intended": "水肿",
+      "phonetic": [],
+      "guarded": [
+        "水肿"
+      ]
+    },
+    {
+      "input": "汗增",
+      "intended": "汗证",
+      "phonetic": [],
+      "guarded": [
+        "汗证"
+      ]
+    },
+    {
+      "input": "汗疹",
+      "intended": "汗证",
+      "phonetic": [],
+      "guarded": [
+        "汗证"
+      ]
+    },
+    {
+      "input": "沙样",
+      "intended": "沙眼",
+      "phonetic": [],
+      "guarded": [
+        "沙眼"
+      ]
+    },
+    {
+      "input": "流残",
+      "intended": "流产",
+      "phonetic": [],
+      "guarded": [
+        "流产"
+      ]
+    },
+    {
+      "input": "流糖",
+      "intended": "流痰",
+      "phonetic": [],
+      "guarded": [
+        "流痰"
+      ]
+    },
+    {
+      "input": "流肛",
+      "intended": "流行性感冒",
+      "phonetic": [],
+      "guarded": [
+        "流行性感冒"
+      ]
+    },
+    {
+      "input": "流肠",
+      "intended": "流产",
+      "phonetic": [],
+      "guarded": [
+        "流产"
+      ]
+    },
+    {
+      "input": "流阻",
+      "intended": "流注",
+      "phonetic": [],
+      "guarded": [
+        "流注"
+      ]
+    },
+    {
+      "input": "浆厥",
+      "intended": "煎厥",
+      "phonetic": [],
+      "guarded": [
+        "煎厥"
+      ]
+    },
+    {
+      "input": "消综",
+      "intended": "消中",
+      "phonetic": [],
+      "guarded": [
+        "消中"
+      ]
+    },
+    {
+      "input": "淋增",
+      "intended": "淋证",
+      "phonetic": [],
+      "guarded": [
+        "淋证"
+      ]
+    },
+    {
+      "input": "淋疹",
+      "intended": "淋证",
+      "phonetic": [],
+      "guarded": [
+        "淋证"
+      ]
+    },
+    {
+      "input": "淋髌",
+      "intended": "淋病",
+      "phonetic": [],
+      "guarded": [
+        "淋病"
+      ]
+    },
+    {
+      "input": "湿主",
+      "intended": "湿阻",
+      "phonetic": [],
+      "guarded": [
+        "湿阻"
+      ]
+    },
+    {
+      "input": "湿症",
+      "intended": "湿疹",
+      "phonetic": [],
+      "guarded": [
+        "湿疹"
+      ]
+    },
+    {
+      "input": "溢硬",
+      "intended": "溢饮",
+      "phonetic": [],
+      "guarded": [
+        "溢饮"
+      ]
+    },
+    {
+      "input": "漆传",
+      "intended": "漆疮",
+      "phonetic": [],
+      "guarded": [
+        "漆疮"
+      ]
+    },
+    {
+      "input": "火样",
+      "intended": "火眼",
+      "phonetic": [],
+      "guarded": [
+        "火眼"
+      ]
+    },
+    {
+      "input": "炎强",
+      "intended": "阳强",
+      "phonetic": [],
+      "guarded": [
+        "阳强"
+      ]
+    },
+    {
+      "input": "炎点",
+      "intended": "痒点",
+      "phonetic": [],
+      "guarded": [
+        "痒点"
+      ]
+    },
+    {
+      "input": "炎疹",
+      "intended": "痒疹",
+      "phonetic": [],
+      "guarded": [
+        "痒疹"
+      ]
+    },
+    {
+      "input": "炎痘",
+      "intended": "羊痘",
+      "phonetic": [],
+      "guarded": [
+        "羊痘"
+      ]
+    },
+    {
+      "input": "炎痿",
+      "intended": "阳痿",
+      "phonetic": [],
+      "guarded": [
+        "阳痿"
+      ]
+    },
+    {
+      "input": "炎虚",
+      "intended": "阳虚",
+      "phonetic": [],
+      "guarded": [
+        "阳虚"
+      ]
+    },
+    {
+      "input": "烧丧",
+      "intended": "烧伤",
+      "phonetic": [],
+      "guarded": [
+        "烧伤"
+      ]
+    },
+    {
+      "input": "烧疝",
+      "intended": "烧伤",
+      "phonetic": [],
+      "guarded": [
+        "烧伤"
+      ]
+    },
+    {
+      "input": "烫丧",
+      "intended": "烫伤",
+      "phonetic": [],
+      "guarded": [
+        "烫伤"
+      ]
+    },
+    {
+      "input": "烫疝",
+      "intended": "烫伤",
+      "phonetic": [],
+      "guarded": [
+        "烫伤"
+      ]
+    },
+    {
+      "input": "热综",
+      "intended": "热中",
+      "phonetic": [],
+      "guarded": [
+        "热中"
+      ]
+    },
+    {
+      "input": "牙择",
+      "intended": "牙折",
+      "phonetic": [],
+      "guarded": [
+        "牙折"
+      ]
+    },
+    {
+      "input": "牙膀",
+      "intended": "牙斑",
+      "phonetic": [],
+      "guarded": [
+        "牙斑"
+      ]
+    },
+    {
+      "input": "牙髌",
+      "intended": "牙病",
+      "phonetic": [],
+      "guarded": [
+        "牙病"
+      ]
+    },
+    {
+      "input": "狂髌",
+      "intended": "狂病",
+      "phonetic": [],
+      "guarded": [
+        "狂病"
+      ]
+    },
+    {
+      "input": "狼痣",
+      "intended": "蓝痣",
+      "phonetic": [],
+      "guarded": [
+        "蓝痣"
+      ]
+    },
+    {
+      "input": "猝电",
+      "intended": "触电",
+      "phonetic": [],
+      "guarded": [
+        "触电"
+      ]
+    },
+    {
+      "input": "猝食",
+      "intended": "猝死",
+      "phonetic": [],
+      "guarded": [
+        "猝死"
+      ]
+    },
+    {
+      "input": "环疸",
+      "intended": "黄疸",
+      "phonetic": [],
+      "guarded": [
+        "黄疸"
+      ]
+    },
+    {
+      "input": "环瘤",
+      "intended": "黄瘤",
+      "phonetic": [],
+      "guarded": [
+        "黄瘤"
+      ]
+    },
+    {
+      "input": "生咳",
+      "intended": "肾咳",
+      "phonetic": [],
+      "guarded": [
+        "肾咳"
+      ]
+    },
+    {
+      "input": "生昏",
+      "intended": "神昏",
+      "phonetic": [],
+      "guarded": [
+        "神昏"
+      ]
+    },
+    {
+      "input": "生炎",
+      "intended": "肾炎",
+      "phonetic": [],
+      "guarded": [
+        "肾炎"
+      ]
+    },
+    {
+      "input": "生疳",
+      "intended": "肾疳",
+      "phonetic": [],
+      "guarded": [
+        "肾疳"
+      ]
+    },
+    {
+      "input": "生病",
+      "intended": "肾病",
+      "phonetic": [],
+      "guarded": [
+        "肾病"
+      ]
+    },
+    {
+      "input": "生痈",
+      "intended": "肾痈",
+      "phonetic": [],
+      "guarded": [
+        "肾痈"
+      ]
+    },
+    {
+      "input": "生癌",
+      "intended": "肾癌",
+      "phonetic": [],
+      "guarded": [
+        "肾癌"
+      ]
+    },
+    {
+      "input": "生虚",
+      "intended": "肾虚",
+      "phonetic": [],
+      "guarded": [
+        "肾虚"
+      ]
+    },
+    {
+      "input": "甲堪",
+      "intended": "甲亢",
+      "phonetic": [],
+      "guarded": [
+        "甲亢"
+      ]
+    },
+    {
+      "input": "甲浆",
+      "intended": "甲状腺功能减退症",
+      "phonetic": [],
+      "guarded": [
+        "甲状腺功能减退症"
+      ]
+    },
+    {
+      "input": "男痈",
+      "intended": "囊痈",
+      "phonetic": [],
+      "guarded": [
+        "囊痈"
+      ]
+    },
+    {
+      "input": "疔传",
+      "intended": "疔疮",
+      "phonetic": [],
+      "guarded": [
+        "疔疮"
+      ]
+    },
+    {
+      "input": "疝光",
+      "intended": "散光",
+      "phonetic": [],
+      "guarded": [
+        "散光"
+      ]
+    },
+    {
+      "input": "疝寒",
+      "intended": "伤寒",
+      "phonetic": [],
+      "guarded": [
+        "伤寒"
+      ]
+    },
+    {
+      "input": "疝痹",
+      "intended": "三痹",
+      "phonetic": [],
+      "guarded": [
+        "三痹"
+      ]
+    },
+    {
+      "input": "疝风",
+      "intended": "感冒",
+      "phonetic": [],
+      "guarded": [
+        "感冒"
+      ]
+    },
+    {
+      "input": "疤横",
+      "intended": "疤痕",
+      "phonetic": [],
+      "guarded": [
+        "疤痕"
+      ]
+    },
+    {
+      "input": "疥传",
+      "intended": "疥疮",
+      "phonetic": [],
+      "guarded": [
+        "疥疮"
+      ]
+    },
+    {
+      "input": "疫环",
+      "intended": "疫黄",
+      "phonetic": [],
+      "guarded": [
+        "疫黄"
+      ]
+    },
+    {
+      "input": "疮证",
+      "intended": "喘证",
+      "phonetic": [],
+      "guarded": [
+        "喘证"
+      ]
+    },
+    {
+      "input": "疱症",
+      "intended": "疱疹",
+      "phonetic": [],
+      "guarded": [
+        "疱疹"
+      ]
+    },
+    {
+      "input": "疹忡",
+      "intended": "怔忡",
+      "phonetic": [],
+      "guarded": [
+        "怔忡"
+      ]
+    },
+    {
+      "input": "疹瘕",
+      "intended": "症瘕",
+      "phonetic": [],
+      "guarded": [
+        "症瘕"
+      ]
+    },
+    {
+      "input": "症栗",
+      "intended": "振栗",
+      "phonetic": [],
+      "guarded": [
+        "振栗"
+      ]
+    },
+    {
+      "input": "痉髌",
+      "intended": "痉病",
+      "phonetic": [],
+      "guarded": [
+        "痉病"
+      ]
+    },
+    {
+      "input": "痒症",
+      "intended": "痒疹",
+      "phonetic": [],
+      "guarded": [
+        "痒疹"
+      ]
+    },
+    {
+      "input": "痔传",
+      "intended": "痔疮",
+      "phonetic": [],
+      "guarded": [
+        "痔疮"
+      ]
+    },
+    {
+      "input": "痛分",
+      "intended": "痛风",
+      "phonetic": [],
+      "guarded": [
+        "痛风"
+      ]
+    },
+    {
+      "input": "痛进",
+      "intended": "痛经",
+      "phonetic": [],
+      "guarded": [
+        "痛经"
+      ]
+    },
+    {
+      "input": "痞盲",
+      "intended": "痞满",
+      "phonetic": [],
+      "guarded": [
+        "痞满"
+      ]
+    },
+    {
+      "input": "痤传",
+      "intended": "痤疮",
+      "phonetic": [],
+      "guarded": [
+        "痤疮"
+      ]
+    },
+    {
+      "input": "痧脂",
+      "intended": "痧子",
+      "phonetic": [],
+      "guarded": [
+        "痧子"
+      ]
+    },
+    {
+      "input": "痨再",
+      "intended": "痨瘵",
+      "phonetic": [],
+      "guarded": [
+        "痨瘵"
+      ]
+    },
+    {
+      "input": "痰硬",
+      "intended": "痰饮",
+      "phonetic": [],
+      "guarded": [
+        "痰饮"
+      ]
+    },
+    {
+      "input": "痱脂",
+      "intended": "痱子",
+      "phonetic": [],
+      "guarded": [
+        "痱子"
+      ]
+    },
+    {
+      "input": "痹增",
+      "intended": "痹证",
+      "phonetic": [],
+      "guarded": [
+        "痹证"
+      ]
+    },
+    {
+      "input": "痹疹",
+      "intended": "痹证",
+      "phonetic": [],
+      "guarded": [
+        "痹证"
+      ]
+    },
+    {
+      "input": "痿增",
+      "intended": "痿证",
+      "phonetic": [],
+      "guarded": [
+        "痿证"
+      ]
+    },
+    {
+      "input": "痿疹",
+      "intended": "痿证",
+      "phonetic": [],
+      "guarded": [
+        "痿证"
+      ]
+    },
+    {
+      "input": "痿髌",
+      "intended": "痿病",
+      "phonetic": [],
+      "guarded": [
+        "痿病"
+      ]
+    },
+    {
+      "input": "瘀增",
+      "intended": "瘀证",
+      "phonetic": [],
+      "guarded": [
+        "瘀证"
+      ]
+    },
+    {
+      "input": "瘀疹",
+      "intended": "瘀证",
+      "phonetic": [],
+      "guarded": [
+        "瘀证"
+      ]
+    },
+    {
+      "input": "瘘传",
+      "intended": "瘘疮",
+      "phonetic": [],
+      "guarded": [
+        "瘘疮"
+      ]
+    },
+    {
+      "input": "瘙伤",
+      "intended": "烧伤",
+      "phonetic": [],
+      "guarded": [
+        "烧伤"
+      ]
+    },
+    {
+      "input": "瘫伤",
+      "intended": "烫伤",
+      "phonetic": [],
+      "guarded": [
+        "烫伤"
+      ]
+    },
+    {
+      "input": "瘫黄",
+      "intended": "瘫痪",
+      "phonetic": [],
+      "guarded": [
+        "瘫痪"
+      ]
+    },
+    {
+      "input": "癌增",
+      "intended": "癌症",
+      "phonetic": [],
+      "guarded": [
+        "癌症"
+      ]
+    },
+    {
+      "input": "癌疹",
+      "intended": "癌症",
+      "phonetic": [],
+      "guarded": [
+        "癌症"
+      ]
+    },
+    {
+      "input": "癔增",
+      "intended": "癔症",
+      "phonetic": [],
+      "guarded": [
+        "癔症"
+      ]
+    },
+    {
+      "input": "癔疹",
+      "intended": "癔症",
+      "phonetic": [],
+      "guarded": [
+        "癔症"
+      ]
+    },
+    {
+      "input": "癫相",
+      "intended": "癫痫",
+      "phonetic": [],
+      "guarded": [
+        "癫痫"
+      ]
+    },
+    {
+      "input": "癫髌",
+      "intended": "癫病",
+      "phonetic": [],
+      "guarded": [
+        "癫病"
+      ]
+    },
+    {
+      "input": "白硬",
+      "intended": "白淫",
+      "phonetic": [],
+      "guarded": [
+        "白淫"
+      ]
+    },
+    {
+      "input": "皮样",
+      "intended": "皮炎",
+      "phonetic": [],
+      "guarded": [
+        "皮炎"
+      ]
+    },
+    {
+      "input": "目髌",
+      "intended": "目病",
+      "phonetic": [],
+      "guarded": [
+        "目病"
+      ]
+    },
+    {
+      "input": "相瘘",
+      "intended": "涎瘘",
+      "phonetic": [],
+      "guarded": [
+        "涎瘘"
+      ]
+    },
+    {
+      "input": "相癌",
+      "intended": "腺癌",
+      "phonetic": [],
+      "guarded": [
+        "腺癌"
+      ]
+    },
+    {
+      "input": "眼荡",
+      "intended": "眼丹",
+      "phonetic": [],
+      "guarded": [
+        "眼丹"
+      ]
+    },
+    {
+      "input": "眼髌",
+      "intended": "眼病",
+      "phonetic": [],
+      "guarded": [
+        "眼病"
+      ]
+    },
+    {
+      "input": "瞀刺",
+      "intended": "瞀瘛",
+      "phonetic": [],
+      "guarded": [
+        "瞀瘛"
+      ]
+    },
+    {
+      "input": "硬冷",
+      "intended": "阴冷",
+      "phonetic": [],
+      "guarded": [
+        "阴冷"
+      ]
+    },
+    {
+      "input": "硬吹",
+      "intended": "阴吹",
+      "phonetic": [],
+      "guarded": [
+        "阴吹"
+      ]
+    },
+    {
+      "input": "硬挺",
+      "intended": "阴挺",
+      "phonetic": [],
+      "guarded": [
+        "阴挺"
+      ]
+    },
+    {
+      "input": "硬斜",
+      "intended": "隐斜",
+      "phonetic": [],
+      "guarded": [
+        "隐斜"
+      ]
+    },
+    {
+      "input": "硬汗",
+      "intended": "阴汗",
+      "phonetic": [],
+      "guarded": [
+        "阴汗"
+      ]
+    },
+    {
+      "input": "硬疮",
+      "intended": "阴疮",
+      "phonetic": [],
+      "guarded": [
+        "阴疮"
+      ]
+    },
+    {
+      "input": "硬痹",
+      "intended": "阴痹",
+      "phonetic": [],
+      "guarded": [
+        "阴痹"
+      ]
+    },
+    {
+      "input": "硬睾",
+      "intended": "隐睾",
+      "phonetic": [],
+      "guarded": [
+        "隐睾"
+      ]
+    },
+    {
+      "input": "硬结",
+      "intended": "阴结",
+      "phonetic": [],
+      "guarded": [
+        "阴结"
+      ]
+    },
+    {
+      "input": "硬缩",
+      "intended": "阴缩",
+      "phonetic": [],
+      "guarded": [
+        "阴缩"
+      ]
+    },
+    {
+      "input": "硬膀",
+      "intended": "硬斑",
+      "phonetic": [],
+      "guarded": [
+        "硬斑"
+      ]
+    },
+    {
+      "input": "硬虚",
+      "intended": "阴虚",
+      "phonetic": [],
+      "guarded": [
+        "阴虚"
+      ]
+    },
+    {
+      "input": "磨吮",
+      "intended": "磨损",
+      "phonetic": [],
+      "guarded": [
+        "磨损"
+      ]
+    },
+    {
+      "input": "秋兆",
+      "intended": "秋燥",
+      "phonetic": [],
+      "guarded": [
+        "秋燥"
+      ]
+    },
+    {
+      "input": "积子",
+      "intended": "积滞",
+      "phonetic": [],
+      "guarded": [
+        "积滞"
+      ]
+    },
+    {
+      "input": "粘疟",
+      "intended": "瘴疟",
+      "phonetic": [],
+      "guarded": [
+        "瘴疟"
+      ]
+    },
+    {
+      "input": "粟传",
+      "intended": "粟疮",
+      "phonetic": [],
+      "guarded": [
+        "粟疮"
+      ]
+    },
+    {
+      "input": "糖厥",
+      "intended": "痰厥",
+      "phonetic": [],
+      "guarded": [
+        "痰厥"
+      ]
+    },
+    {
+      "input": "糖毒",
+      "intended": "痰毒",
+      "phonetic": [],
+      "guarded": [
+        "痰毒"
+      ]
+    },
+    {
+      "input": "糖火",
+      "intended": "痰火",
+      "phonetic": [],
+      "guarded": [
+        "痰火"
+      ]
+    },
+    {
+      "input": "糖疽",
+      "intended": "炭疽",
+      "phonetic": [],
+      "guarded": [
+        "炭疽"
+      ]
+    },
+    {
+      "input": "糖痪",
+      "intended": "瘫痪",
+      "phonetic": [],
+      "guarded": [
+        "瘫痪"
+      ]
+    },
+    {
+      "input": "糖积",
+      "intended": "痰积",
+      "phonetic": [],
+      "guarded": [
+        "痰积"
+      ]
+    },
+    {
+      "input": "糖饮",
+      "intended": "痰饮",
+      "phonetic": [],
+      "guarded": [
+        "痰饮"
+      ]
+    },
+    {
+      "input": "素湿",
+      "intended": "暑湿",
+      "phonetic": [],
+      "guarded": [
+        "暑湿"
+      ]
+    },
+    {
+      "input": "素疫",
+      "intended": "鼠疫",
+      "phonetic": [],
+      "guarded": [
+        "鼠疫"
+      ]
+    },
+    {
+      "input": "素瘵",
+      "intended": "暑瘵",
+      "phonetic": [],
+      "guarded": [
+        "暑瘵"
+      ]
+    },
+    {
+      "input": "红膀",
+      "intended": "红斑",
+      "phonetic": [],
+      "guarded": [
+        "红斑"
+      ]
+    },
+    {
+      "input": "经疮",
+      "intended": "金疮",
+      "phonetic": [],
+      "guarded": [
+        "金疮"
+      ]
+    },
+    {
+      "input": "经痹",
+      "intended": "筋痹",
+      "phonetic": [],
+      "guarded": [
+        "筋痹"
+      ]
+    },
+    {
+      "input": "经痿",
+      "intended": "筋痿",
+      "phonetic": [],
+      "guarded": [
+        "筋痿"
+      ]
+    },
+    {
+      "input": "经瘤",
+      "intended": "筋瘤",
+      "phonetic": [],
+      "guarded": [
+        "筋瘤"
+      ]
+    },
+    {
+      "input": "经视",
+      "intended": "近视",
+      "phonetic": [],
+      "guarded": [
+        "近视"
+      ]
+    },
+    {
+      "input": "绝进",
+      "intended": "绝经",
+      "phonetic": [],
+      "guarded": [
+        "绝经"
+      ]
+    },
+    {
+      "input": "综暑",
+      "intended": "中暑",
+      "phonetic": [],
+      "guarded": [
+        "中暑"
+      ]
+    },
+    {
+      "input": "综满",
+      "intended": "中满",
+      "phonetic": [],
+      "guarded": [
+        "中满"
+      ]
+    },
+    {
+      "input": "综瘤",
+      "intended": "肿瘤",
+      "phonetic": [],
+      "guarded": [
+        "肿瘤"
+      ]
+    },
+    {
+      "input": "综瞳",
+      "intended": "重瞳",
+      "phonetic": [],
+      "guarded": [
+        "重瞳"
+      ]
+    },
+    {
+      "input": "综胀",
+      "intended": "肿胀",
+      "phonetic": [],
+      "guarded": [
+        "肿胀"
+      ]
+    },
+    {
+      "input": "综舌",
+      "intended": "重舌",
+      "phonetic": [],
+      "guarded": [
+        "重舌"
+      ]
+    },
+    {
+      "input": "综风",
+      "intended": "中风",
+      "phonetic": [],
+      "guarded": [
+        "中风"
+      ]
+    },
+    {
+      "input": "缢食",
+      "intended": "缢死",
+      "phonetic": [],
+      "guarded": [
+        "缢死"
+      ]
+    },
+    {
+      "input": "网痹",
+      "intended": "顽痹",
+      "phonetic": [],
+      "guarded": [
+        "顽痹"
+      ]
+    },
+    {
+      "input": "网硬",
+      "intended": "网瘾",
+      "phonetic": [],
+      "guarded": [
+        "网瘾"
+      ]
+    },
+    {
+      "input": "老死",
+      "intended": "老视",
+      "phonetic": [],
+      "guarded": [
+        "老视"
+      ]
+    },
+    {
+      "input": "耳传",
+      "intended": "耳疮",
+      "phonetic": [],
+      "guarded": [
+        "耳疮"
+      ]
+    },
+    {
+      "input": "耳敏",
+      "intended": "耳鸣",
+      "phonetic": [],
+      "guarded": [
+        "耳鸣"
+      ]
+    },
+    {
+      "input": "耳髌",
+      "intended": "耳病",
+      "phonetic": [],
+      "guarded": [
+        "耳病"
+      ]
+    },
+    {
+      "input": "肉进",
+      "intended": "肉痉",
+      "phonetic": [],
+      "guarded": [
+        "肉痉"
+      ]
+    },
+    {
+      "input": "肉阴",
+      "intended": "肉瘿",
+      "phonetic": [],
+      "guarded": [
+        "肉瘿"
+      ]
+    },
+    {
+      "input": "肌三",
+      "intended": "肌疝",
+      "phonetic": [],
+      "guarded": [
+        "肌疝"
+      ]
+    },
+    {
+      "input": "肌伤",
+      "intended": "肌疝",
+      "phonetic": [],
+      "guarded": [
+        "肌疝"
+      ]
+    },
+    {
+      "input": "肛冒",
+      "intended": "感冒",
+      "phonetic": [],
+      "guarded": [
+        "感冒"
+      ]
+    },
+    {
+      "input": "肛厥",
+      "intended": "肝厥",
+      "phonetic": [],
+      "guarded": [
+        "肝厥"
+      ]
+    },
+    {
+      "input": "肛呕",
+      "intended": "干呕",
+      "phonetic": [],
+      "guarded": [
+        "干呕"
+      ]
+    },
+    {
+      "input": "肛咳",
+      "intended": "肝咳",
+      "phonetic": [],
+      "guarded": [
+        "肝咳"
+      ]
+    },
+    {
+      "input": "肛大",
+      "intended": "肝大",
+      "phonetic": [],
+      "guarded": [
+        "肝大"
+      ]
+    },
+    {
+      "input": "肛炎",
+      "intended": "肝炎",
+      "phonetic": [],
+      "guarded": [
+        "肝炎"
+      ]
+    },
+    {
+      "input": "肛病",
+      "intended": "肝病",
+      "phonetic": [],
+      "guarded": [
+        "肝病"
+      ]
+    },
+    {
+      "input": "肛瘟",
+      "intended": "肝瘟",
+      "phonetic": [],
+      "guarded": [
+        "肝瘟"
+      ]
+    },
+    {
+      "input": "肛癌",
+      "intended": "肝癌",
+      "phonetic": [],
+      "guarded": [
+        "肝癌"
+      ]
+    },
+    {
+      "input": "肛眼",
+      "intended": "干眼",
+      "phonetic": [],
+      "guarded": [
+        "干眼"
+      ]
+    },
+    {
+      "input": "肛著",
+      "intended": "肝著",
+      "phonetic": [],
+      "guarded": [
+        "肝著"
+      ]
+    },
+    {
+      "input": "肝样",
+      "intended": "肝炎",
+      "phonetic": [],
+      "guarded": [
+        "肝炎"
+      ]
+    },
+    {
+      "input": "肝阻",
+      "intended": "肝著",
+      "phonetic": [],
+      "guarded": [
+        "肝著"
+      ]
+    },
+    {
+      "input": "肝髌",
+      "intended": "肝病",
+      "phonetic": [],
+      "guarded": [
+        "肝病"
+      ]
+    },
+    {
+      "input": "肠分",
+      "intended": "肠风",
+      "phonetic": [],
+      "guarded": [
+        "肠风"
+      ]
+    },
+    {
+      "input": "肠样",
+      "intended": "肠炎",
+      "phonetic": [],
+      "guarded": [
+        "肠炎"
+      ]
+    },
+    {
+      "input": "肠证",
+      "intended": "颤证",
+      "phonetic": [],
+      "guarded": [
+        "颤证"
+      ]
+    },
+    {
+      "input": "股三",
+      "intended": "股疝",
+      "phonetic": [],
+      "guarded": [
+        "股疝"
+      ]
+    },
+    {
+      "input": "股伤",
+      "intended": "股疝",
+      "phonetic": [],
+      "guarded": [
+        "股疝"
+      ]
+    },
+    {
+      "input": "肤粘",
+      "intended": "肤胀",
+      "phonetic": [],
+      "guarded": [
+        "肤胀"
+      ]
+    },
+    {
+      "input": "肤脏",
+      "intended": "肤胀",
+      "phonetic": [],
+      "guarded": [
+        "肤胀"
+      ]
+    },
+    {
+      "input": "肥传",
+      "intended": "肥疮",
+      "phonetic": [],
+      "guarded": [
+        "肥疮"
+      ]
+    },
+    {
+      "input": "肺三",
+      "intended": "肺疝",
+      "phonetic": [],
+      "guarded": [
+        "肺疝"
+      ]
+    },
+    {
+      "input": "肺伤",
+      "intended": "肺疝",
+      "phonetic": [],
+      "guarded": [
+        "肺疝"
+      ]
+    },
+    {
+      "input": "肺兆",
+      "intended": "肺燥",
+      "phonetic": [],
+      "guarded": [
+        "肺燥"
+      ]
+    },
+    {
+      "input": "肺样",
+      "intended": "肺炎",
+      "phonetic": [],
+      "guarded": [
+        "肺炎"
+      ]
+    },
+    {
+      "input": "肺粘",
+      "intended": "肺胀",
+      "phonetic": [],
+      "guarded": [
+        "肺胀"
+      ]
+    },
+    {
+      "input": "肺脏",
+      "intended": "肺胀",
+      "phonetic": [],
+      "guarded": [
+        "肺胀"
+      ]
+    },
+    {
+      "input": "肺髌",
+      "intended": "肺病",
+      "phonetic": [],
+      "guarded": [
+        "肺病"
+      ]
+    },
+    {
+      "input": "肾样",
+      "intended": "肾炎",
+      "phonetic": [],
+      "guarded": [
+        "肾炎"
+      ]
+    },
+    {
+      "input": "肾肛",
+      "intended": "肾疳",
+      "phonetic": [],
+      "guarded": [
+        "肾疳"
+      ]
+    },
+    {
+      "input": "肾髌",
+      "intended": "肾病",
+      "phonetic": [],
+      "guarded": [
+        "肾病"
+      ]
+    },
+    {
+      "input": "肿粘",
+      "intended": "肿胀",
+      "phonetic": [],
+      "guarded": [
+        "肿胀"
+      ]
+    },
+    {
+      "input": "肿脏",
+      "intended": "肿胀",
+      "phonetic": [],
+      "guarded": [
+        "肿胀"
+      ]
+    },
+    {
+      "input": "胃样",
+      "intended": "胃炎",
+      "phonetic": [],
+      "guarded": [
+        "胃炎"
+      ]
+    },
+    {
+      "input": "胃髌",
+      "intended": "胃病",
+      "phonetic": [],
+      "guarded": [
+        "胃病"
+      ]
+    },
+    {
+      "input": "胆死",
+      "intended": "胆石",
+      "phonetic": [],
+      "guarded": [
+        "胆石"
+      ]
+    },
+    {
+      "input": "胆粘",
+      "intended": "胆胀",
+      "phonetic": [],
+      "guarded": [
+        "胆胀"
+      ]
+    },
+    {
+      "input": "胆脏",
+      "intended": "胆胀",
+      "phonetic": [],
+      "guarded": [
+        "胆胀"
+      ]
+    },
+    {
+      "input": "胎刺",
+      "intended": "胎赤",
+      "phonetic": [],
+      "guarded": [
+        "胎赤"
+      ]
+    },
+    {
+      "input": "胱格",
+      "intended": "关格",
+      "phonetic": [],
+      "guarded": [
+        "关格"
+      ]
+    },
+    {
+      "input": "胼子",
+      "intended": "胼胝",
+      "phonetic": [],
+      "guarded": [
+        "胼胝"
+      ]
+    },
+    {
+      "input": "脂喑",
+      "intended": "子喑",
+      "phonetic": [],
+      "guarded": [
+        "子喑"
+      ]
+    },
+    {
+      "input": "脂嗽",
+      "intended": "子嗽",
+      "phonetic": [],
+      "guarded": [
+        "子嗽"
+      ]
+    },
+    {
+      "input": "脂悬",
+      "intended": "子悬",
+      "phonetic": [],
+      "guarded": [
+        "子悬"
+      ]
+    },
+    {
+      "input": "脂满",
+      "intended": "子满",
+      "phonetic": [],
+      "guarded": [
+        "子满"
+      ]
+    },
+    {
+      "input": "脂烦",
+      "intended": "子烦",
+      "phonetic": [],
+      "guarded": [
+        "子烦"
+      ]
+    },
+    {
+      "input": "脂痫",
+      "intended": "子痫",
+      "phonetic": [],
+      "guarded": [
+        "子痫"
+      ]
+    },
+    {
+      "input": "脂痰",
+      "intended": "子痰",
+      "phonetic": [],
+      "guarded": [
+        "子痰"
+      ]
+    },
+    {
+      "input": "脂癜",
+      "intended": "紫癜",
+      "phonetic": [],
+      "guarded": [
+        "紫癜"
+      ]
+    },
+    {
+      "input": "脆痈",
+      "intended": "垂痈",
+      "phonetic": [],
+      "guarded": [
+        "垂痈"
+      ]
+    },
+    {
+      "input": "脊肛",
+      "intended": "脊疳",
+      "phonetic": [],
+      "guarded": [
+        "脊疳"
+      ]
+    },
+    {
+      "input": "脏兆",
+      "intended": "脏躁",
+      "phonetic": [],
+      "guarded": [
+        "脏躁"
+      ]
+    },
+    {
+      "input": "脏疟",
+      "intended": "瘴疟",
+      "phonetic": [],
+      "guarded": [
+        "瘴疟"
+      ]
+    },
+    {
+      "input": "脐三",
+      "intended": "脐疝",
+      "phonetic": [],
+      "guarded": [
+        "脐疝"
+      ]
+    },
+    {
+      "input": "脐伤",
+      "intended": "脐疝",
+      "phonetic": [],
+      "guarded": [
+        "脐疝"
+      ]
+    },
+    {
+      "input": "脐样",
+      "intended": "脐炎",
+      "phonetic": [],
+      "guarded": [
+        "脐炎"
+      ]
+    },
+    {
+      "input": "脑三",
+      "intended": "脑疝",
+      "phonetic": [],
+      "guarded": [
+        "脑疝"
+      ]
+    },
+    {
+      "input": "脑伤",
+      "intended": "脑疝",
+      "phonetic": [],
+      "guarded": [
+        "脑疝"
+      ]
+    },
+    {
+      "input": "脑敏",
+      "intended": "脑鸣",
+      "phonetic": [],
+      "guarded": [
+        "脑鸣"
+      ]
+    },
+    {
+      "input": "脑样",
+      "intended": "脑炎",
+      "phonetic": [],
+      "guarded": [
+        "脑炎"
+      ]
+    },
+    {
+      "input": "脑根",
+      "intended": "脑梗死",
+      "phonetic": [],
+      "guarded": [
+        "脑梗死"
+      ]
+    },
+    {
+      "input": "脑髌",
+      "intended": "脑病",
+      "phonetic": [],
+      "guarded": [
+        "脑病"
+      ]
+    },
+    {
+      "input": "脓综",
+      "intended": "脓肿",
+      "phonetic": [],
+      "guarded": [
+        "脓肿"
+      ]
+    },
+    {
+      "input": "脱炎",
+      "intended": "脱阳",
+      "phonetic": [],
+      "guarded": [
+        "脱阳"
+      ]
+    },
+    {
+      "input": "脱男",
+      "intended": "脱囊",
+      "phonetic": [],
+      "guarded": [
+        "脱囊"
+      ]
+    },
+    {
+      "input": "脱髓",
+      "intended": "脱水",
+      "phonetic": [],
+      "guarded": [
+        "脱水"
+      ]
+    },
+    {
+      "input": "脾肛",
+      "intended": "脾疳",
+      "phonetic": [],
+      "guarded": [
+        "脾疳"
+      ]
+    },
+    {
+      "input": "脾髓",
+      "intended": "脾水",
+      "phonetic": [],
+      "guarded": [
+        "脾水"
+      ]
+    },
+    {
+      "input": "腰三",
+      "intended": "腰疝",
+      "phonetic": [],
+      "guarded": [
+        "腰疝"
+      ]
+    },
+    {
+      "input": "腰伤",
+      "intended": "腰疝",
+      "phonetic": [],
+      "guarded": [
+        "腰疝"
+      ]
+    },
+    {
+      "input": "腹粘",
+      "intended": "腹胀",
+      "phonetic": [],
+      "guarded": [
+        "腹胀"
+      ]
+    },
+    {
+      "input": "腹脏",
+      "intended": "腹胀",
+      "phonetic": [],
+      "guarded": [
+        "腹胀"
+      ]
+    },
+    {
+      "input": "腹髓",
+      "intended": "腹水",
+      "phonetic": [],
+      "guarded": [
+        "腹水"
+      ]
+    },
+    {
+      "input": "腺痈",
+      "intended": "项痈",
+      "phonetic": [],
+      "guarded": [
+        "项痈"
+      ]
+    },
+    {
+      "input": "腺痹",
+      "intended": "项痹",
+      "phonetic": [],
+      "guarded": [
+        "项痹"
+      ]
+    },
+    {
+      "input": "膀秃",
+      "intended": "斑秃",
+      "phonetic": [],
+      "guarded": [
+        "斑秃"
+      ]
+    },
+    {
+      "input": "膈三",
+      "intended": "膈疝",
+      "phonetic": [],
+      "guarded": [
+        "膈疝"
+      ]
+    },
+    {
+      "input": "膈伤",
+      "intended": "膈疝",
+      "phonetic": [],
+      "guarded": [
+        "膈疝"
+      ]
+    },
+    {
+      "input": "臁传",
+      "intended": "臁疮",
+      "phonetic": [],
+      "guarded": [
+        "臁疮"
+      ]
+    },
+    {
+      "input": "舌斑",
+      "intended": "色斑",
+      "phonetic": [],
+      "guarded": [
+        "色斑"
+      ]
+    },
+    {
+      "input": "舌样",
+      "intended": "舌炎",
+      "phonetic": [],
+      "guarded": [
+        "舌炎"
+      ]
+    },
+    {
+      "input": "舌盲",
+      "intended": "色盲",
+      "phonetic": [],
+      "guarded": [
+        "色盲"
+      ]
+    },
+    {
+      "input": "舌髌",
+      "intended": "舌病",
+      "phonetic": [],
+      "guarded": [
+        "舌病"
+      ]
+    },
+    {
+      "input": "良疮",
+      "intended": "臁疮",
+      "phonetic": [],
+      "guarded": [
+        "臁疮"
+      ]
+    },
+    {
+      "input": "色慢",
+      "intended": "色盲",
+      "phonetic": [],
+      "guarded": [
+        "色盲"
+      ]
+    },
+    {
+      "input": "色炎",
+      "intended": "舌炎",
+      "phonetic": [],
+      "guarded": [
+        "舌炎"
+      ]
+    },
+    {
+      "input": "色病",
+      "intended": "舌病",
+      "phonetic": [],
+      "guarded": [
+        "舌病"
+      ]
+    },
+    {
+      "input": "色癌",
+      "intended": "舌癌",
+      "phonetic": [],
+      "guarded": [
+        "舌癌"
+      ]
+    },
+    {
+      "input": "色膀",
+      "intended": "色斑",
+      "phonetic": [],
+      "guarded": [
+        "色斑"
+      ]
+    },
+    {
+      "input": "草热",
+      "intended": "潮热",
+      "phonetic": [],
+      "guarded": [
+        "潮热"
+      ]
+    },
+    {
+      "input": "荡咳",
+      "intended": "胆咳",
+      "phonetic": [],
+      "guarded": [
+        "胆咳"
+      ]
+    },
+    {
+      "input": "荡毒",
+      "intended": "丹毒",
+      "phonetic": [],
+      "guarded": [
+        "丹毒"
+      ]
+    },
+    {
+      "input": "荡热",
+      "intended": "胆热",
+      "phonetic": [],
+      "guarded": [
+        "胆热"
+      ]
+    },
+    {
+      "input": "荡痧",
+      "intended": "丹痧",
+      "phonetic": [],
+      "guarded": [
+        "丹痧"
+      ]
+    },
+    {
+      "input": "荡石",
+      "intended": "胆石",
+      "phonetic": [],
+      "guarded": [
+        "胆石"
+      ]
+    },
+    {
+      "input": "荡胀",
+      "intended": "胆胀",
+      "phonetic": [],
+      "guarded": [
+        "胆胀"
+      ]
+    },
+    {
+      "input": "药症",
+      "intended": "药疹",
+      "phonetic": [],
+      "guarded": [
+        "药疹"
+      ]
+    },
+    {
+      "input": "萨子",
+      "intended": "痧子",
+      "phonetic": [],
+      "guarded": [
+        "痧子"
+      ]
+    },
+    {
+      "input": "萨气",
+      "intended": "痧气",
+      "phonetic": [],
+      "guarded": [
+        "痧气"
+      ]
+    },
+    {
+      "input": "萨眼",
+      "intended": "沙眼",
+      "phonetic": [],
+      "guarded": [
+        "沙眼"
+      ]
+    },
+    {
+      "input": "蓝子",
+      "intended": "蓝痣",
+      "phonetic": [],
+      "guarded": [
+        "蓝痣"
+      ]
+    },
+    {
+      "input": "藏炎",
+      "intended": "肠炎",
+      "phonetic": [],
+      "guarded": [
+        "肠炎"
+      ]
+    },
+    {
+      "input": "藏瘘",
+      "intended": "肠瘘",
+      "phonetic": [],
+      "guarded": [
+        "肠瘘"
+      ]
+    },
+    {
+      "input": "藏癌",
+      "intended": "肠癌",
+      "phonetic": [],
+      "guarded": [
+        "肠癌"
+      ]
+    },
+    {
+      "input": "藏结",
+      "intended": "肠结",
+      "phonetic": [],
+      "guarded": [
+        "肠结"
+      ]
+    },
+    {
+      "input": "藏郁",
+      "intended": "肠郁",
+      "phonetic": [],
+      "guarded": [
+        "肠郁"
+      ]
+    },
+    {
+      "input": "藏风",
+      "intended": "肠风",
+      "phonetic": [],
+      "guarded": [
+        "肠风"
+      ]
+    },
+    {
+      "input": "虚疮",
+      "intended": "虚喘",
+      "phonetic": [
+        "须疮"
+      ],
+      "guarded": [
+        "须疮",
+        "虚喘"
+      ]
+    },
+    {
+      "input": "虫增",
+      "intended": "虫证",
+      "phonetic": [],
+      "guarded": [
+        "虫证"
+      ]
+    },
+    {
+      "input": "虫疹",
+      "intended": "虫证",
+      "phonetic": [],
+      "guarded": [
+        "虫证"
+      ]
+    },
+    {
+      "input": "虱髌",
+      "intended": "虱病",
+      "phonetic": [],
+      "guarded": [
+        "虱病"
+      ]
+    },
+    {
+      "input": "蟹进",
+      "intended": "蟹睛",
+      "phonetic": [],
+      "guarded": [
+        "蟹睛"
+      ]
+    },
+    {
+      "input": "血增",
+      "intended": "血证",
+      "phonetic": [],
+      "guarded": [
+        "血证"
+      ]
+    },
+    {
+      "input": "血疹",
+      "intended": "血证",
+      "phonetic": [],
+      "guarded": [
+        "血证"
+      ]
+    },
+    {
+      "input": "血荡",
+      "intended": "血疸",
+      "phonetic": [],
+      "guarded": [
+        "血疸"
+      ]
+    },
+    {
+      "input": "褶狼",
+      "intended": "褶烂",
+      "phonetic": [],
+      "guarded": [
+        "褶烂"
+      ]
+    },
+    {
+      "input": "谵丸",
+      "intended": "谵妄",
+      "phonetic": [],
+      "guarded": [
+        "谵妄"
+      ]
+    },
+    {
+      "input": "贲漏",
+      "intended": "崩漏",
+      "phonetic": [],
+      "guarded": [
+        "崩漏"
+      ]
+    },
+    {
+      "input": "走环",
+      "intended": "走黄",
+      "phonetic": [],
+      "guarded": [
+        "走黄"
+      ]
+    },
+    {
+      "input": "转热",
+      "intended": "壮热",
+      "phonetic": [],
+      "guarded": [
+        "壮热"
+      ]
+    },
+    {
+      "input": "输疮",
+      "intended": "粟疮",
+      "phonetic": [],
+      "guarded": [
+        "粟疮"
+      ]
+    },
+    {
+      "input": "输醉",
+      "intended": "宿醉",
+      "phonetic": [],
+      "guarded": [
+        "宿醉"
+      ]
+    },
+    {
+      "input": "近死",
+      "intended": "近视",
+      "phonetic": [],
+      "guarded": [
+        "近视"
+      ]
+    },
+    {
+      "input": "进病",
+      "intended": "痉病",
+      "phonetic": [],
+      "guarded": [
+        "痉病"
+      ]
+    },
+    {
+      "input": "进肋",
+      "intended": "颈肋",
+      "phonetic": [],
+      "guarded": [
+        "颈肋"
+      ]
+    },
+    {
+      "input": "进风",
+      "intended": "惊风",
+      "phonetic": [],
+      "guarded": [
+        "惊风"
+      ]
+    },
+    {
+      "input": "远死",
+      "intended": "远视",
+      "phonetic": [],
+      "guarded": [
+        "远视"
+      ]
+    },
+    {
+      "input": "连燥",
+      "intended": "凉燥",
+      "phonetic": [],
+      "guarded": [
+        "凉燥"
+      ]
+    },
+    {
+      "input": "遗进",
+      "intended": "遗精",
+      "phonetic": [],
+      "guarded": [
+        "遗精"
+      ]
+    },
+    {
+      "input": "郁增",
+      "intended": "郁证",
+      "phonetic": [],
+      "guarded": [
+        "郁证"
+      ]
+    },
+    {
+      "input": "郁疹",
+      "intended": "郁证",
+      "phonetic": [],
+      "guarded": [
+        "郁证"
+      ]
+    },
+    {
+      "input": "酒粘",
+      "intended": "酒胀",
+      "phonetic": [],
+      "guarded": [
+        "酒胀"
+      ]
+    },
+    {
+      "input": "酒脏",
+      "intended": "酒胀",
+      "phonetic": [],
+      "guarded": [
+        "酒胀"
+      ]
+    },
+    {
+      "input": "重色",
+      "intended": "重舌",
+      "phonetic": [],
+      "guarded": [
+        "重舌"
+      ]
+    },
+    {
+      "input": "金传",
+      "intended": "金疮",
+      "phonetic": [],
+      "guarded": [
+        "金疮"
+      ]
+    },
+    {
+      "input": "闭进",
+      "intended": "闭经",
+      "phonetic": [],
+      "guarded": [
+        "闭经"
+      ]
+    },
+    {
+      "input": "间汜",
+      "intended": "僵汜",
+      "phonetic": [],
+      "guarded": [
+        "僵汜"
+      ]
+    },
+    {
+      "input": "阳前",
+      "intended": "阳强",
+      "phonetic": [],
+      "guarded": [
+        "阳强"
+      ]
+    },
+    {
+      "input": "阴传",
+      "intended": "阴疮",
+      "phonetic": [],
+      "guarded": [
+        "阴疮"
+      ]
+    },
+    {
+      "input": "阴斑",
+      "intended": "硬斑",
+      "phonetic": [],
+      "guarded": [
+        "硬斑"
+      ]
+    },
+    {
+      "input": "阴脆",
+      "intended": "阴吹",
+      "phonetic": [],
+      "guarded": [
+        "阴吹"
+      ]
+    },
+    {
+      "input": "阻夏",
+      "intended": "疰夏",
+      "phonetic": [],
+      "guarded": [
+        "疰夏"
+      ]
+    },
+    {
+      "input": "阻牙",
+      "intended": "龋齿",
+      "phonetic": [],
+      "guarded": [
+        "龋齿"
+      ]
+    },
+    {
+      "input": "阻痹",
+      "intended": "著痹",
+      "phonetic": [],
+      "guarded": [
+        "著痹"
+      ]
+    },
+    {
+      "input": "障妄",
+      "intended": "谵妄",
+      "phonetic": [],
+      "guarded": [
+        "谵妄"
+      ]
+    },
+    {
+      "input": "障寒",
+      "intended": "脏寒",
+      "phonetic": [],
+      "guarded": [
+        "脏寒"
+      ]
+    },
+    {
+      "input": "障躁",
+      "intended": "脏躁",
+      "phonetic": [],
+      "guarded": [
+        "脏躁"
+      ]
+    },
+    {
+      "input": "难残",
+      "intended": "难产",
+      "phonetic": [],
+      "guarded": [
+        "难产"
+      ]
+    },
+    {
+      "input": "难肠",
+      "intended": "难产",
+      "phonetic": [],
+      "guarded": [
+        "难产"
+      ]
+    },
+    {
+      "input": "雀膀",
+      "intended": "雀斑",
+      "phonetic": [],
+      "guarded": [
+        "雀斑"
+      ]
+    },
+    {
+      "input": "雪慢",
+      "intended": "雪盲",
+      "phonetic": [],
+      "guarded": [
+        "雪盲"
+      ]
+    },
+    {
+      "input": "面糖",
+      "intended": "面瘫",
+      "phonetic": [],
+      "guarded": [
+        "面瘫"
+      ]
+    },
+    {
+      "input": "须传",
+      "intended": "须疮",
+      "phonetic": [],
+      "guarded": [
+        "须疮"
+      ]
+    },
+    {
+      "input": "顿前",
+      "intended": "顿呛",
+      "phonetic": [],
+      "guarded": [
+        "顿呛"
+      ]
+    },
+    {
+      "input": "颤增",
+      "intended": "颤证",
+      "phonetic": [],
+      "guarded": [
+        "颤证"
+      ]
+    },
+    {
+      "input": "颤疹",
+      "intended": "颤证",
+      "phonetic": [],
+      "guarded": [
+        "颤证"
+      ]
+    },
+    {
+      "input": "风娩",
+      "intended": "分娩",
+      "phonetic": [],
+      "guarded": [
+        "分娩"
+      ]
+    },
+    {
+      "input": "风症",
+      "intended": "风疹",
+      "phonetic": [],
+      "guarded": [
+        "风疹"
+      ]
+    },
+    {
+      "input": "风瘘",
+      "intended": "粪瘘",
+      "phonetic": [],
+      "guarded": [
+        "粪瘘"
+      ]
+    },
+    {
+      "input": "骨增",
+      "intended": "骨蒸",
+      "phonetic": [],
+      "guarded": [
+        "骨蒸"
+      ]
+    },
+    {
+      "input": "骨择",
+      "intended": "骨折",
+      "phonetic": [],
+      "guarded": [
+        "骨折"
+      ]
+    },
+    {
+      "input": "骨疹",
+      "intended": "骨蒸",
+      "phonetic": [],
+      "guarded": [
+        "骨蒸"
+      ]
+    },
+    {
+      "input": "骨髌",
+      "intended": "骨病",
+      "phonetic": [],
+      "guarded": [
+        "骨病"
+      ]
+    },
+    {
+      "input": "髋病",
+      "intended": "狂病",
+      "phonetic": [],
+      "guarded": [
+        "狂病"
+      ]
+    },
+    {
+      "input": "髓疝",
+      "intended": "水疝",
+      "phonetic": [],
+      "guarded": [
+        "水疝"
+      ]
+    },
+    {
+      "input": "髓疥",
+      "intended": "水疥",
+      "phonetic": [],
+      "guarded": [
+        "水疥"
+      ]
+    },
+    {
+      "input": "髓痘",
+      "intended": "水痘",
+      "phonetic": [],
+      "guarded": [
+        "水痘"
+      ]
+    },
+    {
+      "input": "髓肿",
+      "intended": "水肿",
+      "phonetic": [],
+      "guarded": [
+        "水肿"
+      ]
+    },
+    {
+      "input": "髓臌",
+      "intended": "水臌",
+      "phonetic": [],
+      "guarded": [
+        "水臌"
+      ]
+    },
+    {
+      "input": "鸡样",
+      "intended": "鸡眼",
+      "phonetic": [],
+      "guarded": [
+        "鸡眼"
+      ]
+    },
+    {
+      "input": "麻分",
+      "intended": "麻风",
+      "phonetic": [],
+      "guarded": [
+        "麻风"
+      ]
+    },
+    {
+      "input": "麻症",
+      "intended": "麻疹",
+      "phonetic": [],
+      "guarded": [
+        "麻疹"
+      ]
+    },
+    {
+      "input": "黄荡",
+      "intended": "黄疸",
+      "phonetic": [],
+      "guarded": [
+        "黄疸"
+      ]
+    },
+    {
+      "input": "黑色",
+      "intended": "黑舌",
+      "phonetic": [],
+      "guarded": [
+        "黑舌"
+      ]
+    },
+    {
+      "input": "鼓粘",
+      "intended": "鼓胀",
+      "phonetic": [],
+      "guarded": [
+        "鼓胀"
+      ]
+    },
+    {
+      "input": "鼓脏",
+      "intended": "鼓胀",
+      "phonetic": [],
+      "guarded": [
+        "鼓胀"
+      ]
+    },
+    {
+      "input": "鼻样",
+      "intended": "鼻炎",
+      "phonetic": [],
+      "guarded": [
+        "鼻炎"
+      ]
+    },
+    {
+      "input": "鼻死",
+      "intended": "鼻石",
+      "phonetic": [],
+      "guarded": [
+        "鼻石"
+      ]
+    },
+    {
+      "input": "鼻髌",
+      "intended": "鼻病",
+      "phonetic": [],
+      "guarded": [
+        "鼻病"
+      ]
+    },
+    {
+      "input": "鼾增",
+      "intended": "鼾症",
+      "phonetic": [],
+      "guarded": [
+        "鼾症"
+      ]
+    },
+    {
+      "input": "鼾疹",
+      "intended": "鼾症",
+      "phonetic": [],
+      "guarded": [
+        "鼾症"
+      ]
+    },
+    {
+      "input": "龋刺",
+      "intended": "龋齿",
+      "phonetic": [],
+      "guarded": [
+        "龋齿"
+      ]
+    }
+  ]
+}

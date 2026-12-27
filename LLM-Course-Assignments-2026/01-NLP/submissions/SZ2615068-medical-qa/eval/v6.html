@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医疗领域 RAG 问答系统 · 第六次迭代实验对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#153b36;font:16px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1080px;margin:auto;padding:34px 24px}header{display:flex;justify-content:space-between;color:#486962;font-size:14px}a{color:#006657}h1{font-size:clamp(24px,4vw,38px);margin:20px 0 0;letter-spacing:-1px}p{margin:6px 0 14px}
+#stats{display:flex;gap:5%;margin:24px 0;padding:18px 28px;background:#073f37;color:#fff;border-radius:16px}
+#stats div{flex:1}#stats b{display:block;font-size:26px;font-weight:600;line-height:1.4}#stats span{font-size:13px;color:#ccebe4}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}button,select,input{color:inherit;background:white;border-radius:8px;padding:9px 14px;border:1px solid #becfc7;font:inherit;max-width:100%}button{cursor:pointer}button[aria-pressed=true]{background:#d8ebe3;border-color:#3e8070}
+article,details{background:white;margin:15px 0;border:1px solid #dce6e0;padding:18px 22px;border-radius:12px}
+article>div{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{min-width:0;border-top:1px solid #dce6e0;padding-top:10px}strong{font-size:18px;display:block;margin:0 0 12px}small,.muted{font-size:14px;color:#526960}em{font-style:normal;color:#a04313}b{font-weight:600}article p{margin:6px 0 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}svg{width:100%;height:auto;margin-top:12px}
+@media(max-width:650px){main{padding:18px 13px}article>div{grid-template-columns:1fr}#stats{flex-wrap:wrap;gap:10px;padding:16px}#stats div{flex:1 1 44%}#stats b{font-size:20px}header{flex-wrap:wrap}input{width:100%}article{padding:14px}}
+</style>
+<main><header>医疗领域 RAG 问答系统　/　06　实验对照 <a href="/evaluation/v5" id="previous">第五版实验 ↗</a></header>
+<h1>同一个问题，两版如何选择引用？</h1>
+<p class="muted">仅展示内部专项用例。每组对话都从空历史开始，系统提出候选后才模拟选择。没有出现目标时停止该组。</p>
+<div id="stats"></div>
+<details id="more"><summary>另外 24 题 · 多问题、就医与紧急分流</summary><p>按动作及有序引用判定通过。就医建议还检查是否明确写出“医院”，紧急提示检查“120”，并确保无引用和推荐问题。</p><div id="complex"></div></details>
+<details><summary>查看 cMedQA2 排名和长文耗时曲线</summary>@RANK@@TIME@</details>
+<nav><select aria-label="分组" id="group"><option value="">全部场景</option></select><button id="diff" aria-pressed="false">仅看通过情况变化</button><input type="search" id="query" placeholder="查找病名或引用编号" aria-label="搜索"><small id="count"></small></nav>
+<div id="list"></div>
+</main>
+<script>
+const rows=@CASES@;
+const by=id=>document.getElementById(id);
+const add=(n,tag,txt)=>{const el=document.createElement(tag);el.textContent=txt;n.append(el);return el};
+if(location.protocol==="file:")by("previous").hidden=true;
+const rate=(a,field)=>a.filter(r=>r[field].correct).length+"/"+a.length;
+for(const [label,field] of [["第五版 · 全程通过","baseline"],["第六版 · 全程通过","current"]]){
+ const div=add(by("stats"),"div","");add(div,"span",label);add(div,"b",rate(rows,field));
+}
+const unknown=rows.filter(r=>r.group==="未知主题");
+for(const field of ["baseline","current"]){
+ const div=add(by("stats"),"div","");
+ add(div,"span",(field==="baseline"?"第五版":"第六版")+" · 未知主题误引");
+ add(div,"b",unknown.filter(r=>r[field].turns.at(-1).ids.length>0).length+"/"+unknown.length);
+}
+const acts={answer:"回答",urgent:"紧急分流",scope:"人群超范围",insufficient:"证据不足",refer:"请专业人员评估",clarify:"澄清"};
+const more=@COMPLEX@;
+for (const [i,r] of more.guarded.rows.entries()) {
+ const a=add(by("complex"),"article","");
+ add(a,"strong",r.group+" · "+r.q);
+ add(a,"small","预期 "+acts[r.expected]+" · "+(r.gold.join("、")||"无引用"));
+ const div=add(a,"div","");
+ for(const item of [more.phonetic.rows[i],r]){
+   const s=add(div,"section","");
+   add(s,item.correct?"b":"em",(item===r?"第六版":"第五版")+" · "+(item.correct?"通过":"未通过"));
+   add(s,"p",acts[item.action]+" · "+(item.ids.join("、")||"无引用"));
+   if(item.advice!==null)add(s,"small",item.advice?"提示核对通过":"未满足提示核对条件");
+ }
+}
+for(const k of new Set(rows.map(r=>r.group)))by("group").add(new Option(k,k));
+function draw(){
+ const list=by("list");list.replaceChildren();
+ for(const row of rows){
+ if(by("group").value&&row.group!==by("group").value)continue;
+ if(by("diff").getAttribute("aria-pressed")==="true"&&row.baseline.correct===row.current.correct)continue;
+ if(!JSON.stringify(row).includes(by("query").value.trim()))continue;
+ const a=add(list,"article","");add(a,"strong",String(row.id).padStart(2,"0")+"　"+row.group+"　"+row.current.turns.map(t=>t.q).join(" → "));
+ const div=add(a,"div","");
+ for(const field of ["baseline","current"]){
+ const d=row[field],s=add(div,"section","");
+ add(s,d.correct?"b":"em",(field==="baseline"?"第五版":"第六版")+" · "+(d.correct?"通过":"未通过"));
+ d.turns.forEach((t,i)=>{
+ add(s,"p","第 "+(i+1)+" 轮　"+acts[t.action]+" · "+(t.ids.join("、")||"无引用"));
+ add(s,"small","预期 "+acts[t.expected]+" · "+(t.gold.join("、")||"无引用")+(t.options.length?"　候选 "+t.options.join("、"):""));
+ });
+ if(!d.complete)add(s,"p","目标病名未出现，停止模拟选择。");
+ }
+ }
+ by("count").textContent=list.children.length+" 组";
+}
+by("group").onchange=by("query").oninput=draw;
+by("diff").onclick=()=>{const d=by("diff");d.setAttribute("aria-pressed",d.getAttribute("aria-pressed")!=="true");draw()};
+draw();
+</script></html>

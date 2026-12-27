@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 255" role="img">
+<title>开发集首位命中率 · 200 题</title><rect width="730" height="255" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#294944">
+<text x="18" y="26" font-weight="700">开发集首位命中率 · 200 题</text>
+<text x="710" y="26" text-anchor="end">横轴为 BM25 权重</text>
+<path d="M35 52H694" stroke="#e3ece9"/>
+<path d="M35 99H694" stroke="#e3ece9"/>
+<path d="M35 147H694" stroke="#e3ece9"/>
+<path d="M35 195H694" stroke="#e3ece9"/>
+<polyline points="59.0,82.5 120.0,71.1 181.0,73.0 242.0,92.0 303.0,114.9 364.0,128.3 425.0,143.5 486.0,160.7 547.0,166.4 608.0,177.8 669.0,179.7" fill="none" stroke="#007361" stroke-width="3"/>
+<g text-anchor="middle"><circle cx="59.0" cy="82.5" r="4" fill="#007361"/><text x="59.0" y="70.5">69.0%</text><text x="59.0" y="222">0.0</text></g>
+<g text-anchor="middle"><circle cx="120.0" cy="71.1" r="4" fill="#007361"/><text x="120.0" y="59.1">72.0%</text><text x="120.0" y="222">0.1</text></g>
+<g text-anchor="middle"><circle cx="181.0" cy="73.0" r="4" fill="#007361"/><text x="181.0" y="61.0">71.5%</text><text x="181.0" y="222">0.2</text></g>
+<g text-anchor="middle"><circle cx="242.0" cy="92.0" r="4" fill="#007361"/><text x="242.0" y="80.0">66.5%</text><text x="242.0" y="222">0.3</text></g>
+<g text-anchor="middle"><circle cx="303.0" cy="114.9" r="4" fill="#007361"/><text x="303.0" y="102.9">60.5%</text><text x="303.0" y="222">0.4</text></g>
+<g text-anchor="middle"><circle cx="364.0" cy="128.3" r="4" fill="#007361"/><text x="364.0" y="116.3">57.0%</text><text x="364.0" y="222">0.5</text></g>
+<g text-anchor="middle"><circle cx="425.0" cy="143.5" r="4" fill="#007361"/><text x="425.0" y="131.5">53.0%</text><text x="425.0" y="222">0.6</text></g>
+<g text-anchor="middle"><circle cx="486.0" cy="160.7" r="4" fill="#007361"/><text x="486.0" y="148.7">48.5%</text><text x="486.0" y="222">0.7</text></g>
+<g text-anchor="middle"><circle cx="547.0" cy="166.4" r="4" fill="#007361"/><text x="547.0" y="154.4">47.0%</text><text x="547.0" y="222">0.8</text></g>
+<g text-anchor="middle"><circle cx="608.0" cy="177.8" r="4" fill="#007361"/><text x="608.0" y="165.8">44.0%</text><text x="608.0" y="222">0.9</text></g>
+<g text-anchor="middle"><circle cx="669.0" cy="179.7" r="4" fill="#007361"/><text x="669.0" y="167.7">43.5%</text><text x="669.0" y="222">1.0</text></g>
+</g></svg>

@@ -1,0 +1,60 @@
+{
+  "questions": [
+    "普通感冒和流感有什么区别？",
+    "后者怎么传播？"
+  ],
+  "prior_ids": [
+    "ref-10/概述",
+    "ref-3/概述"
+  ],
+  "samples": [
+    {
+      "tokens": 146,
+      "seconds": 0.14,
+      "ids": [
+        "ref-3/传播"
+      ],
+      "correct": true
+    },
+    {
+      "tokens": 8158,
+      "seconds": 0.925,
+      "ids": [
+        "ref-3/传播"
+      ],
+      "correct": true
+    },
+    {
+      "tokens": 16158,
+      "seconds": 3.38,
+      "ids": [
+        "ref-3/传播"
+      ],
+      "correct": true
+    },
+    {
+      "tokens": 24158,
+      "seconds": 5.852,
+      "ids": [
+        "ref-3/传播"
+      ],
+      "correct": true
+    },
+    {
+      "tokens": 34158,
+      "seconds": 13.901,
+      "ids": [
+        "ref-3/传播"
+      ],
+      "correct": true
+    }
+  ],
+  "references": [
+    {
+      "phrase": "后者",
+      "topic": "流行性感冒",
+      "source": "ref-3/概述"
+    }
+  ],
+  "correct": true
+}

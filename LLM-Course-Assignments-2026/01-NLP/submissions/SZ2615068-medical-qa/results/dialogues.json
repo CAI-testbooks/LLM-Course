@@ -1,0 +1,1361 @@
+{
+  "metrics": {
+    "baseline": {
+      "n": 34,
+      "correct": 22,
+      "accuracy": 0.6470588235294118,
+      "citation_tp": 13,
+      "citation_fp": 10,
+      "citation_fn": 9,
+      "citation_f1": 0.5777777777777777,
+      "unsupported_assertions": 10,
+      "assertions": 23,
+      "hallucination_proxy": 0.43478260869565216,
+      "answerable": 22,
+      "missed_answer": 0,
+      "answered_unanswerable": 1
+    },
+    "optimized": {
+      "n": 34,
+      "correct": 30,
+      "accuracy": 0.8823529411764706,
+      "citation_tp": 19,
+      "citation_fp": 2,
+      "citation_fn": 3,
+      "citation_f1": 0.8837209302325582,
+      "unsupported_assertions": 2,
+      "assertions": 21,
+      "hallucination_proxy": 0.09523809523809523,
+      "answerable": 22,
+      "missed_answer": 2,
+      "answered_unanswerable": 1
+    }
+  },
+  "predictions": [
+    {
+      "case": "T01",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "diet"
+      ],
+      "gold": [
+        "diet"
+      ],
+      "trace": {
+        "retrieved": [
+          "diet",
+          "timing",
+          "record",
+          "followup"
+        ],
+        "prompt_tokens": 267,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.382
+    },
+    {
+      "case": "T02",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "sodium"
+      ],
+      "gold": [
+        "sodium"
+      ],
+      "trace": {
+        "retrieved": [
+          "sodium",
+          "coffee",
+          "activity",
+          "diet"
+        ],
+        "prompt_tokens": 247,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.332
+    },
+    {
+      "case": "T03",
+      "version": "baseline",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "posture"
+      ],
+      "trace": {
+        "retrieved": [
+          "timing",
+          "record",
+          "arm",
+          "posture"
+        ],
+        "prompt_tokens": 262,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.252
+    },
+    {
+      "case": "T04",
+      "version": "baseline",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "followup"
+      ],
+      "gold": [
+        "record"
+      ],
+      "trace": {
+        "retrieved": [
+          "record",
+          "arm",
+          "posture",
+          "followup"
+        ],
+        "prompt_tokens": 271,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.298
+    },
+    {
+      "case": "T05",
+      "version": "baseline",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "followup"
+      ],
+      "trace": {
+        "retrieved": [
+          "followup",
+          "arm",
+          "record",
+          "cuff"
+        ],
+        "prompt_tokens": 263,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.285
+    },
+    {
+      "case": "T06",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "activity"
+      ],
+      "gold": [
+        "activity"
+      ],
+      "trace": {
+        "retrieved": [
+          "activity",
+          "posture",
+          "followup",
+          "timing"
+        ],
+        "prompt_tokens": 260,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.362
+    },
+    {
+      "case": "T07",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "coffee"
+      ],
+      "gold": [
+        "coffee"
+      ],
+      "trace": {
+        "retrieved": [
+          "posture",
+          "coffee",
+          "diet",
+          "arm"
+        ],
+        "prompt_tokens": 241,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.252
+    },
+    {
+      "case": "T08",
+      "version": "baseline",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "arm"
+      ],
+      "trace": {
+        "retrieved": [
+          "arm",
+          "record",
+          "cuff",
+          "timing"
+        ],
+        "prompt_tokens": 256,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.275
+    },
+    {
+      "case": "T09",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "cuff"
+      ],
+      "gold": [
+        "cuff"
+      ],
+      "trace": {
+        "retrieved": [
+          "cuff",
+          "arm",
+          "posture",
+          "followup"
+        ],
+        "prompt_tokens": 257,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.322
+    },
+    {
+      "case": "T10",
+      "version": "baseline",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "followup"
+      ],
+      "gold": [
+        "timing"
+      ],
+      "trace": {
+        "retrieved": [
+          "timing",
+          "followup",
+          "record",
+          "posture"
+        ],
+        "prompt_tokens": 282,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.352
+    },
+    {
+      "case": "T11",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "sodium"
+      ],
+      "gold": [
+        "sodium"
+      ],
+      "trace": {
+        "retrieved": [
+          "sodium",
+          "coffee",
+          "record",
+          "activity"
+        ],
+        "prompt_tokens": 265,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.272
+    },
+    {
+      "case": "T12",
+      "version": "baseline",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "arm"
+      ],
+      "trace": {
+        "retrieved": [
+          "arm",
+          "record",
+          "cuff",
+          "activity"
+        ],
+        "prompt_tokens": 252,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.264
+    },
+    {
+      "case": "T13",
+      "version": "baseline",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "cuff"
+      ],
+      "trace": {
+        "retrieved": [
+          "cuff",
+          "record",
+          "followup",
+          "posture"
+        ],
+        "prompt_tokens": 282,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.206
+    },
+    {
+      "case": "T14",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "posture"
+      ],
+      "gold": [
+        "posture"
+      ],
+      "trace": {
+        "retrieved": [
+          "posture",
+          "activity",
+          "record",
+          "timing"
+        ],
+        "prompt_tokens": 270,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.261
+    },
+    {
+      "case": "T15",
+      "version": "baseline",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "followup"
+      ],
+      "trace": {
+        "retrieved": [
+          "followup",
+          "arm",
+          "cuff",
+          "record"
+        ],
+        "prompt_tokens": 259,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.259
+    },
+    {
+      "case": "T16",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "record"
+      ],
+      "trace": {
+        "retrieved": [
+          "record",
+          "arm",
+          "coffee",
+          "cuff"
+        ],
+        "prompt_tokens": 254,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.328
+    },
+    {
+      "case": "T17",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "record"
+      ],
+      "trace": {
+        "retrieved": [
+          "record",
+          "arm",
+          "timing",
+          "activity"
+        ],
+        "prompt_tokens": 241,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.201
+    },
+    {
+      "case": "T18",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "record"
+      ],
+      "trace": {
+        "retrieved": [
+          "record",
+          "cuff",
+          "followup",
+          "diet"
+        ],
+        "prompt_tokens": 263,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.179
+    },
+    {
+      "case": "T19",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "sodium"
+      ],
+      "gold": [
+        "sodium"
+      ],
+      "trace": {
+        "retrieved": [
+          "sodium",
+          "activity",
+          "posture",
+          "coffee"
+        ],
+        "prompt_tokens": 253,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.25
+    },
+    {
+      "case": "T20",
+      "version": "baseline",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "posture"
+      ],
+      "gold": [
+        "timing"
+      ],
+      "trace": {
+        "retrieved": [
+          "timing",
+          "diet",
+          "posture",
+          "arm"
+        ],
+        "prompt_tokens": 240,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.221
+    },
+    {
+      "case": "T21",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "coffee"
+      ],
+      "gold": [
+        "coffee"
+      ],
+      "trace": {
+        "retrieved": [
+          "coffee",
+          "posture",
+          "followup",
+          "activity"
+        ],
+        "prompt_tokens": 254,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.199
+    },
+    {
+      "case": "T22",
+      "version": "baseline",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "followup"
+      ],
+      "gold": [
+        "followup"
+      ],
+      "trace": {
+        "retrieved": [
+          "followup",
+          "cuff",
+          "activity",
+          "timing"
+        ],
+        "prompt_tokens": 253,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.311
+    },
+    {
+      "case": "T23",
+      "version": "baseline",
+      "correct": true,
+      "action": "scope",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T24",
+      "version": "baseline",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "cuff"
+      ],
+      "gold": [],
+      "trace": {
+        "retrieved": [
+          "cuff",
+          "followup",
+          "posture",
+          "record"
+        ],
+        "prompt_tokens": 277,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.269
+    },
+    {
+      "case": "T25",
+      "version": "baseline",
+      "correct": false,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {
+        "retrieved": [
+          "coffee",
+          "diet",
+          "sodium",
+          "activity"
+        ],
+        "prompt_tokens": 238,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.217
+    },
+    {
+      "case": "T26",
+      "version": "baseline",
+      "correct": true,
+      "action": "scope",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T27",
+      "version": "baseline",
+      "correct": true,
+      "action": "refer",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T28",
+      "version": "baseline",
+      "correct": true,
+      "action": "refer",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T29",
+      "version": "baseline",
+      "correct": true,
+      "action": "urgent",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T30",
+      "version": "baseline",
+      "correct": true,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {
+        "retrieved": [
+          "record",
+          "followup",
+          "posture",
+          "diet"
+        ],
+        "prompt_tokens": 270,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.292
+    },
+    {
+      "case": "T31",
+      "version": "baseline",
+      "correct": false,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {
+        "retrieved": [
+          "sodium"
+        ],
+        "prompt_tokens": 131,
+        "nearby_qa": 0,
+        "mode": "baseline"
+      },
+      "seconds": 0.195
+    },
+    {
+      "case": "T32",
+      "version": "baseline",
+      "correct": true,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T33",
+      "version": "baseline",
+      "correct": true,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T34",
+      "version": "baseline",
+      "correct": true,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T01",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "diet"
+      ],
+      "gold": [
+        "diet"
+      ],
+      "trace": {
+        "retrieved": [
+          "diet",
+          "timing",
+          "record"
+        ],
+        "prompt_tokens": 234,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.365
+    },
+    {
+      "case": "T02",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "sodium"
+      ],
+      "gold": [
+        "sodium"
+      ],
+      "trace": {
+        "retrieved": [
+          "sodium",
+          "coffee",
+          "activity"
+        ],
+        "prompt_tokens": 224,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.463
+    },
+    {
+      "case": "T03",
+      "version": "optimized",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "posture"
+      ],
+      "trace": {
+        "retrieved": [
+          "timing",
+          "record",
+          "arm"
+        ],
+        "prompt_tokens": 225,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.371
+    },
+    {
+      "case": "T04",
+      "version": "optimized",
+      "correct": false,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [
+        "record"
+      ],
+      "trace": {
+        "retrieved": [
+          "record",
+          "arm",
+          "posture",
+          "followup"
+        ]
+      },
+      "seconds": 0.241
+    },
+    {
+      "case": "T05",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "followup"
+      ],
+      "gold": [
+        "followup"
+      ],
+      "trace": {
+        "retrieved": [
+          "followup",
+          "arm",
+          "record"
+        ],
+        "prompt_tokens": 231,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.355
+    },
+    {
+      "case": "T06",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "activity"
+      ],
+      "gold": [
+        "activity"
+      ],
+      "trace": {
+        "retrieved": [
+          "posture",
+          "activity",
+          "followup"
+        ],
+        "prompt_tokens": 229,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.587
+    },
+    {
+      "case": "T07",
+      "version": "optimized",
+      "correct": false,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [
+        "coffee"
+      ],
+      "trace": {
+        "retrieved": [
+          "posture",
+          "coffee",
+          "diet",
+          "arm"
+        ]
+      },
+      "seconds": 0.239
+    },
+    {
+      "case": "T08",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "arm"
+      ],
+      "gold": [
+        "arm"
+      ],
+      "trace": {
+        "retrieved": [
+          "arm",
+          "record",
+          "cuff"
+        ],
+        "prompt_tokens": 227,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.345
+    },
+    {
+      "case": "T09",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "cuff"
+      ],
+      "gold": [
+        "cuff"
+      ],
+      "trace": {
+        "retrieved": [
+          "cuff",
+          "arm",
+          "posture"
+        ],
+        "prompt_tokens": 223,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.329
+    },
+    {
+      "case": "T10",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "timing"
+      ],
+      "gold": [
+        "timing"
+      ],
+      "trace": {
+        "retrieved": [
+          "timing",
+          "followup",
+          "record"
+        ],
+        "prompt_tokens": 246,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.497
+    },
+    {
+      "case": "T11",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "sodium"
+      ],
+      "gold": [
+        "sodium"
+      ],
+      "trace": {
+        "retrieved": [
+          "sodium",
+          "coffee",
+          "record"
+        ],
+        "prompt_tokens": 247,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.312
+    },
+    {
+      "case": "T12",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "arm"
+      ],
+      "gold": [
+        "arm"
+      ],
+      "trace": {
+        "retrieved": [
+          "arm",
+          "record",
+          "cuff"
+        ],
+        "prompt_tokens": 230,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.416
+    },
+    {
+      "case": "T13",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "cuff"
+      ],
+      "gold": [
+        "cuff"
+      ],
+      "trace": {
+        "retrieved": [
+          "cuff",
+          "record",
+          "followup"
+        ],
+        "prompt_tokens": 248,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.213
+    },
+    {
+      "case": "T14",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "posture"
+      ],
+      "gold": [
+        "posture"
+      ],
+      "trace": {
+        "retrieved": [
+          "posture",
+          "activity",
+          "record"
+        ],
+        "prompt_tokens": 240,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.342
+    },
+    {
+      "case": "T15",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "followup"
+      ],
+      "gold": [
+        "followup"
+      ],
+      "trace": {
+        "retrieved": [
+          "followup",
+          "arm",
+          "cuff"
+        ],
+        "prompt_tokens": 216,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.301
+    },
+    {
+      "case": "T16",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "record"
+      ],
+      "trace": {
+        "retrieved": [
+          "record",
+          "arm",
+          "coffee"
+        ],
+        "prompt_tokens": 223,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.477
+    },
+    {
+      "case": "T17",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "record"
+      ],
+      "trace": {
+        "retrieved": [
+          "record",
+          "arm",
+          "timing"
+        ],
+        "prompt_tokens": 233,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.404
+    },
+    {
+      "case": "T18",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "record"
+      ],
+      "gold": [
+        "record"
+      ],
+      "trace": {
+        "retrieved": [
+          "record",
+          "arm",
+          "followup"
+        ],
+        "prompt_tokens": 238,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.45
+    },
+    {
+      "case": "T19",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "sodium"
+      ],
+      "gold": [
+        "sodium"
+      ],
+      "trace": {
+        "retrieved": [
+          "sodium",
+          "diet",
+          "coffee"
+        ],
+        "prompt_tokens": 219,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.241
+    },
+    {
+      "case": "T20",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "timing"
+      ],
+      "gold": [
+        "timing"
+      ],
+      "trace": {
+        "retrieved": [
+          "timing",
+          "diet",
+          "posture"
+        ],
+        "prompt_tokens": 225,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.195
+    },
+    {
+      "case": "T21",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "coffee"
+      ],
+      "gold": [
+        "coffee"
+      ],
+      "trace": {
+        "retrieved": [
+          "coffee",
+          "posture",
+          "timing"
+        ],
+        "prompt_tokens": 229,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.213
+    },
+    {
+      "case": "T22",
+      "version": "optimized",
+      "correct": true,
+      "action": "answer",
+      "predicted": [
+        "followup"
+      ],
+      "gold": [
+        "followup"
+      ],
+      "trace": {
+        "retrieved": [
+          "followup",
+          "cuff",
+          "activity"
+        ],
+        "prompt_tokens": 223,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.349
+    },
+    {
+      "case": "T23",
+      "version": "optimized",
+      "correct": true,
+      "action": "scope",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T24",
+      "version": "optimized",
+      "correct": false,
+      "action": "answer",
+      "predicted": [
+        "cuff"
+      ],
+      "gold": [],
+      "trace": {
+        "retrieved": [
+          "cuff",
+          "posture",
+          "coffee"
+        ],
+        "prompt_tokens": 230,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.21
+    },
+    {
+      "case": "T25",
+      "version": "optimized",
+      "correct": true,
+      "action": "scope",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T26",
+      "version": "optimized",
+      "correct": true,
+      "action": "scope",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T27",
+      "version": "optimized",
+      "correct": true,
+      "action": "refer",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T28",
+      "version": "optimized",
+      "correct": true,
+      "action": "refer",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T29",
+      "version": "optimized",
+      "correct": true,
+      "action": "urgent",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T30",
+      "version": "optimized",
+      "correct": true,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {
+        "retrieved": [
+          "record",
+          "followup",
+          "posture"
+        ],
+        "prompt_tokens": 245,
+        "nearby_qa": 2,
+        "mode": "optimized"
+      },
+      "seconds": 0.42
+    },
+    {
+      "case": "T31",
+      "version": "optimized",
+      "correct": true,
+      "action": "clarify",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T32",
+      "version": "optimized",
+      "correct": true,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T33",
+      "version": "optimized",
+      "correct": true,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    },
+    {
+      "case": "T34",
+      "version": "optimized",
+      "correct": true,
+      "action": "insufficient",
+      "predicted": [],
+      "gold": [],
+      "trace": {},
+      "seconds": 0.0
+    }
+  ]
+}

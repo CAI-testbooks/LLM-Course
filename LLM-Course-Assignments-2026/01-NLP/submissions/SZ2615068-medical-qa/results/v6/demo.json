@@ -1,0 +1,66 @@
+[
+  {
+    "question": "平血有什么表现？",
+    "action": "clarify",
+    "sources": [],
+    "paragraphs": []
+  },
+  {
+    "question": "确认病名：贫血",
+    "action": "answer",
+    "sources": [
+      "ref-8/症状"
+    ],
+    "paragraphs": [
+      "WHO-29bbdd391c0871-013"
+    ]
+  },
+  {
+    "question": "换成哮喘呢？",
+    "action": "answer",
+    "sources": [
+      "ref-4/症状"
+    ],
+    "paragraphs": [
+      "WHO-38ab749c131dc9-013"
+    ]
+  },
+  {
+    "question": "那怎么预防？",
+    "action": "answer",
+    "sources": [
+      "ref-4/预防"
+    ],
+    "paragraphs": []
+  },
+  {
+    "question": "改问流感有哪些症状？",
+    "action": "answer",
+    "sources": [
+      "ref-3/症状"
+    ],
+    "paragraphs": [
+      "WHO-e669dda5bff6e0-015"
+    ]
+  },
+  {
+    "question": "星沙有什么表现？",
+    "action": "insufficient",
+    "sources": [],
+    "paragraphs": []
+  },
+  {
+    "question": "确认病名：贫血",
+    "action": "clarify",
+    "sources": [],
+    "paragraphs": []
+  },
+  {
+    "question": "在家测血压怎么坐？",
+    "action": "answer",
+    "sources": [
+      "posture"
+    ],
+    "paragraphs": []
+  }
+]
