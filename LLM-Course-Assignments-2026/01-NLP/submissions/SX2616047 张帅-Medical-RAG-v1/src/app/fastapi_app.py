@@ -1,4 +1,4 @@
-"""FastAPI 服务端与 SSE 流式接口封装。"""
+"""FastAPI 服务端与 SSE 流式接口封装（对应 T15，薄封装复用 RAGService）。"""
 
 from __future__ import annotations
 

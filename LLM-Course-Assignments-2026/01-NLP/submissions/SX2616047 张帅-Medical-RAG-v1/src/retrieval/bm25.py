@@ -1,4 +1,4 @@
-"""中文 Okapi BM25 稀疏检索模块（支持本地 JSON 持久化）。"""
+"""零依赖中文 Okapi BM25 稀疏检索模块（支持本地 JSON 持久化，对应 T12）。"""
 
 from __future__ import annotations
 

@@ -34,6 +34,9 @@ body {
   flex-direction: column;
 }
 
+/* ======================================================
+ * 全屏背景着色器层（MRI 断层等高线 + 双态光学显微粒子）
+ * ====================================================== */
 #bgFieldCanvas {
   position: fixed;
   inset: 0;
@@ -47,6 +50,9 @@ body {
   display: none;
 }
 
+/* ======================================================
+ * 无框线主空间：提问前居中舒展 -> 提问后双区自然展开
+ * ====================================================== */
 .workspace-grid {
   flex: 1;
   min-height: 0;
@@ -69,6 +75,9 @@ body.is-active .workspace-grid {
   position: relative;
 }
 
+/* ======================================================
+ * 艺术化主标题（提问前视觉中心 -> 提问后缩至左上角）
+ * ====================================================== */
 .hero-title-wrap {
   transform-origin: top left;
   will-change: transform;
@@ -166,6 +175,7 @@ body.is-landing .hero-brand {
   color: var(--ink-muted);
 }
 
+/* 对话态左上角紧凑标题 */
 body.is-active .hero-brand {
   display: flex;
   align-items: center;
@@ -201,6 +211,9 @@ body.is-active .telemetry-chip {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ======================================================
+ * 无框线纯净对话流
+ * ====================================================== */
 .messages {
   display: none;
   flex: 1;
@@ -289,6 +302,7 @@ body.is-active .messages {
   color: var(--ink-secondary);
 }
 
+/* 正文胶片靶点胶囊 [⊕1] */
 .cite-anchor {
   display: inline-flex;
   align-items: center;
@@ -315,6 +329,9 @@ body.is-active .messages {
   transform: translateY(-1px);
 }
 
+/* ======================================================
+ * 悬浮圆角胶囊输入框（开屏正下方 -> 对话态左下方）
+ * ====================================================== */
 .composer-dock {
   transform-origin: top left;
   will-change: transform;
@@ -434,6 +451,9 @@ body.is-landing .examples-row {
   transform: translateY(-1px);
 }
 
+/* ======================================================
+ * 右栏：上方观片堆叠区 + 右下方嵌入式 3D 出片口
+ * ====================================================== */
 .cartridge-zone {
   display: flex;
   flex-direction: column;
@@ -518,6 +538,7 @@ body.is-active .cartridge-zone {
   display: none;
 }
 
+/* 观片堆叠台：底缘通过 --slot-inset 精准贴合下方 3D 出片口狭缝裁切线 */
 .film-lightbox {
   position: relative;
   flex: 1;
@@ -541,6 +562,7 @@ body.is-active .cartridge-zone {
   line-height: 1.75;
 }
 
+/* 右下方嵌入式 3D 出片口容器 */
 .cartridge-dock {
   position: relative;
   height: 176px;
@@ -561,6 +583,7 @@ body.is-active .cartridge-zone {
   border-radius: 18px 18px 0 0;
 }
 
+/* 狭缝前唇物理压条遮罩与内腔吐片扫描光 */
 .cartridge-lip-mask {
   position: absolute;
   left: var(--slot-left, 44px);
@@ -603,6 +626,9 @@ body.is-active .cartridge-zone {
   box-shadow: 0 0 14px rgba(245, 158, 11, 0.8);
 }
 
+/* ======================================================
+ * 70mm 拟物胶片叠放与展开视图
+ * ====================================================== */
 .film-tray {
   display: flex;
   flex-direction: column;
@@ -639,6 +665,7 @@ body.is-active .cartridge-zone {
   animation-delay: var(--eject-delay, 0ms);
 }
 
+/* 自下而上从 3D 出片狭缝顶出并显影定影 */
 @keyframes film-eject-up {
   0% {
     opacity: 0.25;
@@ -657,6 +684,7 @@ body.is-active .cartridge-zone {
   }
 }
 
+/* 堆叠态：拟物负间距叠放，每张露出顶部编号条与首行摘要 */
 .film-tray.is-stacked .film-card + .film-card {
   margin-top: -54px;
 }
@@ -668,6 +696,7 @@ body.is-active .cartridge-zone {
     inset 0 0 26px rgba(20, 184, 166, 0.08);
 }
 
+/* 堆叠态悬停抽片微抬 */
 .film-tray.is-stacked .film-card:hover:not(.is-active) {
   transform: translate3d(0, -14px, 0) rotate(0deg) scale(1.018);
   z-index: 12;
@@ -680,6 +709,7 @@ body.is-active .cartridge-zone {
   margin-top: -32px;
 }
 
+/* 堆叠态激活卡片：完全抽出、摆正置顶并让出下方空间 */
 .film-tray.is-stacked .film-card.is-active {
   margin-top: 6px;
   margin-bottom: 10px;
@@ -689,6 +719,7 @@ body.is-active .cartridge-zone {
   margin-top: 8px;
 }
 
+/* 铺开态：减轻倾角，清晰平铺所有胶片 */
 .film-tray.is-expanded .film-card {
   transform: translate3d(0, 0, 0) rotate(calc(var(--tilt, 0deg) * 0.22));
 }
@@ -700,6 +731,7 @@ body.is-active .cartridge-zone {
     0 0 0 1px rgba(45, 212, 191, 0.5);
 }
 
+/* 胶片内层核磁断层背光透视纹理 */
 .film-card::before {
   content: "";
   position: absolute;
@@ -710,6 +742,7 @@ body.is-active .cartridge-zone {
   pointer-events: none;
 }
 
+/* 双侧 70mm 真实透光齿孔 */
 .film-sprocket {
   position: absolute;
   top: 10px;
@@ -803,6 +836,7 @@ body.is-active .cartridge-zone {
   color: rgba(245, 158, 11, 0.78);
 }
 
+/* 拒答过曝废片（Amber Overexposed Rejection Film） */
 .film-card.is-rejected {
   background: linear-gradient(155deg, rgba(64, 30, 12, 0.94), rgba(34, 16, 8, 0.96));
   box-shadow: 0 14px 30px rgba(180, 83, 9, 0.22), inset 0 0 32px rgba(245, 158, 11, 0.18);
@@ -869,6 +903,9 @@ body.is-active .cartridge-zone {
   transform: translate(-50%, -50%);
 }
 
+/* ======================================================
+ * 底部无框极淡医疗安全免责声明 & 轻量粒子连线靶标浮层
+ * ====================================================== */
 .disclaimer-foot {
   position: relative;
   z-index: 2;

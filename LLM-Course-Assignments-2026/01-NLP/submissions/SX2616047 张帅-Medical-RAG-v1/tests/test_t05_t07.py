@@ -1,4 +1,4 @@
-"""离线单元测试（RAGService、评测指标计算与 Gradio 界面构建）。"""
+"""T05-T07 离线单元测试（RAGService、评测指标计算与 Gradio 界面构建）。"""
 
 import json
 import tempfile

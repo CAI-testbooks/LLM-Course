@@ -1,4 +1,4 @@
-"""自动化评测运行脚本。"""
+"""自动化评测运行脚本（对应 T07 / 各版本迭代对比）。"""
 
 from __future__ import annotations
 

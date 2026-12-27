@@ -1,4 +1,4 @@
-"""核心能力单元测试（Query 改写、>32k 上下文预算、引用真实性与拒答守卫）。"""
+"""V1 核心能力单元测试（T08 Query 改写、T09 >32k 上下文预算、T10 引用真实性与拒答守卫）。"""
 
 import unittest
 from unittest.mock import MagicMock

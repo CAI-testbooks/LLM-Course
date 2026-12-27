@@ -1,4 +1,4 @@
-"""多轮对话 Query 改写模块。"""
+"""多轮对话 Query 改写模块（对应 T08）。"""
 
 from __future__ import annotations
 

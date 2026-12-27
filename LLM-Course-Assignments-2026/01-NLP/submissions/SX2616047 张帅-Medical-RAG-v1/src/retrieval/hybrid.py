@@ -1,4 +1,4 @@
-"""混合检索（BM25 + Dense RRF 融合）与可选 Cross-Encoder 重排模块。"""
+"""混合检索（BM25 + Dense RRF 融合）与可选 Cross-Encoder 重排模块（对应 T12）。"""
 
 from __future__ import annotations
 

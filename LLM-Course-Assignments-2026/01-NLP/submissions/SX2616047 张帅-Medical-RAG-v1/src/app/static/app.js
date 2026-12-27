@@ -33,6 +33,7 @@ let maxContextTokens = 65536;
 let minSimilarityScore = 0.2;
 let turnCounter = 0;
 
+/** @type {Record<string, any>} */
 const turnResponses = {};
 let activeTurnId = null;
 let lockedAnchorEl = null;
@@ -42,6 +43,7 @@ let ejectResetTimer = null;
 let linkTrackRaf = null;
 let linkBoostUntil = 0;
 
+// 复用轻量浮层节点，避免每帧重建 DOM
 const linkStartNode = document.createElement("div");
 linkStartNode.className = "link-node-start";
 const linkEndNode = document.createElement("div");
@@ -86,6 +88,7 @@ function runFlipTransition(mutateDomFn) {
 
     const dx = f.left - l.left;
     const dy = f.top - l.top;
+    // 标题块保持等比例缩放，避免文字拉扁；输入栏保持平滑位移动效
     const scaleX = el === heroTitleWrap ? f.width / l.width : 1;
     const scaleY = el === heroTitleWrap ? f.width / l.width : 1;
 

@@ -1,4 +1,11 @@
-// Three.js WebGL 断层等高线与粒子背景渲染组件
+/**
+ * 全屏医学光学显微粒子与断层等高线背景着色器引擎（Three.js WebGL）
+ * 特性：
+ * 1. 极淡 MRI 断层等高线背景场（随鼠标移动产生轻微光学透镜折射，无脉搏横扫波）
+ * 2. 双态显微示踪粒子场：常态按伪 Curl 场缓慢漂浮并响应平滑液面涟漪；
+ *    悬停或锁定引用锚点时，约 115 颗可征召粒子缓缓收敛为通透的三次贝塞尔流动光束
+ * 3. 适配暖象牙白高调底色（NormalBlending，不发白消失），支持状态联动与降级保护
+ */
 
 import * as THREE from "/static/vendor/three.module.min.js";
 
@@ -68,13 +75,15 @@ const CONTOUR_FRAGMENT_SHADER = /* glsl */ `
     float scale = 270.0;
     vec2 p = vPixelPos / scale;
 
-      vec2 dm = vPixelPos - uMouse;
+    // 鼠标周围光学透镜微折射偏移
+    vec2 dm = vPixelPos - uMouse;
     float distM = length(dm);
     float lens = exp(-(distM * distM) / 29000.0) * uMouseActive;
     vec2 dirM = dm / max(distM, 1.0);
     vec2 warpedP = p - dirM * lens * 0.075;
 
-      float rippleGlow = 0.0;
+    // 鼠标波动涟漪引起的平滑单峰外推等高线扰动
+    float rippleGlow = 0.0;
     for (int i = 0; i < ${MAX_RIPPLES}; i++) {
       vec4 rp = uRipples[i];
       if (rp.w > 0.001) {
@@ -94,7 +103,8 @@ const CONTOUR_FRAGMENT_SHADER = /* glsl */ `
     float t = uTime * (1.0 + uModeWeights.y * 0.25 + uModeWeights.z * 0.35);
     float f = sampleSliceField(warpedP, t);
 
-      float eps = 0.006;
+    // 解析梯度估算实现无 fwidth 抗锯齿断层等高线
+    float eps = 0.006;
     float fx = sampleSliceField(warpedP + vec2(eps, 0.0), t);
     float fy = sampleSliceField(warpedP + vec2(0.0, eps), t);
     vec2 gradP = vec2(fx - f, fy - f) / eps;
@@ -111,7 +121,8 @@ const CONTOUR_FRAGMENT_SHADER = /* glsl */ `
     float majorPxDist = majorDist / max(dvPerPx * 0.3333, 0.0008);
     float majorLine = 1.0 - smoothstep(0.65, 2.0, majorPxDist);
 
-      vec2 gridCell = mod(vPixelPos + 72.0, 144.0) - 72.0;
+    // 光学显微十字校准刻度（每 144px 极细微十字星）
+    vec2 gridCell = mod(vPixelPos + 72.0, 144.0) - 72.0;
     float crossH = step(abs(gridCell.x), 3.6) * (1.0 - smoothstep(0.4, 1.2, abs(gridCell.y)));
     float crossV = step(abs(gridCell.y), 3.6) * (1.0 - smoothstep(0.4, 1.2, abs(gridCell.x)));
     float reticle = clamp(crossH + crossV, 0.0, 1.0);
@@ -178,14 +189,16 @@ const PARTICLE_VERTEX_SHADER = /* glsl */ `
     float speedMul = 1.0 + uModeWeights.y * 0.25 + uModeWeights.z * 0.35;
     float t = uTime * speedMul * aStyle.z * uMotionScale;
 
-      vec2 drift = vec2(
+    // 舒缓伪 Curl 多频漂浮
+    vec2 drift = vec2(
       sin(t * 0.18 + phase + home.y * 0.0085) * 7.5 + cos(t * 0.10 + home.x * 0.006) * 3.8,
       cos(t * 0.16 + phase * 1.3 + home.x * 0.008) * 7.5 + sin(t * 0.11 - home.y * 0.006) * 3.8
     ) * (0.45 + 0.55 * aStyle.y);
 
     vec2 bgPos = home + drift;
 
-      vec2 toP = bgPos - uMouse;
+    // 鼠标柔和微斥力与低通滤波切向旋涡
+    vec2 toP = bgPos - uMouse;
     float distM = length(toP);
     float mouseRadius = 135.0;
     if (distM < mouseRadius && uMouseActive > 0.01) {
@@ -198,7 +211,8 @@ const PARTICLE_VERTEX_SHADER = /* glsl */ `
       bgPos += swirl * smoothFalloff * (3.5 + velMag * 4.5) * uMouseActive * uMotionScale;
     }
 
-      float rippleGlow = 0.0;
+    // 平滑单峰外推液面波（无高频正弦抽搐）
+    float rippleGlow = 0.0;
     for (int i = 0; i < ${MAX_RIPPLES}; i++) {
       vec4 rp = uRipples[i];
       if (rp.w > 0.001) {
@@ -216,7 +230,8 @@ const PARTICLE_VERTEX_SHADER = /* glsl */ `
       }
     }
 
-      float w = 0.0;
+    // 双态汇聚：被征召粒子缓缓收敛至通透的三次贝塞尔微粒流
+    float w = 0.0;
     float curveFade = 1.0;
     float envelope = 1.0;
     vec2 finalPos = bgPos;
@@ -283,10 +298,10 @@ const PARTICLE_FRAGMENT_SHADER = /* glsl */ `
 
     float shapeAlpha = mix(softCircle + core * 0.5, max(softCircle * 0.75, crossSpark), vCrossShape);
 
-    vec3 deepTeal = vec3(0.059, 0.463, 0.431);
-    vec3 brightTeal = vec3(0.078, 0.722, 0.651);
-    vec3 warmStone = vec3(0.471, 0.443, 0.424); 
-    vec3 warmAmber = vec3(0.851, 0.467, 0.024); 
+    vec3 deepTeal = vec3(0.059, 0.463, 0.431);   // #0f766e
+    vec3 brightTeal = vec3(0.078, 0.722, 0.651); // #14b8a6
+    vec3 warmStone = vec3(0.471, 0.443, 0.424);  // #78716c
+    vec3 warmAmber = vec3(0.851, 0.467, 0.024);  // #d97706
 
     vec3 freeCol = deepTeal;
     if (vColorType > 0.94) {
@@ -311,6 +326,9 @@ const PARTICLE_FRAGMENT_SHADER = /* glsl */ `
 `;
 
 export class MedicalParticleField {
+  /**
+   * @param {HTMLCanvasElement} canvas
+   */
   constructor(canvas) {
     this.canvas = canvas;
     this.renderer = null;
@@ -422,6 +440,7 @@ export class MedicalParticleField {
     const styles = new Float32Array(total * 3);
     const linkMeta = new Float32Array(total * 3);
 
+    // 38x38 抖动分层网格，保证全屏分布均匀无聚团
     const cols = 38;
     const rows = Math.ceil(total / cols);
     const gridCoords = [];
@@ -574,6 +593,9 @@ export class MedicalParticleField {
     this._resize();
   }
 
+  /**
+   * @param {"idle"|"scanning"|"ejecting"|"refused"} nextMode
+   */
   setMode(nextMode) {
     this.mode = nextMode;
     if (nextMode === "scanning") {
@@ -588,6 +610,12 @@ export class MedicalParticleField {
     }
   }
 
+  /**
+   * 注入坐标波纹（入参为视口 DOM 坐标）
+   * @param {number} clientX
+   * @param {number} clientY
+   * @param {number} strength
+   */
   triggerRipple(clientX, clientY, strength = 1.0) {
     if (!this.renderer || this.reducedMotion) return;
     const glX = clientX;
@@ -596,6 +624,13 @@ export class MedicalParticleField {
     this._rippleCursor = (this._rippleCursor + 1) % MAX_RIPPLES;
   }
 
+  /**
+   * 设置或释放动态粒子汇聚连线目标（坐标均为 DOM client 像素）
+   * @param {{x: number, y: number}|null} p0
+   * @param {{x: number, y: number}|null} p3
+   * @param {boolean} active
+   * @param {number|null} gutterX
+   */
   setLinkTarget(p0, p3, active, gutterX = null) {
     if (!active || !p0 || !p3) {
       this.targetLinkStrength = 0.0;

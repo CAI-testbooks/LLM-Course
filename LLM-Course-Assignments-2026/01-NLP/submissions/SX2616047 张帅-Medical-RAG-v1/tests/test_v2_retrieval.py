@@ -1,4 +1,4 @@
-"""检索与重排模块单元测试（BM25、Hybrid RRF、Reranker）。"""
+"""V2 检索与重排模块单元测试（T11-T12：BM25、Hybrid RRF、Reranker）。"""
 
 import tempfile
 import unittest

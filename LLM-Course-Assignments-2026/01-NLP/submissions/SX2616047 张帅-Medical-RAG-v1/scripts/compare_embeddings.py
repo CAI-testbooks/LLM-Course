@@ -1,4 +1,4 @@
-"""Embedding 模型升级与云端对比实验脚本。
+"""Embedding 模型升级与云端对比实验脚本（对应 T11）。
 
 在同一组可控语料与评测集上对比：
 1. 本地轻量 Xenova/bge-small-zh-v1.5 (512-dim ONNX)
@@ -75,7 +75,7 @@ def _eval_embedder(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="对比本地与云端 Embedding 检索表现")
+    parser = argparse.ArgumentParser(description="对比本地与云端 Embedding 检索表现（T11）")
     parser.add_argument("--kb-limit", type=int, default=300, help="对比实验抽样知识库条数（兼顾云端免费额度）")
     parser.add_argument("--query-limit", type=int, default=30, help="领域内测试查询条数")
     parser.add_argument("--ood-limit", type=int, default=20, help="域外测试查询条数")

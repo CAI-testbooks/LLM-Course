@@ -25,5 +25,9 @@ uvicorn>=0.30.0
 httpx>=0.27.0
 gradio>=4.40.0
 
-# Testing
+# Visualization & Testing
+matplotlib>=3.8.0
 pytest>=8.0.0
+
+# Optional: Apple Silicon Local MLX Fine-tuning & Serving (V3)
+# mlx-lm>=0.32.0

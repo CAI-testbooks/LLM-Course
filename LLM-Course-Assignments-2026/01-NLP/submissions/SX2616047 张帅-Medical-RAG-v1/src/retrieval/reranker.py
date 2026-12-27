@@ -1,4 +1,4 @@
-"""Cross-Encoder 重排（Reranker）抽象与本地 ONNX 实现。"""
+"""Cross-Encoder 重排（Reranker）抽象与本地 ONNX 实现（对应 T12）。"""
 
 from __future__ import annotations
 

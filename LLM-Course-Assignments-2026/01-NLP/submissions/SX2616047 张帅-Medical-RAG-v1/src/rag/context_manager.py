@@ -1,4 +1,4 @@
-"""长上下文（>32k tokens）预算管理与对话历史规范化模块。"""
+"""长上下文（>32k tokens）预算管理与对话历史规范化模块（对应 T09）。"""
 
 from __future__ import annotations
 

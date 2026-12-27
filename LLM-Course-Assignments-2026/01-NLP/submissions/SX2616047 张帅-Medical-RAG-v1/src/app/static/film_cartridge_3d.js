@@ -1,4 +1,11 @@
-// Three.js 3D 医疗光学胶片出片口渲染组件
+/**
+ * Three.js 右下方嵌入式 3D 医疗光学胶片出片口（Recessed Optical Cartridge Dispenser）
+ * 特性：
+ * 1. 程序化摄影棚柔光环境贴图（PMREMGenerator），赋予拉丝铝合金、镀铬滚轴与蓝宝石玻璃真实高光
+ * 2. 微俯视近景特写取景：机身下半部自然沉入视口底边裁切，仅露出斜切机头、导片槽、防漏光毛毡唇口、
+ *    双镀铬滚花滚轴、内腔扫描光栅、动态曝光计数窗（CanvasTexture）与微米沉头螺丝
+ * 3. 移除独立 3D 假舌片，暴露 getSlotMetrics() 精确投影狭缝像素坐标，实现 DOM 胶片卡片物理咬合吐片
+ */
 
 import * as THREE from "/static/vendor/three.module.min.js";
 
@@ -30,6 +37,7 @@ function createBrushedMetalMaps() {
     rCtx.fillRect(0, y, w, 1);
   }
 
+  // 叠加少量微米级水平拉丝细痕
   for (let i = 0; i < 420; i += 1) {
     const x = Math.random() * w;
     const y = Math.random() * h;
@@ -61,10 +69,12 @@ function createNameplateTexture() {
   ctx.fillStyle = "#22262c";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+  // 细微边框刻线
   ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
   ctx.lineWidth = 2;
   ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
 
+  // 左侧青色医疗光学徽标色块
   ctx.fillStyle = "#0f766e";
   ctx.fillRect(26, 36, 12, 56);
   ctx.fillStyle = "#14b8a6";
@@ -103,6 +113,9 @@ function createRoundedRectShape(width, height, radius) {
 }
 
 export class FilmCartridge3D {
+  /**
+   * @param {HTMLCanvasElement} canvas
+   */
   constructor(canvas) {
     this.canvas = canvas;
     this.state = "idle"; // idle | scanning | ejecting | refused
@@ -303,6 +316,7 @@ export class FilmCartridge3D {
       metalness: 0.06,
     });
 
+    // 1. CNC 倒角拉丝铝合金主机身（下半部分延伸至画布底边之外形成嵌入式特写）
     const bodyShape = createRoundedRectShape(4.65, 3.20, 0.22);
     const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
       depth: 1.56,
@@ -319,6 +333,7 @@ export class FilmCartridge3D {
     bodyMesh.receiveShadow = true;
     root.add(bodyMesh);
 
+    // 2. 顶部双段式阳极氧化压板，夹出深邃真实的出片狭缝通道（z = 0.14）
     const rearCowlShape = createRoundedRectShape(4.12, 0.74, 0.09);
     const rearCowlGeo = new THREE.ExtrudeGeometry(rearCowlShape, {
       depth: 0.12,
@@ -335,6 +350,7 @@ export class FilmCartridge3D {
     rearCowl.receiveShadow = true;
     root.add(rearCowl);
 
+    // 顶部后护板丝印铭牌
     const nameplate = new THREE.Mesh(
       new THREE.PlaneGeometry(2.5, 0.36),
       new THREE.MeshStandardMaterial({
@@ -347,6 +363,7 @@ export class FilmCartridge3D {
     nameplate.position.set(-0.32, 0.96, -0.44);
     root.add(nameplate);
 
+    // 顶部前导唇压条（略低，便于俯视看清狭缝与双滚轴）
     const frontLipShape = createRoundedRectShape(4.12, 0.44, 0.08);
     const frontLipGeo = new THREE.ExtrudeGeometry(frontLipShape, {
       depth: 0.09,
@@ -363,6 +380,7 @@ export class FilmCartridge3D {
     frontLip.receiveShadow = true;
     root.add(frontLip);
 
+    // 3. 出片狭缝内腔、防漏光毛毡唇口、双镀铬滚轴与内腔扫描灯条
     const slotThroat = new THREE.Mesh(
       new THREE.BoxGeometry(3.86, 0.24, 0.26),
       new THREE.MeshBasicMaterial({ color: 0x040608 })
@@ -386,6 +404,7 @@ export class FilmCartridge3D {
     this.rollerFront.position.set(0, 0.78, 0.205);
     root.add(this.rollerFront);
 
+    // 出片狭缝内腔扫描光栅条
     this.slotGlowMat = new THREE.MeshStandardMaterial({
       color: 0x99f6e4,
       emissive: 0x14b8a6,
@@ -400,6 +419,7 @@ export class FilmCartridge3D {
     this.slotGlowLight.position.set(0, 0.88, 0.15);
     root.add(this.slotGlowLight);
 
+    // 4. 倾斜前脸仪表板（加大倾角以迎合俯视特写机位，清晰呈现状态灯与曝光计数窗）
     const facePlate = new THREE.Mesh(new THREE.BoxGeometry(4.12, 0.66, 0.08), frontBezelMat);
     facePlate.position.set(0, 0.36, 0.93);
     facePlate.rotation.x = -0.26;
@@ -407,6 +427,7 @@ export class FilmCartridge3D {
     facePlate.receiveShadow = true;
     root.add(facePlate);
 
+    // 4a. 蓝宝石玻璃状态灯珠
     this.ledMat = new THREE.MeshPhysicalMaterial({
       color: 0xf8fafc,
       emissive: 0x94a3b8,
@@ -430,11 +451,13 @@ export class FilmCartridge3D {
     this.ledLight.position.set(-1.66, 0.42, 1.16);
     root.add(this.ledLight);
 
+    // 4b. 前脸中心刻线饰条
     const centerGroove = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.034, 0.03), anodizedDarkMat);
     centerGroove.position.set(-0.22, 0.36, 0.968);
     centerGroove.rotation.x = -0.26;
     root.add(centerGroove);
 
+    // 4c. 复古机械曝光计数窗（EXP 00）
     this.counterCanvas = document.createElement("canvas");
     this.counterCanvas.width = 256;
     this.counterCanvas.height = 112;
@@ -471,6 +494,7 @@ export class FilmCartridge3D {
     counterGlass.rotation.x = -0.26;
     root.add(counterGlass);
 
+    // 5. 四颗微米级不锈钢沉头螺丝
     const screwOffsets = [
       [-1.90, 0.94, -0.68],
       [1.90, 0.94, -0.68],
@@ -483,6 +507,7 @@ export class FilmCartridge3D {
       root.add(screw);
     });
 
+    // 6. 两侧防滑橡胶护片与右侧精密滚花卷片拨轮
     const gripGeo = new THREE.BoxGeometry(0.12, 3.00, 1.38);
     const leftGrip = new THREE.Mesh(gripGeo, gripMat);
     leftGrip.position.set(-2.38, -0.78, 0);
@@ -509,6 +534,7 @@ export class FilmCartridge3D {
     this.knobGroup = knobGroup;
     root.add(knobGroup);
 
+    // 7. 狭缝口投影锚点（用于 DOM 胶片卡片与 3D 狭缝精密对齐）
     this.slotCenterAnchor = new THREE.Object3D();
     this.slotCenterAnchor.position.set(0, 0.86, 0.18);
     root.add(this.slotCenterAnchor);
@@ -630,6 +656,7 @@ export class FilmCartridge3D {
     const aspect = width / height;
     this.camera.aspect = aspect;
 
+    // 沿固定俯视角单位向量按前端面水平可见视宽自适应距离，保证左右两侧及拨轮完整入框
     this._applyCameraFraming(aspect);
     this.camera.updateProjectionMatrix();
   }
@@ -638,6 +665,11 @@ export class FilmCartridge3D {
     this._resize();
   }
 
+  /**
+   * 更新机械曝光计数窗显示
+   * @param {number} count
+   * @param {boolean} isRefused
+   */
   setFrameCount(count, isRefused = false) {
     this.counterRefused = Boolean(isRefused);
     if (isRefused) {
@@ -649,6 +681,9 @@ export class FilmCartridge3D {
     this._redrawCounterTexture();
   }
 
+  /**
+   * 投影 3D 出片狭缝到当前 canvas 像素坐标，供上方 DOM 观片区精确咬合对齐
+   */
   getSlotMetrics() {
     if (!this.camera || !this.scene || !this.slotCenterAnchor) {
       return {
@@ -689,6 +724,9 @@ export class FilmCartridge3D {
     };
   }
 
+  /**
+   * @param {"idle"|"scanning"|"ejecting"|"refused"} nextState
+   */
   setState(nextState) {
     this.state = nextState;
     if (nextState === "refused") {
@@ -764,6 +802,7 @@ export class FilmCartridge3D {
 
     this.pulseAmount *= Math.exp(-dt * 5.0);
 
+    // 保持极克制微视差，确保 3D 狭缝与水平 DOM 胶片严格平齐
     const targetRotY = this.pointer.x * 0.032;
     const targetRotX = this.pointer.y * 0.022;
     const k = 1.0 - Math.exp(-dt * 6.5);

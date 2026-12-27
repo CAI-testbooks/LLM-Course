@@ -1,4 +1,4 @@
-"""长上下文（>32k tokens）专项压力测试脚本。"""
+"""长上下文（>32k tokens）专项压力测试脚本（对应 T09）。"""
 
 from __future__ import annotations
 

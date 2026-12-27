@@ -1,4 +1,4 @@
-"""FastAPI 服务端与 SSE 流式接口单元测试。"""
+"""T15 FastAPI 服务端与 SSE 流式接口单元测试。"""
 
 import json
 import unittest
