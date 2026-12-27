@@ -6,7 +6,7 @@
 提交人　SZ2615068 冒鑫焱<br>
 小组成员　SZ2615068 冒鑫焱 / SZ2615067 高子豪 / SX2615016 张慧垄 / SZ2615044 李传良
 
-[最终报告 · Markdown](../SZ2615068-冒鑫焱-01-NLP.md) · [最终报告 · PDF](../SZ2615068-冒鑫焱-01-NLP.pdf) · [第六轮实验记录](../SZ2615068-冒鑫焱-01-NLP-第六次迭代.md) · [六轮记录](../SZ2615068-冒鑫焱-01-NLP-迭代日志.md) · [演示视频](./results/v6/demo.webm) · [逐题对照](./results/v6/report.html)
+[最终作业 #233](https://github.com/CAI-testbooks/LLM-Course/pull/233) · [最终报告 · Markdown](../SZ2615068-冒鑫焱-01-NLP.md) · [最终报告 · PDF](../SZ2615068-冒鑫焱-01-NLP.pdf) · [第六轮实验记录](../SZ2615068-冒鑫焱-01-NLP-第六次迭代.md) · [六轮记录](../SZ2615068-冒鑫焱-01-NLP-迭代日志.md) · [演示视频](./results/v6/demo.webm) · [逐题对照](./results/v6/report.html)
 
 [本机运行步骤](#在本机运行)包括 Python 依赖、数据准备、建库、模型服务和 FastAPI。启动后打开 [问答页面](http://127.0.0.1:8000/) 或 [第六轮评测](http://127.0.0.1:8000/evaluation)。仅限课程演示，具体诊断、检查和用药由医生判断。
 
@@ -50,7 +50,7 @@ node check.cjs
 提交人　SX2615016 张慧垄<br>
 小组成员　冒鑫焱、高子豪、张慧垄、李传良
 
-[第五次迭代报告](../SZ2615068-冒鑫焱-01-NLP-第五次迭代.md) · [张慧垄的实验记录](../SX2615016-张慧垄-01-NLP.md) · [39 秒演示](./results/v5/demo.webm) · [交互评测（下载打开）](./results/v5/report.html) · [课程主作业 #136](https://github.com/CAI-testbooks/LLM-Course/pull/136)
+[第五次迭代报告](../SZ2615068-冒鑫焱-01-NLP-第五次迭代.md) · [张慧垄的实验记录](../SX2615016-张慧垄-01-NLP.md) · [39 秒演示](./results/v5/demo.webm) · [交互评测（下载打开）](./results/v5/report.html) · [课程进度 #136](https://github.com/CAI-testbooks/LLM-Course/pull/136)
 
 输入“流型感冒有什么表现？”，选择“流行性感冒”，再问“那怎么预防？”。系统会先确认病名，再分别检索症状和预防依据。若选项都不对，点击“都不是”重新输入。正确的病名和常用别名无需多点一次。
 
@@ -93,7 +93,7 @@ node check.cjs
 提交人　SZ2615044 李传良<br>
 小组成员　冒鑫焱、高子豪、张慧垄、李传良
 
-[小组第四版报告](../SZ2615068-冒鑫焱-01-NLP-第四次迭代.md) · [组员个人报告](../SZ2615044-李传良-01-NLP.md) · [交互对照页（下载后打开）](./results/team-v4-report.html) · [运行 Demo](#在本机运行) · [课程主作业 #136](https://github.com/CAI-testbooks/LLM-Course/pull/136)
+[小组第四版报告](../SZ2615068-冒鑫焱-01-NLP-第四次迭代.md) · [组员个人报告](../SZ2615044-李传良-01-NLP.md) · [交互对照页（下载后打开）](./results/team-v4-report.html) · [运行 Demo](#在本机运行) · [课程进度 #136](https://github.com/CAI-testbooks/LLM-Course/pull/136)
 
 先问“普通感冒和流感有什么区别？”，再问“那它有哪些症状？”。系统会请你选一个病名。点击“我指的是流行性感冒”，它会接着查症状，并在右侧给出这次用到的依据。也可以直接问“前者有啥症状，后者咋预防？”。
 
@@ -182,10 +182,10 @@ Copy-Item -LiteralPath .cache/semantic/knowledge.sqlite,.cache/semantic/bge-smal
 ## 代码与 Demo
 
 - 目标代码仓库　[CAI-testbooks/LLM-Course](https://github.com/CAI-testbooks/LLM-Course)，目标分支为 `main`。
-- 提交代码仓库　[mao04-min/LLM-Course](https://github.com/mao04-min/LLM-Course)，作业分支为 `nlp/sz2615068-medical-qa`。
+- 提交代码仓库　[mao04-min/LLM-Course](https://github.com/mao04-min/LLM-Course)，作业分支为 `final/sz2615068-medical-rag`。
 - 独立项目仓库　[mao04-min/medical-rag-qa](https://github.com/mao04-min/medical-rag-qa)
-- 课程 PR　[CAI-testbooks/LLM-Course #136](https://github.com/CAI-testbooks/LLM-Course/pull/136) · [查看代码改动](https://github.com/CAI-testbooks/LLM-Course/pull/136/files)
-- 本次代码目录　[LLM-Course-Assignments-2026/01-NLP/submissions/SZ2615068-medical-qa/](https://github.com/mao04-min/LLM-Course/tree/nlp/sz2615068-medical-qa/LLM-Course-Assignments-2026/01-NLP/submissions/SZ2615068-medical-qa)
+- 课程 PR　[最终作业 #233](https://github.com/CAI-testbooks/LLM-Course/pull/233) · [查看完整改动](https://github.com/CAI-testbooks/LLM-Course/pull/233/files) · [前五轮进度 #136](https://github.com/CAI-testbooks/LLM-Course/pull/136)
+- 本次代码目录　[LLM-Course-Assignments-2026/01-NLP/submissions/SZ2615068-medical-qa/](https://github.com/mao04-min/LLM-Course/tree/final/sz2615068-medical-rag/LLM-Course-Assignments-2026/01-NLP/submissions/SZ2615068-medical-qa)
 - Demo　按 README 启动模型和 FastAPI 后，在本机访问 [http://127.0.0.1:8000](http://127.0.0.1:8000/)。[运行说明](./README.md#在本机运行)
 - Demo 截图　[中文文献查阅](./results/library-demo.png) · [连续追问](./results/iteration-demo.png) · [一次提问分项引用](./results/iteration-multi.png) · [模拟门诊原文定位](./results/fusion-demo.png)
 - 报告　[SZ2615068-冒鑫焱-01-NLP.md](../SZ2615068-冒鑫焱-01-NLP.md)
@@ -407,4 +407,4 @@ git -C ../medical-rag-baseline checkout --detach 220c4ba37068cd4b6346f992ab7eb96
 
 原始压缩包、数据库、模型权重和运行器存放在 `.cache/`，可按上面的脚本重建。实验报告与迭代日志位于上一级 submissions 目录。[查看报告](../SZ2615068-冒鑫焱-01-NLP.md)
 
-课程作业的更新沿用 [PR #136](https://github.com/CAI-testbooks/LLM-Course/pull/136)，无需另开 PR。
+最终提交见 [最终作业 #233](https://github.com/CAI-testbooks/LLM-Course/pull/233)。[前五轮进度 #136](https://github.com/CAI-testbooks/LLM-Course/pull/136) 保留开发记录，前两轮报告另见 [#153](https://github.com/CAI-testbooks/LLM-Course/pull/153)。
