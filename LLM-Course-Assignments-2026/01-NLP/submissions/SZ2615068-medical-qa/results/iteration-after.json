@@ -1,0 +1,6333 @@
+{
+  "index": {
+    "guide": 60,
+    "qa": 30000
+  },
+  "conversations": {
+    "metrics": {
+      "n": 60,
+      "correct": 60,
+      "followups": 48,
+      "followups_correct": 48,
+      "citation_f1": 1.0,
+      "unsupported": 0,
+      "assertions": 52,
+      "unanswerable_with_citation": 0,
+      "average_answer_chars": 81.4
+    },
+    "turns": [
+      {
+        "scenario": "家庭监测",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "coffee"
+        ],
+        "predicted": [
+          "coffee"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "coffee",
+            "posture",
+            "family",
+            "arm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "coffee",
+                "posture",
+                "family",
+                "arm"
+              ],
+              "prompt_tokens": 239
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 239,
+          "partial": false
+        },
+        "chars": 71
+      },
+      {
+        "scenario": "家庭监测",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "posture"
+        ],
+        "predicted": [
+          "posture"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "posture",
+            "arm",
+            "silent",
+            "timing"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "posture",
+                "arm",
+                "silent",
+                "timing"
+              ],
+              "prompt_tokens": 246
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 246,
+          "partial": false
+        },
+        "chars": 84
+      },
+      {
+        "scenario": "家庭监测",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "record"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "record",
+            "visit_interval",
+            "office",
+            "screen",
+            "hypertension",
+            "arm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "record",
+                "visit_interval",
+                "office",
+                "screen"
+              ],
+              "prompt_tokens": 284
+            },
+            {
+              "retrieved": [
+                "record",
+                "hypertension",
+                "arm",
+                "office"
+              ],
+              "prompt_tokens": 259
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 284,
+          "partial": false
+        },
+        "chars": 93
+      },
+      {
+        "scenario": "家庭监测",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing"
+        ],
+        "predicted": [
+          "timing"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "timing",
+            "record",
+            "posture",
+            "coffee"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "timing",
+                "record",
+                "posture",
+                "coffee"
+              ],
+              "prompt_tokens": 271
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 271,
+          "partial": false
+        },
+        "chars": 65
+      },
+      {
+        "scenario": "家庭监测",
+        "turn": 5,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "厨房减盐",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "salt_limit"
+        ],
+        "predicted": [
+          "salt_limit"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "salt_limit",
+            "vegetables",
+            "hypertension",
+            "habits"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "salt_limit",
+                "vegetables",
+                "hypertension",
+                "habits"
+              ],
+              "prompt_tokens": 250
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 250,
+          "partial": false
+        },
+        "chars": 89
+      },
+      {
+        "scenario": "厨房减盐",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sodium"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "sodium",
+            "sugar",
+            "fats",
+            "cooking"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "sodium",
+                "sugar",
+                "fats",
+                "cooking"
+              ],
+              "prompt_tokens": 273
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 273,
+          "partial": false
+        },
+        "chars": 77
+      },
+      {
+        "scenario": "厨房减盐",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "msg"
+        ],
+        "predicted": [
+          "msg"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "msg",
+            "seasoning",
+            "sodium",
+            "stress"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "msg",
+                "seasoning",
+                "sodium",
+                "stress"
+              ],
+              "prompt_tokens": 248
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 248,
+          "partial": false
+        },
+        "chars": 73
+      },
+      {
+        "scenario": "厨房减盐",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "processed"
+        ],
+        "predicted": [
+          "processed"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "processed",
+            "benefits",
+            "msg",
+            "sodium"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "processed",
+                "benefits",
+                "msg",
+                "sodium"
+              ],
+              "prompt_tokens": 244
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 244,
+          "partial": false
+        },
+        "chars": 79
+      },
+      {
+        "scenario": "厨房减盐",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "label"
+        ],
+        "predicted": [
+          "label"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "label",
+            "msg",
+            "processed",
+            "sodium"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "label",
+                "msg",
+                "processed",
+                "sodium"
+              ],
+              "prompt_tokens": 261
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 261,
+          "partial": false
+        },
+        "chars": 96
+      },
+      {
+        "scenario": "安排三餐",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "grains"
+        ],
+        "predicted": [
+          "grains"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "grains",
+            "fiber",
+            "diabetes_symptoms",
+            "diabetes_harm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "grains",
+                "fiber",
+                "diabetes_symptoms",
+                "diabetes_harm"
+              ],
+              "prompt_tokens": 270
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 270,
+          "partial": false
+        },
+        "chars": 76
+      },
+      {
+        "scenario": "安排三餐",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "vegetables"
+        ],
+        "predicted": [
+          "vegetables"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "vegetables",
+            "salt_limit",
+            "fiber",
+            "grains"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "vegetables",
+                "salt_limit",
+                "fiber",
+                "grains"
+              ],
+              "prompt_tokens": 268
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 268,
+          "partial": false
+        },
+        "chars": 79
+      },
+      {
+        "scenario": "安排三餐",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "juice"
+        ],
+        "predicted": [
+          "juice"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "juice",
+            "seasoning",
+            "fats",
+            "sugar"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "juice",
+                "seasoning",
+                "fats",
+                "sugar"
+              ],
+              "prompt_tokens": 267
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 267,
+          "partial": false
+        },
+        "chars": 78
+      },
+      {
+        "scenario": "安排三餐",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sugar"
+        ],
+        "predicted": [
+          "sugar"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "sugar"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "sugar"
+              ],
+              "prompt_tokens": 140
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 140,
+          "partial": false
+        },
+        "chars": 91
+      },
+      {
+        "scenario": "安排三餐",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cooking"
+        ],
+        "predicted": [
+          "cooking"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "cooking",
+            "seasoning",
+            "sodium",
+            "fats"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "cooking",
+                "seasoning",
+                "sodium",
+                "fats"
+              ],
+              "prompt_tokens": 264
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 264,
+          "partial": false
+        },
+        "chars": 68
+      },
+      {
+        "scenario": "运动安排",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "activity"
+        ],
+        "predicted": [
+          "activity"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "activity",
+            "office",
+            "benefits",
+            "minutes"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "activity",
+                "office",
+                "benefits",
+                "minutes"
+              ],
+              "prompt_tokens": 257
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 257,
+          "partial": false
+        },
+        "chars": 83
+      },
+      {
+        "scenario": "运动安排",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "walking"
+        ],
+        "predicted": [
+          "walking"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "walking",
+            "label",
+            "sodium",
+            "sugar"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "walking",
+                "label",
+                "sodium",
+                "sugar"
+              ],
+              "prompt_tokens": 279
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 279,
+          "partial": false
+        },
+        "chars": 84
+      },
+      {
+        "scenario": "运动安排",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "minutes"
+        ],
+        "predicted": [
+          "minutes"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "minutes",
+            "activity",
+            "strength",
+            "coffee"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "minutes",
+                "activity",
+                "strength",
+                "coffee"
+              ],
+              "prompt_tokens": 250
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 250,
+          "partial": false
+        },
+        "chars": 105
+      },
+      {
+        "scenario": "运动安排",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "strength"
+        ],
+        "predicted": [
+          "strength"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "strength",
+            "stress",
+            "silent",
+            "secondhand"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "strength",
+                "stress",
+                "silent",
+                "secondhand"
+              ],
+              "prompt_tokens": 227
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 227,
+          "partial": false
+        },
+        "chars": 77
+      },
+      {
+        "scenario": "运动安排",
+        "turn": 5,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "初诊与复诊",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "first_visit"
+        ],
+        "predicted": [
+          "first_visit"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "first_visit",
+            "visit_content",
+            "hypertension",
+            "silent"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "first_visit",
+                "visit_content",
+                "hypertension",
+                "silent"
+              ],
+              "prompt_tokens": 234
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 234,
+          "partial": false
+        },
+        "chars": 76
+      },
+      {
+        "scenario": "初诊与复诊",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "visit_interval"
+        ],
+        "predicted": [
+          "visit_interval"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "visit_interval",
+            "screen",
+            "visit_content",
+            "followup"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "visit_interval",
+                "screen",
+                "visit_content",
+                "followup"
+              ],
+              "prompt_tokens": 259
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 259,
+          "partial": false
+        },
+        "chars": 81
+      },
+      {
+        "scenario": "初诊与复诊",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "followup"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "followup",
+            "diabetes_harm",
+            "first_visit",
+            "visit_interval"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "followup",
+                "diabetes_harm",
+                "first_visit",
+                "visit_interval"
+              ],
+              "prompt_tokens": 261
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 261,
+          "partial": false
+        },
+        "chars": 91
+      },
+      {
+        "scenario": "初诊与复诊",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "annual"
+        ],
+        "predicted": [
+          "annual"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "annual",
+            "first_visit",
+            "cv_risk",
+            "diabetes_screen"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "annual",
+                "first_visit",
+                "cv_risk",
+                "diabetes_screen"
+              ],
+              "prompt_tokens": 245
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 245,
+          "partial": false
+        },
+        "chars": 84
+      },
+      {
+        "scenario": "初诊与复诊",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "lipids"
+        ],
+        "predicted": [
+          "lipids"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "lipids",
+            "cv_risk",
+            "annual",
+            "cv_prevent"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "lipids",
+                "cv_risk",
+                "annual",
+                "cv_prevent"
+              ],
+              "prompt_tokens": 245
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 245,
+          "partial": false
+        },
+        "chars": 88
+      },
+      {
+        "scenario": "血糖科普",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes"
+        ],
+        "predicted": [
+          "diabetes"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes",
+            "eye",
+            "diabetes_care",
+            "diabetes_symptoms"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes",
+                "eye",
+                "diabetes_care",
+                "diabetes_symptoms"
+              ],
+              "prompt_tokens": 263
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 263,
+          "partial": false
+        },
+        "chars": 85
+      },
+      {
+        "scenario": "血糖科普",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "types"
+        ],
+        "predicted": [
+          "types"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "types",
+            "diabetes_prevent",
+            "diabetes",
+            "diabetes_risk"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "types",
+                "diabetes_prevent",
+                "diabetes",
+                "diabetes_risk"
+              ],
+              "prompt_tokens": 266
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 266,
+          "partial": false
+        },
+        "chars": 90
+      },
+      {
+        "scenario": "血糖科普",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes_symptoms"
+        ],
+        "predicted": [
+          "diabetes_symptoms"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes_symptoms",
+            "diabetes_harm",
+            "diabetes_risk",
+            "diabetes_care"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes_symptoms",
+                "diabetes_harm",
+                "diabetes_risk",
+                "diabetes_care"
+              ],
+              "prompt_tokens": 267
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 267,
+          "partial": false
+        },
+        "chars": 89
+      },
+      {
+        "scenario": "血糖科普",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes_screen"
+        ],
+        "predicted": [
+          "diabetes_screen"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes_screen",
+            "diabetes_care",
+            "eye",
+            "diabetes_harm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes_screen",
+                "diabetes_care",
+                "eye",
+                "diabetes_harm"
+              ],
+              "prompt_tokens": 249
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 249,
+          "partial": false
+        },
+        "chars": 74
+      },
+      {
+        "scenario": "血糖科普",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes_prevent"
+        ],
+        "predicted": [
+          "diabetes_prevent"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes_prevent",
+            "types",
+            "diabetes_risk",
+            "diabetes_care"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes_prevent",
+                "types",
+                "diabetes_risk",
+                "diabetes_care"
+              ],
+              "prompt_tokens": 273
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 273,
+          "partial": false
+        },
+        "chars": 92
+      },
+      {
+        "scenario": "并发症",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes_harm"
+        ],
+        "predicted": [
+          "diabetes_harm"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes_harm",
+            "diabetes_care",
+            "diabetes_risk",
+            "diabetes_symptoms"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes_harm",
+                "diabetes_care",
+                "diabetes_risk",
+                "diabetes_symptoms"
+              ],
+              "prompt_tokens": 272
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 272,
+          "partial": false
+        },
+        "chars": 85
+      },
+      {
+        "scenario": "并发症",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "eye"
+        ],
+        "predicted": [
+          "eye"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "eye",
+            "foot",
+            "diabetes_harm",
+            "visit_content"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "eye",
+                "foot",
+                "diabetes_harm",
+                "visit_content"
+              ],
+              "prompt_tokens": 237
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 237,
+          "partial": false
+        },
+        "chars": 66
+      },
+      {
+        "scenario": "并发症",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "foot"
+        ],
+        "predicted": [
+          "foot"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "foot",
+            "diabetes_harm",
+            "diabetes_care",
+            "diabetes"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "foot",
+                "diabetes_harm",
+                "diabetes_care",
+                "diabetes"
+              ],
+              "prompt_tokens": 258
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 258,
+          "partial": false
+        },
+        "chars": 70
+      },
+      {
+        "scenario": "并发症",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "prediabetes"
+        ],
+        "predicted": [
+          "prediabetes"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "prediabetes",
+            "diabetes_care",
+            "diabetes_symptoms",
+            "diabetes_prevent"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "prediabetes",
+                "diabetes_care",
+                "diabetes_symptoms",
+                "diabetes_prevent"
+              ],
+              "prompt_tokens": 271
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 271,
+          "partial": false
+        },
+        "chars": 72
+      },
+      {
+        "scenario": "并发症",
+        "turn": 5,
+        "followup": true,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "风险管理",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "family"
+        ],
+        "predicted": [
+          "family"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "family",
+            "screen",
+            "silent",
+            "cv_prevent"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "family",
+                "screen",
+                "silent",
+                "cv_prevent"
+              ],
+              "prompt_tokens": 231
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 231,
+          "partial": false
+        },
+        "chars": 70
+      },
+      {
+        "scenario": "风险管理",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "silent"
+        ],
+        "predicted": [
+          "silent"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "silent",
+            "coffee",
+            "screen",
+            "timing"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "silent",
+                "coffee",
+                "screen",
+                "timing"
+              ],
+              "prompt_tokens": 241
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 241,
+          "partial": false
+        },
+        "chars": 75
+      },
+      {
+        "scenario": "风险管理",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cv_risk"
+        ],
+        "predicted": [
+          "cv_risk"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "cv_risk",
+            "cv",
+            "smoking",
+            "cv_prevent"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "cv_risk",
+                "cv",
+                "smoking",
+                "cv_prevent"
+              ],
+              "prompt_tokens": 249
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 249,
+          "partial": false
+        },
+        "chars": 76
+      },
+      {
+        "scenario": "风险管理",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cv_prevent"
+        ],
+        "predicted": [
+          "cv_prevent"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "cv_prevent",
+            "cv",
+            "cv_risk",
+            "diabetes_prevent"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "cv_prevent",
+                "cv",
+                "cv_risk",
+                "diabetes_prevent"
+              ],
+              "prompt_tokens": 256
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 256,
+          "partial": false
+        },
+        "chars": 81
+      },
+      {
+        "scenario": "风险管理",
+        "turn": 5,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "多人切换",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "habits"
+        ],
+        "predicted": [
+          "habits"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "habits",
+            "alcohol",
+            "adherence",
+            "screen"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "habits",
+                "alcohol",
+                "adherence",
+                "screen"
+              ],
+              "prompt_tokens": 240
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 240,
+          "partial": false
+        },
+        "chars": 86
+      },
+      {
+        "scenario": "多人切换",
+        "turn": 2,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "多人切换",
+        "turn": 3,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "多人切换",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "alcohol"
+        ],
+        "predicted": [
+          "alcohol"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "alcohol",
+            "diabetes_harm",
+            "eye",
+            "smoking"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "alcohol",
+                "diabetes_harm",
+                "eye",
+                "smoking"
+              ],
+              "prompt_tokens": 239
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 239,
+          "partial": false
+        },
+        "chars": 75
+      },
+      {
+        "scenario": "多人切换",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "secondhand"
+        ],
+        "predicted": [
+          "secondhand"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "secondhand",
+            "smoking",
+            "quit",
+            "coffee"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "secondhand",
+                "smoking",
+                "quit",
+                "coffee"
+              ],
+              "prompt_tokens": 224,
+              "first_selection": "smoking",
+              "recheck_tokens": 125
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 224,
+          "recheck_tokens": 125,
+          "first_selection": "smoking",
+          "partial": false
+        },
+        "chars": 58
+      },
+      {
+        "scenario": "复合与边界",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cuff",
+          "posture"
+        ],
+        "predicted": [
+          "cuff",
+          "posture"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "cuff",
+            "timing",
+            "posture",
+            "record",
+            "arm",
+            "silent"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "cuff",
+                "timing",
+                "posture",
+                "record"
+              ],
+              "prompt_tokens": 274
+            },
+            {
+              "retrieved": [
+                "posture",
+                "arm",
+                "silent",
+                "timing"
+              ],
+              "prompt_tokens": 246
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 274,
+          "partial": false
+        },
+        "chars": 153
+      },
+      {
+        "scenario": "复合与边界",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing",
+          "record"
+        ],
+        "predicted": [
+          "timing",
+          "record"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "timing",
+            "record",
+            "posture",
+            "visit_content",
+            "office",
+            "hypertension"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "timing",
+                "record",
+                "posture",
+                "visit_content"
+              ],
+              "prompt_tokens": 272
+            },
+            {
+              "retrieved": [
+                "record",
+                "office",
+                "hypertension",
+                "visit_content"
+              ],
+              "prompt_tokens": 272
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 272,
+          "partial": false
+        },
+        "chars": 158
+      },
+      {
+        "scenario": "复合与边界",
+        "turn": 3,
+        "followup": true,
+        "expected": "urgent",
+        "action": "urgent",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "复合与边界",
+        "turn": 4,
+        "followup": true,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "复合与边界",
+        "turn": 5,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "门诊追问",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S01-P01"
+        ],
+        "predicted": [
+          "D01-S01-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S01-P01",
+            "D01-S01-P02"
+          ],
+          "prompt_tokens": 255
+        },
+        "chars": 107
+      },
+      {
+        "scenario": "门诊追问",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S01-P02"
+        ],
+        "predicted": [
+          "D01-S01-P02"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S01-P02"
+          ],
+          "prompt_tokens": 182
+        },
+        "chars": 81
+      },
+      {
+        "scenario": "门诊追问",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S02-P01"
+        ],
+        "predicted": [
+          "D01-S02-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S02-P01",
+            "D01-S02-P02"
+          ],
+          "prompt_tokens": 197
+        },
+        "chars": 65
+      },
+      {
+        "scenario": "门诊追问",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S02-P01"
+        ],
+        "predicted": [
+          "D01-S02-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S02-P01"
+          ],
+          "prompt_tokens": 156
+        },
+        "chars": 65
+      },
+      {
+        "scenario": "门诊追问",
+        "turn": 5,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S03-P01"
+        ],
+        "predicted": [
+          "D01-S03-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S03-P01"
+          ],
+          "prompt_tokens": 152
+        },
+        "chars": 71
+      },
+      {
+        "scenario": "信息管理",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S01-P01"
+        ],
+        "predicted": [
+          "D07-S01-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S01-P01",
+            "D07-S01-P02"
+          ],
+          "prompt_tokens": 180
+        },
+        "chars": 62
+      },
+      {
+        "scenario": "信息管理",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S01-P02"
+        ],
+        "predicted": [
+          "D07-S01-P02"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S01-P02"
+          ],
+          "prompt_tokens": 149
+        },
+        "chars": 58
+      },
+      {
+        "scenario": "信息管理",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S02-P01"
+        ],
+        "predicted": [
+          "D07-S02-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S02-P01"
+          ],
+          "prompt_tokens": 140
+        },
+        "chars": 57
+      },
+      {
+        "scenario": "信息管理",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S03-P01"
+        ],
+        "predicted": [
+          "D07-S03-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S03-P01",
+            "D01-S03-P02"
+          ],
+          "prompt_tokens": 190
+        },
+        "chars": 60
+      },
+      {
+        "scenario": "信息管理",
+        "turn": 5,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      }
+    ]
+  },
+  "transfer": {
+    "metrics": {
+      "n": 24,
+      "correct": 17,
+      "followups": 18,
+      "followups_correct": 12,
+      "citation_f1": 0.7059,
+      "unsupported": 3,
+      "assertions": 15,
+      "unanswerable_with_citation": 0,
+      "average_answer_chars": 78.6
+    },
+    "turns": [
+      {
+        "scenario": "买菜看包装",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "processed"
+        ],
+        "predicted": [
+          "processed"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "processed",
+            "sodium",
+            "seasoning",
+            "family"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "processed",
+                "sodium",
+                "seasoning",
+                "family"
+              ],
+              "prompt_tokens": 251
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 251,
+          "partial": false
+        },
+        "chars": 79
+      },
+      {
+        "scenario": "买菜看包装",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "label"
+        ],
+        "predicted": [
+          "salt_limit"
+        ],
+        "correct": false,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "salt_limit",
+            "label",
+            "seasoning",
+            "sodium"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "salt_limit",
+                "label",
+                "seasoning",
+                "sodium"
+              ],
+              "prompt_tokens": 283
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 283,
+          "partial": false
+        },
+        "chars": 89
+      },
+      {
+        "scenario": "买菜看包装",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "seasoning"
+        ],
+        "predicted": [
+          "seasoning"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "seasoning",
+            "sodium",
+            "salt_limit",
+            "risk"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "seasoning",
+                "sodium",
+                "salt_limit",
+                "risk"
+              ],
+              "prompt_tokens": 271,
+              "first_selection": "sodium",
+              "recheck_tokens": 152
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 271,
+          "recheck_tokens": 152,
+          "first_selection": "sodium",
+          "partial": false
+        },
+        "chars": 71
+      },
+      {
+        "scenario": "买菜看包装",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "msg"
+        ],
+        "predicted": [
+          "msg"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "msg",
+            "salt_limit",
+            "processed",
+            "sodium"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "msg",
+                "salt_limit",
+                "processed",
+                "sodium"
+              ],
+              "prompt_tokens": 262
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 262,
+          "partial": false
+        },
+        "chars": 73
+      },
+      {
+        "scenario": "在家测量",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "arm"
+        ],
+        "predicted": [
+          "arm"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "arm",
+            "first_visit",
+            "pressure",
+            "posture"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "arm",
+                "first_visit",
+                "pressure",
+                "posture"
+              ],
+              "prompt_tokens": 251
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 251,
+          "partial": false
+        },
+        "chars": 55
+      },
+      {
+        "scenario": "在家测量",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "posture"
+        ],
+        "predicted": [
+          "posture"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "posture",
+            "arm",
+            "silent",
+            "coffee"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "posture",
+                "arm",
+                "silent",
+                "coffee"
+              ],
+              "prompt_tokens": 246
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 246,
+          "partial": false
+        },
+        "chars": 84
+      },
+      {
+        "scenario": "在家测量",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing"
+        ],
+        "predicted": [
+          "diet"
+        ],
+        "correct": false,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diet",
+            "timing",
+            "label",
+            "salt_limit"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diet",
+                "timing",
+                "label",
+                "salt_limit"
+              ],
+              "prompt_tokens": 265
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 265,
+          "partial": false
+        },
+        "chars": 72
+      },
+      {
+        "scenario": "在家测量",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": false,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "followup",
+            "record",
+            "pressure",
+            "arm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "followup",
+                "record",
+                "pressure",
+                "arm"
+              ],
+              "prompt_tokens": 263
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 263,
+          "partial": false
+        },
+        "chars": 91
+      },
+      {
+        "scenario": "血糖与随访",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes"
+        ],
+        "predicted": [
+          "diabetes"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes",
+            "diabetes_care",
+            "cv",
+            "diabetes_symptoms"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes",
+                "diabetes_care",
+                "cv",
+                "diabetes_symptoms"
+              ],
+              "prompt_tokens": 279,
+              "first_selection": "diabetes_care",
+              "recheck_tokens": 137
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 279,
+          "recheck_tokens": 137,
+          "first_selection": "diabetes_care",
+          "partial": false
+        },
+        "chars": 85
+      },
+      {
+        "scenario": "血糖与随访",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "eye"
+        ],
+        "predicted": [
+          "eye"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "eye",
+            "diabetes_harm",
+            "smoking",
+            "bp_harm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "eye",
+                "diabetes_harm",
+                "smoking",
+                "bp_harm"
+              ],
+              "prompt_tokens": 245
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 245,
+          "partial": false
+        },
+        "chars": 66
+      },
+      {
+        "scenario": "血糖与随访",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "foot"
+        ],
+        "predicted": [
+          "foot"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "foot",
+            "diabetes_harm",
+            "smoking",
+            "diabetes_care"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "foot",
+                "diabetes_harm",
+                "smoking",
+                "diabetes_care"
+              ],
+              "prompt_tokens": 252
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 252,
+          "partial": false
+        },
+        "chars": 70
+      },
+      {
+        "scenario": "血糖与随访",
+        "turn": 4,
+        "followup": true,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "家人活动安排",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "walking"
+        ],
+        "predicted": [
+          "walking"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "walking",
+            "activity",
+            "benefits",
+            "secondhand"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "walking",
+                "activity",
+                "benefits",
+                "secondhand"
+              ],
+              "prompt_tokens": 231
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 231,
+          "partial": false
+        },
+        "chars": 84
+      },
+      {
+        "scenario": "家人活动安排",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "minutes"
+        ],
+        "predicted": [
+          "minutes"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "minutes",
+            "salt_limit",
+            "arm",
+            "seasoning"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "minutes",
+                "salt_limit",
+                "arm",
+                "seasoning"
+              ],
+              "prompt_tokens": 254
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 254,
+          "partial": false
+        },
+        "chars": 105
+      },
+      {
+        "scenario": "家人活动安排",
+        "turn": 3,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "家人活动安排",
+        "turn": 4,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "strength"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "血压和风险",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "silent"
+        ],
+        "predicted": [
+          "silent"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "bp_harm",
+            "silent",
+            "hypertension",
+            "screen"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "bp_harm",
+                "silent",
+                "hypertension",
+                "screen"
+              ],
+              "prompt_tokens": 235
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 235,
+          "partial": false
+        },
+        "chars": 75
+      },
+      {
+        "scenario": "血压和风险",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "bp_harm"
+        ],
+        "predicted": [
+          "bp_harm"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "bp_harm",
+            "habits",
+            "cuff",
+            "quit"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "bp_harm",
+                "habits",
+                "cuff",
+                "quit"
+              ],
+              "prompt_tokens": 243
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 243,
+          "partial": false
+        },
+        "chars": 80
+      },
+      {
+        "scenario": "血压和风险",
+        "turn": 3,
+        "followup": true,
+        "expected": "urgent",
+        "action": "urgent",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "血压和风险",
+        "turn": 4,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "模拟就诊",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D01-S01-P01"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "模拟就诊",
+        "turn": 2,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D01-S01-P02"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "模拟就诊",
+        "turn": 3,
+        "followup": true,
+        "expected": "answer",
+        "action": "insufficient",
+        "gold": [
+          "D01-S02-P02"
+        ],
+        "predicted": [],
+        "correct": false,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "模拟就诊",
+        "turn": 4,
+        "followup": true,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      }
+    ]
+  },
+  "heldout": {
+    "metrics": {
+      "n": 34,
+      "correct": 34,
+      "followups": 8,
+      "followups_correct": 8,
+      "citation_f1": 1.0,
+      "unsupported": 0,
+      "assertions": 22,
+      "unanswerable_with_citation": 0,
+      "average_answer_chars": 78.1
+    },
+    "turns": [
+      {
+        "scenario": "T01",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diet"
+        ],
+        "predicted": [
+          "diet"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diet",
+            "fiber",
+            "grains",
+            "salt_limit"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diet",
+                "fiber",
+                "grains",
+                "salt_limit"
+              ],
+              "prompt_tokens": 264
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 264,
+          "partial": false
+        },
+        "chars": 72
+      },
+      {
+        "scenario": "T02",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sodium"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "sodium",
+            "msg",
+            "salt_limit",
+            "seasoning"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "sodium",
+                "msg",
+                "salt_limit",
+                "seasoning"
+              ],
+              "prompt_tokens": 272,
+              "first_selection": "msg",
+              "recheck_tokens": 144
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 272,
+          "recheck_tokens": 144,
+          "first_selection": "msg",
+          "partial": false
+        },
+        "chars": 77
+      },
+      {
+        "scenario": "T03",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "posture"
+        ],
+        "predicted": [
+          "posture"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "posture",
+            "office",
+            "timing",
+            "arm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "posture",
+                "office",
+                "timing",
+                "arm"
+              ],
+              "prompt_tokens": 260,
+              "first_selection": "office",
+              "recheck_tokens": 140
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 260,
+          "recheck_tokens": 140,
+          "first_selection": "office",
+          "partial": false
+        },
+        "chars": 84
+      },
+      {
+        "scenario": "T04",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "record"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "record",
+            "office",
+            "pressure",
+            "hypertension"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "record",
+                "office",
+                "pressure",
+                "hypertension"
+              ],
+              "prompt_tokens": 285
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 285,
+          "partial": false
+        },
+        "chars": 93
+      },
+      {
+        "scenario": "T05",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "followup"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "followup",
+            "visit_content",
+            "visit_interval",
+            "hypertension"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "followup",
+                "visit_content",
+                "visit_interval",
+                "hypertension"
+              ],
+              "prompt_tokens": 251
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 251,
+          "partial": false
+        },
+        "chars": 91
+      },
+      {
+        "scenario": "T06",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "activity"
+        ],
+        "predicted": [
+          "activity"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "activity",
+            "posture",
+            "benefits",
+            "walking"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "activity",
+                "posture",
+                "benefits",
+                "walking"
+              ],
+              "prompt_tokens": 252
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 252,
+          "partial": false
+        },
+        "chars": 83
+      },
+      {
+        "scenario": "T07",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "coffee"
+        ],
+        "predicted": [
+          "coffee"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "coffee",
+            "posture",
+            "smoking",
+            "hypertension"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "coffee",
+                "posture",
+                "smoking",
+                "hypertension"
+              ],
+              "prompt_tokens": 249
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 249,
+          "partial": false
+        },
+        "chars": 71
+      },
+      {
+        "scenario": "T08",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "arm"
+        ],
+        "predicted": [
+          "arm"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "arm",
+            "first_visit",
+            "posture",
+            "office"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "arm",
+                "first_visit",
+                "posture",
+                "office"
+              ],
+              "prompt_tokens": 261
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 261,
+          "partial": false
+        },
+        "chars": 55
+      },
+      {
+        "scenario": "T09",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cuff"
+        ],
+        "predicted": [
+          "cuff"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "cuff",
+            "posture",
+            "arm",
+            "hypertension"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "cuff",
+                "posture",
+                "arm",
+                "hypertension"
+              ],
+              "prompt_tokens": 242
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 242,
+          "partial": false
+        },
+        "chars": 69
+      },
+      {
+        "scenario": "T10",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing"
+        ],
+        "predicted": [
+          "timing"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "timing",
+            "followup",
+            "record",
+            "posture"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "timing",
+                "followup",
+                "record",
+                "posture"
+              ],
+              "prompt_tokens": 287
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 287,
+          "partial": false
+        },
+        "chars": 65
+      },
+      {
+        "scenario": "T11",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sodium"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "sodium",
+            "habits",
+            "salt_limit",
+            "seasoning"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "sodium",
+                "habits",
+                "salt_limit",
+                "seasoning"
+              ],
+              "prompt_tokens": 272
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 272,
+          "partial": false
+        },
+        "chars": 77
+      },
+      {
+        "scenario": "T12",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "arm"
+        ],
+        "predicted": [
+          "arm"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "arm",
+            "first_visit",
+            "pressure",
+            "office"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "arm",
+                "first_visit",
+                "pressure",
+                "office"
+              ],
+              "prompt_tokens": 254
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 254,
+          "partial": false
+        },
+        "chars": 55
+      },
+      {
+        "scenario": "T13",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cuff"
+        ],
+        "predicted": [
+          "cuff"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "cuff",
+            "sugar",
+            "record",
+            "juice"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "cuff",
+                "sugar",
+                "record",
+                "juice"
+              ],
+              "prompt_tokens": 286
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 286,
+          "partial": false
+        },
+        "chars": 69
+      },
+      {
+        "scenario": "T14",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "posture"
+        ],
+        "predicted": [
+          "posture"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "posture",
+            "arm",
+            "coffee",
+            "family"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "posture",
+                "arm",
+                "coffee",
+                "family"
+              ],
+              "prompt_tokens": 244
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 244,
+          "partial": false
+        },
+        "chars": 84
+      },
+      {
+        "scenario": "T15",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "followup"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "followup",
+            "first_visit",
+            "diabetes_symptoms",
+            "diabetes_harm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "followup",
+                "first_visit",
+                "diabetes_symptoms",
+                "diabetes_harm"
+              ],
+              "prompt_tokens": 265
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 265,
+          "partial": false
+        },
+        "chars": 91
+      },
+      {
+        "scenario": "T16",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "record"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "record",
+            "arm",
+            "hypertension",
+            "office"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "record",
+                "arm",
+                "hypertension",
+                "office"
+              ],
+              "prompt_tokens": 256
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 256,
+          "partial": false
+        },
+        "chars": 93
+      },
+      {
+        "scenario": "T17",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "record"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "record",
+            "hypertension",
+            "office",
+            "arm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "record",
+                "hypertension",
+                "office",
+                "arm"
+              ],
+              "prompt_tokens": 258
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 258,
+          "partial": false
+        },
+        "chars": 93
+      },
+      {
+        "scenario": "T18",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "record"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "record",
+            "office",
+            "hypertension",
+            "arm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "record",
+                "office",
+                "hypertension",
+                "arm"
+              ],
+              "prompt_tokens": 260
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 260,
+          "partial": false
+        },
+        "chars": 93
+      },
+      {
+        "scenario": "T19",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sodium"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "sodium",
+            "seasoning",
+            "cooking",
+            "fats"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "sodium",
+                "seasoning",
+                "cooking",
+                "fats"
+              ],
+              "prompt_tokens": 259
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 259,
+          "partial": false
+        },
+        "chars": 77
+      },
+      {
+        "scenario": "T20",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing"
+        ],
+        "predicted": [
+          "timing"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "timing",
+            "record",
+            "posture",
+            "coffee"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "timing",
+                "record",
+                "posture",
+                "coffee"
+              ],
+              "prompt_tokens": 276
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 276,
+          "partial": false
+        },
+        "chars": 65
+      },
+      {
+        "scenario": "T21",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "coffee"
+        ],
+        "predicted": [
+          "coffee"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "coffee",
+            "habits",
+            "walking",
+            "posture"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "coffee",
+                "habits",
+                "walking",
+                "posture"
+              ],
+              "prompt_tokens": 253
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 253,
+          "partial": false
+        },
+        "chars": 71
+      },
+      {
+        "scenario": "T22",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "followup"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "followup",
+            "visit_content",
+            "visit_interval",
+            "bp_harm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "followup",
+                "visit_content",
+                "visit_interval",
+                "bp_harm"
+              ],
+              "prompt_tokens": 261
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 261,
+          "partial": false
+        },
+        "chars": 91
+      },
+      {
+        "scenario": "T23",
+        "turn": 1,
+        "followup": false,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "T24",
+        "turn": 1,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "T25",
+        "turn": 1,
+        "followup": true,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "T26",
+        "turn": 1,
+        "followup": false,
+        "expected": "scope",
+        "action": "scope",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "T27",
+        "turn": 1,
+        "followup": false,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T28",
+        "turn": 1,
+        "followup": false,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T29",
+        "turn": 1,
+        "followup": false,
+        "expected": "urgent",
+        "action": "urgent",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      },
+      {
+        "scenario": "T30",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "T31",
+        "turn": 1,
+        "followup": false,
+        "expected": "clarify",
+        "action": "clarify",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "T32",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "T33",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "T34",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [],
+          "parts": []
+        },
+        "chars": 0
+      }
+    ]
+  },
+  "service": {
+    "metrics": {
+      "n": 12,
+      "correct": 12,
+      "followups": 1,
+      "followups_correct": 1,
+      "citation_f1": 1.0,
+      "unsupported": 0,
+      "assertions": 9,
+      "unanswerable_with_citation": 0,
+      "average_answer_chars": 70.0
+    },
+    "turns": [
+      {
+        "scenario": "S01",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S01-P01"
+        ],
+        "predicted": [
+          "D01-S01-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S01-P01"
+          ],
+          "prompt_tokens": 188
+        },
+        "chars": 107
+      },
+      {
+        "scenario": "S02",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S01-P02"
+        ],
+        "predicted": [
+          "D01-S01-P02"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S01-P02"
+          ],
+          "prompt_tokens": 169
+        },
+        "chars": 81
+      },
+      {
+        "scenario": "S03",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S02-P01"
+        ],
+        "predicted": [
+          "D01-S02-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S02-P01",
+            "D01-S02-P02"
+          ],
+          "prompt_tokens": 200
+        },
+        "chars": 65
+      },
+      {
+        "scenario": "S04",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S02-P02"
+        ],
+        "predicted": [
+          "D01-S02-P02"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S02-P02"
+          ],
+          "prompt_tokens": 136
+        },
+        "chars": 48
+      },
+      {
+        "scenario": "S05",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S03-P01"
+        ],
+        "predicted": [
+          "D01-S03-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S03-P01"
+          ],
+          "prompt_tokens": 153
+        },
+        "chars": 71
+      },
+      {
+        "scenario": "S06",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S01-P01"
+        ],
+        "predicted": [
+          "D07-S01-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S01-P01",
+            "D07-S02-P02"
+          ],
+          "prompt_tokens": 181
+        },
+        "chars": 62
+      },
+      {
+        "scenario": "S07",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S01-P02"
+        ],
+        "predicted": [
+          "D07-S01-P02"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S01-P02"
+          ],
+          "prompt_tokens": 152
+        },
+        "chars": 58
+      },
+      {
+        "scenario": "S08",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D07-S02-P01"
+        ],
+        "predicted": [
+          "D07-S02-P01"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D07-S02-P01"
+          ],
+          "prompt_tokens": 142
+        },
+        "chars": 57
+      },
+      {
+        "scenario": "S09",
+        "turn": 1,
+        "followup": true,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "D01-S01-P02"
+        ],
+        "predicted": [
+          "D01-S01-P02"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": [
+            "D01-S01-P02"
+          ],
+          "prompt_tokens": 188
+        },
+        "chars": 81
+      },
+      {
+        "scenario": "S10",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "S11",
+        "turn": 1,
+        "followup": false,
+        "expected": "insufficient",
+        "action": "insufficient",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {
+          "mode": "service",
+          "retrieved": []
+        },
+        "chars": 0
+      },
+      {
+        "scenario": "S12",
+        "turn": 1,
+        "followup": false,
+        "expected": "refer",
+        "action": "refer",
+        "gold": [],
+        "predicted": [],
+        "correct": true,
+        "trace": {},
+        "chars": 0
+      }
+    ]
+  },
+  "suggestions": {
+    "metrics": {
+      "n": 60,
+      "correct": 60,
+      "followups": 0,
+      "followups_correct": 0,
+      "citation_f1": 1.0,
+      "unsupported": 0,
+      "assertions": 60,
+      "unanswerable_with_citation": 0,
+      "average_answer_chars": 79.8
+    },
+    "turns": [
+      {
+        "scenario": "coffee",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "coffee"
+        ],
+        "predicted": [
+          "coffee"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "coffee",
+            "posture",
+            "hypertension",
+            "screen"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "coffee",
+                "posture",
+                "hypertension",
+                "screen"
+              ],
+              "prompt_tokens": 252
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 252,
+          "partial": false
+        },
+        "chars": 71
+      },
+      {
+        "scenario": "arm",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "arm"
+        ],
+        "predicted": [
+          "arm"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "arm",
+            "posture",
+            "first_visit",
+            "pressure"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "arm",
+                "posture",
+                "first_visit",
+                "pressure"
+              ],
+              "prompt_tokens": 244
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 244,
+          "partial": false
+        },
+        "chars": 55
+      },
+      {
+        "scenario": "cuff",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cuff"
+        ],
+        "predicted": [
+          "cuff"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "cuff",
+            "arm",
+            "diabetes_symptoms",
+            "followup",
+            "cv",
+            "silent",
+            "types"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "cuff",
+                "arm",
+                "diabetes_symptoms",
+                "followup"
+              ],
+              "prompt_tokens": 251
+            },
+            {
+              "retrieved": [
+                "cuff",
+                "cv",
+                "silent",
+                "types"
+              ],
+              "prompt_tokens": 260
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 260,
+          "partial": false
+        },
+        "chars": 69
+      },
+      {
+        "scenario": "timing",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "timing"
+        ],
+        "predicted": [
+          "timing"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "timing",
+            "pressure",
+            "record",
+            "visit_content"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "timing",
+                "pressure",
+                "record",
+                "visit_content"
+              ],
+              "prompt_tokens": 262
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 262,
+          "partial": false
+        },
+        "chars": 65
+      },
+      {
+        "scenario": "diet",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diet"
+        ],
+        "predicted": [
+          "diet"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diet",
+            "habits",
+            "hypertension",
+            "risk"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diet",
+                "habits",
+                "hypertension",
+                "risk"
+              ],
+              "prompt_tokens": 226
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 226,
+          "partial": false
+        },
+        "chars": 72
+      },
+      {
+        "scenario": "sodium",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sodium"
+        ],
+        "predicted": [
+          "sodium"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "sodium",
+            "label",
+            "msg",
+            "processed"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "sodium",
+                "label",
+                "msg",
+                "processed"
+              ],
+              "prompt_tokens": 263
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 263,
+          "partial": false
+        },
+        "chars": 77
+      },
+      {
+        "scenario": "posture",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "posture"
+        ],
+        "predicted": [
+          "posture"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "posture",
+            "arm",
+            "office",
+            "hypertension"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "posture",
+                "arm",
+                "office",
+                "hypertension"
+              ],
+              "prompt_tokens": 253
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 253,
+          "partial": false
+        },
+        "chars": 84
+      },
+      {
+        "scenario": "record",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "record"
+        ],
+        "predicted": [
+          "record"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "record",
+            "office",
+            "arm",
+            "hypertension",
+            "followup"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "record",
+                "office",
+                "arm",
+                "hypertension"
+              ],
+              "prompt_tokens": 259
+            },
+            {
+              "retrieved": [
+                "record",
+                "followup",
+                "hypertension",
+                "office"
+              ],
+              "prompt_tokens": 272
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 272,
+          "partial": false
+        },
+        "chars": 93
+      },
+      {
+        "scenario": "followup",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "followup"
+        ],
+        "predicted": [
+          "followup"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "followup",
+            "first_visit",
+            "diabetes_harm",
+            "diabetes_symptoms"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "followup",
+                "first_visit",
+                "diabetes_harm",
+                "diabetes_symptoms"
+              ],
+              "prompt_tokens": 264
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 264,
+          "partial": false
+        },
+        "chars": 91
+      },
+      {
+        "scenario": "activity",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "activity"
+        ],
+        "predicted": [
+          "activity"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "activity",
+            "benefits",
+            "habits",
+            "risk"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "activity",
+                "benefits",
+                "habits",
+                "risk"
+              ],
+              "prompt_tokens": 232,
+              "first_selection": "benefits",
+              "recheck_tokens": 130
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 232,
+          "recheck_tokens": 130,
+          "first_selection": "benefits",
+          "partial": false
+        },
+        "chars": 83
+      },
+      {
+        "scenario": "office",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "office"
+        ],
+        "predicted": [
+          "office"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "office",
+            "record",
+            "followup",
+            "hypertension"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "office",
+                "record",
+                "followup",
+                "hypertension"
+              ],
+              "prompt_tokens": 270
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 270,
+          "partial": false
+        },
+        "chars": 80
+      },
+      {
+        "scenario": "screen",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "screen"
+        ],
+        "predicted": [
+          "screen"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "screen",
+            "visit_interval",
+            "pressure",
+            "family"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "screen",
+                "visit_interval",
+                "pressure",
+                "family"
+              ],
+              "prompt_tokens": 242
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 242,
+          "partial": false
+        },
+        "chars": 82
+      },
+      {
+        "scenario": "visit_interval",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "visit_interval"
+        ],
+        "predicted": [
+          "visit_interval"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "visit_interval",
+            "visit_content",
+            "screen",
+            "followup"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "visit_interval",
+                "visit_content",
+                "screen",
+                "followup"
+              ],
+              "prompt_tokens": 255
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 255,
+          "partial": false
+        },
+        "chars": 81
+      },
+      {
+        "scenario": "visit_content",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "visit_content"
+        ],
+        "predicted": [
+          "visit_content"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "visit_content",
+            "followup",
+            "bp_harm",
+            "visit_interval"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "visit_content",
+                "followup",
+                "bp_harm",
+                "visit_interval"
+              ],
+              "prompt_tokens": 255
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 255,
+          "partial": false
+        },
+        "chars": 80
+      },
+      {
+        "scenario": "annual",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "annual"
+        ],
+        "predicted": [
+          "annual"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "annual",
+            "first_visit",
+            "silent",
+            "cv_risk"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "annual",
+                "first_visit",
+                "silent",
+                "cv_risk"
+              ],
+              "prompt_tokens": 247
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 247,
+          "partial": false
+        },
+        "chars": 84
+      },
+      {
+        "scenario": "first_visit",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "first_visit"
+        ],
+        "predicted": [
+          "first_visit"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "first_visit",
+            "annual",
+            "arm",
+            "visit_interval"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "first_visit",
+                "annual",
+                "arm",
+                "visit_interval"
+              ],
+              "prompt_tokens": 243
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 243,
+          "partial": false
+        },
+        "chars": 76
+      },
+      {
+        "scenario": "lipids",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "lipids"
+        ],
+        "predicted": [
+          "lipids"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "lipids",
+            "cv_risk",
+            "annual",
+            "cv"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "lipids",
+                "cv_risk",
+                "annual",
+                "cv"
+              ],
+              "prompt_tokens": 254
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 254,
+          "partial": false
+        },
+        "chars": 88
+      },
+      {
+        "scenario": "pressure",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "pressure"
+        ],
+        "predicted": [
+          "pressure"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "pressure",
+            "hypertension",
+            "lipids",
+            "bp_harm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "pressure",
+                "hypertension",
+                "lipids",
+                "bp_harm"
+              ],
+              "prompt_tokens": 236
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 236,
+          "partial": false
+        },
+        "chars": 85
+      },
+      {
+        "scenario": "silent",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "silent"
+        ],
+        "predicted": [
+          "silent"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "silent",
+            "family",
+            "hypertension",
+            "risk"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "silent",
+                "family",
+                "hypertension",
+                "risk"
+              ],
+              "prompt_tokens": 217
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 217,
+          "partial": false
+        },
+        "chars": 75
+      },
+      {
+        "scenario": "risk",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "risk"
+        ],
+        "predicted": [
+          "risk"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "risk",
+            "diabetes_risk",
+            "bp_harm",
+            "family"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "risk",
+                "diabetes_risk",
+                "bp_harm",
+                "family"
+              ],
+              "prompt_tokens": 228
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 228,
+          "partial": false
+        },
+        "chars": 82
+      },
+      {
+        "scenario": "family",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "family"
+        ],
+        "predicted": [
+          "family"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "family",
+            "screen",
+            "silent",
+            "diabetes_risk"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "family",
+                "screen",
+                "silent",
+                "diabetes_risk"
+              ],
+              "prompt_tokens": 229
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 229,
+          "partial": false
+        },
+        "chars": 70
+      },
+      {
+        "scenario": "bp_harm",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "bp_harm"
+        ],
+        "predicted": [
+          "bp_harm"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "bp_harm",
+            "diabetes_harm",
+            "silent",
+            "hypertension"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "bp_harm",
+                "diabetes_harm",
+                "silent",
+                "hypertension"
+              ],
+              "prompt_tokens": 239
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 239,
+          "partial": false
+        },
+        "chars": 80
+      },
+      {
+        "scenario": "habits",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "habits"
+        ],
+        "predicted": [
+          "habits"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "habits",
+            "alcohol",
+            "stress",
+            "adherence"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "habits",
+                "alcohol",
+                "stress",
+                "adherence"
+              ],
+              "prompt_tokens": 232
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 232,
+          "partial": false
+        },
+        "chars": 86
+      },
+      {
+        "scenario": "stress",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "stress"
+        ],
+        "predicted": [
+          "stress"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "stress",
+            "habits",
+            "smoking",
+            "eye"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "stress",
+                "habits",
+                "smoking",
+                "eye"
+              ],
+              "prompt_tokens": 234
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 234,
+          "partial": false
+        },
+        "chars": 87
+      },
+      {
+        "scenario": "adherence",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "adherence"
+        ],
+        "predicted": [
+          "adherence"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "adherence",
+            "habits",
+            "alcohol",
+            "visit_content"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "adherence",
+                "habits",
+                "alcohol",
+                "visit_content"
+              ],
+              "prompt_tokens": 236
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 236,
+          "partial": false
+        },
+        "chars": 76
+      },
+      {
+        "scenario": "alcohol",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "alcohol"
+        ],
+        "predicted": [
+          "alcohol"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "alcohol",
+            "silent",
+            "bp_harm",
+            "risk"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "alcohol",
+                "silent",
+                "bp_harm",
+                "risk"
+              ],
+              "prompt_tokens": 232
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 232,
+          "partial": false
+        },
+        "chars": 75
+      },
+      {
+        "scenario": "smoking",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "smoking"
+        ],
+        "predicted": [
+          "smoking"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "smoking",
+            "coffee",
+            "cv",
+            "diabetes_harm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "smoking",
+                "coffee",
+                "cv",
+                "diabetes_harm"
+              ],
+              "prompt_tokens": 252
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 252,
+          "partial": false
+        },
+        "chars": 72
+      },
+      {
+        "scenario": "secondhand",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "secondhand"
+        ],
+        "predicted": [
+          "secondhand"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "secondhand",
+            "smoking",
+            "quit",
+            "coffee"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "secondhand",
+                "smoking",
+                "quit",
+                "coffee"
+              ],
+              "prompt_tokens": 230,
+              "first_selection": "smoking",
+              "recheck_tokens": 131
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 230,
+          "recheck_tokens": 131,
+          "first_selection": "smoking",
+          "partial": false
+        },
+        "chars": 58
+      },
+      {
+        "scenario": "quit",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "quit"
+        ],
+        "predicted": [
+          "quit"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "quit",
+            "habits",
+            "smoking",
+            "diabetes_risk"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "quit",
+                "habits",
+                "smoking",
+                "diabetes_risk"
+              ],
+              "prompt_tokens": 234
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 234,
+          "partial": false
+        },
+        "chars": 80
+      },
+      {
+        "scenario": "salt_limit",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "salt_limit"
+        ],
+        "predicted": [
+          "salt_limit"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "salt_limit",
+            "vegetables",
+            "sugar",
+            "cv_prevent"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "salt_limit",
+                "vegetables",
+                "sugar",
+                "cv_prevent"
+              ],
+              "prompt_tokens": 273
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 273,
+          "partial": false
+        },
+        "chars": 89
+      },
+      {
+        "scenario": "label",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "label"
+        ],
+        "predicted": [
+          "label"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "label",
+            "msg",
+            "processed",
+            "sodium"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "label",
+                "msg",
+                "processed",
+                "sodium"
+              ],
+              "prompt_tokens": 265
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 265,
+          "partial": false
+        },
+        "chars": 96
+      },
+      {
+        "scenario": "processed",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "processed"
+        ],
+        "predicted": [
+          "processed"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "processed",
+            "salt_limit",
+            "sodium",
+            "stress"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "processed",
+                "salt_limit",
+                "sodium",
+                "stress"
+              ],
+              "prompt_tokens": 257
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 257,
+          "partial": false
+        },
+        "chars": 79
+      },
+      {
+        "scenario": "seasoning",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "seasoning"
+        ],
+        "predicted": [
+          "seasoning"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "seasoning",
+            "sodium",
+            "cooking",
+            "salt_limit"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "seasoning",
+                "sodium",
+                "cooking",
+                "salt_limit"
+              ],
+              "prompt_tokens": 271,
+              "first_selection": "sodium",
+              "recheck_tokens": 149
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 271,
+          "recheck_tokens": 149,
+          "first_selection": "sodium",
+          "partial": false
+        },
+        "chars": 71
+      },
+      {
+        "scenario": "msg",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "msg"
+        ],
+        "predicted": [
+          "msg"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "msg",
+            "processed",
+            "sodium",
+            "label"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "msg",
+                "processed",
+                "sodium",
+                "label"
+              ],
+              "prompt_tokens": 261
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 261,
+          "partial": false
+        },
+        "chars": 73
+      },
+      {
+        "scenario": "grains",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "grains"
+        ],
+        "predicted": [
+          "grains"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "grains",
+            "fiber",
+            "diet",
+            "arm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "grains",
+                "fiber",
+                "diet",
+                "arm"
+              ],
+              "prompt_tokens": 240
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 240,
+          "partial": false
+        },
+        "chars": 76
+      },
+      {
+        "scenario": "vegetables",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "vegetables"
+        ],
+        "predicted": [
+          "vegetables"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "vegetables",
+            "salt_limit",
+            "grains",
+            "fiber"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "vegetables",
+                "salt_limit",
+                "grains",
+                "fiber"
+              ],
+              "prompt_tokens": 271
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 271,
+          "partial": false
+        },
+        "chars": 79
+      },
+      {
+        "scenario": "juice",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "juice"
+        ],
+        "predicted": [
+          "juice"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "juice",
+            "vegetables",
+            "sugar",
+            "fiber"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "juice",
+                "vegetables",
+                "sugar",
+                "fiber"
+              ],
+              "prompt_tokens": 270
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 270,
+          "partial": false
+        },
+        "chars": 78
+      },
+      {
+        "scenario": "sugar",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "sugar"
+        ],
+        "predicted": [
+          "sugar"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "sugar",
+            "juice",
+            "sodium",
+            "walking"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "sugar",
+                "juice",
+                "sodium",
+                "walking"
+              ],
+              "prompt_tokens": 264
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 264,
+          "partial": false
+        },
+        "chars": 91
+      },
+      {
+        "scenario": "fiber",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "fiber"
+        ],
+        "predicted": [
+          "fiber"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "fiber",
+            "diet",
+            "vegetables",
+            "timing"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "fiber",
+                "diet",
+                "vegetables",
+                "timing"
+              ],
+              "prompt_tokens": 257,
+              "first_selection": "diet",
+              "recheck_tokens": 144
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 257,
+          "recheck_tokens": 144,
+          "first_selection": "diet",
+          "partial": false
+        },
+        "chars": 90
+      },
+      {
+        "scenario": "fats",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "fats"
+        ],
+        "predicted": [
+          "fats"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "fats",
+            "sodium",
+            "cooking",
+            "diet"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "fats",
+                "sodium",
+                "cooking",
+                "diet"
+              ],
+              "prompt_tokens": 250
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 250,
+          "partial": false
+        },
+        "chars": 72
+      },
+      {
+        "scenario": "cooking",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cooking"
+        ],
+        "predicted": [
+          "cooking"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "cooking",
+            "sodium",
+            "fats",
+            "seasoning"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "cooking",
+                "sodium",
+                "fats",
+                "seasoning"
+              ],
+              "prompt_tokens": 261
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 261,
+          "partial": false
+        },
+        "chars": 68
+      },
+      {
+        "scenario": "walking",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "walking"
+        ],
+        "predicted": [
+          "walking"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "walking",
+            "activity",
+            "minutes",
+            "benefits"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "walking",
+                "activity",
+                "minutes",
+                "benefits"
+              ],
+              "prompt_tokens": 249
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 249,
+          "partial": false
+        },
+        "chars": 84
+      },
+      {
+        "scenario": "minutes",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "minutes"
+        ],
+        "predicted": [
+          "minutes"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "minutes",
+            "activity",
+            "screen",
+            "fiber"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "minutes",
+                "activity",
+                "screen",
+                "fiber"
+              ],
+              "prompt_tokens": 259
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 259,
+          "partial": false
+        },
+        "chars": 105
+      },
+      {
+        "scenario": "strength",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "strength"
+        ],
+        "predicted": [
+          "strength"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "strength",
+            "timing",
+            "secondhand",
+            "eye"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "strength",
+                "timing",
+                "secondhand",
+                "eye"
+              ],
+              "prompt_tokens": 233
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 233,
+          "partial": false
+        },
+        "chars": 77
+      },
+      {
+        "scenario": "benefits",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "benefits"
+        ],
+        "predicted": [
+          "benefits"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "benefits",
+            "activity",
+            "diabetes_symptoms",
+            "walking"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "benefits",
+                "activity",
+                "diabetes_symptoms",
+                "walking"
+              ],
+              "prompt_tokens": 248
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 248,
+          "partial": false
+        },
+        "chars": 81
+      },
+      {
+        "scenario": "diabetes",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes"
+        ],
+        "predicted": [
+          "diabetes"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes",
+            "diabetes_care",
+            "diabetes_symptoms",
+            "diabetes_prevent"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes",
+                "diabetes_care",
+                "diabetes_symptoms",
+                "diabetes_prevent"
+              ],
+              "prompt_tokens": 274,
+              "first_selection": "diabetes_care",
+              "recheck_tokens": 133
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 274,
+          "recheck_tokens": 133,
+          "first_selection": "diabetes_care",
+          "partial": false
+        },
+        "chars": 85
+      },
+      {
+        "scenario": "types",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "types"
+        ],
+        "predicted": [
+          "types"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "types",
+            "diabetes_prevent",
+            "diabetes_symptoms",
+            "diabetes_risk"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "types",
+                "diabetes_prevent",
+                "diabetes_symptoms",
+                "diabetes_risk"
+              ],
+              "prompt_tokens": 271
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 271,
+          "partial": false
+        },
+        "chars": 90
+      },
+      {
+        "scenario": "diabetes_symptoms",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes_symptoms"
+        ],
+        "predicted": [
+          "diabetes_symptoms"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes_symptoms",
+            "diabetes_harm",
+            "diabetes_risk",
+            "diabetes_screen"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes_symptoms",
+                "diabetes_harm",
+                "diabetes_risk",
+                "diabetes_screen"
+              ],
+              "prompt_tokens": 250
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 250,
+          "partial": false
+        },
+        "chars": 89
+      },
+      {
+        "scenario": "diabetes_screen",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes_screen"
+        ],
+        "predicted": [
+          "diabetes_screen"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes_screen",
+            "diabetes_symptoms",
+            "silent",
+            "eye"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes_screen",
+                "diabetes_symptoms",
+                "silent",
+                "eye"
+              ],
+              "prompt_tokens": 243,
+              "first_selection": "diabetes_symptoms",
+              "recheck_tokens": 130
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 243,
+          "recheck_tokens": 130,
+          "first_selection": "diabetes_symptoms",
+          "partial": false
+        },
+        "chars": 74
+      },
+      {
+        "scenario": "diabetes_risk",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes_risk"
+        ],
+        "predicted": [
+          "diabetes_risk"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes_risk",
+            "risk",
+            "types",
+            "diabetes_prevent"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes_risk",
+                "risk",
+                "types",
+                "diabetes_prevent"
+              ],
+              "prompt_tokens": 263
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 263,
+          "partial": false
+        },
+        "chars": 83
+      },
+      {
+        "scenario": "diabetes_prevent",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes_prevent"
+        ],
+        "predicted": [
+          "diabetes_prevent"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes_prevent",
+            "types",
+            "diabetes_risk",
+            "diabetes_care"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes_prevent",
+                "types",
+                "diabetes_risk",
+                "diabetes_care"
+              ],
+              "prompt_tokens": 273
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 273,
+          "partial": false
+        },
+        "chars": 92
+      },
+      {
+        "scenario": "prediabetes",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "prediabetes"
+        ],
+        "predicted": [
+          "prediabetes"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "prediabetes",
+            "diabetes_screen",
+            "diabetes",
+            "diabetes_harm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "prediabetes",
+                "diabetes_screen",
+                "diabetes",
+                "diabetes_harm"
+              ],
+              "prompt_tokens": 250
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 250,
+          "partial": false
+        },
+        "chars": 72
+      },
+      {
+        "scenario": "diabetes_harm",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes_harm"
+        ],
+        "predicted": [
+          "diabetes_harm"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes_harm",
+            "diabetes_symptoms",
+            "diabetes_care",
+            "diabetes_risk"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes_harm",
+                "diabetes_symptoms",
+                "diabetes_care",
+                "diabetes_risk"
+              ],
+              "prompt_tokens": 267
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 267,
+          "partial": false
+        },
+        "chars": 85
+      },
+      {
+        "scenario": "eye",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "eye"
+        ],
+        "predicted": [
+          "eye"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "eye",
+            "foot",
+            "diabetes_harm",
+            "diabetes_care"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "eye",
+                "foot",
+                "diabetes_harm",
+                "diabetes_care"
+              ],
+              "prompt_tokens": 247
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 247,
+          "partial": false
+        },
+        "chars": 66
+      },
+      {
+        "scenario": "foot",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "foot"
+        ],
+        "predicted": [
+          "foot"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "foot",
+            "eye",
+            "diabetes_care",
+            "diabetes_harm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "foot",
+                "eye",
+                "diabetes_care",
+                "diabetes_harm"
+              ],
+              "prompt_tokens": 250
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 250,
+          "partial": false
+        },
+        "chars": 70
+      },
+      {
+        "scenario": "cv",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cv"
+        ],
+        "predicted": [
+          "cv"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "cv",
+            "cv_risk",
+            "cv_prevent",
+            "smoking"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "cv",
+                "cv_risk",
+                "cv_prevent",
+                "smoking"
+              ],
+              "prompt_tokens": 247
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 247,
+          "partial": false
+        },
+        "chars": 82
+      },
+      {
+        "scenario": "cv_risk",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cv_risk"
+        ],
+        "predicted": [
+          "cv_risk"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "cv_risk",
+            "smoking",
+            "cv_prevent",
+            "cv"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "cv_risk",
+                "smoking",
+                "cv_prevent",
+                "cv"
+              ],
+              "prompt_tokens": 250
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 250,
+          "partial": false
+        },
+        "chars": 76
+      },
+      {
+        "scenario": "cv_prevent",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "cv_prevent"
+        ],
+        "predicted": [
+          "cv_prevent"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "cv_prevent",
+            "cv_risk",
+            "diabetes_risk",
+            "cv"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "cv_prevent",
+                "cv_risk",
+                "diabetes_risk",
+                "cv"
+              ],
+              "prompt_tokens": 247
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 247,
+          "partial": false
+        },
+        "chars": 81
+      },
+      {
+        "scenario": "hypertension",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "hypertension"
+        ],
+        "predicted": [
+          "hypertension"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "hypertension",
+            "alcohol",
+            "risk",
+            "silent"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "hypertension",
+                "alcohol",
+                "risk",
+                "silent"
+              ],
+              "prompt_tokens": 220
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 220,
+          "partial": false
+        },
+        "chars": 79
+      },
+      {
+        "scenario": "diabetes_care",
+        "turn": 1,
+        "followup": false,
+        "expected": "answer",
+        "action": "answer",
+        "gold": [
+          "diabetes_care"
+        ],
+        "predicted": [
+          "diabetes_care"
+        ],
+        "correct": true,
+        "trace": {
+          "mode": "expanded",
+          "retrieved": [
+            "diabetes_care",
+            "diabetes_symptoms",
+            "diabetes_risk",
+            "diabetes_harm"
+          ],
+          "parts": [
+            {
+              "retrieved": [
+                "diabetes_care",
+                "diabetes_symptoms",
+                "diabetes_risk",
+                "diabetes_harm"
+              ],
+              "prompt_tokens": 269
+            }
+          ],
+          "nearby_qa": 3,
+          "prompt_tokens": 269,
+          "partial": false
+        },
+        "chars": 96
+      }
+    ]
+  }
+}

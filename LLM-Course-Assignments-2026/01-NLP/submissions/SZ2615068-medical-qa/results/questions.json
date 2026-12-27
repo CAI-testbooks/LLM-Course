@@ -1,0 +1,33 @@
+{
+  "datasets": {
+    "cmedqa2": {
+      "read": 100000,
+      "indexed": 99402,
+      "held_out": 81,
+      "duplicate": 512,
+      "invalid_length_or_language": 5
+    },
+    "graph": {
+      "read": 796444,
+      "indexed": 608125,
+      "invalid_length_or_language": 183264,
+      "duplicate": 5038,
+      "held_out": 17
+    },
+    "encyclopedia": {
+      "read": 362420,
+      "indexed": 357522,
+      "invalid_length_or_language": 763,
+      "duplicate": 4092,
+      "held_out": 43
+    }
+  },
+  "total": 1065049,
+  "excluded_unique_questions": 8000,
+  "database_bytes": 964452352,
+  "index": "SQLite FTS5 trigram on normalized-source prompts",
+  "huatuo_revisions": {
+    "graph": "b01fb013d5595abe18c97408dd2fc939e4f7ea3f",
+    "encyclopedia": "2989899dd5bed83cf9bd17cf9fff9889705436e2"
+  }
+}

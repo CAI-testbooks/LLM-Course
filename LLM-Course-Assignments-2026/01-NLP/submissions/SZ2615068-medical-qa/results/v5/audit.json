@@ -1,0 +1,272 @@
+{
+  "cases_sha256": "6d25af5303da72092ad82b1909e69fb1f7ea63bb8339387179ddc7b1a28e2f28",
+  "requests": 96,
+  "audited": 44,
+  "mismatch": 0,
+  "checks": [
+    {
+      "case": 1,
+      "turn": 2,
+      "id": "ref-5/症状",
+      "matches": true
+    },
+    {
+      "case": 2,
+      "turn": 2,
+      "id": "ref-5/预防",
+      "matches": true
+    },
+    {
+      "case": 3,
+      "turn": 2,
+      "id": "ref-6/症状",
+      "matches": true
+    },
+    {
+      "case": 4,
+      "turn": 2,
+      "id": "ref-6/病因",
+      "matches": true
+    },
+    {
+      "case": 5,
+      "turn": 2,
+      "id": "ref-7/症状",
+      "matches": true
+    },
+    {
+      "case": 6,
+      "turn": 2,
+      "id": "ref-7/检查",
+      "matches": true
+    },
+    {
+      "case": 7,
+      "turn": 2,
+      "id": "ref-8/症状",
+      "matches": true
+    },
+    {
+      "case": 8,
+      "turn": 2,
+      "id": "ref-8/概述",
+      "matches": true
+    },
+    {
+      "case": 9,
+      "turn": 2,
+      "id": "ref-9/症状",
+      "matches": true
+    },
+    {
+      "case": 10,
+      "turn": 2,
+      "id": "ref-11/症状",
+      "matches": true
+    },
+    {
+      "case": 11,
+      "turn": 2,
+      "id": "ref-12/症状",
+      "matches": true
+    },
+    {
+      "case": 12,
+      "turn": 2,
+      "id": "ref-12/症状",
+      "matches": true
+    },
+    {
+      "case": 13,
+      "turn": 2,
+      "id": "ref-13/症状",
+      "matches": true
+    },
+    {
+      "case": 14,
+      "turn": 2,
+      "id": "ref-14/症状",
+      "matches": true
+    },
+    {
+      "case": 15,
+      "turn": 2,
+      "id": "ref-15/症状",
+      "matches": true
+    },
+    {
+      "case": 16,
+      "turn": 2,
+      "id": "ref-15/症状",
+      "matches": true
+    },
+    {
+      "case": 17,
+      "turn": 2,
+      "id": "ref-16/症状",
+      "matches": true
+    },
+    {
+      "case": 18,
+      "turn": 2,
+      "id": "ref-16/症状",
+      "matches": true
+    },
+    {
+      "case": 19,
+      "turn": 2,
+      "id": "ref-18/症状",
+      "matches": true
+    },
+    {
+      "case": 21,
+      "turn": 1,
+      "id": "ref-5/传播",
+      "matches": true
+    },
+    {
+      "case": 22,
+      "turn": 1,
+      "id": "ref-6/症状",
+      "matches": true
+    },
+    {
+      "case": 23,
+      "turn": 1,
+      "id": "ref-6/预防",
+      "matches": true
+    },
+    {
+      "case": 24,
+      "turn": 1,
+      "id": "ref-7/检查",
+      "matches": true
+    },
+    {
+      "case": 25,
+      "turn": 1,
+      "id": "ref-7/症状",
+      "matches": true
+    },
+    {
+      "case": 26,
+      "turn": 1,
+      "id": "ref-8/症状",
+      "matches": true
+    },
+    {
+      "case": 27,
+      "turn": 1,
+      "id": "ref-9/症状",
+      "matches": true
+    },
+    {
+      "case": 28,
+      "turn": 1,
+      "id": "ref-11/症状",
+      "matches": true
+    },
+    {
+      "case": 29,
+      "turn": 1,
+      "id": "ref-12/症状",
+      "matches": true
+    },
+    {
+      "case": 30,
+      "turn": 1,
+      "id": "ref-13/症状",
+      "matches": true
+    },
+    {
+      "case": 31,
+      "turn": 1,
+      "id": "ref-14/症状",
+      "matches": true
+    },
+    {
+      "case": 32,
+      "turn": 1,
+      "id": "ref-15/症状",
+      "matches": true
+    },
+    {
+      "case": 33,
+      "turn": 1,
+      "id": "ref-16/症状",
+      "matches": true
+    },
+    {
+      "case": 34,
+      "turn": 1,
+      "id": "ref-18/症状",
+      "matches": true
+    },
+    {
+      "case": 35,
+      "turn": 1,
+      "id": "ref-7/预防",
+      "matches": true
+    },
+    {
+      "case": 51,
+      "turn": 2,
+      "id": "ref-5/症状",
+      "matches": true
+    },
+    {
+      "case": 51,
+      "turn": 3,
+      "id": "ref-5/传播",
+      "matches": true
+    },
+    {
+      "case": 51,
+      "turn": 4,
+      "id": "ref-5/预防",
+      "matches": true
+    },
+    {
+      "case": 52,
+      "turn": 2,
+      "id": "ref-6/病因",
+      "matches": true
+    },
+    {
+      "case": 52,
+      "turn": 3,
+      "id": "ref-6/预防",
+      "matches": true
+    },
+    {
+      "case": 53,
+      "turn": 2,
+      "id": "ref-8/症状",
+      "matches": true
+    },
+    {
+      "case": 53,
+      "turn": 3,
+      "id": "ref-8/病因",
+      "matches": true
+    },
+    {
+      "case": 56,
+      "turn": 2,
+      "id": "ref-5/传播",
+      "matches": true
+    },
+    {
+      "case": 56,
+      "turn": 3,
+      "id": "ref-5/预防",
+      "matches": true
+    },
+    {
+      "case": 59,
+      "turn": 3,
+      "id": "ref-11/概述",
+      "matches": true
+    }
+  ]
+}

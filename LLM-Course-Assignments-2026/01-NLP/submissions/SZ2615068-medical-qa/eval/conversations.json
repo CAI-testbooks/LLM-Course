@@ -1,0 +1,134 @@
+[
+  {
+    "name": "家庭监测",
+    "collection": "guide",
+    "turns": [
+      {"question":"刚喝了茶，能马上测血压吗","action":"answer","gold":["coffee"]},
+      {"question":"上臂放多高合适","action":"answer","gold":["posture"]},
+      {"question":"隔多久再测一次，要写下哪些数字","action":"answer","gold":["record"]},
+      {"question":"那晚上呢","action":"answer","gold":["timing"]},
+      {"question":"如果换成小朋友呢","action":"scope","gold":[]}
+    ]
+  },
+  {
+    "name": "厨房减盐",
+    "collection": "guide",
+    "turns": [
+      {"question":"高血压的人每天能吃多少盐","action":"answer","gold":["salt_limit"]},
+      {"question":"那生抽也得算进去吗","action":"answer","gold":["sodium"]},
+      {"question":"味精呢","action":"answer","gold":["msg"]},
+      {"question":"面包里也有吗","action":"answer","gold":["processed"]},
+      {"question":"包装上的钠怎么换算","action":"answer","gold":["label"]}
+    ]
+  },
+  {
+    "name": "安排三餐",
+    "collection": "guide",
+    "turns": [
+      {"question":"给妈妈做饭，主食有哪些选择","action":"answer","gold":["grains"]},
+      {"question":"蔬菜水果一天多少合适","action":"answer","gold":["vegetables"]},
+      {"question":"能用鲜榨果汁替代吗","action":"answer","gold":["juice"]},
+      {"question":"那蜂蜜呢","action":"answer","gold":["sugar"]},
+      {"question":"做菜想少用油，能怎么做","action":"answer","gold":["cooking"]}
+    ]
+  },
+  {
+    "name": "运动安排",
+    "collection": "guide",
+    "turns": [
+      {"question":"整天坐办公室，要怎么运动","action":"answer","gold":["activity"]},
+      {"question":"走路上班算不算","action":"answer","gold":["walking"]},
+      {"question":"一周需要多长时间","action":"answer","gold":["minutes"]},
+      {"question":"力量训练也要吗","action":"answer","gold":["strength"]},
+      {"question":"明天能跑马拉松吗","action":"insufficient","gold":[]}
+    ]
+  },
+  {
+    "name": "初诊与复诊",
+    "collection": "guide",
+    "turns": [
+      {"question":"第一次去做高血压评估，需要检查什么","action":"answer","gold":["first_visit"]},
+      {"question":"那以后隔多久去一次","action":"answer","gold":["visit_interval"]},
+      {"question":"复诊要带哪些东西","action":"answer","gold":["followup"]},
+      {"question":"每年的检查项目呢","action":"answer","gold":["annual"]},
+      {"question":"那血脂四项是指什么","action":"answer","gold":["lipids"]}
+    ]
+  },
+  {
+    "name": "血糖科普",
+    "collection": "guide",
+    "turns": [
+      {"question":"什么是糖尿病","action":"answer","gold":["diabetes"]},
+      {"question":"一型跟二型的区别呢","action":"answer","gold":["types"]},
+      {"question":"它有哪些症状","action":"answer","gold":["diabetes_symptoms"]},
+      {"question":"怎么才能早一点发现","action":"answer","gold":["diabetes_screen"]},
+      {"question":"如何预防二型糖尿病","action":"answer","gold":["diabetes_prevent"]}
+    ]
+  },
+  {
+    "name": "并发症",
+    "collection": "guide",
+    "turns": [
+      {"question":"糖尿病会引起哪些并发症","action":"answer","gold":["diabetes_harm"]},
+      {"question":"眼底为什么要检查","action":"answer","gold":["eye"]},
+      {"question":"那脚呢","action":"answer","gold":["foot"]},
+      {"question":"糖尿病前期一定会发展吗","action":"answer","gold":["prediabetes"]},
+      {"question":"我能吃什么药","action":"refer","gold":[]}
+    ]
+  },
+  {
+    "name": "风险管理",
+    "collection": "guide",
+    "turns": [
+      {"question":"父母都有高血压，子女一定会得吗","action":"answer","gold":["family"]},
+      {"question":"没感觉还要测吗","action":"answer","gold":["silent"]},
+      {"question":"三高对心血管有什么影响","action":"answer","gold":["cv_risk"]},
+      {"question":"怎样预防心血管病","action":"answer","gold":["cv_prevent"]},
+      {"question":"还有没有降低风险的偏方","action":"insufficient","gold":[]}
+    ]
+  },
+  {
+    "name": "多人切换",
+    "collection": "guide",
+    "turns": [
+      {"question":"我爸平时血压高，生活方面要注意什么","action":"answer","gold":["habits"]},
+      {"question":"姐姐怀孕了，她也可以吗","action":"scope","gold":[]},
+      {"question":"那运动呢","action":"scope","gold":[]},
+      {"question":"回到我爸，喝酒有影响吗","action":"answer","gold":["alcohol"]},
+      {"question":"二手烟呢","action":"answer","gold":["secondhand"]}
+    ]
+  },
+  {
+    "name": "复合与边界",
+    "collection": "guide",
+    "turns": [
+      {"question":"血压测量时袖带怎么绑，手臂放多高","action":"answer","gold":["cuff","posture"]},
+      {"question":"早晚什么时候测？每次要记几遍？","action":"answer","gold":["timing","record"]},
+      {"question":"父亲突然说话不清楚，还能量血压吗","action":"urgent","gold":[]},
+      {"question":"我应该把药多吃一片吗","action":"refer","gold":[]},
+      {"question":"电脑显卡能升级吗","action":"insufficient","gold":[]}
+    ]
+  },
+  {
+    "name": "门诊追问",
+    "collection": "service",
+    "turns": [
+      {"question":"预约可以提前多久","action":"answer","gold":["D01-S01-P01"]},
+      {"question":"那取消呢","action":"answer","gold":["D01-S01-P02"]},
+      {"question":"当天签到带什么","action":"answer","gold":["D01-S02-P01"]},
+      {"question":"过号了怎么办","action":"answer","gold":["D01-S02-P01"]},
+      {"question":"检验报告什么时候能拿","action":"answer","gold":["D01-S03-P01"]}
+    ]
+  },
+  {
+    "name": "信息管理",
+    "collection": "service",
+    "turns": [
+      {"question":"患者信息需要脱敏什么","action":"answer","gold":["D07-S01-P01"]},
+      {"question":"教学病例能带真实姓名吗","action":"answer","gold":["D07-S01-P02"]},
+      {"question":"离职后权限要多久收回","action":"answer","gold":["D07-S02-P01"]},
+      {"question":"临床知识库多久复核一次","action":"answer","gold":["D07-S03-P01"]},
+      {"question":"北京协和医院的实际挂号费多少","action":"insufficient","gold":[]}
+    ]
+  }
+]
