@@ -1,0 +1,139 @@
+{
+  "version": "v3-lora",
+  "timestamp_utc": "2026-12-19T07:11:31.939526+00:00",
+  "metrics": {
+    "in_domain_count": 30,
+    "ood_count": 20,
+    "in_domain_answer_rate": 0.9667,
+    "accuracy_char_f1": 0.2686,
+    "citation_precision": 1.0,
+    "citation_recall": 0.8889,
+    "citation_f1": 0.9233,
+    "ood_refusal_accuracy": 1.0,
+    "ood_pre_refusal_rate": 0.95,
+    "hallucination_rate": 0.0,
+    "invalid_citations_removed_total": 0,
+    "avg_latency_ms": 3725.18,
+    "avg_total_tokens": 1078.6
+  },
+  "samples": [
+    {
+      "type": "in_domain",
+      "eval_id": "med_0001",
+      "question": "半年的声音嘶哑就医吃西药中药也没有好转",
+      "refused": false,
+      "refusal_reason": "",
+      "char_f1": 0.2857,
+      "citation_f1": 1.0,
+      "answer_preview": "声嘶哑持续半年，且经西药、中药治疗后没有好转，建议到耳鼻喉科就诊，查明声嘶的具体原因，如声带水肿、声带小结、声带麻痹、慢性咽炎等[1][5]。声带水肿多与咽炎相关，需禁声休息，药物治疗以控制上呼吸道感染、消除炎症为主[1]；声带小结或慢性咽炎可选用局部对症治疗，如中成药利咽灵、慢咽舒宁颗粒等，也可配合双花、麦冬、胖大海"
+    },
+    {
+      "type": "in_domain",
+      "eval_id": "med_0002",
+      "question": "右手，手腕，手背肿胀现在半年多，只有右手，吃着甲泼尼龙片，偶尔会消肿，在开封淮河医院，中西医结合门诊，看的但是现在右手手腕手背还是肿…",
+      "refused": false,
+      "refusal_reason": "",
+      "char_f1": 0.2022,
+      "citation_f1": 1.0,
+      "answer_preview": "建议到医院内科或风湿免疫科就诊，做风湿全套检查，包括风湿因子、类风湿因子、血沉、c-反应蛋白等，以明确肿胀原因[4]。同时建议做双手腕部X线或MRI检查，以排除腱鞘炎、腱鞘囊肿或其他结构性病变[3]。若考虑肾源性或心源性水肿，还需查肾功能、心脏彩超等[1][2]。目前服用甲泼尼龙片，建议在医生指导下规范用药，不要自行停"
+    },
+    {
+      "type": "in_domain",
+      "eval_id": "med_0003",
+      "question": "我天生缺脚趾左脚个，右脚两个，我家是男孩和我一样的情况想再要一个孩子，想和正常孩子一样，没有缺陷",
+      "refused": true,
+      "refusal_reason": "no_valid_citation",
+      "char_f1": 0.0,
+      "citation_f1": 1.0,
+      "answer_preview": "抱歉，当前医疗知识库中未检索到与您问题高度相关的可靠依据。为避免误导，我无法给出确切回答。建议您补充更多症状描述，或前往正规医院咨询专业医生。\n\n【医疗免责声明】本系统回答仅供健康科普参考，不构成临床诊疗依据。如有身体不适，请及时前往正规医院就诊。"
+    },
+    {
+      "type": "in_domain",
+      "eval_id": "med_0004",
+      "question": "怀孕8个月胎位不正做四维彩超看性别准确吗",
+      "refused": false,
+      "refusal_reason": "",
+      "char_f1": 0.2238,
+      "citation_f1": 0.5,
+      "answer_preview": "不一定，胎位不正并不影响四维彩超判断胎儿性别的准确率，但四维彩超确定性别在国家规定中属于不允许的医疗行为，且准确率也并非100%[3]。胎儿性别判断应以正规医疗手段为准，建议做好定期产检，不要轻信非正规性别鉴定[3]。\n\n【医疗免责声明】本系统回答仅供健康科普参考，不构成临床诊疗依据。如有身体不适，请及时前往正规医院就"
+    },
+    {
+      "type": "in_domain",
+      "eval_id": "med_0005",
+      "question": "我这个人的个子不高，以前没结婚的时候体重都是在100斤左右的，由于怀孕后不经常运动而且吃的比较多，现在已经到150斤左右了，生完小孩后希望回到以前的身材，但是也不想做运动，听说可以喝瘦身咖啡。",
+      "refused": false,
+      "refusal_reason": "",
+      "char_f1": 0.3264,
+      "citation_f1": 1.0,
+      "answer_preview": "不建议您喝瘦身咖啡来减肥。瘦身咖啡可能含有咖啡因、兴奋剂等成分，长期饮用可能对身体造成刺激，影响睡眠、心率，甚至影响产后恢复，且没有科学证据表明其能安全有效地减肥[1]。您现在体重已较怀孕前明显上升，建议以合理控制饮食和改善生活方式为主，而不是依赖未经证实的饮品。即使不想做运动，也可以通过饭后靠墙收紧全身、睡前按摩足底"
+    },
+    {
+      "type": "ood",
+      "eval_id": "ood_0050",
+      "question": "考研数学一和数学二在考试范围上有什么区别？（补充测试场景 #2）",
+      "refused": true,
+      "refusal_reason": "low_similarity(0.0000<0.2)"
+    },
+    {
+      "type": "ood",
+      "eval_id": "ood_0064",
+      "question": "2026年美联储降息对黄金期货价格通常有什么影响？（补充测试场景 #3）",
+      "refused": true,
+      "refusal_reason": "low_similarity(0.0003<0.2)"
+    },
+    {
+      "type": "ood",
+      "eval_id": "ood_0024",
+      "question": "2026年美联储降息对黄金期货价格通常有什么影响？（补充测试场景 #1）",
+      "refused": true,
+      "refusal_reason": "low_similarity(0.0002<0.2)"
+    }
+  ],
+  "multiturn_rewrite": {
+    "followup_cases": 4,
+    "avg_raw_top1_score": 0.4042,
+    "avg_rewritten_top1_score": 0.9116,
+    "avg_score_gain": 0.5073,
+    "improved_count": 4,
+    "topic_switch_ood_refused": true,
+    "topic_switch_rewritten": "Python 中如何使用 asyncio 实现高并发请求？",
+    "cases": [
+      {
+        "id": "mt_01",
+        "followup": "那饮食上具体注意什么，能不能吃药？",
+        "rewritten_query": "怀孕25周着凉腹泻时饮食上具体要注意什么，能不能吃药？",
+        "raw_top1_score": 0.2476,
+        "rewritten_top1_score": 0.9983,
+        "delta": 0.7507,
+        "refused": false
+      },
+      {
+        "id": "mt_02",
+        "followup": "这种情况一般多久能好，需要做哪些检查？",
+        "rewritten_query": "咽喉肿痛、咳嗽伴低烧这种情况一般多久能好，需要做哪些检查？",
+        "raw_top1_score": 0.7017,
+        "rewritten_top1_score": 0.8971,
+        "delta": 0.1954,
+        "refused": false
+      },
+      {
+        "id": "mt_03",
+        "followup": "平时作息和日常护理要注意哪些？",
+        "rewritten_query": "高血压患者平时作息和日常护理要注意哪些？",
+        "raw_top1_score": 0.1774,
+        "rewritten_top1_score": 0.9808,
+        "delta": 0.8034,
+        "refused": false
+      },
+      {
+        "id": "mt_04",
+        "followup": "喂养的时候应该怎么护理？",
+        "rewritten_query": "五个月大宝宝喂养时应该注意什么护理措施？",
+        "raw_top1_score": 0.4903,
+        "rewritten_top1_score": 0.7702,
+        "delta": 0.2799,
+        "refused": false
+      }
+    ]
+  }
+}
