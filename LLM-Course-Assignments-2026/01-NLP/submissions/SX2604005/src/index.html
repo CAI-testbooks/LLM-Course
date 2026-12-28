@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾词 · 四六级学习室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183b35;background:#f5f5ef;font:15px/1.75 "Microsoft YaHei",sans-serif}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #d2ded6;border-radius:9px;background:white;padding:8px 15px;transition:.15s}button:hover{background:#e9f2e9;border-color:#7ea897}button:disabled{opacity:.55;cursor:wait}
+body>aside{width:219px;background:#103d35;position:fixed;height:100vh;padding:35px 20px;color:#edf6eb}strong{font-size:22px;letter-spacing:2px}i{display:inline-block;background:#d4ed95;color:#173d35;border-radius:11px;padding:2px 10px;margin-right:10px;font:italic bold 27px Georgia}small,summary{font-size:13px;color:#62786e}aside small{display:block;color:#a8c4b7;letter-spacing:1px;margin:9px 0 45px}nav button{display:block;text-align:left;padding:13px;width:100%;margin:6px 0;background:none;border:none;color:#c3d9ce;font-size:16px}nav .active,nav button:hover{background:#28574c;color:#f2ffdf}nav .active{box-shadow:inset 3px 0 #d4ed95}nav span{font:italic 14px Georgia;color:#aaca93;margin-right:14px}aside footer{position:absolute;bottom:30px;color:#bad4c8;font-size:13px}aside footer b{color:#def5bc;font-weight:normal}
+main{margin-left:219px;padding:30px clamp(24px,5vw,90px);max-width:1550px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #d5ded6;padding-bottom:20px;font-size:13px;letter-spacing:1px}header em{font:14px Georgia;color:#527a67}h1{font-size:clamp(25px,3.2vw,39px);letter-spacing:1px;line-height:1.35;margin:35px 0 8px}p{margin:0 0 22px;color:#5c7469}
+.box,article{background:white;border:1px solid #dbe2d9;border-radius:17px;padding:20px 23px;margin:14px 0;box-shadow:0 5px 22px #113b2904}
+textarea,input:not([type]){background:#f8f9f6;width:100%;padding:12px;border:1px solid #dbe3db;border-radius:9px;resize:vertical;min-width:0}textarea:focus,input:focus{outline:2px solid #77ac8e}#q{font-size:17px;background:white;border:none;padding:7px;display:block}summary{cursor:pointer}details{margin:12px 0}details>div{white-space:pre-wrap}label{cursor:pointer}#notes{margin-top:10px}.primary{background:#136551;color:white;border:none;padding:10px 23px}.primary:hover{background:#194d42}.examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:25px}.examples button{font-size:13px;padding:7px 12px;border-radius:22px}.quiet{background:transparent;border:none;color:#607c70;font-size:13px}.panel{display:none}.panel.show{display:block}
+article h3{margin:0 0 10px;color:#47685b;font-size:15px}section{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.9}article small{display:block;margin-top:10px}.source{background:#f2f7ee;border-left:3px solid #7ca57b;padding:11px 16px;font-size:14px;margin-top:12px;white-space:pre-line;overflow-wrap:anywhere}a{color:#09624f}article button{font-size:13px;margin-top:8px}#state{font-size:14px;color:#176654;min-height:1.5em}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}#cards article{margin:0}#cards b{font:25px Georgia}.tip{padding:17px 19px;background:#e4edda;border-radius:12px;margin:15px 0}#draft{margin:10px 0}#quiz strong{font:30px Georgia}button:focus-visible{outline:3px solid #d4bb65}
+@media(max-width:800px){body>aside{position:static;width:100%;height:auto;padding:12px}aside small,aside footer,nav span{display:none}nav{display:flex}nav button{font-size:14px;text-align:center;padding:10px 1px}main{margin:0;padding:18px}.box,article{padding:14px}h1{margin-top:22px}header{letter-spacing:0}.row{flex-wrap:wrap}}
+</style>
+<aside><strong><i>Aa</i>拾词</strong><small>CET STUDY ROOM</small><nav>
+<button class="active"><span>01</span>备考问答</button><button><span>02</span>作文批改</button><button><span>03</span>翻译练习</button><button><span>04</span>生词本</button></nav>
+<footer><b>● 仅本机运行</b><br>Qwen3 · 4B<br>BM25 + BGE + FAISS</footer></aside>
+<main><header>大学英语四级 · 六级 <em>DOC_COUNT 条本地资料</em></header>
+<div class="panel show" id="qa"><h1>今天想解决哪个问题？</h1><p>查词、辨析、练习造句，或带着自己的笔记提问。</p>
+<form id="form" class="box"><textarea id="q" rows="3" maxlength="600" required placeholder="例如，affect 和 effect 有什么区别？" aria-label="问题"></textarea>
+<details><summary>添加笔记 · 快速定位或全文阅读</summary><textarea rows="4" id="notes" maxlength="200000" placeholder="粘贴复习材料，按行定位原文"></textarea>
+<div class="row"><label><input type="checkbox" id="full"> 全文模式（耗时较长）</label><div><button type="button" id="sample">加载 34k 示例</button> <button type="button" id="clear">移除</button></div></div></details>
+<div class="row"><small>Enter 提问　Shift + Enter 换行</small><button class="primary">发送问题 ↗</button></div></form>
+<div class="examples"><button>四级和六级听力差几分钟？</button><button>abandon 是什么意思？</button><button>用他组一个句子</button><button>再换一句</button><button>如何记牢新单词？</button></div>
+<div class="row"><small id="count">最近 12 轮会话 · 新回答在上方</small><button id="reset" class="quiet">清空对话</button></div></div>
+<div class="panel" id="work"><h1 id="worktitle"></h1><p id="hint"></p><div class="box">
+<textarea rows="2" id="original" maxlength="1200" aria-label="题目"></textarea>
+<textarea rows="8" id="draft" maxlength="4500" placeholder="在这里输入你的英文作答…"></textarea><div class="row"><button id="fill">试用示例</button><button id="review" class="primary">开始批改 ↗</button></div></div></div>
+<div class="panel" id="vocab"><h1>我的生词本</h1><p>查词后点击收藏。学习记录只保存在此电脑，复习时优先展示易错词。</p><div id="advice" class="tip"></div><div id="quiz"></div><div id="cards"></div></div>
+<div role="status" id="state"></div><div id="log"></div><div id="reviews"></div></main>
+<script>
+const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+let turns=[],tab=0,busy=false,items=[],inputs=[[],[],[]],results=[null,null,null];
+function put(p,t,s,cl=''){const e=document.createElement(t);e.textContent=s;e.className=cl;p.append(e);return e}
+function button(p,s,fn){let b=put(p,'button',s);b.onclick=fn;return b}
+async function request(path,data){const r=await fetch(path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});const x=await r.json();if(!r.ok)throw Error(typeof x.detail==='string'?x.detail:'请检查输入内容与长度');return x}
+async function run(msg,fn){if(busy)return;busy=true;$('state').textContent=msg;all('button,textarea,input').forEach(x=>x.disabled=true);try{await fn();$('state').textContent=''}catch(e){$('state').textContent=e.message}finally{busy=false;all('button,textarea,input').forEach(x=>x.disabled=false)}}
+function card(q,r){
+ let a=document.createElement('article');put(a,'h3',q);put(a,'section',r.answer);
+ put(a,'small',r.mode+'　·　'+r.seconds+' 秒'+(r.tokens?'　·　输入 '+r.tokens+' tokens':''));
+ r.refs.forEach((d,i)=>{let box=put(a,'div','','source');let l=put(box,d.url?'a':'small','['+(i+1)+'] '+d.source);
+ if(d.url){l.href=d.url;l.target='_blank';l.rel='noopener'}put(box,'div',d.text+(d.example?'\n'+d.example:''));
+ if(d.kind==='词义'){let b=button(box,'＋ 收藏 '+d.title,()=>run('保存中',async()=>{await request('/book',{word:d.id,action:'add'});b.textContent='✓ 已收藏 '+d.title}))}});
+ if(r.trace){const det=put(a,'details','');put(det,'summary','查看检索过程 · '+r.trace.ms+' ms');put(det,'div','BM25 与 BGE 各取 12 条，按排名合并，重排前 8 条。'+(r.trace.pinned?'已优先匹配指定词头或考试主题。':'')+'\n重排候选（原始分数，不是概率）\n'+r.trace.results.map(x=>x.title+'　'+x.score).join('\n'))}
+ return a
+}
+$('form').onsubmit=e=>{e.preventDefault();let question=$('q').value.trim();if(!question)return;
+ run('正在本地检索并生成回答，首次加载或全文阅读需要等待…',async()=>{
+ const r=await request('/ask',{question,history:turns,notes:$('notes').value,full:$('full').checked});
+ turns.push({question,topic:r.topic,answer:r.answer.slice(0,2800)});turns=turns.slice(-12);
+ $('count').textContent='已保留 '+turns.length+' 轮 · '+(r.topic||'暂未命中');$('log').prepend(card(question,r));$('q').value=''
+ })}
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}};
+all('.examples button').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;$('form').requestSubmit()});
+$('reset').onclick=()=>{turns=[];$('log').replaceChildren();$('form').reset();$('count').textContent='对话与笔记已清空'};
+$('clear').onclick=()=>{$('notes').value='';$('full').checked=false};
+$('sample').onclick=()=>run('载入本地示例…',async()=>{if($('notes').value)throw Error('请先保存并移除已有笔记');$('notes').value=(await request('/sample')).notes;$('q').value='本周个人计划中，午间精读每天安排多少分钟？';$('full').checked=true});
+all('nav button').forEach((b,i)=>b.onclick=()=>{
+ if(tab===1||tab===2)inputs[tab]=[$('original').value,$('draft').value];
+ tab=i;all('nav button').forEach(x=>x.classList.toggle('active',x===b));$('state').textContent='';
+ $('qa').classList.toggle('show',!i);$('log').hidden=!!i;$('work').classList.toggle('show',i===1||i===2);$('vocab').classList.toggle('show',i===3);$('reviews').replaceChildren();
+ if(i===1||i===2){$('worktitle').textContent=i===1?'作文批改':'翻译练习';$('hint').textContent=i===1?'检查语法和表达，获取英文润色稿。评价仅供自练。':'提交中文原文和你的英译，检查漏译、误译和语法。';$('original').placeholder=i===1?'作文题目（选填）':'中文原文（必填）';$('original').value=inputs[i][0]||'';$('draft').value=inputs[i][1]||'';if(results[i])$('reviews').append(results[i])}
+ if(i===3)run('读取生词本…',async()=>render(await request('/book')));window.scrollTo(0,0)
+});
+$('fill').onclick=()=>{if($('draft').value||$('original').value){$('state').textContent='请先保存并清空当前输入。';return}
+ $('original').value=tab===1?'The importance of reading':'越来越多的大学生选择骑自行车上学。';
+ $('draft').value=tab===1?'Reading books are important. It help us learn new things. I reads every night.':'More and more college student chooses ride bikes to school.'};
+$('review').onclick=()=>run('正在本机批改，请稍候…',async()=>{if(!$('draft').value.trim())throw Error('请先填写英文作答');let r=await request('/review',{kind:tab===1?'作文':'翻译',original:$('original').value,draft:$('draft').value});results[tab]=card('练习反馈',r);$('reviews').replaceChildren(results[tab])});
+function action(word,action){return run('更新中…',async()=>render(await request('/book',{word,action})))}
+function render(data){
+ items=data.rows;$('advice').textContent=data.tip;$('cards').replaceChildren();$('quiz').replaceChildren();
+ if(!items.length){$('advice').textContent='还没有收藏。去备考问答查一个词，点击答案下方的收藏按钮。';return}
+ let q=put($('quiz'),'article','');put(q,'small','回忆练习 · '+items.length+' 个收藏词');let w=items[0];put(q,'strong',w.word);put(q,'div','');
+ button(q,'查看答案',e=>{e.target.remove();put(q,'p',w.meaning);button(q,'记住了',()=>action(w.word,'right'));button(q,'还需复习',()=>action(w.word,'wrong'))});
+ items.forEach(d=>{let a=put($('cards'),'article','');put(a,'b',d.word);put(a,'small','记住 '+d.right_n+'　待复习 '+d.wrong_n);let det=put(a,'details','');put(det,'summary','释义与例句');put(det,'div',d.meaning+'\n'+d.example);button(a,'移出收藏',()=>action(d.word,'remove'))})
+}
+</script></html>
