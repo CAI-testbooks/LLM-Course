@@ -21,9 +21,10 @@
 - **中英术语扩展**：把“心跳慢”“房颤”“心包积液”等中文术语映射为 `bradycardia`、`atrial fibrillation`、`pericardial effusion` 等英文检索词，缓解中文 query 与英文病历之间的词汇鸿沟；扩展结果同时用于稠密检索与 BM25，可通过 `--no-expand` 关闭；
 - **混合检索（RRF）**：术语扩展后的英文词同时送入 bge-m3 稠密通道与 BM25 稀疏通道，用 RRF（k=60）融合候选；BM25 补上了专有名词、综合征和检查术语的精确词面匹配，默认检索方式为 `hybrid`；
 - **引用约束**：默认 Prompt 要求只引用回答中实际用到的来源片段，不把 4 条参考资料全部列上；减少“列全但用不到”的引用，提高引用精度，可通过 `--no-strict-citations` 关闭；
+- **多轮检索上下文**：存在对话历史时，把上一轮用户问题与当前问题一起送入检索，单轮问题不受影响；可通过 `--no-history-query` 关闭；
 - **引用可核验**：回答中的引用编号严格校验范围，并映射回真实英文 chunk（编号 / 源文件 / 记录序号 / chunk 序号 / 原文）；
 - **严格拒答**：资料不足时按固定文本拒答，禁止编造；
-- **七组对比实验**：Baseline（无检索）/ RAG-v1 / RAG-v2（验证集调参）/ RAG-QE（术语扩展）/ RAG-H（混合检索 + 术语扩展）/ RAG-HC（混合检索 + 术语扩展 + 引用约束）/ Ablation（bge-small-zh）；
+- **八组对比实验**：Baseline（无检索）/ RAG-v1 / RAG-v2（验证集调参）/ RAG-QE（术语扩展）/ RAG-H（混合检索 + 术语扩展）/ RAG-HC（混合检索 + 术语扩展 + 引用约束）/ RAG-HM（hybrid + 术语扩展 + 引用约束 + 多轮检索上下文）/ Ablation（bge-small-zh）；
 - **评测集隔离**：四份评测集只读用于评估，绝不写入向量库。
 
 ### 技术架构
@@ -35,6 +36,7 @@
 | 查询扩展 | 人工整理的 70+ 组心电术语对照 | `query_expand.py`，最长匹配扫描，不调用额外模型或 API |
 | 检索融合 | dense（bge-m3）+ sparse（BM25） | RRF（k=60）融合，候选池 20；`--mode dense` 可切回纯向量 |
 | 引用约束 | 严格引用版 Prompt | 只列回答实际使用的片段；`--no-strict-citations` 恢复旧版要求 |
+| 多轮检索 | 上一轮用户问题 + 当前问题 | 仅拼接到检索 query，不进入生成 Prompt；单轮不受影响；`--no-history-query` 可关闭 |
 | 消融 Embedding | BAAI/bge-small-zh-v1.5（512 维） | 独立目录与集合 `ecg_bge_small_zh`，禁止与主索引混用 |
 | 向量库 | Chroma（PersistentClient） | 主/消融分别持久化到 `chroma_db/ecg_bge_m3`、`chroma_db/ecg_bge_small_zh` |
 | 分块 | bge-m3 tokenizer 计数 | chunk_size=512 tokens，overlap=80 tokens |
@@ -173,7 +175,7 @@ python data_preprocess.py --group main --merge-shards   # 合并分片并写入 
 
 ```python
 from rag_chat import ECGRAGChat
-chat = ECGRAGChat(group="main", top_k=4)  # 默认：hybrid 检索 + 术语扩展 + 引用约束
+chat = ECGRAGChat(group="main", top_k=4)  # 默认：hybrid 检索 + 术语扩展 + 引用约束 + 多轮检索上下文
 result = chat.answer(question="这份心电图提示左心室肥厚，意味着什么？", history=[], use_rag=True,
                      group="main", use_query_expansion=True)
 # result: {answer, sources, cited, warnings, refused, prompt_tokens_est, usage, query_expansion, ...}
@@ -187,6 +189,7 @@ python rag_chat.py --question "..." --no-rag          # 基线：直接回答
 python rag_chat.py --question "..." --no-expand       # 关闭术语扩展，用于对照
 python rag_chat.py --question "..." --mode dense      # 切回纯向量检索（默认 hybrid）
 python rag_chat.py --question "..." --no-strict-citations  # 关闭引用约束（恢复旧版引用要求）
+python rag_chat.py --question "..." --no-history-query     # 多轮问询只检索最新问题
 python rag_chat.py --question "..." --retrieval-only  # 只看检索结果（打印英文 chunk 与 metadata）
 python rag_chat.py                                    # 进入多轮交互
 ```
@@ -208,13 +211,13 @@ python app.py --server-port 7861
 ```bash
 python evaluate.py --help
 python evaluate.py --limit 5                                    # 小样本 smoke（每组 4 源 × 5 = 20 条）
-python evaluate.py                                              # 验证集调参 + 七组测试集（每组 4 源 × 30/8）
+python evaluate.py                                              # 验证集调参 + 八组测试集（每组 4 源 × 30/8）
 python evaluate.py --reuse-val                                  # 复用已有 results/validation_tuning.json，不重跑验证集
 python evaluate.py --groups baseline,rag_v1,ablation            # 只跑部分组
 python plot_results.py                                          # 由已有真实结果文件重绘图表
 ```
 
-- **分组**：Baseline（无检索）、RAG-v1（bge-m3 + dense + k=4）、RAG-v2（验证集调参后）、RAG-QE（dense k=4 + 中英术语扩展）、RAG-H（dense+BM25 RRF k=4 + 中英术语扩展）、RAG-HC（hybrid k=4 + 术语扩展 + 引用约束）、Ablation（bge-small-zh + 相同模板/相同 k）；
+- **分组**：Baseline（无检索）、RAG-v1（bge-m3 + dense + k=4）、RAG-v2（验证集调参后）、RAG-QE（dense k=4 + 中英术语扩展）、RAG-H（dense+BM25 RRF k=4 + 中英术语扩展）、RAG-HC（hybrid k=4 + 术语扩展 + 引用约束）、RAG-HM（hybrid k=4 + 术语扩展 + 引用约束 + 多轮检索上下文）、Ablation（bge-small-zh + 相同模板/相同 k）；
 - **划分**：按数据源分层、固定 seed（默认 20261120）抽样，验证集只用于调参，测试集只报告最终结果；
 - **翻译**：英文问题用固定 Prompt 翻成中文 query，结果缓存到 `cache/translate/`；阶段内看不到金标与检索结果；
 - **多轮**：`Medical inquiry` 为真实多轮数据，按轮次顺序评估，每轮只使用此前历史；
@@ -231,9 +234,10 @@ python plot_results.py                                          # 由已有真�
 | RAG-QE（dense k=4 + 术语扩展） | 20 | 20.00% | 0.8421 | 28.57% | 65.00% |
 | RAG-H（hybrid k=4 + 术语扩展） | 20 | 20.00% | 0.7500 | 11.11% | 55.00% |
 | RAG-HC（hybrid k=4 + 术语扩展 + 引用约束） | 20 | 20.00% | 0.8276 | 12.50% | 60.00% |
+| RAG-HM（hybrid k=4 + 术语扩展 + 引用约束 + 多轮检索上下文） | 20 | **25.00%** | 0.6923 | 14.29% | 65.00% |
 | Ablation（bge-small-zh） | 20 | 10.00% | 0.6666 | 20.00% | 75.00% |
 
-知识库只有个案病历，评测集里大量是通用心电知识，严格拒答模板下 RAG 组拒答率很高。这是本项目的主要发现：瓶颈在知识库覆盖，而不是检索管道或 top_k。术语扩展把 RAG-QE 的准确率从 RAG-v1 的 5% 提到 20%、拒答率从 75% 降到 65%；在此基础上，RAG-H 用 dense+BM25 的 RRF 混合检索把拒答率进一步降到 55%、幻觉率从 28.57% 降到 11.11%，引用召回从 0.8889 升到 0.9231，准确率保持 20%；代价是引用片段更多、引用精度从 0.8000 降到 0.6316（F1 0.7500）。RAG-HC 在生成 Prompt 中加入引用约束后，引用精度回升到 0.7500、F1 升到 0.8276（召回保持 0.9231），违规率从 15% 降到 10%；准确率仍为 20%，拒答率为 60%。详细分析见实验报告 §4、§5。
+知识库只有个案病历，评测集里大量是通用心电知识，严格拒答模板下 RAG 组拒答率很高。这是本项目的主要发现：瓶颈在知识库覆盖，而不是检索管道或 top_k。术语扩展把 RAG-QE 的准确率从 RAG-v1 的 5% 提到 20%、拒答率从 75% 降到 65%；在此基础上，RAG-H 用 dense+BM25 的 RRF 混合检索把拒答率进一步降到 55%、幻觉率从 28.57% 降到 11.11%，引用召回从 0.8889 升到 0.9231，准确率保持 20%；代价是引用片段更多、引用精度从 0.8000 降到 0.6316（F1 0.7500）。RAG-HC 在生成 Prompt 中加入引用约束后，引用精度回升到 0.7500、F1 升到 0.8276（召回保持 0.9231），违规率从 15% 降到 10%；准确率仍为 20%，拒答率为 60%。RAG-HM 进一步启用多轮检索上下文，准确率提到 25%（5/20）、违规率降到 5%（1/20）；代价是拒答率升到 65%、引用 F1 降到 0.6923。详细分析见实验报告 §4、§5。
 
 ## 8. 硬件与运行说明
 
@@ -254,7 +258,7 @@ python plot_results.py                                          # 由已有真�
 2. CPU 编码速度有限：bge-m3 单进程 fp32 实测约 0.76 chunk/s（33,762 chunk 需约 12 小时），本项目用 2 分片 × 4 线程 + 断点续跑，墙钟约 7 小时（48,277 s，起速约 1.0 chunk/s、持续满载后降到 0.75 chunk/s）；bge-small-zh-v1.5 约 19.6 chunk/s（1,724.7 s）；
 3. 评测集英文金标为长文本，准确率由 LLM judge 判定，存在自评偏差；
 4. 引用 F1 使用 silver/proxy 口径（judge 判定 chunk 是否支持金标），并非人工金标；
-5. 多轮数据中患者问题含“我的心电图”等指代，检索仅用最新问题，可能损失上下文信息；
+5. 多轮检索只拼接上一轮用户问题，不包含助手回答和更早轮次；拼接上文也可能引入无关信息（测试中“我需要手术吗”一题因此由作答变为拒答）；
 6. 知识库与评测集来自同一批心电记录的不同表述，已做精确/近似重合检查，但语义层面仍可能存在弱重叠；
 7. 术语扩展依赖人工整理的对照表，未收录的口语表达不会触发扩展；扩展词也可能把检索引向“提到该术语但并非回答问题”的病历，需要在生成侧继续用引用约束；
 8. 混合检索的 BM25 通道依赖扩展产生的英文词；管理、治疗等泛词可能带来“词面匹配但并非支持答案”的片段，RAG-H 的引用精度因此低于纯 dense 的 RAG-QE；RAG-HC 的引用约束把精度从 0.6316 提回 0.7500，但仍低于纯 dense 的 0.8000。

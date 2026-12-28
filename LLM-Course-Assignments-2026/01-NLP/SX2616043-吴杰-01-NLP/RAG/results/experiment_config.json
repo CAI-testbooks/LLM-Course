@@ -60,6 +60,15 @@
       "group": "main",
       "expand": true,
       "strict_citations": true
+    },
+    "rag_hm": {
+      "use_rag": true,
+      "top_k": 4,
+      "mode": "hybrid",
+      "group": "main",
+      "expand": true,
+      "strict_citations": true,
+      "history_query": true
     }
   },
   "chosen_v2": {

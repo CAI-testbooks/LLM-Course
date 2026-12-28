@@ -39,6 +39,7 @@ from config import (
     DEFAULT_RETRIEVAL_MODE,
     DEFAULT_TOP_K,
     EMBED_CONFIG,
+    HISTORY_QUERY,
     LLM_PROVIDER,
     MAX_NEW_TOKENS,
     PROMPT_TOKEN_BUDGET,
@@ -584,6 +585,21 @@ class Retriever:
 
 
 # --------------------------------------------------------------------------- 对话主体
+def _last_user_message(history) -> str:
+    """取历史中最后一条用户消息；没有则返回空串。"""
+    last = ""
+    for item in history or []:
+        if isinstance(item, dict):
+            role, content = item.get("role", "user"), item.get("content", "")
+        elif isinstance(item, (list, tuple)) and len(item) == 2:
+            role, content = item[0], item[1]
+        else:
+            continue
+        if str(role) in ("user", "human", "用户") and str(content).strip():
+            last = str(content).strip()
+    return last
+
+
 def _history_to_text(history) -> str:
     if not history:
         return "（无）"
@@ -607,7 +623,8 @@ class ECGRAGChat:
     def __init__(self, group: str = "main", top_k: int = DEFAULT_TOP_K,
                  retrieval_mode: str = DEFAULT_RETRIEVAL_MODE, load_llm: bool = True,
                  verbose: bool = True, use_query_expansion: bool | None = None,
-                 strict_citations: bool | None = None):
+                 strict_citations: bool | None = None,
+                 use_history_query: bool | None = None):
         from transformers import AutoTokenizer
 
         self.top_k = top_k
@@ -618,6 +635,8 @@ class ECGRAGChat:
                                     else bool(use_query_expansion))
         self.strict_citations = (STRICT_CITATIONS if strict_citations is None
                                  else bool(strict_citations))
+        self.use_history_query = (HISTORY_QUERY if use_history_query is None
+                                  else bool(use_history_query))
         self._retrievers: dict[str, Retriever] = {}
         self._llm: DeepSeekClient | AnthropicClient | None = None
         # 评测并发时保护 CPU 编码与 Chroma 查询（LLM 调用本身可并发）
@@ -693,12 +712,15 @@ class ECGRAGChat:
                retrieval_mode: str | None = None,
                max_new_tokens: int = MAX_NEW_TOKENS,
                generate_fn=None, use_query_expansion: bool | None = None,
-               strict_citations: bool | None = None) -> dict:
+               strict_citations: bool | None = None,
+               use_history_query: bool | None = None) -> dict:
         question = (question or "").strip()
         expand = (self.use_query_expansion if use_query_expansion is None
                   else bool(use_query_expansion))
         strict_cite = (self.strict_citations if strict_citations is None
                        else bool(strict_citations))
+        hist_query = (self.use_history_query if use_history_query is None
+                      else bool(use_history_query))
         if not question:
             return {"answer": "请输入有效问题后再发送。", "sources": [], "cited": [],
                     "warnings": ["空输入，未触发检索"], "refused": False,
@@ -706,6 +728,7 @@ class ECGRAGChat:
                     "group": group or self.group, "use_rag": use_rag,
                     "retrieval_mode": retrieval_mode or self.retrieval_mode,
                     "strict_citations": bool(use_rag and strict_cite),
+                    "history_query": False,
                     "query_expansion": {"enabled": bool(use_rag and expand), "matched": [],
                                         "query": question}}
 
@@ -718,6 +741,12 @@ class ECGRAGChat:
         expanded_query, expansion_hits = question, []
         if use_rag and expand:
             expanded_query, expansion_hits = expand_query(question)
+        history_used = False
+        if use_rag and hist_query:
+            prev_user = _last_user_message(history)
+            if prev_user and prev_user != question:
+                expanded_query = f"{prev_user}\n{expanded_query}"
+                history_used = True
 
         if use_rag:
             retriever = self.get_retriever(group)
@@ -787,6 +816,7 @@ class ECGRAGChat:
             "use_rag": use_rag,
             "retrieval_mode": mode,
             "strict_citations": bool(use_rag and strict_cite),
+            "history_query": bool(use_rag and hist_query and history_used),
             "query_expansion": {
                 "enabled": bool(use_rag and expand),
                 "matched": [{"zh": h["zh"], "en": h["en"]} for h in expansion_hits],
@@ -827,6 +857,8 @@ def main(argv=None) -> int:
                         help="关闭中英术语扩展（只用原始中文 query 检索，供对照）")
     parser.add_argument("--no-strict-citations", action="store_true",
                         help="使用旧版引用要求（不限制只引用实际用到的片段）")
+    parser.add_argument("--no-history-query", action="store_true",
+                        help="关闭多轮检索上下文（多轮问询只检索最新问题）")
     parser.add_argument("--max-new-tokens", type=int, default=MAX_NEW_TOKENS, help="生成最大 token")
     parser.add_argument("--retrieval-only", action="store_true", help="只检索并打印 chunk，不调用 LLM")
     parser.add_argument("--json", action="store_true", help="以 JSON 输出结果")
@@ -836,7 +868,9 @@ def main(argv=None) -> int:
         chat = ECGRAGChat(group=args.group, top_k=args.top_k, retrieval_mode=args.mode,
                           load_llm=not args.retrieval_only,
                           use_query_expansion=not args.no_expand,
-                          strict_citations=not args.no_strict_citations)
+                          strict_citations=not args.no_strict_citations,
+                          use_history_query=(HISTORY_QUERY
+                                             and not args.no_history_query))
     except IndexMissingError as exc:
         print(f"[错误] {exc}")
         return 2

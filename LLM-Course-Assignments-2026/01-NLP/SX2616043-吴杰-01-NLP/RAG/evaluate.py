@@ -78,6 +78,7 @@ GROUP_LABELS = {
     "rag_qe": "RAG-QE（dense k=4 + 中英术语扩展）",
     "rag_hybrid": "RAG-H（dense+BM25 RRF k=4 + 中英术语扩展）",
     "rag_hc": "RAG-HC（hybrid k=4 + 术语扩展 + 引用约束）",
+    "rag_hm": "RAG-HM（hybrid k=4 + 术语扩展 + 引用约束 + 多轮检索上下文）",
     "ablation": "Ablation（bge-small-zh-v1.5）",
 }
 
@@ -343,6 +344,7 @@ def run_one(caller: Caller, engine: ECGRAGChat, sample: dict, group: str,       
         max_new_tokens=MAX_NEW_TOKENS, generate_fn=caller.generate,
         use_query_expansion=group_cfg.get("expand", False),
         strict_citations=group_cfg.get("strict_citations", False),
+        use_history_query=group_cfg.get("history_query", False),
     )
 
     sources = result["sources"]
@@ -376,6 +378,7 @@ def run_one(caller: Caller, engine: ECGRAGChat, sample: dict, group: str,       
         "prompt_tokens_est": result.get("prompt_tokens_est"),
         "query_expansion": result.get("query_expansion", {}),
         "strict_citations": result.get("strict_citations", False),
+        "history_query": result.get("history_query", False),
         "judge": {
             "correct": int(judge.get("correct", 0)) if str(judge.get("correct", "0")).strip() in ("0", "1") else 0,
             "reason": str(judge.get("reason", ""))[:200],
@@ -498,7 +501,7 @@ def plot_groups(metrics: list[dict], path: Path) -> None:
     acc = [m["accuracy"] or 0 for m in metrics]
     f1 = [m["citation_f1"] if m["citation_f1"] is not None else 0 for m in metrics]
     hall = [m["hallucination_rate"] or 0 for m in metrics]
-    palette = ["#8c8c8c", "#4C72B0", "#55A868", "#8172B2", "#16a085", "#C44E52", "#CCB974"]
+    palette = ["#8c8c8c", "#4C72B0", "#55A868", "#8172B2", "#16a085", "#C44E52", "#CCB974", "#d35400"]
     colors = [palette[i % len(palette)] for i in range(len(labels))]
     fig, axes = plt.subplots(1, 3, figsize=(14, 4.4), dpi=150)
     for ax, values, title in zip(
@@ -549,8 +552,8 @@ def main(argv=None) -> int:
                         help="测试集最多取 N 条做 smoke test（0=不限制，按分层抽样）")
     parser.add_argument("--val-limit", type=int, default=0, help="验证集最多取 N 条")
     parser.add_argument("--groups", type=str,
-                        default="baseline,rag_v1,rag_v2,rag_qe,rag_hybrid,rag_hc,ablation",
-                        help="逗号分隔：baseline,rag_v1,rag_v2,rag_qe,rag_hybrid,rag_hc,ablation")
+                        default="baseline,rag_v1,rag_v2,rag_qe,rag_hybrid,rag_hc,rag_hm,ablation",
+                        help="逗号分隔：baseline,rag_v1,rag_v2,rag_qe,rag_hybrid,rag_hc,rag_hm,ablation")
     parser.add_argument("--concurrency", type=int, default=6, help="API 并发数")
     parser.add_argument("--seed", type=int, default=SEED, help=f"随机种子，默认 {SEED}")
     parser.add_argument("--test-per-source", type=int, default=0,
@@ -645,6 +648,8 @@ def main(argv=None) -> int:
         "rag_hybrid": {"use_rag": True, "top_k": 4, "mode": "hybrid", "group": "main", "expand": True},
         "rag_hc": {"use_rag": True, "top_k": 4, "mode": "hybrid", "group": "main",
                    "expand": True, "strict_citations": True},
+        "rag_hm": {"use_rag": True, "top_k": 4, "mode": "hybrid", "group": "main",
+                   "expand": True, "strict_citations": True, "history_query": True},
         "ablation": {"use_rag": True, "top_k": 4, "mode": "dense", "group": "ablation", "expand": False},
     }
 
@@ -802,7 +807,8 @@ def main(argv=None) -> int:
                 f"device={llm_info['device']}，quantization={llm_info['quantization']}）\n")
         f.write(f"- 检索：RAG-v1=4 dense；RAG-v2={chosen_v2['label']}；"
                 f"RAG-QE=4 dense + 中英术语扩展；RAG-H=4 hybrid + 中英术语扩展；"
-                f"RAG-HC=4 hybrid + 中英术语扩展 + 引用约束；Ablation=4 dense\n")
+                f"RAG-HC=4 hybrid + 中英术语扩展 + 引用约束；"
+                f"RAG-HM=4 hybrid + 中英术语扩展 + 引用约束 + 多轮检索上下文；Ablation=4 dense\n")
         f.write(f"- max_new_tokens={MAX_NEW_TOKENS}，temperature={TEMPERATURE}，seed={args.seed}\n")
         f.write(f"- 测试样本={len(test_samples)}，验证样本={len(val_samples)}（按数据源分层抽样）\n")
         f.write(f"- judge：{llm_info['judge_model']}，temperature=0（同一模型自评，存在偏差可能）\n\n")

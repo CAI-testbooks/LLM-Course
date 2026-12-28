@@ -80,6 +80,12 @@ STRICT_CITATIONS = os.environ.get("RAG_STRICT_CITATIONS", "1").strip().lower() n
     "0", "false", "off", "no", "",
 )
 
+# 多轮检索上下文：有对话历史时，把上一轮用户问题与当前问题一起送入检索。
+# 单轮问题不受影响；可用 RAG_HISTORY_QUERY=0 关闭。
+HISTORY_QUERY = os.environ.get("RAG_HISTORY_QUERY", "1").strip().lower() not in (
+    "0", "false", "off", "no", "",
+)
+
 # ---------------------------------------------------------------- 生成模型
 # 本机 2GB 显存无法加载 DeepSeek 开源权重，生成侧走 DeepSeek 官方 API。
 # 支持两种协议：OpenAI 兼容（/v1）与 Anthropic 兼容（/anthropic）。
