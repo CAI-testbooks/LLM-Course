@@ -1,0 +1,1303 @@
+[
+  {
+    "id": "lora-FDM-01",
+    "note": "专业概念解释 / 工艺参数-气隙与层间结合 / easy",
+    "turns": [],
+    "query": "FDM 中的 air gap（气隙）指什么？当气隙取负值时，对拉伸强度意味着什么？",
+    "process": "FDM",
+    "accept_docs": [
+      "F2 ·"
+    ],
+    "reference": "air gap 是同一沉积层内相邻两条挤出条带（raster）之间的间隙；当相邻条带发生重叠时，该间隙称为负气隙（negative air gap）。Montero 等用 ABS 在 Stratasys FDM 1650 上按部分因子设计打印 ASTM D638 试样，结果表明气隙与栅格取向是影响拉伸强度的两个显著参数，负气隙配合 0° 栅格取向有利于获得最高拉伸强度。需注意该结论来自特定机器、特定 ABS 与试验设计，不能直接泛化为所有聚合物或填充体系的普遍规律。",
+    "evidence": "Air gap: The gap between two adjacent rasters on a deposited layer. The air gap is called negative when two adjacent layers are overlapped. / Their printed specimens were produced from ABS using a Stratasys FDM 1650 machine. The experimental results showed that the air gap and raster orientation were two significant parameters for tensile strength, and a negative air gap and 0° raster orientation were preferable for maximum tensile strength.",
+    "page": "p.2, p.10"
+  },
+  {
+    "id": "lora-FDM-02",
+    "note": "专业概念解释 / 工艺参数-几何定义 / medium",
+    "turns": [],
+    "query": "为什么 FDM 的层厚与挤出线宽都受喷嘴直径约束？两者在几何上分别对应什么？",
+    "process": "FDM",
+    "accept_docs": [
+      "F2 ·"
+    ],
+    "reference": "层厚是沿 Z 轴堆叠的单层高度，通常小于挤出喷嘴直径，并随喷嘴直径变化；挤出线宽（raster width）是单条沉积条带的宽度，同样取决于喷嘴直径。二者共同决定单道熔体的截面形状：层厚控制垂直方向的堆积分辨率，线宽控制水平方向的搭接程度，因而喷嘴直径实际上同时限定了可用的层厚与线宽范围。该综述只给出上述定性约束关系，未给出喷嘴直径与层厚/线宽的定量换算公式。",
+    "evidence": "Layer thickness: This is the height of the deposited layers along the Z-axis… Generally, it is less than the diameter of the extruder nozzle and depends on the diameter of the nozzle. / Raster width is defined as the width of the deposition beads. It depends on the extrusion nozzle diameter.",
+    "page": "p.3"
+  },
+  {
+    "id": "lora-FDM-03",
+    "note": "多证据综合分析 / 工艺参数-表面粗糙度 / medium",
+    "turns": [],
+    "query": "在 FDM 中，层厚与挤出温度对表面粗糙度的影响是否同等重要？综述汇总的证据支持怎样的结论？",
+    "process": "FDM",
+    "accept_docs": [
+      "F2 ·"
+    ],
+    "reference": "不支持同等重要。Anitha 等在层厚、线宽与打印速度三者中判定层厚是对表面质量最重要的参数；Vasudevarao 与 Horvath 的全因子实验也一致显示层厚最显著、挤出温度不显著；Wang 等在六个参数中同样得出层厚对表面粗糙度最显著。Thrimurthulu 等亦推荐采用低层厚以获得较高表面光洁度。另有采用 Taguchi L9 正交表的实验在顶面与侧面同时得到 0.1 mm（最小）层厚、0° 构建取向与 0° 栅格取向为最优表面粗糙度设置。因此在该综述覆盖的文献范围内，层厚是主导因素，挤出温度为次要因素。",
+    "evidence": "According to Anitha et al. [58], among layer thickness, raster width, and print speed, the layer thickness was found to be the most important parameter for surface quality. / the results found by Vasudevarao et al. [28], where layer thickness was the most significant parameter, and the extrusion temperature was insignificant. / Their results indicated that 0.1 mm (minimum) layer thickness on the top and side surfaces, 0° build orientation, and 0° raster orientation were the settings for achieving optimum surface roughness.",
+    "page": "p.9"
+  },
+  {
+    "id": "lora-FDM-04",
+    "note": "多证据综合分析 / 工艺参数-尺寸精度 / hard",
+    "turns": [],
+    "query": "FDM 中层厚对尺寸精度的影响是否存在一致结论？请依据综述中的相互冲突证据说明。",
+    "process": "FDM",
+    "accept_docs": [
+      "F2 ·"
+    ],
+    "reference": "并不完全一致。多数研究支持低层厚有利于尺寸精度：Nancharaiah 等按信噪比推荐较小层厚；Peng 等的均匀实验得出低层厚更优；Wu 与 Qattawi 等也认为 LOW 层厚、低挤出温度有利于尺寸精度。但 Akande 用 3D Touch 与 PLA 做全因子实验后推荐的是高层厚 0.5 mm、低打印速度 16 mm/s、低填充率 20%。此外 Sood 等发现层厚是宽度与厚度偏差的主导因素，而构建取向对长度变化最敏感；Tontowi 等甚至认为栅格取向比层厚更显著。因此层厚与尺寸精度的关系依赖设备、材料与响应指标，不能把单一实验的最优值当作普遍规律。",
+    "evidence": "According to their suggestion based on signal-to-noise (S/N) ratio, a smaller layer thickness is preferred for a higher dimensional accuracy. / The author recommended high layer thickness (0.5 mm), low print speed (16 mm/s), and low infill density (20%) for printing parts with high dimensional accuracy. / Most of the researchers concluded that high dimensional accuracy is obtained by setting a low layer thickness extrusion temperature and number of shells.",
+    "page": "p.7–p.8"
+  },
+  {
+    "id": "lora-FDM-05",
+    "note": "成形机理分析 / 成形机理-各向异性变形 / medium",
+    "turns": [],
+    "query": "为什么 FDM 制件在 X、Y 方向收缩而在 Z 方向出现膨胀？这一现象对构建取向选择有何含义？",
+    "process": "FDM",
+    "accept_docs": [
+      "F2 ·"
+    ],
+    "reference": "综述在汇总尺寸精度研究时指出，制件在 Build 平台的 X、Y 方向发生收缩，而在 Z 方向表现出膨胀。由此构建取向会直接决定各向异性变形在制件实际尺寸上的投影方式，因此构建取向本身是尺寸精度的重要参数——同一零件采用不同取向时，长度、宽度、厚度方向的偏差并不相同，Sood 等也发现层厚对宽度与厚度偏差最敏感、构建取向对长度变化影响最大。工程上应针对关键尺寸方向选择取向，而不是笼统追求某一固定参数组合。",
+    "evidence": "It is observed that shrinkage occurs along X- and Y-directions of build platforms and expansion is experienced along the Z-direction of the build platform. From this, we can conclude that build orientation is also an important parameter of dimensional accuracy.",
+    "page": "p.8"
+  },
+  {
+    "id": "lora-FDM-06",
+    "note": "材料性能比较 / 材料性能比较 / medium",
+    "turns": [],
+    "query": "在 FDM 中，PLA 与 ABS 的推荐打印条件与力学/热学特性有何差异？这种比较在什么前提下成立？",
+    "process": "FDM",
+    "accept_docs": [
+      "F2 ·"
+    ],
+    "reference": "综述表 1 汇总的对比是：打印温度 PLA 180–230 ℃、ABS 210–250 ℃；平台温度 PLA 20–60 ℃、ABS 80–110 ℃；raft（底筏）PLA 可选、ABS 必需；强度 PLA 高、ABS 中等；柔韧性 PLA 脆、ABS 中等柔韧；耐热性 PLA 低、ABS 中等；可生物降解性 PLA 有、ABS 无；两者均吸湿。文中另述 PLA 相比 ABS 具有更高拉伸强度、更低翘曲和更低延性。该表为文献与厂商推荐条件的汇总，属于典型牌号级别的定性比较，不能替代具体牌号在特定设备上的实测数据，也不能据此推断二者的定量强度差值。",
+    "evidence": "Table 1. Properties of polylactic acid (PLA) and acrylonitrile butadiene styrene (ABS): Printing temperature (℃) 180–230 / 210–250; Build platform temperature (℃) 20–60 / 80–110; Raft Optional / Mandatory; Strength High / Medium; Flexibility Brittle / Moderately flexible; Heat resistance Low / Moderate; Biodegradability Yes / No. / PLA has higher tensile strength, low warp, and low ductility when compared to ABS.",
+    "page": "p.4–p.5"
+  },
+  {
+    "id": "lora-FDM-07",
+    "note": "多证据综合分析 / 工艺参数-取向与力学性能 / hard",
+    "turns": [],
+    "query": "构建取向对 FDM 制件拉伸强度的影响是否已被普遍证实？综述中出现了哪些相互矛盾的结果？",
+    "process": "FDM",
+    "accept_docs": [
+      "F2 ·"
+    ],
+    "reference": "并非完全普遍。多数研究支持在 0° 取向（沿 X 方向）获得最高拉伸强度：Bagsik 等对 Ultem 9085、Domingo-Espin 等对 PC 的测试均显示 X 方向 0° 时拉伸强度最大；Es-Said 等的 ABS 实验同样表明 0° 栅格取向最有利于强度。但 Letcher 等的实验结果与之不同，Hernandez 等对 ABS P430 的研究则认为构建取向对拉伸强度影响并不显著；Wang 等反而指出 Z 方向的构建取向是拉伸强度最显著的参数。可见结论依赖材料、试样几何与所定义的“取向”变量，不能把 0° 取向最优当作跨材料的定论。",
+    "evidence": "Bagsik et al. [64], Domingo-Espin et al. [65], and Letcher et al. [3] tested the tensile strength of Ultem 9085, PC, and ABS parts, respectively, in different build orientations. The first two groups of researchers showed that tensile strength was maximum when build orientation was 0° in the X-direction, but the outcome of the third group's experimental study was different. / Hernandez et al. [66] showed that the influence of build orientation was not significant for the tensile strength of ABS P430 built parts.",
+    "page": "p.10"
+  },
+  {
+    "id": "lora-FDM-08",
+    "note": "实验结果分析 / 材料性能比较-证据边界 / easy",
+    "turns": [],
+    "query": "该综述是否给出了 PLA 与 ABS 在相同打印参数下的拉伸强度绝对数值对比？",
+    "process": "FDM",
+    "accept_docs": [
+      "F2 ·"
+    ],
+    "reference": "该论文未提供足够证据，无法确定。论文对 PLA 与 ABS 的比较仅停留在表 1 的定性等级（强度 High/Medium、柔韧性 Brittle/Moderately flexible 等）与“PLA 相比 ABS 拉伸强度更高、延性更低”的定性描述，未给出两种材料在同一设备、同一层厚/取向/填充条件下的拉伸强度实测值（MPa），也无测试标准与试样尺寸信息。因此不能从该文推出二者的定量强度差。",
+    "evidence": "Table 1. Properties of polylactic acid (PLA) and acrylonitrile butadiene styrene (ABS) … Strength High / Medium … / PLA has higher tensile strength, low warp, and low ductility when compared to ABS.",
+    "page": "p.4–p.5"
+  },
+  {
+    "id": "lora-FDM-09",
+    "note": "缺陷形成原因 / 缺陷形成原因-孔隙 / medium",
+    "turns": [],
+    "query": "FDM 制件内部孔隙的主要来源是什么？为什么减小层厚与增大喷嘴直径都能降低孔隙？",
+    "process": "FDM",
+    "accept_docs": [
+      "F1 ·"
+    ],
+    "reference": "综述指出，由于 FDM 成形过程中不施加压力，打印结构内部会残留较多孔隙区域（Dawoud 等的实验观察）；同时空气夹带、条带与层间缝隙、基体分布不均以及丝材直径波动也会引入孔隙，其中层间孔隙尺寸较大且随气隙与层厚变化，而丝材与基体内部孔隙更小、难以靠调整参数消除。减小层厚可增强层间结合、减轻导致微孔层间畸变；增大喷嘴直径同样因减少孔隙而增强层间强度，从而提高拉伸强度。上述机制均建立在“孔隙是拉伸强度主要限制因素”这一前提上，属于定性机理，不含定量模型。",
+    "evidence": "since there is no pressure applied during the process of FDM, the final parts contain more void regions inside the printed structure. / These void regions can be minimized by employing a smaller layer thickness as it enhances the bond between layers, which reduces the interlayer distortion that causes micro voids in the structure. / With an increased nozzle diameter, the strength between the layers is enhanced due to the reduction of voids.",
+    "page": "p.6, p.17"
+  },
+  {
+    "id": "lora-FDM-10",
+    "note": "成形机理分析 / 成形机理-界面与失效 / medium",
+    "turns": [],
+    "query": "为什么 FDM 试样在 0° 与 90° 栅格取向下会呈现不同的失效模式？",
+    "process": "FDM",
+    "accept_docs": [
+      "F1 ·"
+    ],
+    "reference": "在 0° 栅格取向下，拉伸载荷主要由沿纵向排布的丝材承担，破坏以丝材断裂为主；在 90° 栅格取向下，载荷由层间结合面承担，破坏表现为层间分层与层断裂。这解释了为什么栅格取向会改变强度与断裂形貌：0°/90° 实际改变了承载体由“连续丝材”变为“层间界面”。该机制是在 PLA 试样讨论中给出的（综述引用的实验），不应无条件外推到其他聚合物。",
+    "evidence": "When the raster angle is at 0°, the tensile load is mainly borne by the PLA filament oriented in the longitudinal direction, and at the 90° raster angle, the load is carried by the bond between layers. Hence, for 90° rasters, the failure occurs due to the delamination and breakage of the layers, while in the 0° orientation, the failure occurs due to filament breakage.",
+    "page": "p.6"
+  },
+  {
+    "id": "lora-FDM-11",
+    "note": "实验结果分析 / 工艺参数-层厚与取向交互 / hard",
+    "turns": [],
+    "query": "在连续碳纤维增强 PLA 复合材料的 FDM 打印中，层厚对强度的影响为何会随取向反转？",
+    "process": "FDM",
+    "accept_docs": [
+      "F1 ·"
+    ],
+    "reference": "Ding 等以 CF/PLA 复合材料为对象，考察打印取向、层厚与打印温度的影响，发现 0° 取向试样的拉伸与冲击强度随层厚增大而下降，而 90° 取向试样的强度反而随层厚增大而上升；同时提高打印温度使 90° 取向试样强度提高，原因是层间结合增强并且孔隙减少。其内在逻辑是：0° 取向的承载主体是连续纤维/纵向丝材，层厚增大带来的孔隙与界面缺陷会削弱它；90° 取向的承载主体是层间界面，适当的熔体热历史对界面结合更有利。因此“层厚越小强度越高”在 90° 取向下并不成立。",
+    "evidence": "The tensile and impact strength of the 0° orientation prints decreased with the increase of the layer thickness, whereas in the 90° orientation print, the strength increased. / with the increment of printing temperature, the strength of the 90° orientation print specimen was enhanced as the bond between layers became stronger and due to the reduction of the porosity.",
+    "page": "p.9–p.10"
+  },
+  {
+    "id": "lora-FDM-12",
+    "note": "不同增材制造工艺比较 / 不同增材制造工艺比较 / easy",
+    "turns": [],
+    "query": "FDM、SLS 与 SLA 在可实现的最小层厚上处于什么量级？这类比较能说明什么、不能说明什么？",
+    "process": "FDM",
+    "accept_docs": [
+      "F1 ·"
+    ],
+    "reference": "综述给出的量级是：FDM 的层厚通常落在 0.05–0.4 mm；SLS 的最细层厚为 0.08 mm；SLA 的最细层高为 0.025 mm。据此 FDM 可打印比 SLS 更细的层，但达不到 SLA 的最小层高。该比较仅针对层厚这一几何分辨率指标，不能据此推断三者在表面粗糙度、力学性能、成形效率或成本上的优劣，因为文献未在相同材料与相同几何下给出这些对照数据。",
+    "evidence": "The layer thickness in FDM typically lies within the range of 0.05 mm–0.4 mm. This process can print finer layers compared to SLS as the finest layer thickness in SLS is 0.08 mm, but it cannot reach up to the finest layer height of SLA, which is 0.025 mm.",
+    "page": "p.17"
+  },
+  {
+    "id": "lora-FDM-13",
+    "note": "缺陷形成原因 / 缺陷形成原因-纤维增强与孔隙 / medium",
+    "turns": [],
+    "query": "向 ABS 中添加短切碳纤维是否会降低 FDM 制件的孔隙率？",
+    "process": "FDM",
+    "accept_docs": [
+      "F1 ·"
+    ],
+    "reference": "不会，反而升高。Zhang 等的研究表明，在 ABS 基体中加入短切碳纤维后，打印件的孔隙率高于纯 ABS 打印件；综述另引 van der Klift 等以尼龙基体加碳纤维的实验，发现纤维层数增加虽提高拉伸强度，但孔隙含量随之上升，导致拉伸模量变差。这说明纤维增强与致密化在 FDM 中存在权衡，增强相含量不能单独作为性能提升的判据。",
+    "evidence": "According to Zhang et al.'s [156] research, it was identified that adding short CF to the ABS matrix increased the porosity of the printed part compared to the pure ABS polymer print. / though the tensile strength was enhanced with fibres, adding more fibre layers increased the void content, causing a poor tensile modulus.",
+    "page": "p.10–p.12"
+  },
+  {
+    "id": "lora-FDM-14",
+    "note": "专业概念解释 / 缺陷概念-翘曲 / easy",
+    "turns": [],
+    "query": "FDM 增材制造中 warpage（翘曲）如何定义？为何被视为材料挤出成形最关键的缺陷之一？",
+    "process": "FDM",
+    "accept_docs": [
+      "F4 ·"
+    ],
+    "reference": "warpage 是打印件发生的变形，表现为材料形状上的不平整或弯曲，会损害制件的功能或外观。综述指出，在材料挤出增材制造（MEAM，含 FFF 与 FGF）中，尽管该工艺使用简单、适应性强，但翘曲很可能是最显著的遗留问题；同时市场潜力与技术实际应用之间存在差距，原因之一就是对导致制件缺陷的现象理解与控制不足。因此翘曲不仅是外观问题，也是阻碍该工艺在工业场景落地的主要障碍。",
+    "evidence": "Warpage is a distortion of the printed part, visible as unevenness or curvature in the material's shape that affects its functionality or aesthetic. / …warpage being probably the most significant one.",
+    "page": "p.2"
+  },
+  {
+    "id": "lora-FDM-15",
+    "note": "成形机理分析 / 成形机理-结晶与翘曲 / hard",
+    "turns": [],
+    "query": "半结晶聚合物在 FDM 中的翘曲为何比非晶聚合物更严重？冷却速率又如何介入这一链条？",
+    "process": "FDM",
+    "accept_docs": [
+      "F4 ·"
+    ],
+    "reference": "机理链条是：结晶伴随比容突变与密度变化，密度不均在各层之间产生内部剪切应力，从而加剧翘曲；同时结晶是放热相变，会造成冷却不均并在层间形成温度梯度，可能导致分层。PVT 曲线显示非晶聚合物的比容随温度与压力近似线性变化（仅在 Tg 附近出现转折），而半结晶聚合物的比容还受结晶影响、在结晶时出现突变。一般规律是结晶度越高收缩越大，因此 MEAM 中更倾向选用非晶或结晶度极低（5–10%）的聚合物；而快速冷却可抑制结晶形成，从而降低收缩与翘曲。上述为机理层面的定性结论，论文未给出具体聚合物的收缩率数值。",
+    "evidence": "this density variation creates internal shear stresses between layers, leading to increased warpage. Moreover, crystal formation is an exothermic phase transition, which may give rise to uneven cooling and cause temperature gradients between layers, potentially resulting in delamination. / In general, increased crystallinity in polymers results in higher shrinkage; therefore, amorphous polymers, or polymers that crystallize to a very minor extent (5–10%), are often preferred in MEAM. / rapid cooling can inhibit the formation of crystals, thus decreasing shrinkage and warpage.",
+    "page": "p.4"
+  },
+  {
+    "id": "lora-FDM-16",
+    "note": "不同增材制造工艺比较 / 检测方法-原位翘曲测量 / medium",
+    "turns": [],
+    "query": "原位测量 MEAM 翘曲时，数字图像相关（DIC）与应变片各有何局限？",
+    "process": "FDM",
+    "accept_docs": [
+      "F4 ·"
+    ],
+    "reference": "综述表 2 的比较是：DIC 的优势是易于实施、装置成本低，局限是要求传感器/相机具备足够分辨率，且受增材设备噪声与相机快门干扰；应变片的优势是可实现变形的局部检测，局限是材料电阻对温度敏感从而引入测量误差，且可布置的测点数量有限。因此选择方法应依据所需的空间分辨率与温度环境，而非单一精度指标——论文并未给出两种方法在同一试件上的精度对比数值。",
+    "evidence": "Table 2. In situ methods for warpage detection during MEAM. Digital image correlation (DIC): Needs a sensor with a sufficiently high resolution; Noise interference from AM equipment and the camera shutter / Easy implementation; Low-cost setup. Strain gauges: The electrical resistance of the material is temperature sensitive; this leads to some inaccuracy during measurement; Local detection of the deformation; Limit number…",
+    "page": "p.8"
+  },
+  {
+    "id": "lora-FDM-17",
+    "note": "专业概念解释 / 表面质量-功能影响 / easy",
+    "turns": [],
+    "query": "除尺寸精度外，表面粗糙度对聚合物增材制件还有哪些功能性影响？",
+    "process": "FDM",
+    "accept_docs": [
+      "F5 ·"
+    ],
+    "reference": "综述指出，粗糙度不仅影响外观，还影响制件的功能特性：它与表面涂层的相容性、制件的疲劳抗力、液体滞留以及运动颗粒的存在密切相关；同时增材制件无法精确复现 3D CAD 模型，其固有表面粗糙度与精度限制是根本原因之一。因此在选择工艺与后处理策略时，粗糙度应作为功能性指标而非仅是外观指标来评估。",
+    "evidence": "However, AM parts cannot precisely replicate 3D CAD models due to the inherent surface roughness and accuracy limitations of the AM process. / It is a critical element for compatibility with surface coatings, the fatigue resistance of the products, liquid trapping, and the presence of moving particles.",
+    "page": "p.2"
+  },
+  {
+    "id": "lora-FDM-18",
+    "note": "不同增材制造工艺比较 / 不同增材制造工艺比较 / medium",
+    "turns": [],
+    "query": "按表面质量与构建效率衡量，FDM 在聚合物增材工艺中处于什么位置？",
+    "process": "FDM",
+    "accept_docs": [
+      "F5 ·"
+    ],
+    "reference": "综述的工艺对比表把材料挤出（FDM/FFF、DIW）的特征概括为：构建速度低、构建成本低、表面粗糙度高、表面光洁度差。也就是说 FDM 以低成本换取较低的表面质量与效率，属于典型的“低成本-低表面质量”组合。该表是跨工艺的定性归纳，用于工艺初选，不能替代特定设备与材料组合下的实测粗糙度值（Ra）。",
+    "evidence": "Material extrusion FDM/FFF, DIW — Extrusion of melted or liquid material through a nozzle — Thermoplastic filament (PLA, ABS, PEI, TPU, PETG, PC, ASA, HiPS), Ink — Low build speed, Low build cost, High surface roughness, Poor surface finish.",
+    "page": "p.4"
+  },
+  {
+    "id": "lora-FDM-19",
+    "note": "成形机理分析 / 成形原理 / easy",
+    "turns": [],
+    "query": "FDM 的成形原理是什么？为什么热塑性是该方法能够逐层堆积的前提？",
+    "process": "FDM",
+    "accept_docs": [
+      "F3 ·"
+    ],
+    "reference": "FDM 的工作原理是在喷头处加热丝材使其达到半液态，然后挤出到平台或已打印的层上；丝材的热塑性使相邻层在打印过程中能够相互熔合，并在打印结束后于室温下固化，从而形成层间连接。因此“加热熔融—挤出沉积—冷却固化—层间熔合”构成一个连续循环，热塑性是层间可再熔合、可重复加工的物质基础。该描述为工艺原理层面的定性说明，未涉及具体温度窗口。",
+    "evidence": "The FDM machine's working principle is to heat the filament on the nozzle to reach a semiliquid state and then extruding it on a plate or layer that was previously printed. / Thermoplasticity of polymer filaments allows the filaments to fuse during printing and then solidify at room temperature after printing.",
+    "page": "p.5"
+  },
+  {
+    "id": "lora-FDM-20",
+    "note": "材料性能比较 / 材料改性-复合与共混 / medium",
+    "turns": [],
+    "query": "在 FDM 丝材改性中，添加氧化石墨烯与共混 TPU 分别改变了 PLA/ABS 体系的什么性能？",
+    "process": "FDM",
+    "accept_docs": [
+      "F3 ·"
+    ],
+    "reference": "对 ABS 体系，采用溶剂混合法制备含 2 wt% 氧化石墨烯（GO）的复合丝材并成功用于 3D 打印，GO 的加入提高了 ABS 的拉伸强度与杨氏模量；对 PLA 体系，加入 TPU 可提高 PLA 共混物的韧性。二者属于不同的改性路径：前者为纳米填料增强，后者为弹性体共混增韧。上述结论分别针对具体的 GO 含量（2 wt%）与共混体系，论文未给出其他含量或配比的对照数据。",
+    "evidence": "one of which was to develop an ABS composite filament reinforced with GO with the addition of 2 wt% GO, made from a solvent mixing method… The tensile strength and Young's modulus of ABS can be increased by adding GO. / the addition of TPU provides increased toughness to PLA blends.",
+    "page": "p.4"
+  },
+  {
+    "id": "lora-FDM-21",
+    "note": "成形机理分析 / 数值模拟-本构建模 / hard",
+    "turns": [],
+    "query": "对 FDM 挤出过程做数值模拟时，为什么采用黏弹性本构比广义牛顿模型更合适？该文如何分解应力？",
+    "process": "FDM",
+    "accept_docs": [
+      "F6 ·"
+    ],
+    "reference": "论文指出，多数挤出模拟采用广义牛顿（黏性）模型，但 Serdeczny 等的研究表明，在分析熔融聚合物在液化器中的流动时，黏弹性模型比牛顿流体模型更准确；原因是聚合物熔体具有记忆效应，其额外应力张量不仅取决于瞬时变形，还受变形历史与黏度影响。为此文中把额外应力分解为黏弹性分量与纯黏性分量，黏度亦相应拆分，并用 WLF 方程描述黏度随温度的变化；模型中还考虑密度随温度的变化。实验验证采用 368 K 热水浸泡打印线材，该温度高于 PLA 的玻璃化转变温度 341 K。",
+    "evidence": "A recent study by Serdeczny et al. [19] suggests that the viscoelastic model is more accurate than the Newtonian fluid model for analyzing liquefier dynamics in molten polymer flow. / in viscoelastic flow, a memory effect is present, resulting in the extra-stress tensor being influenced by the immediate deformation, deformation history, and viscosity. / The printed strands were immersed in hot water (368 K), above the glass transition temperature of PLA (341 K).",
+    "page": "p.2–p.4"
+  },
+  {
+    "id": "lora-FDM-22",
+    "note": "专业概念解释 / 过程监测-缺陷识别框架 / medium",
+    "turns": [],
+    "query": "面向 FDM 的机器状态监测（MCM）要解决哪些环节？为什么不能直接移植传统工业监测系统？",
+    "process": "FDM",
+    "accept_docs": [
+      "F7 ·"
+    ],
+    "reference": "综述把处理 FDM 缺陷/失效的关键步骤概括为三步：检测（detect）、识别（identify）、缓解（mitigate）；缺陷按成因、发生位置与对应缓解方法重新归类，例如过挤/欠挤被定义为由于设置不当、质量控制不足或设计错误导致的不期望挤出结果。直接移植传统 MCM 系统的困难在于：打印过程中采集到的数据无法直接被解释为有用信息，必须借助能从历史数据中学习并分类的算法（如 AI）才能与潜在失效建立关联，而所获原位实时数据的有效性又是整套监测系统能否成立的关键。",
+    "evidence": "Critical steps to deal with defects or failures during the 3DP processes are to detect, identify, and mitigate. / Adapting the existing industrial monitoring system to the 3DP processes directly is not easy because any obtained data during the 3DP processes by existing MCM systems cannot be directly interpreted into useful information. / Over-/under-extrusion: The term refers to the undesired filament extrusion results due to improper settings, inadequate quality control, or design error.",
+    "page": "p.2, p.9–p.10"
+  },
+  {
+    "id": "lora-FDM-23",
+    "note": "实验结果分析 / 机器学习-打印质量识别 / medium",
+    "turns": [],
+    "query": "用 Vision Transformer 识别 FFF 打印质量，相比 CNN 的优势体现在哪些条件下？",
+    "process": "FDM",
+    "accept_docs": [
+      "F9 ·"
+    ],
+    "reference": "该研究以自监督表示学习增强 ViT 的鲁棒性与泛化能力，将打印质量划分为不同挤出等级。训练中交叉熵损失稳定下降，预测准确率、精确率、召回率与 F1 在 40 个 epoch 内接近 1；宏平均与微平均 F1 说明模型能同时应对类别不平衡与样本级精度问题。对比实验显示 ViT 在所有测试场景中均优于 CNN，尤其在含噪条件与小数据集条件下优势更明显，这归因于全局自注意力与更稳健的特征提取。需要注意这些结论来自该文构建的数据集与噪声设置，不能直接等同于工业现场精度。",
+    "evidence": "Training evaluations show a steady decrease in cross-entropy loss, with prediction accuracy, precision, recall, and the harmonic mean of precision and recall (F1) scores reaching close to 1 within 40 epochs… Our results also demonstrate that ViT outperforms CNN in all scenarios, particularly in noisy conditions and with small datasets.",
+    "page": "p.1"
+  },
+  {
+    "id": "lora-FDM-24",
+    "note": "多证据综合分析 / 机器学习-质量预测与监测 / medium",
+    "turns": [],
+    "query": "机器学习在 FDM 智能制造中通常分为哪几类范式？综述给出了哪些可核对的量化案例？",
+    "process": "FDM",
+    "accept_docs": [
+      "F11 ·"
+    ],
+    "reference": "综述把 ML 划分为监督学习、无监督学习与强化学习三类；其中强化学习依据学习结果给出策略建议并在后续学习周期中应用（如 policy gradient、actor-critic、PPO 用于打印过程中的实时调整），无监督方法（如 DBSCAN 检测打印异常、自编码器监测实时变化）用于异常识别。可核对的量化案例包括：Mohammad 等利用音频特征构建的模型对轴运动的预测准确率为 78%、误差裕度为 18%；Rao 等用证据理论与贝叶斯 Dirichlet 混合模型识别 FDM 工艺问题，准确率 85%，其数据由加速度计、声发射传感器、K 型热电偶与红外相机采集，制件材料为 PLA。",
+    "evidence": "Utilizing features extracted from audio files, [45] Mohammad et al. developed ML algorithms capable of reconstructing models with a predictive accuracy of 78 % for axis movements and an error margin of 18 %. / Using a sensor-monitored system, Rao et al. demonstrated how evidence theory and the Bayesian Dirichlet mixture model could identify FDM process problems with 85 % accuracy. The system uses PLA filament for component manufacturing and gathers data using a variety of sensors, such as accelerometers, AE sensors…, K-type thermocouples, and an infrared camera.",
+    "page": "p.5, p.8, p.11"
+  },
+  {
+    "id": "lora-SLA-25",
+    "note": "成形机理分析 / 成形机理-光聚合与玻璃化 / medium",
+    "turns": [],
+    "query": "光固化（SLA）成形的化学本质是什么？为什么“玻璃化”不等于固化反应的完成？",
+    "process": "SLA",
+    "accept_docs": [
+      "S1 ·"
+    ],
+    "reference": "综述指出，立体光刻的基础是树脂的固化反应，这是一个以化学交联反应为特征的放热聚合过程；而玻璃化（vitrification）是一个渐进的、热可逆的过程，使树脂由液态或橡胶态转变为玻璃态固体。二者区别在于：交联/聚合是形成化学网络的不可逆反应，玻璃化则是网络形成后体系刚度随温度变化的物理转变，因此玻璃化可以在反应未完全转化时发生，标志着扩散受限而非反应终点。论文在此处未给出具体树脂的转化率阈值。",
+    "evidence": "The fundament of stereolithography is the curing reaction of resins, which is an exothermic polymerization process characterized by chemical cross-linking reactions. / Vitrification is a gradual, thermo-reversible process that leads to the transition from liquid or rubber resin to glassy solid resin.",
+    "page": "p.3–p.4"
+  },
+  {
+    "id": "lora-SLA-26",
+    "note": "专业概念解释 / 工艺过程-逐层循环 / medium",
+    "turns": [],
+    "query": "在逐层光固化打印中，每一层必须依次完成哪三个步骤？bottom-up 与 top-down 构型在这一步上有何差别？",
+    "process": "SLA",
+    "accept_docs": [
+      "S1 ·",
+      "S2 ·"
+    ],
+    "reference": "每打印一层需依次完成三步：先将树脂暴露于紫外光使其固化；随后机械移动已固化部分，bottom-up 构型是将其从树脂槽底面分离，top-down 构型则是将其下沉进入树脂以更新树脂；最后进行重新定位。差别在于第二、三步的运动方向与所面临的工程问题：bottom-up 需克服固化层与槽底的粘附（否则出现分层/脱层），top-down 则主要面对高黏度树脂的重涂困难以及暴露面与空气接触带来的氧阻聚影响。",
+    "evidence": "For the formation of each printed layer, three steps must be conducted sequentially: the first step is to expose resin to UV light, secondly the cured part needs to be mechanically moved either to separate from the surface of resin vat (for bottom-up systems) or to lower into the resin (for top-down systems) for resin renewal, and the third part is re-positioning. / in a top-down approach, the main curing layer is exposed to air. Many VP photochemistries (such as free-radical polymerization of acrylates) are oxygen-sensitive.",
+    "page": "S1 p.6；S2 p.4–p.5"
+  },
+  {
+    "id": "lora-SLA-27",
+    "note": "不同增材制造工艺比较 / 不同增材制造工艺比较-光固化系统 / hard",
+    "turns": [],
+    "query": "扫描式、投影式、连续式与体积式光固化在速度、分辨率与可打印尺寸上如何分工？",
+    "process": "SLA",
+    "accept_docs": [
+      "S1 ·"
+    ],
+    "reference": "综述表 2 给出四代系统的对比：扫描式的打印速度为数百至数千 mm/s，分辨率达数微米（2PP 系统约 100 nm），可打印尺寸为数十至数百 mm，光源为紫外（2PP 用飞秒激光）；投影式为每小时数十毫米，分辨率数微米（通常优于 5 µm），尺寸数十毫米，可用紫外/可见光；连续式（在投影式基础上引入抑制光聚合的死区）为每小时数百毫米，分辨率数微米（通常优于 5 µm），尺寸数十毫米；体积式产能大于 10^5 mm³/h，但分辨率目前仅 80–300 µm，尺寸数十毫米，光源为紫外。可见速度与分辨率、尺寸三者之间需权衡，体积式以分辨率换取吞吐量。",
+    "evidence": "Table 2. Comparison of four generations of stereolithography processes. Scanning: Scanning speed: hundreds to thousands of millimeters per second; A few microns (~100 nm for 2PP system); From tens to hundreds of millimeters; UV light. Projection: Tens of millimeters per hour; A few microns (typically greater than 5 microns); Tens of millimeters. Continuous: Hundreds of millimeters per hour. Volumetric: Greater than 10^5 mm3 per hour; 80~300 microns; Tens of millimeters.",
+    "page": "p.9"
+  },
+  {
+    "id": "lora-SLA-28",
+    "note": "实验结果分析 / 工艺局限-体积式光固化 / medium",
+    "turns": [],
+    "query": "体积式光固化的主要性能瓶颈是什么？它换取到的是什么优势？",
+    "process": "SLA",
+    "accept_docs": [
+      "S1 ·"
+    ],
+    "reference": "瓶颈是分辨率：体积式光固化的分辨率目前被限制在 80–300 µm 区间。它换取的优势是以 3D 体积为单元一次成形，因而具有高吞吐量（大于 10^5 mm³/h），并且能够处理高黏度树脂——这是逐层扫描或投影难以做到的。因此体积式适合对分辨率要求不苛刻、但对速度与树脂黏度容忍度要求高的场景。",
+    "evidence": "Since volumetric stereolithography builds geometries by 3D volumes, it has a high throughput and allows the processing of high viscous resins. The resolution of volumetric stereolithography is currently limited to the range of 80 to 300 um.",
+    "page": "p.9"
+  },
+  {
+    "id": "lora-SLA-29",
+    "note": "不同增材制造工艺比较 / 工艺比较-证据边界 / easy",
+    "turns": [],
+    "query": "该综述是否提供了扫描式与投影式 SLA 在相同树脂、相同几何下的力学性能对比？",
+    "process": "SLA",
+    "accept_docs": [
+      "S1 ·"
+    ],
+    "reference": "该论文未提供足够证据，无法确定。论文对四代系统的比较只覆盖打印速度、系统分辨率、可打印尺寸与光源四类指标（表 2），并在正文中讨论了大构建面积、避免扫描运动误差、死区提升产出效率等定性优势，但没有给出在相同树脂与相同试样几何下的拉伸/弯曲等力学性能对照数据。因此不能据此判断哪种光固化方式制件的力学性能更优。",
+    "evidence": "Table 2. Comparison of four generations of stereolithography processes. [列] Stereolithography / Printing Speed / System Resolution / Printable Size / Light Source.",
+    "page": "p.9"
+  },
+  {
+    "id": "lora-SLA-30",
+    "note": "成形机理分析 / 成形机理-自由基聚合动力学 / medium",
+    "turns": [],
+    "query": "自由基光聚合的引发、增长与终止分别发生了什么？为什么存在一个“临界单体转化率”？",
+    "process": "SLA",
+    "accept_docs": [
+      "S2 ·"
+    ],
+    "reference": "引发阶段首先由化合物响应光照产生自由基，随后活性自由基与单体作用；增长阶段是活性物种持续与更多单体反应；终止包括歧化（从一个活性链端夺取氢转移到另一活性链端，生成一个饱和链端与一个不饱和链的两种聚合物）与偶合等方式。当单体转化率达到某一临界百分比时，聚合物由液态转变为固态，即完成固化——这正是光固化能够“以转化率阈值定义成形”的化学基础。论文未给出该临界转化率的具体数值。",
+    "evidence": "Initiation indicates the start of polymerization in which first a compound responds to light, producing a radical, followed by the reactive radical species interacting with a monomer. Propagation is the continued reaction of the reactive species with more monomer. / At a critical monomer conversion percentage, the polymer will transition from a liquid to a solid, curing the material.",
+    "page": "p.6"
+  },
+  {
+    "id": "lora-SLA-31",
+    "note": "缺陷形成原因 / 缺陷机理-氧阻聚 / hard",
+    "turns": [],
+    "query": "什么是光固化中的氧阻聚？它对打印过程为何既是问题又可以被利用？",
+    "process": "SLA",
+    "accept_docs": [
+      "S2 ·"
+    ],
+    "reference": "氧阻聚是自由基丙烯酸酯体系在 VP 中的主要问题：氧气能够淬灭活性光引发剂的三重态并终止增长链，从而抑制固化。作为问题，它使暴露于空气的表面（如 top-down 构型的固化层）固化程度下降。作为可利用的特性，从槽底打印时可借助透氧膜在槽底建立“抑制窗口”，使该处树脂不固化、制件不粘底，从而实现连续打印（CLIP 类方法），即把一个通常被视为缺陷的化学特性转化为工艺优势。",
+    "evidence": "A major issue in VP of free-radical acrylate resins is oxygen inhibition, which is capable of quenching the triplet state of the reactive photoinitiator and stopping the propagation. / Another interesting solution to the delamination problem is to add oxygen back into the resin at that bottom surface, creating an inhibition window through an oxygen permeable membrane, so that curing is inhibited and the object does not stick.",
+    "page": "p.7–p.8"
+  },
+  {
+    "id": "lora-SLA-32",
+    "note": "材料性能比较 / 成形机理-聚合机制与网络结构 / hard",
+    "turns": [],
+    "query": "逐步增长（step-growth）与链增长（chain-growth）光聚合在网络均匀性与力学性能上有何差异？混杂丙烯酸酯/环氧体系想解决什么问题？",
+    "process": "SLA",
+    "accept_docs": [
+      "S2 ·"
+    ],
+    "reference": "链增长聚合可在较低单体转化率下迅速固化，但聚合物网络形成较早、均匀性较差；逐步增长聚合则是多功能单体逐步反应、达到高转化率才凝胶化，由于凝胶化发生较晚，形成的网络更均匀，因而由逐步增长得到的制件相比相同组成的链增长制件具有更好的力学性能。混杂体系（丙烯酸酯 + 环氧）的设计逻辑是：丙烯酸酯组分可快速光聚合以提高打印速度并实现形状固定，环氧组分可进一步光聚合或热聚合以改善材料性能与耐化学性，同时缓解自由基体系与阳离子体系各自的问题。",
+    "evidence": "Objects formed through step-growth polymerizations thereby have improved mechanical properties compared to similar compositions achieved through chain-growth polymerizations. / The acrylate resin component can be photopolymerized quickly to increase print speed and achieve shape fixity, and the epoxide resin component can be further photo- or thermally polymerized to improve material properties and chemical resistance.",
+    "page": "p.8–p.9"
+  },
+  {
+    "id": "lora-SLA-33",
+    "note": "成形机理分析 / 成形机理-散射与固化深度 / hard",
+    "turns": [],
+    "query": "陶瓷光固化（CSL）中，陶瓷颗粒如何改变光在树脂中的传播？由此产生的直接工艺后果是什么？",
+    "process": "SLA",
+    "accept_docs": [
+      "S3 ·"
+    ],
+    "reference": "陶瓷树脂与传统树脂的主要差别在于前向光束的散射：颗粒使部分紫外辐射偏离前向方向，且折射率差（RI contrast）越大，颗粒把光散射到更大偏折角的能力越强，因此散射与吸收共同衰减穿过含固相介质的光强。文中用衰减系数 1/Dp = S·φ + A 建模，其中 S 表征陶瓷颗粒的散射效应、A 表征光引发剂与惰性染料的光吸收、φ 为陶瓷粉体体积分数；此外粉体还通过 (1−φ) 的稀释作用降低光聚合速率（转化率）。直接后果是：即使陶瓷粉体对紫外透明，散射仍会造成介质高浊度、降低固化深度 Cd，从而降低打印精度。",
+    "evidence": "The main difference between ceramic resins and conventional resins is the scattering of the forward beam, which deviates some of the UV radiation from the forward direction. / the attenuation coefficient (1/Dp)… can be modeled by the following equation: 1/Dp = S·φ + A. / Although a ceramic resin might be composed of UV-transparent ceramic powder, the radiation scattering process generates high turbidity in the medium, which reduces the Cd. / the presence of solid particles in ceramic resins reduces the printing accuracy owing to light scattering.",
+    "page": "p.6–p.7"
+  },
+  {
+    "id": "lora-SLA-34",
+    "note": "工艺参数影响 / 工艺参数-固含量与流变性 / hard",
+    "turns": [],
+    "query": "陶瓷光固化树脂为什么存在“高固含量”与“低黏度”的矛盾？文献给出的可行区间与解决手段是什么？",
+    "process": "SLA",
+    "accept_docs": [
+      "S3 ·"
+    ],
+    "reference": "矛盾在于：为获得高质量致密陶瓷件，生坯中陶瓷粉体含量应尽可能高，通常 50 vol% 已足够但更高更好；而高固含量（文献给出的范围为 50–65 vol%）会显著提高树脂黏度，使陶瓷树脂比纯树脂更难加工，甚至影响重涂与成形。相反，固含量低于 50 vol% 时黏度较低，但生坯在脱脂与烧结阶段会因收缩过大而开裂、分层。解决手段是使用分散剂调控颗粒-颗粒相互作用，以在固含量超过 35 vol% 时仍维持较低黏度；论文指出实际可打印的陶瓷树脂需同时满足高固含量、低黏度与足够固化深度三项要求。",
+    "evidence": "For the fabrication of high-quality and dense ceramic parts, the ceramic powder content or loading in green bodies should be as high as possible. / Hence, typically, 50 vol. % ceramic powder is sufficient, but even higher loadings are desired. / ceramic resins should have high solid loading in the range of 50–65 vol.%, which typically increases the viscosity. / it is imperative to use a dispersant to manage particle–particle interactions and maintain a low viscosity if the solid loading of the ceramic powder is more than 35 vol.%.",
+    "page": "p.8–p.9"
+  },
+  {
+    "id": "lora-SLA-35",
+    "note": "成形机理分析 / 后处理-脱脂与烧结 / medium",
+    "turns": [],
+    "query": "陶瓷光固化件的脱脂与烧结是如何衔接的？高固含量为何能提升最终致密度？",
+    "process": "SLA",
+    "accept_docs": [
+      "S3 ·"
+    ],
+    "reference": "脱脂之后进入烧结：陶瓷件需从 500 ℃ 起加热到取决于陶瓷粉体烧结温度的高温；烧结通过收缩消除陶瓷体中的孔隙，从而提高密度。高固含量之所以有利，是因为可降低悬浮体中的有机物比例，从而减少孔隙（孔隙会限制强度）、加快脱脂并降低坯体破损风险、减小烧结收缩并避免变形与开裂、获得致密均匀的组织。文献指出，若悬浮体固含量足够高、不含气泡且在构建与处理过程中避免层状缺陷，烧结件的密度可达理论密度的 99.9%。",
+    "evidence": "Debinding is followed by sintering, in which the ceramic part should undergo heating treatment from 500 °C to high temperatures depending on the sintering temperature of the ceramic powder. Sintering eliminates the voids in the ceramic part by shrinkage and thus increases its density. / The sintered ceramic part can have a density up to 99.9% of its theoretical density if the prepared suspension has sufficiently high solid loading and contains no air bubbles, and laminar defects are avoided.",
+    "page": "p.6, p.8"
+  },
+  {
+    "id": "lora-SLA-36",
+    "note": "工艺参数影响 / 工艺参数-树脂黏度 / medium",
+    "turns": [],
+    "query": "光固化树脂的黏度为什么必须限制在较低水平？文献给出的上限是多少？",
+    "process": "SLA",
+    "accept_docs": [
+      "S4 ·"
+    ],
+    "reference": "因为黏度过高会减慢树脂流动，延长成形时间，并妨碍重涂操作——每固化一层后，新的液态单体必须能够流动并重新覆盖已反应表面。文献给出的要求是树脂黏度必须低于 5 Pa·s。该阈值是针对 SLA 类逐层重涂工艺的可加工性界限，属于工艺约束而非材料性能指标。",
+    "evidence": "Viscosity of the resin must be lower than 5 Pa/s. Higher viscosities slow the flow of the resin, increasing fabrication time and impeding the recoating operation (new liquid monomer should be able to flow and recoat the reacted surface after each layer is polymerized).",
+    "page": "p.3"
+  },
+  {
+    "id": "lora-SLA-37",
+    "note": "缺陷形成原因 / 缺陷形成原因-收缩与翘曲 / hard",
+    "turns": [],
+    "query": "光固化制件的收缩主要来自哪里？为什么环氧体系收缩与翘曲更小，而工业上又常采用丙烯酸酯/环氧混杂配方？",
+    "process": "SLA",
+    "accept_docs": [
+      "S4 ·"
+    ],
+    "reference": "文献认为收缩来源多样，但主要与自由基被“捕获”在三维丙烯酸网络中有关：树脂官能化程度越高，硬化越快，自由基越难迁移，部分未聚合基团被留在网络中。环氧体系聚合较慢，因此收缩与翘曲更小。混杂配方的出发点正是“取两者之长、抑两者之短”：用丙烯酸酯保证固化速度，用环氧降低收缩与翘曲。需注意该解释是机理层面的定性归因，论文未给出各体系的收缩率数值。",
+    "evidence": "Shrinkage derives from different effects, but it seems to be mostly due to radicals trapped in the 3D acrylic structure – the more the resin is functionalized, the more rapidly it hardens, thus preventing some of the radicals moving and leaving unpolymerized groups. / The less rapid polymerization of the epoxy provides less shrinkage and warping effects.",
+    "page": "p.3"
+  },
+  {
+    "id": "lora-SLA-38",
+    "note": "成形机理分析 / 工艺参数-固化深度模型 / hard",
+    "turns": [],
+    "query": "固化深度 Cd 由什么决定？加入填料后树脂的穿透深度 Dp 又如何随颗粒特征变化？",
+    "process": "SLA",
+    "accept_docs": [
+      "S4 ·"
+    ],
+    "reference": "固化深度 Cd 表示单层内激光功率所能固化的最大深度，它取决于穿透深度 Dp，关系为 Cd = Dp·ln(E/Ec)，其中 E 为扫描该层时树脂接受的曝光能量，Ec 为该波长下树脂的临界曝光量。含填料时，穿透深度遵循 Dp = (2/3)·(d/φ)·(n0/Δn)·Q 形式的表达，其中 d 为填料平均粒径、φ 为填料体积分数、n0 为单体溶液折射率、Δn 为单体与填料的折射率差、Q 为散射效率项。由此可知：粒径增大、体积分数降低、折射率差减小均有利于提高穿透深度，这也是通过折射率匹配改善可加工性的依据。",
+    "evidence": "Cure depth (Cd) is a very important parameter representing the maximum depth that the laser power allows to cure on a single layer. It depends on the penetration depth (Dp) as follows: Cd = Dp ln(E/Ec) … Ec is the critical exposure of the resin at laser wavelength. / In the case of filler presence, the penetration depth of the resin obeys the following expression: Dp = (2/3)(d/φ)(n0/Δn)Q.",
+    "page": "p.4"
+  },
+  {
+    "id": "lora-SLA-39",
+    "note": "工艺参数影响 / 后处理-清洗与后固化 / easy",
+    "turns": [],
+    "query": "光固化制件的标准后处理流程包括哪些步骤？UV 后固化通常持续多久、目的是什么？",
+    "process": "SLA",
+    "accept_docs": [
+      "S4 ·"
+    ],
+    "reference": "标准流程先清洗：将制件浸入或冲洗于异丙醇（IPA）等有机溶剂（也有用丙酮），以萃出未反应树脂，清洗时长取决于几何复杂度与材料类型；随后进行最普遍的后处理——UV 后固化，其目的是保证未反应单体的充分转化并强化最终制件的结合。文献汇总的 UV 后固化时长为 30 min 至 1 h，个别研究达到 2 h。可见后固化时长并无统一标准，需按树脂体系与目标转化率确定。",
+    "evidence": "the objects must be cleaned by immersion or rinsing in an organic solvent like isopropyl alcohol (IPA), or acetone. This first step serves to extract unreacted resin. / The most widespread post-treatment is UV curing, which can last from 30 min to 1 h, or even reach 2 h. The general purpose of UV post-curing is to guarantee a full conversion of the unreacted monomer, strengthen the bonding of the final object.",
+    "page": "p.7"
+  },
+  {
+    "id": "lora-SLA-40",
+    "note": "工艺参数影响 / 工艺比较-多材料换料策略 / medium",
+    "turns": [],
+    "query": "多材料光固化打印的产能瓶颈在哪里？文献认为换料时间需要降到什么量级才具备产业化可行性？",
+    "process": "SLA",
+    "accept_docs": [
+      "S5 ·"
+    ],
+    "reference": "瓶颈在于材料切换的完整链条：切换油墨、清洗制件与槽体、干燥，这三步对多材料 VP 的吞吐量既可能促成也可能阻碍。文献指出，把总切换/清洗/干燥时间压缩到 15–30 s 区间，能显著提升 VP 工艺用于多材料功能器件的可行性并利于后续商业化。不同实现路径各有约束：多槽切换成本与结构复杂；单槽换料需精确通道设计；无槽方案对低黏度油墨更友好。",
+    "evidence": "Step 2 and Step 3 are just as important to enable or hinder high throughput for multi-material VPP. / Reduction of total switching/cleaning/drying times to the 15–30 s range greatly improves the viability of the VPP process for multi-material functional devices and later commercial adoption.",
+    "page": "p.5–p.8"
+  },
+  {
+    "id": "lora-SLA-41",
+    "note": "缺陷形成原因 / 缺陷形成原因-杂化界面 / hard",
+    "turns": [],
+    "query": "把光固化与其他打印工艺杂化以实现多材料时，界面与工艺匹配会引入哪些缺陷？",
+    "process": "SLA",
+    "accept_docs": [
+      "S5 ·"
+    ],
+    "reference": "文献列出杂化带来的典型问题：层错配（layer mismatch）、材料污染、界面结合弱、非期望的各向异性、后处理要求不匹配以及表面光洁度差异。其原因是不同材料的表面能与化学相容性差异，例如 DLP 用热固性树脂与 FFF 用热塑性塑料之间，由于互扩散过程复杂，界面结合较弱；因此需要对所选杂化工艺的固化动力学及两种固化机制的相互作用做系统研究，才能获得稳健界面。",
+    "evidence": "Integrating another 3D printing process with VPP can be challenging and lead to issues such as layer mismatch, material contamination, weak interfacial bonding, undesired anisotropic properties, mismatched post-processing requirements, and surface finish disparities. / Materials with different surface energy and chemical compatibility such as thermosets for DLP with thermoplastics for FFF have weaker interfacial bonds due to interdiffusion complexities.",
+    "page": "p.9"
+  },
+  {
+    "id": "lora-SLA-42",
+    "note": "工艺参数影响 / 工艺参数-层厚与残余应力 / medium",
+    "turns": [],
+    "query": "SLA 中层厚如何影响残余应力与应变释放？文献给出的较优层厚是多少？",
+    "process": "SLA",
+    "accept_docs": [
+      "S6 ·"
+    ],
+    "reference": "综述汇总的结果是：层厚为 0.125 mm 时表现出较低的残余应力与较高的应变释放速率；随着层厚增大，应变释放速率与残余应力也一并升高。此外该文也指出层厚显著影响拉伸强度，参数优化的目标是在获得最佳力学性能的同时把尺寸不稳定降到最低。因此 0.125 mm 是在该文献所引研究条件下兼顾残余应力与尺寸稳定性的较优取值，不能视为对所有树脂与几何普遍最优。",
+    "evidence": "The findings indicate that layer thickness significantly affects tensile strength. / A layer thickness of 0.125 mm shows low residual stresses and high strain relief rates. As the layer thickness increases, the rates of strain relief and residual stresses also increase.",
+    "page": "p.3"
+  },
+  {
+    "id": "lora-SLA-43",
+    "note": "工艺参数影响 / 工艺参数-激光功率与扫描策略 / medium",
+    "turns": [],
+    "query": "SLA 中激光功率对精度与质量有什么影响？文献的推荐值及其判据是什么？",
+    "process": "SLA",
+    "accept_docs": [
+      "S6 ·"
+    ],
+    "reference": "激光功率是影响立体光刻制件精度与质量的关键特性；文献给出的结论是：综合力学特性与尺寸精度两方面，360 mW 为理想激光功率。同一综述还指出，就尺寸精度而言，hatch overcure（扫描线过固化）是第二显著的参数，其取值越小则精度越高，而采用中到较大的 hatch spacing 有利于获得更好的尺寸精度。这些取值均来自特定设备与树脂条件下的优化研究，不能直接移植到其他体系。",
+    "evidence": "Laser power is a crucial characteristics that has significant impact on precision and quality of the items created in stereolithography 3D printing. Based on the mechanical characteristics and dimensional precision, 360 mw was the ideal laser power. / Regarding dimensional accuracy, hatch overcure is the second most significant parameter; a smaller value corresponds to a higher accuracy.",
+    "page": "p.6"
+  },
+  {
+    "id": "lora-SLA-44",
+    "note": "实验结果分析 / 实验结果分析-取向与力学性能 / medium",
+    "turns": [],
+    "query": "构建取向对 SLA 制件的拉伸强度影响有多大？请依据综述中的取向-强度数据说明。",
+    "process": "SLA",
+    "accept_docs": [
+      "S6 ·"
+    ],
+    "reference": "综述汇总的取向-极限拉伸强度（UTS）数据显示，各取向间差距有限：最高为 Front-0x 的 53.75 MPa，最低为 Front-60z 的 50.32 MPa，其余取向（如 Front-30x 49.09 MPa、Front-60x 50.37 MPa、Front-90x 52.26 MPa、Front-30z 53.92 MPa 等）均落在约 49–54 MPa 区间。也就是说在该数据集范围内，取向对 UTS 的影响幅度约为数 MPa 量级，远小于材料体系差异带来的影响；但对硬度而言，打印取向被报告为具有显著影响。因此取向优化应针对具体响应指标（强度、硬度、尺寸精度）分别评估。",
+    "evidence": "The print orientation significantly impacted the hardness of the SLA 3D printed material. / Build Orientations Ultimate Tensile Strength (Mpa): Front-0x 53.75; Front-30x 49.09; Front-60x 50.37; Front-90x 52.26; Front-30z 53.92; Front-60z 50.32.",
+    "page": "p.7, p.10"
+  },
+  {
+    "id": "lora-SLA-45",
+    "note": "不同增材制造工艺比较 / 不同增材制造工艺比较-连续与体积成形 / hard",
+    "turns": [],
+    "query": "DLP、连续打印（CLIP/HARP）与体积式（VAM）在速度-分辨率权衡上各自的技术约束是什么？",
+    "process": "SLA",
+    "accept_docs": [
+      "S8 ·"
+    ],
+    "reference": "DLP 的分辨率常受数字微镜器件（DMD）阵列像素尺寸限制，约为 1–100 µm；与顺序光投影不同，CLIP 与 HARP 借助不可聚合界面（分别基于氧抑制与循环氟化油）降低粘附力并持续补充新鲜树脂，从而可快速（>50 cm/h）成形；VAM 则把切片图像从各角度投影到同步旋转的槽体中，累积达到凝胶所需的 3D 光剂量，实现无层化成形，并具备“过打印”（在已交联材料中继续交联）的独特能力。三者分别以像素尺寸、界面工程与光学剂量累积作为核心技术支点。",
+    "evidence": "the resolution in the case of DLP is often restricted by the pixel size (~1 to 100 µm) of the digital micromirror device (DMD) array. / 3D objects can be rapidly (>50 cm h−1) fabricated via continuous liquid interface production (CLIP) or high area rapid printing (HARP) which utilize non-polymerizable interfaces based on oxygen inhibition or circulating fluorinated oils. / VAM… enables volumetric photopolymerization for example by projecting sliced images into a synchronized, rotating vat from all angles.",
+    "page": "p.4"
+  },
+  {
+    "id": "lora-SLA-46",
+    "note": "成形机理分析 / 工艺局限-力学性能与可打印性 / hard",
+    "turns": [],
+    "query": "为什么光固化制件的力学性能常低于传统浇注/模压件？其可加工性约束又体现在哪个黏度上限？",
+    "process": "SLA",
+    "accept_docs": [
+      "S8 ·"
+    ],
+    "reference": "文献指出的根源是转化率梯度：VP 中曝光时间短，叠加光吸收剂的使用、氧抑制与扩散限制，使单体转化沿深度与区域不均匀，从而整体力学性能低于传统浇注或模压成形的同类材料。可加工性方面，DLP 树脂可用的黏度范围通常被描述为低于 10 Pa·s（10 000 cP），显著低于典型聚合物溶液的黏度；虽然可以通过给树脂槽加热降低黏度，但这需要专门设备且对温度敏感材料不适用。因此“高性能”与“可打印”之间存在结构性冲突，需通过分子结构设计（如降低缠结、胶体颗粒隔离高分子链）等策略化解。",
+    "evidence": "A persistent challenge associated with VP is the gradient in monomer conversion due to short exposure times, use of photoabsorbers, oxygen inhibition, and diffusion limitations can reduce the overall mechanical properties of 3D printed materials when compared to those fabricated by traditional casting or molding. / The workable viscosity range for a DLP resin is often described as <10 Pa s or 10 000 cP.",
+    "page": "p.9"
+  },
+  {
+    "id": "lora-SLS-47",
+    "note": "专业概念解释 / 专业概念-工艺界定 / easy",
+    "turns": [],
+    "query": "SLS 与 SLM 的根本区别是什么？为什么两者常被混用？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS1 ·"
+    ],
+    "reference": "按该综述的界定，SLS 是以聚合物粉末为原料的粉末床工艺，激光使粉末颗粒逐层烧结成形；SLM 则使用纯金属或合金粉末而非聚合物粉末。两者常被混用，是因为粉末床熔融（PBF）涵盖 DMLS、EBM、SHS、SLM、SLS 等分支，文献中的检索字符串常把 PBF、SLS、SLM、LS、LBM 并列使用，导致术语边界在数据库中并不清晰。区分时应以原料（聚合物粉末/金属粉末）与结合机制（烧结/熔化）为准，而不是仅凭缩写。",
+    "evidence": "Selective laser sintering (SLS) is a polymer-based powder process in which a laser systematically sinters particles, building parts layer by layer, whereas selective laser melting (SLM) uses metal powder that is either pure or alloyed rather than polymer powder. / Powder bed fusion… comprises direct metal laser sintering (DMLS), electron beam melting (EBM), selective heat sintering (SHS), selective laser melting (SLM), and selective laser sintering SLS.",
+    "page": "p.2"
+  },
+  {
+    "id": "lora-SLS-48",
+    "note": "工艺参数影响 / 工艺参数-粉末床预热温度 / medium",
+    "turns": [],
+    "query": "SLS 的粉末床预热温度应依据什么设定？以 PA12 为例，文献给出的具体数值是多少？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS1 ·"
+    ],
+    "reference": "综述给出的原则是：对 SLS 常用聚合物（如聚酰胺 PA），预热温度通常设定在材料熔点以下约 10–20 ℃；稳定一致的预热温度还能降低激光烧结所需能量，使粉末更接近熔点，从而提高烧结效率并减少未熔合的风险。以 Nylon 12 为例，其熔点约 178 ℃，通常预热到约 165–170 ℃。具体设定仍须落在该材料的熔点与结晶温度之间，并随粉末牌号与设备而调整。",
+    "evidence": "For common polymers used in SLS, such as Nylon (PA), the preheating temperature is typically set at around 10–20 °C below the material's melting point. For example, Nylon 12, with a melting point of approximately 178 °C, is generally preheated to around 165–170 °C. / a consistent preheating temperature lowers the energy required by the laser for sintering… and reduces the risk of incomplete sintering. / the bed temperature of a polymer should be precisely controlled between its melting and crystallization temperatures.",
+    "page": "p.9–p.10"
+  },
+  {
+    "id": "lora-SLS-49",
+    "note": "多证据综合分析 / 工艺参数-激光功率的多目标权衡 / hard",
+    "turns": [],
+    "query": "在 SLS 中，以表面粗糙度和以拉伸性能为目标时，最优激光功率是否相同？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS1 ·"
+    ],
+    "reference": "不同。一项针对 0°、45°、90° 取向制件的研究显示，激光功率从 57 W 提高到 67 W 时表面粗糙度最低，功率过低则层间烧结不充分。但另一项以 Duraform 聚酰胺粉末（颗粒尺寸 60 µm）为对象的研究表明，激光功率取 40.71 W 时制件获得最优的拉伸强度、延伸率与屈服强度；Gibson 与 Shi 在尼龙基 SLS 试样上也报告了激光功率对密度与硬度的类似影响。可见最优功率依赖目标响应与粉末体系，不能把单一研究的最优功率当作通用值。",
+    "evidence": "The lowest roughness of the parts was achieved when the laser power was raised from 57 W to 67 W. Conversely, at lower laser power levels, the layers were not adequately sintered. / the examination of the laser power's influence on the mechanical characteristics of Duraform polyamide powder, featuring particles sized at 60 µm… employing a laser power of 40.71 W resulted in the production of components with optimal tensile strength (TS), elongation, and yield strength (YS).",
+    "page": "p.7"
+  },
+  {
+    "id": "lora-SLS-50",
+    "note": "多证据综合分析 / 工艺参数-层厚 / medium",
+    "turns": [],
+    "query": "层厚对 SLS 制件的表面质量与力学性能影响是否一致？文献给出了怎样的层厚范围与结果？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS1 ·"
+    ],
+    "reference": "影响并不一致。在 0°、45°、90° 取向对比中，采用 0.1 mm、0.11 mm、0.12 mm 三种层厚时，最低表面粗糙度出现在 0.1 mm 层厚配合 0° 取向，且层厚越大，颗粒熔合所需能量越高。而在考察 0.09 mm、0.1 mm、0.11 mm 三种层厚对力学性能的影响时，却是最小的 0.09 mm 层厚带来最佳力学性能。因此表面质量与力学性能对层厚的响应方向需分别评价，不能仅凭单一指标选参。",
+    "evidence": "layer thicknesses of 0.1 mm, 0.11 mm, and 0.12 mm were applied. The lowest roughness value was obtained with a layer thickness of 0.1 mm at 0° orientation. Additionally, it was observed that larger layer thicknesses required higher energies for grain fusion. / The researchers examined the mechanical properties of components manufactured with various layer thicknesses, including 0.09, 0.1, and 0.11 mm. The findings revealed that the lowest layer thickness, 0.09 mm, enhances the best mechanical properties.",
+    "page": "p.8"
+  },
+  {
+    "id": "lora-SLS-51",
+    "note": "工艺参数影响 / 工艺参数-扫描速度与扫描间距 / medium",
+    "turns": [],
+    "query": "SLS 的扫描速度与扫描间距如何影响表面质量？过小或不当会带来什么后果？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS1 ·"
+    ],
+    "reference": "考察 180、200、220 mm/s 三种扫描速度与 0°、45°、90° 取向的组合时，表面粗糙度随扫描速度与取向变化，最低粗糙度出现在 200 mm/s；扫描速度不足会导致熔融不均，造成制件变形或孔洞。扫描间距方面，考察 0.6、0.20、0.24 mm（原文列出，其中 0.6 疑为 0.20 之误排）与取向的组合时，0° 与 45° 取向在 0.24 mm 扫描间距下取得最佳表面粗糙度；扫描间距过小会造成过热与能量过度集中，反而损害表面。",
+    "evidence": "The surface roughness varied with different scan speeds and orientations, and the lowest surface roughness was achieved at a scan speed of 200 mm/s. Conversely, insufficient scanning speeds during powder sintering led to uneven melting, causing distortions or cavities in the fabricated parts. / The optimum surface roughness was obtained at 0.24 mm scan spacing for the 0 and 45° orientations. Scan spacing that is too small results in overheating and excessive energy concentration, adversely affecting the surface of the SLS components.",
+    "page": "p.8"
+  },
+  {
+    "id": "lora-SLS-52",
+    "note": "成形机理分析 / 成形机理-循环与时间尺度 / medium",
+    "turns": [],
+    "query": "SLS 的三个子过程是什么？它们为何必须在极短时间内完成？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS2 ·"
+    ],
+    "reference": "综述把 SLS 循环分解为三个子过程：铺粉（powder recoating）、激光输入能量即粉末熔化（laser energy input / powder melting）、材料固结（material consolidation）；这三个子过程在很短的时间内完成，视设备不同约为 35–40 s。正因为循环时间极短，各物理现象的时间尺度差异悬殊：激光运动与辐照为百微秒量级、热扩散为百毫秒量级、聚合物黏性流动与颗粒聚并为十秒量级、铺粉为 1–10 s 量级、凝固/结晶为十分钟量级，这决定了激光-粉末相互作用与熔池热物性演化会主导最终致密度与微观组织。",
+    "evidence": "These three sub-steps or sub-processes of (1) powder recoating, (2) laser energy input or powder melting, and (3) material consolidation occur during very short periods of time, between 35 s and 40 s depending on the SLS machine. / Laser motion and irradiation (10^2 µs); Thermal diffusion (10^2 ms); Polymer viscous flow and particle coalescence (10^1 s); Powder spreading (1–10^1 s); Solidification / crystallization (10^1 min).",
+    "page": "p.2–p.3"
+  },
+  {
+    "id": "lora-SLS-53",
+    "note": "缺陷形成原因 / 缺陷形成原因-孔隙与层间界面 / medium",
+    "turns": [],
+    "query": "SLS 制件的延性与各向异性主要受哪些不可避免的因素控制？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS2 ·"
+    ],
+    "reference": "综述明确指出，残余孔隙以及相邻层之间界面的质量——这些在 SLS 中不损伤常规层合结构的前提下是无法避免的——强烈影响打印件的延性与各向异性行为；此外，热变形会引起制件的卷曲与翘曲。因此即使工艺参数优化，层间界面与残余孔隙仍然是 SLM/SLS 类粉床工艺固有的薄弱环节，也是其延性低于注射成形件的重要原因。",
+    "evidence": "the residual porosity and the quality of the interfaces between adjacent layers (they are unavoidable in this process without affecting the conventional ones) strongly influence the ductility and the anisotropic behaviour of the printed parts. / Another issue concerns the thermal distortion, resulting in curling and warping of fabricated parts.",
+    "page": "p.2"
+  },
+  {
+    "id": "lora-SLS-54",
+    "note": "成形机理分析 / 工艺参数-能量密度与加工窗口 / hard",
+    "turns": [],
+    "query": "什么是烧结/熔融窗口（SSR）与能量-熔体比（EMR）？它们对 SLS 参数选择有何指导意义？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS2 ·"
+    ],
+    "reference": "综述用两种概念刻画可加工区间：其一是获得致密、尺寸准确且力学性能良好的制件所需能量密度的中间区间（SSR），以碳纤维增强 PA12 与聚丙烯两种粉末的实验为例，最佳组合（致密度、尺寸精度与力学性能）出现在该区间的中部；其二是能量-熔体比（EMR），其计算需要床温以及粉末堆积密度、比热、熔点与熔化热等物性。就 PA12 而言，Caulfield 等与 Vasquez 等的工作表明，无论通过降低扫描速度还是提高激光功率来增加能量密度，拉伸强度、弹性模量与断裂延伸率都随能量密度线性上升。这说明能量密度是支配 SLS 致密化与力学性能的主变量，但应取在窗口中部以避开欠烧与过烧两侧。",
+    "evidence": "the best combination in term of part densification, dimensional accuracy, and mechanical properties could be obtained using energy density values within the middle part of the SSR. / EMR can be calculated by knowing the values of the bed temperature and the properties of the powder, such as powder packing density, specific heat, melting temperature, and heat of fusion. / tensile strength, elastic modulus, and elongation at break increased linearly with energy density, independently from the way the value…",
+    "page": "p.17–p.18"
+  },
+  {
+    "id": "lora-SLS-55",
+    "note": "实验结果分析 / 材料退化-复用粉末黏度 / hard",
+    "turns": [],
+    "query": "为什么经过一次成形循环的 PA12 粉末零剪切黏度会大幅升高？这对复用有什么影响？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS2 ·"
+    ],
+    "reference": "综述引 Haworth 等的数据：原始 PA12 的零剪切黏度为 390 Pa·s，而经历一次成形循环的已用 PA12（即在约 170 ℃ 的粉末床温度下暴露长达 3–4 h）其零剪切黏度升至 5095 Pa·s，高出一个数量级。这表明床温下的长时间热历史导致分子链发生改变（后缩聚/扩链使分子量升高），熔体黏度显著上升；其直接工艺后果是粉末流动与铺粉行为变差，并使复用粉末的烧结动力学与制件性能发生漂移。",
+    "evidence": "Haworth et al. found values of zero-shear viscosity of 390 Pa·s for virgin PA12, while used PA12 (meaning powder that had been through a process cycle, and therefore subjected to an LS bed temperature of around 170 °C for a period of up to 3–4 h) presented values of 5095 Pa·s, one order of magnitude higher.",
+    "page": "p.25"
+  },
+  {
+    "id": "lora-SLS-56",
+    "note": "材料性能比较 / 材料性能比较-纳米填料改性 / medium",
+    "turns": [],
+    "query": "在 PA12 粉末中分别添加碳纳米纤维与炭黑，对 L-PBF 制件性能的影响有何不同？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS3 ·"
+    ],
+    "reference": "综述汇总的两项代表性结果方向相反：添加 3 wt% 碳纳米纤维（CNF）的 PA12 粉末经 L-PBF 成形后，制件储能模量提高 22%；而添加 4 wt% 炭黑（CB）后，由于聚合物-填料界面不足，制件弯曲模量下降 20%，但电导率相比未改性 PA12 制件提高了五个数量级。这说明纳米填料的增强效果取决于填料类型与界面结合质量，导电填料的渗流网络并不等同于力学增强；同时该综述还指出，L-PBF 成形的 PA12 与注射成形件相比拉伸强度几乎相同、弹性模量高 15%。",
+    "evidence": "The carbon nanofiber additivated powder was processed by L-PBF, achieving a 22% increase of the storage modulus of PA12 with the addition of only a 3 wt.% of carbon nanofibers. / adding a 4 wt.% of carbon black (CB) to PA12… leads to a 20% decrease of the built part's flexural modulus due to insufficient polymer–filler interface… the electrical conductivity is increased five orders of magnitude. / L-PBF parts have almost the same tensile strengths and 15% higher elastic modulus compared to injection-molded ones.",
+    "page": "p.3–p.4"
+  },
+  {
+    "id": "lora-SLS-57",
+    "note": "工艺参数影响 / 工艺参数-粉末复用判据 / medium",
+    "turns": [],
+    "query": "PA12 粉末复用时应如何判定其可用性？MFI 阈值与降解后果分别是什么？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS4 ·"
+    ],
+    "reference": "综述给出的工程判据是：SLS 中常用的粉末刷新率（refresh rate）为 50%；评估材料完整性的常用指标是熔体流动速率/熔体流动指数（MFR/MFI），对 PA12 而言 MFI 必须维持在 18 g/10 min 以上。降解的主要后果是粉末流动性下降与力学性能变差（尤其是断裂应变与最大应力）；文中同时指出，分子量升高虽然会拓宽加工窗口，但黏度升高会妨碍铺粉，反而使打印更困难。",
+    "evidence": "Normally, refresh rates of 50% are used in this technique. / A common test used to assess the integrity of the material is the Melt Flow Rate (MFR)/Melt Flow Index (MFI), which in the case of PA 12 must be maintained above 18 g/10 min. / The main consequences of the degradation are a decrease in flowability of the powder, due to an increase in molecular weight, and poor mechanical properties, especially strain at break and maximum stress. / higher molecular weight results in higher viscosity, which prejudices the spreading of the powder.",
+    "page": "p.3"
+  },
+  {
+    "id": "lora-SLS-58",
+    "note": "实验结果分析 / 后处理-粉末循环与性能保持 / hard",
+    "turns": [],
+    "query": "对 SLS 复用粉末进行铣削与筛分处理，能否延缓制件力学性能衰退？证据如何？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS4 ·"
+    ],
+    "reference": "能显著延缓。该研究对未烧结粉末进行研磨（通过筛网与陶瓷球）并过滤以打散团聚体、分离较大残留物与预烧结材料（末级滤网 200 µm）。力学表征显示，经该处理并复用的粉末在直到第 6 个打印循环前，制件力学性能损失不显著，但对应数据的标准差增大；对比之下，未对粉末做处理的文献报道在使用 100% 复用粉末时仅 2 个循环后力学性能就下降 20%。需注意处理并不能消除全部团聚，经后处理后仍存在小于 200 µm 的细小团聚体（源于吸湿或部分烧结），会带来一定不均匀性。",
+    "evidence": "The unsintered powder milling (through sieves and ceramic balls) and filtering were performed in the ProTool BS01 equipment… to destroy agglomerates and to separate the bigger remaining ones and/or pre-sintered material (the last filter has a 200 µm mesh). / The mechanical characterization showed that the mechanical properties loss is not significant until the 6th printing cycle, but that the corresponding standard deviation increases. / those authors, who did not treat the powder, obtained a 20% decay in the mechanical properties after only 2 cycles, when using 100% of reused powder.",
+    "page": "p.4, p.14"
+  },
+  {
+    "id": "lora-SLS-59",
+    "note": "工艺参数影响 / 材料循环-未烧结粉末 / medium",
+    "turns": [],
+    "query": "SLS 中每次打印后未烧结粉末的比例有多高？这对材料循环提出什么要求？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS5 ·"
+    ],
+    "reference": "该研究指出 SLS 的一个显著局限是每次打印后近 80% 的粉末仍未烧结，这些粉末会经历多次热循环并因此发生材料退化；在开放式环境（open-air）下，这种老化会加速交联、黏度升高与孔隙形成，甚至在少数几个复用循环后就出现。综述同时引用 Loper 等的结果：通过不同配比混合并实现相应算法后，仅需 30% 的新粉即可恢复打印件的力学性能。因此在 SLS 工艺链中，粉末刷新比例的确定与旧粉管理是控制制件质量与成本的关键环节。",
+    "evidence": "A significant limitation of SLS is that nearly 80% of the powder remains unsintered after each print, undergoing multiple thermal cycles that contribute to material degradation. / Loper et al. studied different ratios in the mixture and successfully implemented an algorithm where only 30% of virgin powder is enough… / This open-air condition accelerates ageing phenomena such as cross-linking, increased viscosity, and porosity formation even after a few reuse cycles.",
+    "page": "p.1–p.2"
+  },
+  {
+    "id": "lora-SLS-60",
+    "note": "实验结果分析 / 材料退化-结晶度与分子量 / hard",
+    "turns": [],
+    "query": "PA12 经多次复用后，结晶度与分子量的演化趋势是否一致？已有研究给出了怎样的结论？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS5 ·"
+    ],
+    "reference": "不一致。综述引用的一项研究使用 PA 2200 粉末与 Formiga P110 打印机连续进行 8 个打印循环，结果显示经第三次复用循环后结晶度逐渐下降，而分子量则呈相反趋势（上升），两者反向演化给粉末循环与工艺优化带来额外困难。该失败案例说明复用粉末的退化不是单一断链过程，而是结晶行为与分子量同时变化，因此需要同时监测热学与分子层面指标。",
+    "evidence": "eight consecutive printing cycles were conducted using PA 2200 powder with a Formiga P110 printer. Results showed that crystallinity progressively decreased after the third reuse cycle, whereas molecular weight exhibited an opposite trend, creating additional challenges for powder recycling and process optimisation.",
+    "page": "p.2"
+  },
+  {
+    "id": "lora-SLM-61",
+    "note": "成形机理分析 / 成形机理-熔池模式与孔隙分布 / hard",
+    "turns": [],
+    "query": "激光粉末床熔融中的传导模式与小孔模式有何区别？两者对应的孔隙类型在参数空间上如何分布？",
+    "process": "SLM",
+    "accept_docs": [
+      "M2 ·"
+    ],
+    "reference": "随着能量密度升高，熔池会由传导模式转变为小孔模式；介于两者之间的过渡模式下熔池长宽比接近 1。原因在于当输入能量超过与激光功率 P 和扫描速度 V 相关的阈值（分别按 P 与 V 的 -1/2 次幂标度）时即发生模式转变。孔隙分布呈相反格局：小孔孔隙出现在高功率/低速度区间，未熔合孔隙出现在低功率/高速度区间，因此为减少孔隙，工艺参数应取在远离两类模式边界的区域，并留出足够余量以应对熔池几何的显著波动。",
+    "evidence": "In the transition mode the energy density is between that of keyhole and conduction modes and the resulting weld pool typically has an aspect ratio near 1. / Above a certain threshold of imparted energy, which is related to the laser power (P) and travel speed velocity (V) as P and V^-1/2 respectively, the transition from conduction to keyhole mode occurs. / whereas keyhole porosity appears in the high power/low velocity regime, lack-of-fusion porosity appears in the low power/high velocity regions of the processing parameter space.",
+    "page": "p.2–p.4"
+  },
+  {
+    "id": "lora-SLM-62",
+    "note": "工艺参数影响 / 工艺参数-能量密度与元素烧损 / hard",
+    "turns": [],
+    "query": "在 L-PBF 中，如何通过工艺参数控制合金元素的优先蒸发损失？文献给出了哪些线能量密度取值？",
+    "process": "SLM",
+    "accept_docs": [
+      "M2 ·"
+    ],
+    "reference": "关键在于控制线能量密度（激光功率与扫描速度之比），降低线能量密度可减少元素的优先损失。文献给出的实例包括：对 Ti48Al48Nb2Cr2 合金优化后的线能量密度为 0.15 J/mm，可同时获得完全致密与最小的 Al 损失；Ti-6Al-4V 中线能量密度与 Al 损失也存在类似相关性，其最优值在 0.1–0.2 J/mm 之间。此外，在激光功率与速度固定时，把扫描间距由 120 µm 减小到 35 µm，会使富 Ni 的 NiTi 中 Ni 损失增加 1 at.%。因此该综述建议先选定合适的线能量密度，再据此调整层厚与扫描间距。",
+    "evidence": "Of critical importance is the linear energy density (laser power to velocity ratio), by minimizing the linear energy density, the preferential loss is reduced. / 0.15 J/mm yielded a good combination of a fully-dense material and minimized Al loss. / in Ti-6Al-4V, and an optimal value was found to be between 0.1 and 0.2 J/mm. / a change in the hatch distance from 120 to 35 μm was found to increase the Ni loss by 1 at.% / Thus, we suggest that the appropriate linear energy density should be selected first and layer thickness/hatch distance adjusted accordingly.",
+    "page": "p.4–p.5"
+  },
+  {
+    "id": "lora-SLM-63",
+    "note": "专业概念解释 / 工艺参数-未熔合判据 / medium",
+    "turns": [],
+    "query": "如何判断一层金属粉末是否完全熔合？层厚与熔池深度之间应满足什么条件？",
+    "process": "SLM",
+    "accept_docs": [
+      "M2 ·"
+    ],
+    "reference": "综述给出两类判据：简单判据是未熔合指数（lack of fusion index, LF），定义为熔池深度与层厚之比；更复杂的判据则通过解析计算并考虑熔池内流体动力学。若以 Md 表示熔池深度、Md0 表示实现完全熔合所需的最小层厚，则在成形过程中所选层厚必须小于 Md0，才能保证相邻沉积道之间不出现未熔合。该判据可用于将层厚选择与能量密度设计联动起来。",
+    "evidence": "from the simple lack of fusion index (LF), defined as the ratio between the melt pool depth and the layer thickness, to a more complex analytical calculation that accounts for fluid dynamics in the melt pool. / During fabrication, a layer thickness smaller than Md0 must be selected to ensure that lack of fusion does not occur in between successive deposits.",
+    "page": "p.4"
+  },
+  {
+    "id": "lora-SLM-64",
+    "note": "成形机理分析 / 成形机理-马兰戈尼对流 / hard",
+    "turns": [],
+    "query": "L-PBF 中熔池的表面张力驱动对流方向由什么决定？在常见金属中它指向何处？",
+    "process": "SLM",
+    "accept_docs": [
+      "M3 ·"
+    ],
+    "reference": "熔池中的马兰戈尼（Marangoni）对流由熔池表面表面张力的非均匀分布诱发，其方向取决于表面张力温度系数 ∂σ/∂T 的符号：当 ∂σ/∂T<0 时，对流表现为由激光光斑中心向熔池边缘的向外流动。综述进一步指出，由马兰戈尼对流与强烈金属蒸发产生的反冲压力共同驱动的表面熔融金属流动，是造成飞溅、剥蚀区以及熔道表面起伏等现象的重要原因。",
+    "evidence": "In the melt pool, the Marangoni convection is induced by the non-uniform distribution in the surface tension on the melt pool surface. / the direction of the Marangoni convection depends on the sign of the temperature coefficient of surface tension, ∂σ/∂T; in the case of ∂σ/∂T<0, the convection results in the outward flow from the center of the laser spot to the rim of the melt pool. / This behavior is attributed to the surface molten metal flow from the center of the laser-heated zone to the surrounding region by the Marangoni convection and the recoil pressure generated by strong metal evaporation.",
+    "page": "p.4–p.5, p.7"
+  },
+  {
+    "id": "lora-SLM-65",
+    "note": "缺陷形成原因 / 缺陷形成原因-小孔孔隙 / hard",
+    "turns": [],
+    "query": "小孔孔隙是如何形成的？为什么它一旦形成就难以在凝固前排出？",
+    "process": "SLM",
+    "accept_docs": [
+      "M3 ·"
+    ],
+    "reference": "在深熔模式下，强蒸发产生的反冲压力与马兰戈尼对流会形成并维持一个深腔（小孔）；若该腔体过深，孔洞在凝固之前来不及上浮排出，就会残留在熔体内部深处形成小孔孔洞。这一机制由高速同步辐射硬 X 射线原位成像观察所支持，并在粉末尺度三维高保真模拟中重现，与在 316L 不锈钢 L-PBF 中观察到的小孔模式孔隙相吻合。因此小孔孔隙属于工艺诱导的深腔失稳结果，而非粉末或环境污染所致。",
+    "evidence": "as the cavity is too deep and the pore fails to float up before solidification, the pore is retained deep in the base. / They revealed the formation of keyhole pores along the melt track due to vapor recoil forces by imaging the melt pool dynamics. / this simulated result is similar to the experimental one which (King et al., 2015) observed pores in keyhole mode in LPBF on 316L stainless steel.",
+    "page": "p.2, p.7"
+  },
+  {
+    "id": "lora-SLM-66",
+    "note": "缺陷形成原因 / 缺陷形成原因-凝固裂纹 / hard",
+    "turns": [],
+    "query": "为什么高强铝合金在 L-PBF 中容易产生凝固裂纹？有哪些工艺手段被证明可以抑制？",
+    "process": "SLM",
+    "accept_docs": [
+      "M3 ·"
+    ],
+    "reference": "综述指出，A2024、A6061、A7075 等高强铝合金以及高碳钢、镍基高温合金在 L-PBF 中难以成形，原因就是热裂纹；其中 A6061 的凝固裂纹源于其凝固温度区间 ΔT（液相线与固相线之差）较大，容易在凝固过程中开裂。抑制手段方面，有研究通过引入感应加热器提高粉末床温度，成功制备出无裂纹的 A6061 铝合金零件；同一综述也提到在更宽意义上，热裂纹的敏感性可通过调整合金成分与热历史缓解。该结果说明预热/床温调控是改善高裂纹敏感性合金可打印性的有效路径。",
+    "evidence": "the fabrication of high strength aluminum alloys such as A2024, A6061 and A7075, high carbon steel, and Ni-based superalloy using LPBF process is difficult because of the occurrence of hot cracking. / solidification cracking occurs during melting and solidification of A6061 aluminum alloy because of a larger solidification range ΔT (Tliquids-Tsolids) which results in solidification cracking. / crack-free A6061 aluminum alloy parts were able to be fabricated with introduction of an induction heater which raised the powder bed temperature.",
+    "page": "p.12–p.14"
+  },
+  {
+    "id": "lora-SLM-67",
+    "note": "专业概念解释 / 原料表征-粒径分布 / medium",
+    "turns": [],
+    "query": "为什么金属粉末的粒径表征不能只用平均粒径或最大/最小粒径？应给出哪些参数？",
+    "process": "SLM",
+    "accept_docs": [
+      "M4 ·"
+    ],
+    "reference": "综述强调，要完整表征粉末必须获得粒径分布（PSD）而非平均值、最大值或最小值；雾化金属粉末通常呈对数正态分布，PSD 曲线还可提取对应累积分布 10%、50%、90% 的 D10、D50、D90 等特征直径。同时，分析 PSD 时必须同时考虑颗粒数量分布与体积分布，因为二者的形状与含义并不相同。较小的平均粒径有利于降低所需能量密度并获得更好的表面质量，配合更窄的 PSD 还可避免偏析，从而获得强度与硬度更优的制件；但过细颗粒也会恶化流动性，因此需要合理设计双峰/多峰 PSD 使小颗粒填充大颗粒之间的空隙。",
+    "evidence": "Smaller mean particle size requires lower energy density and enables better surface finish, and combined with narrower PSD, avoids segregation generating parts with improved strength and hardness. / atomized metal powders typically exhibit a log-normal PSD. / values of the diameters corresponding to 10 % (D10), 50 % (D50), and 90 % (D90) of the cumulative curve. / It is essential to tailor the PSD to smaller particles filling the voids between the larger ones.",
+    "page": "p.2–p.3, p.7"
+  },
+  {
+    "id": "lora-SLM-68",
+    "note": "成形机理分析 / 原料表征-流动性评价方法 / medium",
+    "turns": [],
+    "query": "为什么传统的粉体流动性指标（Hausner 比与 Carr 压缩指数）不适合评价 L-PBF 用粉末？",
+    "process": "SLM",
+    "accept_docs": [
+      "M4 ·"
+    ],
+    "reference": "综述指出，HR（Hausner ratio）与 CI（Carr compressibility index）虽然被报道用于描述粉末流动性，但并不适合增材制造：因为 AM 中的粉末处理是动态过程（动态铺粉），这两个指标基于静态堆积/压缩密度计算，无法反映铺粉过程中颗粒在剪切与重排条件下的实际行为，因此被判定为不适用于 AM 及其他涉及动态粉末处理的工艺。此外，流动性本身还取决于粉末铺放方式、铺粉系统类型以及所采用的测试方法，并受温度、湿度等环境因素影响。",
+    "evidence": "Although the indicators mentioned above are reportedly used to describe powder flowability, they are unsuitable for AM applications. / The dynamic powder handling during AM disqualifies using the HR and CI as suitable indicators of powder flowability for AM and any other process involving dynamic powder handling. / Flowability, for instance, depends on the type of powder deposition, the spreading system itself, and consequently, the test method.",
+    "page": "p.2, p.6"
+  },
+  {
+    "id": "lora-SLM-69",
+    "note": "不同增材制造工艺比较 / 原材料制备-雾化工艺比较 / medium",
+    "turns": [],
+    "query": "气雾化与水雾化在金属增材粉末制备中的取舍是什么？惰性气雾化的氧含量控制到多少？",
+    "process": "SLM",
+    "accept_docs": [
+      "M4 ·"
+    ],
+    "reference": "综述指出，气雾化在惰性气体保护下可使氧含量控制在约 100 ppm（0.01%），满足作为 AM 原料的要求，因此是制备 AM 喂料的首选；气雾化还能获得球形粉末与窄 PSD，这对 AM 获得可重复、可靠的结果至关重要。水雾化工艺更简单、更便宜，原因是其雾化介质成本低、与气雾化相比增压能耗更低且生产率高，但难以获得同样的球形度与纯净度。等离子雾化与气雾化同属雾化法，另有研究表明雾化介质除影响平均粒径与 PSD 外，还会略微改变合金化学组成，从而影响最终制件性能。",
+    "evidence": "When an inert gas is used, the oxygen content is ~ 100 ppm (0.01 %), which meets the requirements for use as AM feedstock. / Gas atomization is usually the choice to produce AM feedstock. / Water atomization is simpler and cheaper than gas and plasma because of its atomizing medium, lower pressurization energy (compared with gas atomization), and high productivity. / Atomization processes can produce spherical powders with narrow PSD, which is essential for obtaining repeatable and reliable results during AM.",
+    "page": "p.2, p.8"
+  },
+  {
+    "id": "lora-SLM-70",
+    "note": "缺陷形成原因 / 缺陷形成原因-分层与凝固裂纹 / medium",
+    "turns": [],
+    "query": "L-PBF 制件中的分层与凝固裂纹分别由什么驱动？",
+    "process": "SLM",
+    "accept_docs": [
+      "M5 ·"
+    ],
+    "reference": "综述对两类缺陷给出不同机制：分层（delamination）源于空间热梯度导致的宏观残余应力；热循环过程中制件的不均匀膨胀与收缩产生非均匀非弹性应变，从而导致分层。凝固裂纹（solidification cracking）则与合金的凝固温度区间有关：凝固温度区间宽的合金比凝固区间窄的合金更容易发生凝固裂纹，原因是累积热应变正比于该温度区间。这一对比说明两类开裂分别受残余应力（宏观热梯度）与凝固区间（冶金因素）主导，所需的抑制策略也不同。",
+    "evidence": "Delamination is caused by macroscopic residual stresses originating from spatial thermal gradients. / The uneven expansion and shrinkage of the part during thermal cycles results in non-uniform inelastic strain and, hence, delamination. / Alloys with a wide solidification temperature range are more susceptible to solidification cracking than alloys that solidify over a narrow temperature range due to the accumulated thermal strain proportional to the temperature range.",
+    "page": "p.8"
+  },
+  {
+    "id": "lora-SLM-71",
+    "note": "不同增材制造工艺比较 / 监测方法-多源传感信号 / medium",
+    "turns": [],
+    "query": "LPBF 缺陷检测中，X 射线 CT、数字图像相关（DIC）与红外热成像各自测量什么信号？",
+    "process": "SLM",
+    "accept_docs": [
+      "M5 ·"
+    ],
+    "reference": "综述按信号来源归纳三类技术：X 射线计算机断层扫描（XCT）利用 X 射线源从多个方向获取 2D 射线切片图像，从而重构内部缺陷（如气孔位置与形状）；数字图像相关（DIC）使用两台电荷耦合器件相机，通过测量深度方向位移来识别三维表面轮廓与表面应变分布，并可通过相邻数字图像比较计算物体变形；红外热像与测温技术则使用 1400–3000 nm 与 3000–15000 nm 波段的热像仪及高温计监测熔池与热场，热成像还能显示颗粒飞溅从而指示潜在缺陷位置。",
+    "evidence": "X-ray computed tomography (XCT) devices utilize an X-ray source to produce 2D radiographic slice imagery of the investigated object from many directions. / DIC is accomplished using two charge-coupled device camera measurements, identifying 3D surface contour and surface strain distributions by measuring displacement in the depth direction. / Infrared and thermal imaging cameras (1400–3000 nm and 3000–15,000 nm wavelength range) and pyrometers are used. / Thermal imaging shows ejection particle ejection that can help indicate the location of potential defects.",
+    "page": "p.14, p.17, p.19–p.20"
+  },
+  {
+    "id": "lora-SLM-72",
+    "note": "多证据综合分析 / 可靠性-缺陷与后处理 / medium",
+    "turns": [],
+    "query": "金属增材制件中，内部缺陷如何影响服役可靠性？哪些后处理被用于改善疲劳性能？",
+    "process": "SLM",
+    "accept_docs": [
+      "M1 ·"
+    ],
+    "reference": "综述指出，孔隙、未熔合与残余应力等内部缺陷会显著损害疲劳寿命与结构完整性；同时工艺参数对微观组织、相组成与缺陷密度的影响极大，参数的微小变化就可能导致微观组织与力学性能的显著改变，因此需要建立工艺-参数-响应关系以降低波动性。工程上常用的后处理手段包括表面精整、热处理与热等静压（HIP），其作用机制是减少缺陷并消除残余应力，从而提升疲劳性能。",
+    "evidence": "Internal flaws like porosity, absence of fusion and remaining stress may considerably impair fatigue life and structural integrity. / Minor alterations of process parameters may cause major alteration of microstructure and mechanical performance. / Surface finishing, heat treatment and hot isostatic pressing are some of the post-processing techniques that are commonly used to improve fatigue performance by minimizing defects and eliminating residual stresses.",
+    "page": "p.2, p.9, p.13"
+  },
+  {
+    "id": "lora-SLM-73",
+    "note": "成形机理分析 / 工艺开发方法论 / medium",
+    "turns": [],
+    "query": "为什么 L-PBF 的工艺开发不能只依赖单参数经验，而需要建立工艺-结构-性能关系？",
+    "process": "SLM",
+    "accept_docs": [
+      "M1 ·"
+    ],
+    "reference": "综述强调，金属增材制造的加工条件会对微观组织演变、残余应力形成与缺陷产生强烈影响，而这些因素又与服役可靠性（缺陷形成、残余应力、构建取向与后处理策略）直接相关；同时工艺方法的选择与最终材料性能之间存在紧密联系。由于参数微小变化即可引起微观组织与力学性能的大幅改变，仅凭单参数试错难以控制质量波动，因此需要全面理解工艺-参数-响应关系，并进一步发展可预测、定量的工艺-结构-性能关系，以支撑规模化可靠制造。",
+    "evidence": "These special processing conditions have a powerful impact on microstructural change, residual stress formation and defect formation in the components made. / A comprehensive understanding of process–parameter–response relationships is essential to minimize variability and enable consistent performance in industrial-scale metal additive manufacturing applications. / Future research should therefore focus on establishing predictive and quantitative process–structure–property relationships.",
+    "page": "p.2, p.9, p.18"
+  },
+  {
+    "id": "lora-SLA-74",
+    "note": "专业概念解释 / 工艺链-陶瓷光固化全流程 / easy",
+    "turns": [],
+    "query": "为什么陶瓷的光聚合增材制造通常不能一步成形，而必须经过浆料制备—光聚合—脱脂—烧结的完整链条？",
+    "process": "SLA",
+    "accept_docs": [
+      "C3 ·"
+    ],
+    "reference": "因为光固化只能完成陶瓷颗粒在光敏树脂中的成形（生坯），树脂本身并不是最终陶瓷相。综述把 Al2O3 的槽式光聚合流程概括为浆料制备、光聚合成形、脱脂与烧结多个步骤；其中脱脂需把光敏树脂/粘结剂热分解去除，随后烧结使陶瓷致密化并消除孔隙。因此打印参数与后处理工艺设计共同决定最终制件的尺寸精度与性能，这也是陶瓷光固化的核心难点与优化空间所在。",
+    "evidence": "The vat photopolymerization 3D printing of Al2O3 ceramics requires multiple steps including slurry preparation, photopolymerization shaping, debinding and sintering. / The process design of the post-processing (debinding and sintering) has a great influence on the final properties.",
+    "page": "p.1, p.4"
+  },
+  {
+    "id": "lora-SLA-75",
+    "note": "工艺参数影响 / 工艺参数-固含量与可聚合性权衡 / hard",
+    "turns": [],
+    "query": "陶瓷光固化浆料为何存在固含量与可聚合性的两难？文献给出的固含量区间是多少？",
+    "process": "SLA",
+    "accept_docs": [
+      "C1 ·"
+    ],
+    "reference": "矛盾在于：固含量是最终陶瓷性能与尺寸稳定性的物质基础，但固含量过高会使浆料可加工性变差。综述指出，光聚合类工艺要获得无孔隙、高密度、低收缩的成品，通常约 50 vol% 的陶瓷固含量才较合适；而一旦固含量 ≥50 vol%，会造成流动性下降、黏度升高与不均匀性，从而降低浆料对有效光聚合的适用性。另一些工作建议陶瓷粉体约 40–50 vol% 以维持合适黏度并避免最终陶瓷结构产生过大收缩，因此该区间是流动性与收缩控制之间的折中而非理论极限。",
+    "evidence": "only about 50 vol% of the ceramic solid content in the slurries is normally found suitable for incorporating the stated properties (e.g., pore reduction, high density, and low shrinkage) into the finished parts. / In fact, high solid loading (≥ 50 vol%) can decrease flow ability, increase viscosity, cause inhomogeneity, and hence reduce suitability of the slurry for efficient polymerization. / The powdered ceramics of about 40–50 vol% in the ceramic–polymer matrix are usually recommended to maintain suitable viscosity and to avoid too much shrinkage in the final ceramic structures.",
+    "page": "p.2, p.4"
+  },
+  {
+    "id": "lora-SLA-76",
+    "note": "工艺参数影响 / 后处理-脱脂与烧结温度衔接 / medium",
+    "turns": [],
+    "query": "光固化陶瓷浆料中的有机单体需要满足什么热学要求？脱脂与烧结的温度区间如何衔接？",
+    "process": "SLA",
+    "accept_docs": [
+      "C1 ·"
+    ],
+    "reference": "综述指出，所用单体本质上需要具备热挥发性，以便在打印件随后约 500–550 ℃ 的后热处理（脱脂）中易于被去除；若粘结剂能被完全去除，就能得到无缺陷且高致密的陶瓷结构，这也为最终结构在更高温度（>1000 ℃）下的烧结提供了条件。因此脱脂温区（约 500–550 ℃）与烧结温区（>1000 ℃）是两个分离但相互依赖的阶段：前者决定残余有机物与裂纹风险，后者决定致密化与最终力学性能。",
+    "evidence": "Monomers are essentially necessary to be thermally volatile in order to drive their easy removal during the post-thermal treatment (debinding) of the printed structures at temperature of about 500–550 °C. / The analysis may aid sintering (heating at much higher temperature of > 1000 °C) of the final structure too, since complete removal of the binders will give rise to defect-free and highly dense structures.",
+    "page": "p.5"
+  },
+  {
+    "id": "lora-SLA-77",
+    "note": "成形机理分析 / 成形机理-颗粒尺寸与固化深度 / hard",
+    "turns": [],
+    "query": "陶瓷颗粒尺寸如何影响光固化时的固化深度？为什么小颗粒反而更难固化？",
+    "process": "SLA",
+    "accept_docs": [
+      "C2 ·"
+    ],
+    "reference": "综述给出的结论是：较大的陶瓷颗粒产生更大的固化深度，因为其散射效应较弱；而粒径较小的陶瓷颗粒表现出强烈散射，反而导致固化深度较低。其物理原因是陶瓷颗粒使入射光发生吸收与散射，颗粒越细、比表面积与散射界面越多，光衰减越显著，穿透深度 Dp 越小，从而使可固化的深度 Cd 降低。因此固化深度同时受颗粒尺寸分布、固含量、辐照强度与折射率匹配等因素控制，是光固化陶瓷浆料设计中的关键约束。",
+    "evidence": "Thus, greater ceramic particles result in larger cure depth as the scattering effect is reduced. Smaller-diameter ceramic particles, which show strong scattering, would lead to lower cure depth. / the addition of ceramic particles would cause absorption and scattering of incident light, which can significantly affect the printing quality in VPP 3D printing.",
+    "page": "p.3, p.7"
+  },
+  {
+    "id": "lora-SLA-78",
+    "note": "工艺参数影响 / 工艺参数-黏度与固含量协同 / medium",
+    "turns": [],
+    "query": "陶瓷光固化浆料的黏度与固含量应如何协同控制？文献给出的黏度上限是多少？",
+    "process": "SLA",
+    "accept_docs": [
+      "C2 ·"
+    ],
+    "reference": "综述给出的出发点是：低黏度（<3 Pa·s）对保证层厚均匀性至关重要，而这需要通过平衡固含量与分散剂含量来实现；与此同时，高固含量（>50 vol%）是保证生坯结构稳定性所必需的，但会带来黏度升高的风险。也就是说浆料设计无法单向追求某一指标，而是在低黏度可铺展/可重涂与高固含量抗变形之间寻找可行的组合窗口，并借助分散剂调控颗粒间相互作用来拓宽该窗口。",
+    "evidence": "Low viscosity (<3 Pa·s) is critical for layer uniformity, achieved by balancing solid loading and dispersant content. / High solid loading (>50 vol.%) ensures structural stability but risks increased viscosity.",
+    "page": "p.8"
+  },
+  {
+    "id": "lora-SLA-79",
+    "note": "成形机理分析 / 成形机理-固化程度与收缩 / medium",
+    "turns": [],
+    "query": "生坯的固化程度如何影响后续的固化收缩？",
+    "process": "SLA",
+    "accept_docs": [
+      "C2 ·"
+    ],
+    "reference": "综述指出，固化收缩主要受生坯材料的固化程度影响，且固化程度越高，收缩越小。这意味着在光固化阶段提高转化率（延长曝光/提高能量输入）不仅影响成形精度，也会直接减小后续收缩；但提高曝光能量又会带来过固化与尺寸偏差的相反风险，因此固化程度需要在精度与收缩之间取平衡。",
+    "evidence": "The curing shrinkage is primarily influenced by the curing extent of the green-state material where higher curing degrees result in reduced shrinkage.",
+    "page": "p.9"
+  },
+  {
+    "id": "lora-SLA-80",
+    "note": "实验结果分析 / 实验结果分析-致密度与产率 / medium",
+    "turns": [],
+    "query": "陶瓷槽式光固化目前能达到怎样的致密度与硬度？连续打印的速度可提升到多少？",
+    "process": "SLA",
+    "accept_docs": [
+      "C2 ·"
+    ],
+    "reference": "综述给出的实例是：该方法已用于制备高致密度（97–99%）的氧化锆与氧化铝复杂陶瓷件，其维氏硬度分别为 13.1 GPa 与 17.5 GPa；同时，通过消除逐层停顿的连续打印方式，打印速度可提升至 500 mm/h 或更高而不牺牲分辨率。这两组数据分别代表了该工艺在致密化性能与产率两个方向上的典型水平，具体数值依赖于所述粉末体系与设备条件。",
+    "evidence": "It has been utilized for the fabrication of high-density (97–99 %) complex ceramic parts of zirconia and alumina having Vickers hardness of 13.1 and 17.5 GPa, respectively. / This eliminates stepwise interruptions, significantly boosting printing speeds – up to 500 mm/h or higher – without compromising resolution.",
+    "page": "p.5, p.11"
+  },
+  {
+    "id": "lora-SLA-81",
+    "note": "成形机理分析 / 成形机理-固化深度模型 / hard",
+    "turns": [],
+    "query": "氧化铝陶瓷光固化浆料的固化深度遵循什么关系？各符号的物理含义是什么？",
+    "process": "SLA",
+    "accept_docs": [
+      "C3 ·"
+    ],
+    "reference": "综述采用 Beer–Lambert 定律描述光吸收与曝光强度之间的关系，即 Cd = Dp·ln(E/Ec)，其中 Cd 为陶瓷浆料的固化深度，E 为曝光强度，Ec 为恰好使陶瓷浆料固化的临界曝光强度，Dp 为衰减长度（穿透深度）。该关系表明固化深度随曝光能量对数增长，而 Dp 综合反映了浆料对光的散射与吸收衰减能力；因此粒径、固含量与折射率匹配的改变会通过 Dp 影响可成形层厚。",
+    "evidence": "The Beer–Lambert law reflects the relationship between the optical absorption and the intensity of exposure: Cd = Dp ln (E/Ec) where Cd is the curing depth of the ceramic slurry, E is the exposure intensity, Ec is the exposure intensity that exactly cures the ceramic slurry, and Dp is the decay length.",
+    "page": "p.6"
+  },
+  {
+    "id": "lora-SLA-82",
+    "note": "工艺参数影响 / 工艺参数-固含量与烧结收缩 / medium",
+    "turns": [],
+    "query": "提高陶瓷浆料固含量对烧结收缩与致密度有何影响？为什么这是最优化的核心杠杆？",
+    "process": "SLA",
+    "accept_docs": [
+      "C3 ·"
+    ],
+    "reference": "综述引 Liu 等的结果：浆料固含量越高，烧结后的收缩越低，致密度越高；并且强调除陶瓷粉体外，浆料中其他组分都不参与最终性能的构建，因此光固化浆料要求尽可能高的固含量，后续脱脂与烧结也需要高固含量才能形成合格构件。也就是说固含量同时决定生坯密实度与脱脂烧结收缩量：固含量不足会导致收缩大、变形与开裂风险上升；但固含量提升又受黏度与聚合适用性约束，这正是浆料设计的核心矛盾。",
+    "evidence": "no components other than ceramic powders in the slurry play a role in realizing the properties of components, so VPP-printed slurries require the highest solid content possible, while the subsequent debinding and sintering processes also need to form components with a high solid content. / Liu et al. found that the higher the solid content of the slurry, the lower the shrinkage after sintering and the higher the density.",
+    "page": "p.8"
+  },
+  {
+    "id": "lora-SLA-83",
+    "note": "实验结果分析 / 结构调控-造孔剂 / medium",
+    "turns": [],
+    "query": "如何在氧化铝陶瓷光固化中引入可控孔隙？文献采用了哪些造孔剂？",
+    "process": "SLA",
+    "accept_docs": [
+      "C3 ·"
+    ],
+    "reference": "综述给出的两种做法是：Chen 等向陶瓷浆料中加入聚酰胺 12（PA12）作为造孔剂，获得了高分辨率的多孔 Al2O3 陶瓷；Nohut 等以聚甲基丙烯酸甲酯（PMMA）为造孔剂，制备出孔隙率与力学性能可在空间上分辨且可与传统工艺相当的氧化铝基陶瓷。其共同思路是把有机相作为可热分解的模板引入生坯，在脱脂阶段去除后留下孔隙；因此造孔剂的含量与分布直接决定最终孔隙结构，而其引入也会改变浆料黏度与脱脂行为。",
+    "evidence": "Chen et al. [44] added polyamide 12 (PA12) as a porous agent into the ceramic slurry and obtained high-resolution porous Al2O3 ceramics; Nohut et al. [70] fabricated VPP-printed alumina-based ceramics with spatially resolved porosity and mechanical properties comparable to those of conventional processes using PMMA (methyl methacrylate) as a porous agent.",
+    "page": "p.8"
+  },
+  {
+    "id": "lora-DIW-84",
+    "note": "不同增材制造工艺比较 / 成形机理-挤出驱动与流变设计 / medium",
+    "turns": [],
+    "query": "Robocasting 高固相含量浆料的挤出驱动方式有哪三种？为什么这类浆料需要专门的流变设计？",
+    "process": "DIW",
+    "accept_docs": [
+      "C4 ·"
+    ],
+    "reference": "综述图示的三种装置构型分别是：螺杆驱动（机械位移）、活塞挤出（旋转运动）与气动挤出（气压驱动），它们的作用都是为高固相含量黏稠浆料通过喷嘴提供连续流动的驱动力。这类浆料必须做流变设计，是因为固相体积分数与分散剂、增稠剂、增塑剂、增粘剂等添加剂共同决定其黏弹性质（储能模量与损耗模量），并影响打印后的形状保持；同时要求浆料均匀、无气泡，才能保证成形路径的连续性与生坯在较低烧结温度下的完全致密化。",
+    "evidence": "Representation of different apparatus configurations used for extruding the high-solid-loading viscous pastes, where the mechanical displacement in screw-driven, the rotation in piston-dispensing and the air pressure in pneumatic dispensing, respectively, deliver the driving force to ensure a continuous flow of the ink through the nozzle. / The addition of additives (such as appropriate dispersants, viscosifiers, plasticisers, and thickeners) is important for viscosity adjustment and particle dispersion while the solid loading volume fraction affects the viscoelastic properties: storage modulus (G') and loss modulus (G'').",
+    "page": "p.3, p.5"
+  },
+  {
+    "id": "lora-DIW-85",
+    "note": "缺陷形成原因 / 缺陷形成原因-干燥裂纹 / medium",
+    "turns": [],
+    "query": "陶瓷 Robocasting 生坯干燥时为什么必须缓慢均匀？过快干燥会形成什么缺陷？",
+    "process": "DIW",
+    "accept_docs": [
+      "C4 ·"
+    ],
+    "reference": "综述建议对打印后的陶瓷生坯施加均匀而缓慢的干燥过程，原因是：过快的干燥速率会导致进一步收缩，并形成残余干燥裂纹。其机理在于生坯内仍含溶剂，快速失水会在厚度方向形成湿度/收缩梯度，从而引发开裂；此外文献还强调浆料本身应质地均匀且不含气泡，否则会破坏打印路径的连续性并影响生坯的致密化。因此干燥制度与浆料脱气处理同属抑制裂纹的关键控制点。",
+    "evidence": "applying a uniform and slow drying process for the as-printed ceramic products is advisable to prevent further shrinkage due to fast drying rate and the formation of residual drying cracks. / A homogenous texture free of air bubbles enables ensuring the continuity of the build pattern and full densification of the green bodies at relatively low sintering temperatures.",
+    "page": "p.5"
+  },
+  {
+    "id": "lora-DIW-86",
+    "note": "工艺参数影响 / 工艺参数-可打印窗口 / hard",
+    "turns": [],
+    "query": "陶瓷直接墨水书写（DIW）的典型可打印参数窗口是什么？为何浆料必须具有屈服应力与剪切变稀行为？",
+    "process": "DIW",
+    "accept_docs": [
+      "C5 ·"
+    ],
+    "reference": "综述给出的文献常用参数为：特征挤出压力约 0.07–1.2 MPa，喷嘴直径约 0.25–1.0 mm；这些浆料属于剪切变稀且具有屈服应力的体系，其设计使得只有在超过临界压力后流动才开始，而挤出后的丝条在沉积后仍能保持结构完整性。基于近期文献归纳的实用操作范围是：喷嘴直径 0.4–0.8 mm、层高 0.3–0.5 mm、高固相陶瓷浆料的沉积速度 3–10 mm/s，只有在流变性能经过适当优化后才可提高到 20 mm/s。陶瓷浆料黏度通常在 10^2 至 10^5 Pa·s，而稀释墨水可低至 10^-3 Pa·s。",
+    "evidence": "characteristic extrusion pressures in the order of 0.07 to 1.2 MPa, with nozzle diameters of approximately 0.25 to 1.0 mm and shear thinning, yield stress inks that are specifically formulated such that flow initiates only above a critical pressure, while the extruded filaments maintain their structural integrity after deposition. / practical operating ranges: a nozzle diameter of 0.4–0.8 mm; layer height of 0.3–0.5 mm; deposition speed of 3–10 mm/s for highly solid ceramic pastes, which may be increased up to 20 mm/s only after appropriate optimization. / The viscosity of ceramic pastes is usually in the range of 10^2 to 10^5 Pa·s.",
+    "page": "p.7–p.8"
+  },
+  {
+    "id": "lora-DIW-87",
+    "note": "材料性能比较 / 材料体系比较-陶瓷浆料 / hard",
+    "turns": [],
+    "query": "胶体浆料、凝胶体系与杂化/反应型浆料在可打印性与烧结行为上各有哪些优劣？",
+    "process": "DIW",
+    "accept_docs": [
+      "C5 ·"
+    ],
+    "reference": "综述归纳三类体系：胶体浆料是高固相陶瓷悬浮体（通常 40–50 vol% 或 60–80 wt%），分散剂用于降低黏度与烧结收缩，但其形状保持主要依赖屈服应力/弹性模量窗口，因此大跨度特征与高结构对坍塌和干燥缺陷敏感。凝胶体系（热致凝胶、卡拉胶或 Pluronic F-127 水凝胶）可快速形成网络，改善形状稳定性并允许悬垂与陡倾角，但代价是有机物含量更高、脱脂更复杂，并可能增加烧结收缩与缺陷敏感性。杂化与反应-胶体浆料（如溶胶-凝胶/颗粒杂化 BaTiO3 墨水、UV 固化氧化锆浆料）把胶体堆积与原位网络形成结合，可支撑高纵横比结构并获得高生坯密度与较低烧结畸变，但化学体系更复杂。",
+    "evidence": "Colloidal pastes are highly loaded ceramic suspensions (typically 40–50 vol.% or 60–80 wt.%)… where shape retention relies mainly on a yield stress/elastic modulus window, making long-span features and tall structures sensitive to slumping and drying defects. / Gelled systems… introduce a rapidly forming network that improves shape stability and enables overhangs and steep inclinations, but typically at the cost of higher organic content, more complex debinding, and, potentially, increased sintering shrinkage and defect sensitivity. / hybrid and reactive–colloidal pastes… they have been shown to sustain tall, high-aspect-ratio features while achieving a high green density and comparatively low distortion after sintering.",
+    "page": "p.11"
+  },
+  {
+    "id": "lora-FDM-88",
+    "note": "材料性能比较 / 材料性能比较-增强纤维类型 / medium",
+    "turns": [],
+    "query": "连续纤维 3D 打印常用的碳纤维、玻璃纤维、芳纶纤维与天然纤维在性能定位上如何区分？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM1 ·"
+    ],
+    "reference": "综述的对比表把碳纤维概括为高比强度、高模量与耐腐蚀；玻璃纤维为力学性能良好、成本低、韧性高；芳纶纤维为高强度、高模量、耐热；天然纤维则以可持续性、可生物降解与低密度为特点；混杂纤维用于性能优化与性价比平衡。文中给出的具体量级是：玻璃纤维拉伸强度 2000–4000 MPa、模量 70–90 GPa，属于成本有效的力学增强方案；天然纤维（亚麻）拉伸强度为 300–1000 MPa、密度 1.2–1.5 g/cm3，而碳纤维密度为 1.5–1.8 g/cm3，因而更适用于轻量化场景。三类纤维的密度表中分别列为碳 1.8、玻纤 2.5、芳纶 1.44 g/cm3。上述比较为材料级典型值，不代表某一具体牌号在特定打印条件下的实测强度。",
+    "evidence": "Property Carbon Fiber Glass Fiber Aramid Fiber Natural Fiber Hybrid Fiber: Characteristics … Density (g/cm3) 1.8 / 2.5 / 1.44. / Glass fibers provide cost-effective mechanical performance (2000–4000 MPa tensile strength, 70–90 GPa modulus). / Despite lower tensile strengths (300–1000 MPa for flax), their low density (1.2–1.5 g/cm3 vs. 1.5–1.8 g/cm3 for carbon fibers) suits lightweight applications.",
+    "page": "p.3–p.4"
+  },
+  {
+    "id": "lora-FDM-89",
+    "note": "缺陷形成原因 / 缺陷形成原因-浸渍不足与界面 / medium",
+    "turns": [],
+    "query": "连续纤维增强 FDM 中孔隙与弱界面的主要来源是什么？文献提出了哪些改善浸渍的手段？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM1 ·"
+    ],
+    "reference": "综述指出，常规 3D 打印方法往往难以实现完全浸渍，结果产生孔隙或界面薄弱；对热塑性基体而言，基体的熔体黏度与流动行为必须允许打印过程中纤维被充分浸渍，而预浸纤维（如 PA6 包覆碳纤维丝）、双喷嘴系统（同时处理干纤维与基体）、原位浸渍装置以及超声辅助浸渍均被用于改善浸渍质量与界面性能。此外，对纤维进行适当的表面上浆处理可提高界面强度、优化载荷传递效率；纤维-基体黏附是首要挑战，因为界面性质直接决定应力传递与复合材料完整性。",
+    "evidence": "Conventional 3D printing methods often struggle to achieve complete impregnation, resulting in voids or interfacial weaknesses. / For thermoplastic matrices, melt viscosity and flow behavior must permit adequate fiber impregnation during printing. / The dual-nozzle system exemplifies this progress by enabling simultaneous processing of dry fibers and matrix materials, optimizing impregnation quality. / Ensuring robust fiber–matrix adhesion stands as a primary challenge, as interfacial properties directly govern stress transfer and composite integrity.",
+    "page": "p.6–p.8"
+  },
+  {
+    "id": "lora-FDM-90",
+    "note": "工艺参数影响 / 工艺参数-层厚与层间性能 / hard",
+    "turns": [],
+    "query": "层厚如何影响连续纤维复合材料的层间剪切强度（ILSS）？不同纤维体系的差异有多大？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM2 ·"
+    ],
+    "reference": "综述汇总的结果是：ILSS 随层厚增大而下降，原因是孔隙率随之升高；同时连续纤维增强材料的 ILSS 高于未增强试样，其中碳纤维复合材料刚度更高、层间剪切性能最好。文献给出的 ILSS 数值为碳纤维 31.94 MPa、凯夫拉 14.28 MPa、玻璃纤维 20.99 MPa。这说明层厚与孔隙是控制层间性能的共同因素，而纤维种类本身决定了剪切承载能力的量级差异；上述数值来自不同研究的汇总，比较时应以各自实验条件（基体、纤维体积分数、层厚）为界。",
+    "evidence": "Shear strength: 31.94 MPa (Carbon), 14.28 MPa (Kevlar) and 20.99 MPa (Glass). / The ILSS values decreased with layer thickness due to the increasing porosity. / The ILSS values of continuous fiber-reinforced materials were higher than those of unreinforced samples. / Carbon composites provided greater stiffness and the best interlaminar shear performance.",
+    "page": "p.22"
+  },
+  {
+    "id": "lora-FDM-91",
+    "note": "实验结果分析 / 实验结果分析-超声与混杂增强 / medium",
+    "turns": [],
+    "query": "超声辅助与混杂纤维编织分别能给连续纤维复合材料带来怎样的性能变化？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM2 ·"
+    ],
+    "reference": "综述给出的两项证据是：提高超声频率可使打印试样的孔隙率由 4.52% 显著降至 1.33%，同时各项力学性能均得到改善；Ding 等对碳纤/玻纤混杂增强尼龙的研究显示，与单一碳纤维增强尼龙相比，混杂后冲击强度提高到原值的 250%，而拉伸强度仅损失 7%。这说明超声的作用主要通过降低孔隙实现，而混杂纤维的价值在于以少量拉伸性能换取冲击性能的大幅提升；两者均属特定实验条件下的结论，不能直接外推到其他基体或纤维组合。",
+    "evidence": "the mechanical characteristics all improve, and the porosity of printed samples dramatically drops with an increase in ultrasonic frequency, from 4.52% to 1.33%. / Comparing the impact strength to single carbon fiber-reinforced nylon composites, it climbed to 250% of the original value, while the tensile strength only lost 7% of the original value.",
+    "page": "p.3"
+  },
+  {
+    "id": "lora-FDM-92",
+    "note": "缺陷形成原因 / 缺陷形成原因-层厚与空隙分数 / medium",
+    "turns": [],
+    "query": "打印层厚增大时，复合材料的内部缺陷与填充率如何共同影响力学行为？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM2 ·"
+    ],
+    "reference": "综述引用 Pace 等对 onyx、onyx/碳纤维与 onyx/玻璃纤维增强结构区的孔隙分布分析，指出随着打印层厚由 0.1 mm 增至 0.3 mm，空隙分数（vacancy fraction）上升；同时由于孔隙的存在，内部缺陷的影响在 100% 填充率下比 50% 填充率时更明显。其含义是：层厚增大不仅增加缺陷总量，还会改变缺陷在承载路径上的作用方式，因此仅以填充率作为致密化指标不足以描述缺陷的影响，层厚与填充率需联合评价。",
+    "evidence": "On the other hand, the vacancy fraction rose as the printing layer thickness grew (from 0.1 to 0.3 mm). / Due to the porosity, the impact of the internal faults was more noticeable at a 100% infill rate as opposed to a 50% infill rate.",
+    "page": "p.18"
+  },
+  {
+    "id": "lora-FDM-93",
+    "note": "实验结果分析 / 工艺参数-喷嘴直径与压实 / medium",
+    "turns": [],
+    "query": "连续纤维打印的喷嘴出口直径如何影响丝条质量与拉伸强度？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM3 ·"
+    ],
+    "reference": "综述引用的实验采用同一喷嘴入口直径 2.5 mm、出口直径分别为 0.4 mm 与 0.9 mm 的构型，结果发现：热粘接（thermal bonding）对两种出口直径的复合材料拉伸强度都有显著改善；但 0.9 mm 喷嘴成形的试样存在一些空洞，导致其拉伸强度低于 0.4 mm 喷嘴试样，后者使纤维得到了适当且充分的粘结。因此喷嘴出口过大虽可能便于通过，却会因压实不足与空洞残留而削弱强度，喷嘴几何需与纤维束规格匹配。",
+    "evidence": "by undergoing heating while passing through a single nozzle with an entry diameter of 2.5 mm and exit diameters of 0.4 mm and 0.9 mm. / thermal bonding significantly improved the tensile strength of both composites extruded through the nozzle with 0.4 and 0.9 exit diameters. / samples with a nozzle diameter of 0.9 mm had some cavities, resulting in lower tensile strength compared to those deposited from the 0.4 mm diameter nozzle, which bonded the fibers appropriately and sufficiently.",
+    "page": "p.13"
+  },
+  {
+    "id": "lora-FDM-94",
+    "note": "成形机理分析 / 成形机理-连续纤维供料机制 / medium",
+    "turns": [],
+    "query": "原位熔融（in-situ fusion）与异位预浸（ex-situ prepreg）两类连续纤维 FDM 机制有何本质区别？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM3 ·"
+    ],
+    "reference": "综述把连续纤维 FDM 归纳为两类主要机制：一类是双挤出或异位预浸方法，用一个喷头沉积纯聚合物丝材、另一个喷头打印连续增强纤维；另一类是原位熔融或同步浸渍，即在改装的喷头内让干纤维与基体在打印过程中汇合、熔融并同时沉积。原位熔融中，增强纤维被送入喷头预热，基体聚合物同时由电机驱动的齿轮送入熔融区，两者在熔融区汇合并共同沉积，因此用户可以控制热塑性基体的流量；此外还有 3D 压实打印等由两类主机制改进而来的较少用方案。",
+    "evidence": "These include the dual extruder mechanism or ex-situ prepreg method (which uses one nozzle for depositing neat polymer filament and another for printing continuous reinforced fiber), and the in-situ fusion or simultaneous impregnation of dry fiber and matrix in the modified nozzle during printing. / the reinforcing filament/dry fiber feedstock is drawn into the nozzle and preheated, while, the matrix polymer is introduced into the melt zone via a motor-driven hobbed gear at the same time.",
+    "page": "p.2, p.12"
+  },
+  {
+    "id": "lora-FDM-95",
+    "note": "工艺参数影响 / 工艺参数-短纤维体积分数上限 / medium",
+    "turns": [],
+    "query": "为什么短纤维增强 FDM 的纤维体积分数往往存在上限？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM3 ·"
+    ],
+    "reference": "综述指出，短纤维的体积分数（增强纤维占整个纤维增强复合材料体积的百分比）通常被限制在最高 50%，其目的是避免熔融丝材的黏度过高；否则会损害挤出与成形过程。也就是说短纤维含量的提升受熔体流变性的物理约束，而无机填料或短纤维的增强效果又通常随含量增加而提升，因此实际配方需在增强与可加工性之间取平衡。",
+    "evidence": "Another is the limited fraction volume (the percentage of fiber volume in the entire volume of fiber-reinforced composite material) of short fibers as it is often limited to a maximum of 50 percent to avoid the molten filaments' high viscosity.",
+    "page": "p.6"
+  },
+  {
+    "id": "lora-FDM-96",
+    "note": "材料性能比较 / 材料性能比较-连续与短切纤维 / hard",
+    "turns": [],
+    "query": "沿纤维方向加载时，连续纤维与短切纤维增强增材制件的强度差距有多大？失效模式有何不同？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM4 ·"
+    ],
+    "reference": "该综述在统一采用 Markforged 连续纤维体系的研究基础上进行比较后指出：连续纤维增强的 3D 打印件虽然也会发生纤维断裂，但仍主要以纤维拔出（fiber pullout）方式失效；短切纤维增强相比未增强打印件有显著提升，但完全以纤维拔出方式失效，且对比显示在沿纤维方向上，使用连续纤维增强可获得约一个数量级（order of magnitude）的强度提升。此外，多项研究在连续与短切两类增强体系中均发现制件以孔隙含量不良的特征方式失效。",
+    "evidence": "the 3D-printed continuous fibers, albeit also experiencing fiber breakage, still primarily failed through fiber pullout. / The discontinuous fiber reinforcement showed significant improvements to unreinforced 3D prints but failed entirely through fiber pullout, and the comparisons showed an order of magnitude increase in strength along the fiber direction when using continuous fiber reinforcement. / samples failed in a manner characteristic of poor void content.",
+    "page": "p.11"
+  },
+  {
+    "id": "lora-FDM-97",
+    "note": "工艺参数影响 / 工艺参数-纤维体积分数 / medium",
+    "turns": [],
+    "query": "纤维体积分数（FVF）要达到什么水平才能获得高拉伸强度？文献给出的阈值与上限是多少？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM5 ·"
+    ],
+    "reference": "综述指出 FVF 是一个非常有效的因素，可将拉伸与弯曲强度提升至最高 1000 MPa；同时明确，若要获得高于 600 MPa 的拉伸强度，所需的最小 FVF 为 25%。也就是说 FVF 与强度之间存在阈值效应：低于约 25% 时不足以进入 600 MPa 级别，而继续提高 FVF 则可将强度推向 1000 MPa 量级。上述阈值来自该综述汇总的研究，具体数值依赖纤维与基体体系。",
+    "evidence": "FVF is a very effective factor that may boost tensile and flexural strength up to 1000 MPa. / Furthermore, the minimum FVF necessary to achieve a tensile strength greater than 600 MPa is 25%.",
+    "page": "p.17"
+  },
+  {
+    "id": "lora-FDM-98",
+    "note": "实验结果分析 / 工艺参数-纤维取向 / medium",
+    "turns": [],
+    "query": "纤维铺放取向如何影响连续纤维 3D 打印复合材料的拉伸强度？请给出排序。",
+    "process": "FDM",
+    "accept_docs": [
+      "COM5 ·"
+    ],
+    "reference": "该综述汇总的结果是：纤维取向为 0° 单向、0/90、0/90/±45 与 ±45° 的复合材料，其拉伸强度按此顺序依次降低；在采用各向异性图案打印的试样中，纤维角度越大，力学性能越低，0° 纤维角给出最佳力学性能。这一排序反映了载荷方向与纤维轴向夹角增大时，纤维承载效率下降并由基体/界面承担更多载荷的力学机制。",
+    "evidence": "composites with the fiber orientations of 0 unidirectional, 0/90, 0/90/±45, and ±45° had the highest tensile strength in that order. / In the specimens printed with an anisotropic pattern, the larger the angle of the fibers, the lower the mechanical properties (0-degree fiber angle provides the best mechanical properties).",
+    "page": "p.19, p.22"
+  },
+  {
+    "id": "lora-FDM-99",
+    "note": "缺陷形成原因 / 缺陷形成原因-打印温度过高 / medium",
+    "turns": [],
+    "query": "打印温度偏高会给连续纤维复合材料带来什么缺陷？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM5 ·"
+    ],
+    "reference": "综述给出的具体例证是：在 240 ℃ 下成形的试样由于 PLA 熔体溢料而失去表面精度；在更高打印温度下，连续纤维增强复合材料的外观与尺寸精度会恶化。这说明打印温度的提升虽然可能改善熔体流动与浸渍，但超过某一水平后会因熔体过量流动、溢料而牺牲表观与尺寸精度，因此存在上限约束，且该上限与基体种类有关。",
+    "evidence": "the sample produced at 240°C lost its surface precision due to PLA melt overflow. / But at much higher print temperatures, the appearance and dimensional precision of CFRCs deteriorate.",
+    "page": "p.19, p.22"
+  },
+  {
+    "id": "lora-FDM-100",
+    "note": "不同增材制造工艺比较 / 研究现状-后处理证据不足 / easy",
+    "turns": [],
+    "query": "该综述是否给出了后处理工艺对连续纤维复合材料力学性能的定量影响规律？",
+    "process": "FDM",
+    "accept_docs": [
+      "COM5 ·"
+    ],
+    "reference": "该论文未提供足够证据，无法确定。综述在总结中指出，学界对打印前处理与工艺参数的影响已有较多报道，但关于后处理因素对复合材料力学性能影响的研究仍需加强，并明确呼吁开展更多研究；文中未汇总退火、热压等后处理对拉伸/弯曲/剪切性能的定量变化幅度或统一规律。因此不能据此给出后处理工艺的定量优化建议。",
+    "evidence": "In addition, more research is needed to understand the impact of post-processing factors on composites' mechanical properties.",
+    "page": "p.22"
+  }
+]
