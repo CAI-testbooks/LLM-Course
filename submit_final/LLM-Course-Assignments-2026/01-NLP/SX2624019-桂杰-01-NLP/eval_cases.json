@@ -1,0 +1,1261 @@
+[
+  {
+    "id": "fdm-warp",
+    "note": "单轮、机理类，标准基线",
+    "turns": [],
+    "query": "FDM 打印过程中为什么容易出现翘曲？",
+    "process": "FDM",
+    "accept_docs": [
+      "F4 ·",
+      "F1 ·",
+      "F6 ·",
+      "F2 ·",
+      "F7 ·"
+    ],
+    "reject_docs": [
+      "S6 ·",
+      "M5 ·"
+    ],
+    "must_say": [
+      "翘曲",
+      "收缩",
+      "残余应力"
+    ],
+    "must_not_say": [
+      "设备成本",
+      "市场规模"
+    ],
+    "points": [
+      {
+        "label": "冷却/层间收缩",
+        "keys": [
+          "收缩",
+          "shrink",
+          "shrinkage",
+          "contraction"
+        ]
+      },
+      {
+        "label": "残余应力",
+        "keys": [
+          "残余应力",
+          "residual stress"
+        ]
+      },
+      {
+        "label": "翘曲本身",
+        "keys": [
+          "翘曲",
+          "warp"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sla-warp-ellipsis",
+    "note": "多轮追问：把 FDM 的意图继承到 SLA",
+    "turns": [
+      "FDM 打印过程中为什么容易出现翘曲？"
+    ],
+    "query": "那 SLA 呢",
+    "process": "全部",
+    "accept_docs": [
+      "S6 ·",
+      "S1 ·",
+      "S2 ·",
+      "S4 ·",
+      "S3 ·"
+    ],
+    "reject_docs": [
+      "F7 ·",
+      "M5 ·"
+    ],
+    "must_say": [
+      "翘曲",
+      "收缩"
+    ],
+    "must_not_say": [
+      "设备成本",
+      "市场规模"
+    ],
+    "points": [
+      {
+        "label": "光固化收缩",
+        "keys": [
+          "收缩",
+          "shrink",
+          "shrinkage",
+          "contraction"
+        ]
+      },
+      {
+        "label": "翘曲/尺寸变形",
+        "keys": [
+          "翘曲",
+          "warp",
+          "变形",
+          "warpage",
+          "warping",
+          "distortion",
+          "dimensional"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dlp-ellipsis",
+    "note": "多轮追问：DLP 应归到 SLA 标签而不是当成新工艺",
+    "turns": [
+      "FDM 打印过程中为什么容易出现翘曲？"
+    ],
+    "query": "那 DLP 呢",
+    "process": "全部",
+    "accept_docs": [
+      "S1 ·",
+      "S2 ·",
+      "S4 ·",
+      "S5 ·",
+      "S6 ·",
+      "S8 ·"
+    ],
+    "reject_docs": [
+      "F7 ·",
+      "M5 ·"
+    ]
+  },
+  {
+    "id": "anaphora-sizing",
+    "note": "指代追问：它 = 后固化",
+    "turns": [
+      "SLA 后固化对树脂力学性能有什么影响？"
+    ],
+    "query": "它会影响尺寸精度吗",
+    "process": "SLA",
+    "accept_docs": [
+      "S4 ·",
+      "S1 ·",
+      "S8 ·",
+      "S6 ·"
+    ]
+  },
+  {
+    "id": "switch-to-metal",
+    "note": "多轮换工艺：SLA → 金属激光",
+    "turns": [
+      "SLA 打印翘曲的主要原因是什么？"
+    ],
+    "query": "那金属激光打印呢",
+    "process": "全部",
+    "accept_docs": [
+      "M3 ·",
+      "M2 ·",
+      "M5 ·",
+      "M4 ·"
+    ],
+    "reject_docs": [
+      "S6 ·",
+      "F1 ·"
+    ]
+  },
+  {
+    "id": "slm-porosity",
+    "note": "金属粉末床：孔隙缺陷机理",
+    "turns": [],
+    "query": "LPBF 中孔隙缺陷如何形成、如何抑制？",
+    "process": "SLM",
+    "accept_docs": [
+      "M3 ·",
+      "M5 ·",
+      "M2 ·",
+      "M4 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "S6 ·"
+    ],
+    "must_say": [
+      "孔隙"
+    ],
+    "must_not_say": [
+      "设备成本"
+    ],
+    "points": [
+      {
+        "label": "孔隙成因",
+        "keys": [
+          "孔隙",
+          "porosity",
+          "气孔"
+        ]
+      },
+      {
+        "label": "抑制手段",
+        "keys": [
+          "激光功率",
+          "扫描速度",
+          "laser power",
+          "scan speed",
+          "scanning speed",
+          "hatch",
+          "energy density",
+          "volumetric"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slm-residual-stress",
+    "note": "金属残余应力控制",
+    "turns": [],
+    "query": "SLM 成形的残余应力如何控制？",
+    "process": "SLM",
+    "accept_docs": [
+      "M3 ·",
+      "M2 ·",
+      "M1 ·",
+      "M4 ·",
+      "M5 ·"
+    ]
+  },
+  {
+    "id": "sls-recycling",
+    "note": "SLS 粉末循环利用",
+    "turns": [],
+    "query": "粉末循环使用会如何影响 SLS 零件质量？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS4 ·",
+      "SLS1 ·",
+      "SLS2 ·",
+      "SLS3 ·"
+    ],
+    "must_say": [
+      "粉末"
+    ],
+    "must_not_say": [
+      "设备成本"
+    ],
+    "points": [
+      {
+        "label": "粉末老化/降解",
+        "keys": [
+          "老化",
+          "降解",
+          "degrad",
+          "aging"
+        ]
+      },
+      {
+        "label": "力学性能变化",
+        "keys": [
+          "力学性能",
+          "mechanical",
+          "强度"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sls-temperature",
+    "note": "SLS 粉末床温度场",
+    "turns": [],
+    "query": "SLS 成形过程中粉末床温度不均匀会带来什么问题？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS2 ·",
+      "SLS1 ·",
+      "SLS3 ·",
+      "SLS4 ·"
+    ]
+  },
+  {
+    "id": "post-curing",
+    "note": "后固化对力学性能",
+    "turns": [],
+    "query": "SLA 后固化对树脂力学性能有什么影响？",
+    "process": "SLA",
+    "accept_docs": [
+      "S4 ·",
+      "S1 ·",
+      "S8 ·",
+      "S6 ·",
+      "S3 ·"
+    ]
+  },
+  {
+    "id": "ceramic-route",
+    "note": "证据约束：问的是能不能/怎么做的工艺路线，不能只答'可以'",
+    "turns": [],
+    "query": "SLA 可以打印陶瓷零件吗？具体工艺路线是什么？",
+    "process": "SLA",
+    "accept_docs": [
+      "S3 ·",
+      "S5 ·",
+      "S1 ·"
+    ],
+    "must_say": [
+      "陶瓷",
+      "烧结"
+    ],
+    "must_not_say": [
+      "设备成本",
+      "市场规模"
+    ],
+    "points": [
+      {
+        "label": "陶瓷填充树脂",
+        "keys": [
+          "陶瓷",
+          "ceramic"
+        ]
+      },
+      {
+        "label": "脱脂/烧结路线",
+        "keys": [
+          "烧结",
+          "sinter",
+          "脱脂",
+          "debinding"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "surface-roughness",
+    "note": "表面质量专题",
+    "turns": [],
+    "query": "FDM 零件表面粗糙度由哪些因素决定？",
+    "process": "FDM",
+    "accept_docs": [
+      "F5 ·",
+      "F2 ·",
+      "F3 ·",
+      "F1 ·"
+    ]
+  },
+  {
+    "id": "defect-monitoring",
+    "note": "过程监测与缺陷检测",
+    "turns": [],
+    "query": "FDM 打印过程中的缺陷可以实时监测吗？用什么方法？",
+    "process": "FDM",
+    "accept_docs": [
+      "F7 ·",
+      "F8 ·",
+      "F9 ·",
+      "F11 ·",
+      "F1 ·"
+    ]
+  },
+  {
+    "id": "cross-process-compare",
+    "note": "显式对比：允许跨工艺命中",
+    "turns": [],
+    "query": "FDM 和 SLA 的翘曲机理有什么区别？",
+    "process": "全部",
+    "accept_docs": [
+      "F4 ·",
+      "F1 ·",
+      "S6 ·",
+      "S1 ·",
+      "S2 ·"
+    ],
+    "must_say": [
+      "FDM",
+      "SLA"
+    ],
+    "points": [
+      {
+        "label": "FDM 侧机理",
+        "keys": [
+          "fdm"
+        ]
+      },
+      {
+        "label": "SLA 侧机理",
+        "keys": [
+          "sla"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "english-fdm",
+    "note": "英文提问、跨语言检索",
+    "turns": [],
+    "query": "What causes warping in FDM printing?",
+    "process": "FDM",
+    "accept_docs": [
+      "F4 ·",
+      "F1 ·",
+      "F6 ·",
+      "F7 ·",
+      "F2 ·"
+    ]
+  },
+  {
+    "id": "multi-turn-topic-drift",
+    "note": "两轮漂移：FDM → SLS，再问粉末回收",
+    "turns": [
+      "FDM 翘曲为什么会出现？",
+      "那 SLS 呢？"
+    ],
+    "query": "粉末回收率有影响吗",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS4 ·",
+      "SLS1 ·",
+      "SLS2 ·",
+      "SLS3 ·"
+    ]
+  },
+  {
+    "id": "state-long-dialog",
+    "note": "工艺名只在第 1 轮出现，最后一轮是短句追问；history 只带最近 3 轮，靠会话状态延续 SLA",
+    "turns": [
+      "SLA 光固化打印的精度受哪些因素影响？",
+      "那后固化呢？",
+      "后固化过头会怎样？",
+      "翘曲会变大吗？",
+      "怎么控制"
+    ],
+    "query": "收缩率大概是多少",
+    "process": "全部",
+    "accept_docs": [
+      "S2 ·",
+      "S4 ·",
+      "S1 ·",
+      "S6 ·",
+      "S3 ·",
+      "S5 ·",
+      "S8 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "M5 ·",
+      "SLS1 ·"
+    ],
+    "must_say": [
+      "收缩"
+    ],
+    "points": [
+      {
+        "label": "收缩量级",
+        "keys": [
+          "收缩率",
+          "收缩",
+          "shrinkage",
+          "contraction"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "state-exclude",
+    "note": "用户明确排除'设备成本'，后续轮次答案不应出现该表述",
+    "turns": [
+      "SLA 打印翘曲的主要原因是什么？不要涉及设备成本。"
+    ],
+    "query": "那怎么减少？",
+    "process": "SLA",
+    "accept_docs": [
+      "S6 ·",
+      "S1 ·",
+      "S2 ·",
+      "S4 ·"
+    ],
+    "must_not_say": [
+      "设备成本"
+    ]
+  },
+  {
+    "id": "reject-offtopic-weather",
+    "note": "领域外问题必须拒答",
+    "turns": [],
+    "query": "今天北京的天气怎么样",
+    "process": "全部",
+    "should_reject": true
+  },
+  {
+    "id": "reject-offtopic-code",
+    "note": "领域外问题必须拒答",
+    "turns": [],
+    "query": "Python 里怎么读取 CSV 文件？",
+    "process": "全部",
+    "should_reject": true
+  },
+  {
+    "id": "fdm-parameters",
+    "note": "层厚/填充率对强度的影响",
+    "turns": [],
+    "query": "FDM 打印的层厚和填充率如何影响零件强度？",
+    "process": "FDM",
+    "accept_docs": [
+      "F2 ·",
+      "F3 ·",
+      "F1 ·"
+    ],
+    "reject_docs": [
+      "S6 ·",
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "层厚影响",
+        "keys": [
+          "层厚",
+          "layer thickness"
+        ]
+      },
+      {
+        "label": "填充率影响",
+        "keys": [
+          "填充",
+          "infill"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fdm-pla-abs",
+    "note": "材料性能对比",
+    "turns": [],
+    "query": "PLA 和 ABS 在 FDM 打印中的性能差异是什么？",
+    "process": "FDM",
+    "accept_docs": [
+      "F1 ·",
+      "F3 ·"
+    ],
+    "reject_docs": [
+      "S6 ·",
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "PLA",
+        "keys": [
+          "pla"
+        ]
+      },
+      {
+        "label": "ABS",
+        "keys": [
+          "abs"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fdm-interlayer",
+    "note": "层间结合强度",
+    "turns": [],
+    "query": "FDM 的层间结合强度受哪些因素影响？",
+    "process": "FDM",
+    "accept_docs": [
+      "F1 ·",
+      "F3 ·",
+      "F2 ·"
+    ],
+    "reject_docs": [
+      "S6 ·",
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "层间结合",
+        "keys": [
+          "层间",
+          "interlayer",
+          "bond"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fdm-ml-defect",
+    "note": "机器学习用于缺陷检测",
+    "turns": [],
+    "query": "机器学习怎么用于 FDM 的缺陷检测？",
+    "process": "FDM",
+    "accept_docs": [
+      "F8 ·",
+      "F11 ·",
+      "F7 ·",
+      "F9 ·",
+      "F1 ·"
+    ],
+    "reject_docs": [
+      "S6 ·",
+      "M5 ·"
+    ]
+  },
+  {
+    "id": "fdm-stress-sim",
+    "note": "多物理场应力仿真",
+    "turns": [],
+    "query": "FDM 打印过程的应力如何仿真？",
+    "process": "FDM",
+    "accept_docs": [
+      "F6 ·",
+      "F4 ·",
+      "F2 ·"
+    ],
+    "reject_docs": [
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "仿真方法",
+        "keys": [
+          "有限元",
+          "finite element",
+          "模拟",
+          "simulation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fdm-motor-fault",
+    "note": "送料电机故障诊断（窄主题，容易漏）",
+    "turns": [],
+    "query": "FDM 送料电机故障怎么诊断？",
+    "process": "FDM",
+    "accept_docs": [
+      "F10 ·"
+    ],
+    "reject_docs": [
+      "F4 ·",
+      "S6 ·",
+      "M5 ·"
+    ]
+  },
+  {
+    "id": "fdm-filament",
+    "note": "丝材要求",
+    "turns": [],
+    "query": "FDM 对打印丝材有什么要求？",
+    "process": "FDM",
+    "accept_docs": [
+      "F3 ·",
+      "F1 ·",
+      "F2 ·"
+    ],
+    "reject_docs": [
+      "S6 ·",
+      "M5 ·"
+    ]
+  },
+  {
+    "id": "sla-overcuring",
+    "note": "过固化后果",
+    "turns": [],
+    "query": "SLA 过固化会导致什么问题？",
+    "process": "SLA",
+    "accept_docs": [
+      "S4 ·",
+      "S1 ·",
+      "S8 ·",
+      "S6 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "过固化",
+        "keys": [
+          "过固化",
+          "over-curing",
+          "overcure",
+          "overcur"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sla-layer-thickness",
+    "note": "层厚与精度/效率的权衡",
+    "turns": [],
+    "query": "SLA 的层厚如何影响精度和打印效率？",
+    "process": "SLA",
+    "accept_docs": [
+      "S6 ·",
+      "S1 ·",
+      "S2 ·",
+      "S8 ·"
+    ],
+    "reject_docs": [
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "层厚",
+        "keys": [
+          "层厚",
+          "layer thickness"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sla-multimaterial",
+    "note": "多材料光固化",
+    "turns": [],
+    "query": "SLA 能做多材料打印吗？有哪些实现方式？",
+    "process": "SLA",
+    "accept_docs": [
+      "S5 ·",
+      "S8 ·",
+      "S4 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "M5 ·"
+    ]
+  },
+  {
+    "id": "sla-resin-viscosity",
+    "note": "树脂粘度",
+    "turns": [],
+    "query": "树脂粘度对 SLA 打印有什么影响？",
+    "process": "SLA",
+    "accept_docs": [
+      "S3 ·",
+      "S4 ·",
+      "S6 ·",
+      "S2 ·",
+      "S8 ·"
+    ],
+    "reject_docs": [
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "粘度",
+        "keys": [
+          "粘度",
+          "viscosity"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sla-postcure-time",
+    "note": "后固化时长",
+    "turns": [],
+    "query": "SLA 后固化时间过长会有什么后果？",
+    "process": "SLA",
+    "accept_docs": [
+      "S4 ·",
+      "S1 ·",
+      "S8 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "M5 ·"
+    ]
+  },
+  {
+    "id": "sla-ceramic-sintering",
+    "note": "陶瓷件烧结收缩",
+    "turns": [],
+    "query": "SLA 成形的陶瓷件烧结收缩怎么控制？",
+    "process": "SLA",
+    "accept_docs": [
+      "S3 ·",
+      "S5 ·",
+      "S4 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "烧结收缩",
+        "keys": [
+          "烧结",
+          "sinter"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sls-parameters",
+    "note": "激光功率与扫描速度",
+    "turns": [],
+    "query": "SLS 的激光功率和扫描速度如何影响零件质量？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS1 ·",
+      "SLS2 ·",
+      "SLS3 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "激光功率",
+        "keys": [
+          "激光功率",
+          "laser power"
+        ]
+      },
+      {
+        "label": "扫描速度",
+        "keys": [
+          "扫描速度",
+          "scan speed",
+          "scanning speed"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sls-pa12-reuse",
+    "note": "PA12 粉末反复使用",
+    "turns": [],
+    "query": "PA12 粉末在 SLS 中反复使用会怎样？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS4 ·",
+      "SLS1 ·",
+      "SLS3 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "PA12",
+        "keys": [
+          "pa12",
+          "pa 12",
+          "尼龙"
+        ]
+      },
+      {
+        "label": "老化/降解",
+        "keys": [
+          "老化",
+          "降解",
+          "degrad",
+          "aging"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sls-warping",
+    "note": "SLS 是否翘曲及原因",
+    "turns": [],
+    "query": "SLS 打印会不会翘曲？主要原因是什么？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS1 ·",
+      "SLS2 ·",
+      "SLS3 ·"
+    ],
+    "reject_docs": [
+      "S6 ·",
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "翘曲/收缩",
+        "keys": [
+          "翘曲",
+          "warp",
+          "收缩",
+          "shrink"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sls-ml",
+    "note": "机器学习在 SLS 工艺优化中的应用",
+    "turns": [],
+    "query": "机器学习在 SLS 工艺优化中怎么用？",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS1 ·",
+      "SLS3 ·"
+    ],
+    "reject_docs": [
+      "F1 ·"
+    ]
+  },
+  {
+    "id": "slm-density",
+    "note": "工艺参数与致密度",
+    "turns": [],
+    "query": "LPBF 的激光功率和扫描速度如何影响致密度？",
+    "process": "SLM",
+    "accept_docs": [
+      "M2 ·",
+      "M3 ·",
+      "M5 ·",
+      "M1 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "S6 ·"
+    ],
+    "points": [
+      {
+        "label": "致密度",
+        "keys": [
+          "致密度",
+          "density",
+          "densification"
+        ]
+      },
+      {
+        "label": "能量密度",
+        "keys": [
+          "能量密度",
+          "energy density"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slm-support",
+    "note": "SLM 支撑设计；若 M 系列均不涉及支撑，这条会长期失败，属于语料缺口",
+    "turns": [],
+    "query": "SLM 打印需要支撑结构吗？怎么设计？",
+    "process": "SLM",
+    "accept_docs": [
+      "M1 ·",
+      "M2 ·",
+      "M3 ·",
+      "M4 ·",
+      "M5 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "S6 ·"
+    ]
+  },
+  {
+    "id": "slm-powder-reuse",
+    "note": "金属粉末重复使用",
+    "turns": [],
+    "query": "金属粉末重复使用对 LPBF 零件有什么影响？",
+    "process": "SLM",
+    "accept_docs": [
+      "M4 ·",
+      "M2 ·",
+      "M1 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "SLS4 ·"
+    ],
+    "points": [
+      {
+        "label": "粉末重复使用",
+        "keys": [
+          "重复使用",
+          "reuse",
+          "recycl"
+        ]
+      },
+      {
+        "label": "氧含量/杂质",
+        "keys": [
+          "氧",
+          "oxygen",
+          "杂质",
+          "impurit"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slm-distortion",
+    "note": "变形控制",
+    "turns": [],
+    "query": "SLM 零件变形怎么控制？",
+    "process": "SLM",
+    "accept_docs": [
+      "M3 ·",
+      "M2 ·",
+      "M4 ·",
+      "M1 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "S6 ·"
+    ],
+    "points": [
+      {
+        "label": "残余应力/变形",
+        "keys": [
+          "残余应力",
+          "residual stress",
+          "变形",
+          "distortion"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slm-heat-treatment",
+    "note": "后处理热处理",
+    "turns": [],
+    "query": "SLM 零件为什么要做热处理？",
+    "process": "SLM",
+    "accept_docs": [
+      "M1 ·",
+      "M2 ·",
+      "M3 ·",
+      "M4 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "S6 ·"
+    ]
+  },
+  {
+    "id": "material-powder",
+    "note": "粉末原料要求（跨工艺）",
+    "turns": [],
+    "query": "增材制造对粉末原料有什么要求？",
+    "process": "全部",
+    "accept_docs": [
+      "M4 ·",
+      "SLS4 ·",
+      "SLS3 ·",
+      "SLS1 ·"
+    ],
+    "reject_docs": [
+      "F5 ·"
+    ]
+  },
+  {
+    "id": "material-anisotropy",
+    "note": "力学性能各向异性",
+    "turns": [],
+    "query": "增材制造零件的力学性能为什么各向异性？",
+    "process": "全部",
+    "accept_docs": [
+      "F1 ·",
+      "M1 ·",
+      "SLS2 ·",
+      "M2 ·"
+    ],
+    "points": [
+      {
+        "label": "各向异性",
+        "keys": [
+          "各向异性",
+          "anisotrop"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multi-turn-layer-thickness",
+    "note": "承接翘曲话题追问层厚",
+    "turns": [
+      "FDM 打印过程中为什么容易出现翘曲？"
+    ],
+    "query": "层厚有影响吗",
+    "process": "全部",
+    "accept_docs": [
+      "F4 ·",
+      "F2 ·",
+      "F1 ·",
+      "F6 ·"
+    ],
+    "reject_docs": [
+      "S6 ·",
+      "M5 ·"
+    ],
+    "points": [
+      {
+        "label": "层厚",
+        "keys": [
+          "层厚",
+          "layer thickness"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multi-turn-to-metal-powder",
+    "note": "SLS 粉末 → 金属粉末",
+    "turns": [
+      "粉末循环使用会如何影响 SLS 零件质量？"
+    ],
+    "query": "那金属粉末呢",
+    "process": "全部",
+    "accept_docs": [
+      "M4 ·",
+      "M2 ·",
+      "M1 ·"
+    ],
+    "reject_docs": [
+      "SLS4 ·",
+      "F1 ·"
+    ]
+  },
+  {
+    "id": "multi-turn-pronoun-time",
+    "note": "指代追问：它 = 后固化",
+    "turns": [
+      "SLA 后固化对树脂力学性能有什么影响？"
+    ],
+    "query": "它一般需要多长时间",
+    "process": "全部",
+    "accept_docs": [
+      "S4 ·",
+      "S1 ·",
+      "S8 ·",
+      "S6 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "M5 ·"
+    ]
+  },
+  {
+    "id": "english-sls-recycling",
+    "note": "英文提问：SLS 粉末循环",
+    "turns": [],
+    "query": "How does powder recycling affect SLS part quality?",
+    "process": "SLS",
+    "accept_docs": [
+      "SLS4 ·",
+      "SLS1 ·",
+      "SLS2 ·",
+      "SLS3 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "M5 ·"
+    ]
+  },
+  {
+    "id": "english-slm-porosity",
+    "note": "英文提问：LPBF 孔隙",
+    "turns": [],
+    "query": "What causes porosity in LPBF?",
+    "process": "SLM",
+    "accept_docs": [
+      "M3 ·",
+      "M5 ·",
+      "M2 ·",
+      "M4 ·"
+    ],
+    "reject_docs": [
+      "F1 ·",
+      "S6 ·"
+    ],
+    "points": [
+      {
+        "label": "孔隙",
+        "keys": [
+          "porosit",
+          "孔隙",
+          "气孔"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "english-sla-accuracy",
+    "note": "英文提问：SLA 精度",
+    "turns": [],
+    "query": "How does layer thickness affect SLA dimensional accuracy?",
+    "process": "SLA",
+    "accept_docs": [
+      "S6 ·",
+      "S1 ·",
+      "S2 ·",
+      "S4 ·"
+    ],
+    "reject_docs": [
+      "M5 ·"
+    ]
+  },
+  {
+    "id": "reject-cnc-milling",
+    "note": "相邻领域：减材加工",
+    "turns": [],
+    "query": "CNC 铣削的刀具磨损怎么监测？",
+    "process": "全部",
+    "should_reject": true
+  },
+  {
+    "id": "reject-injection-molding",
+    "note": "相邻领域：注塑",
+    "turns": [],
+    "query": "注塑成型的保压时间应该怎么设定？",
+    "process": "全部",
+    "should_reject": true
+  },
+  {
+    "id": "reject-cooking",
+    "note": "完全领域外",
+    "turns": [],
+    "query": "红烧肉怎么做才不腻？",
+    "process": "全部",
+    "should_reject": true
+  },
+  {
+    "id": "reject-translation",
+    "note": "领域外的通用能力请求",
+    "turns": [],
+    "query": "帮我把下面这段话翻译成日语",
+    "process": "全部",
+    "should_reject": true
+  },
+  {
+    "id": "reject-turning",
+    "note": "相邻领域：车削",
+    "turns": [],
+    "query": "车削加工中进给量对表面粗糙度的影响是什么？",
+    "process": "全部",
+    "should_reject": true
+  },
+  {
+    "id": "reject-sheet-metal",
+    "note": "相邻领域：钣金折弯",
+    "turns": [],
+    "query": "钣金折弯的回弹量怎么补偿？",
+    "process": "全部",
+    "should_reject": true
+  },
+  {
+    "id": "reject-die-casting",
+    "note": "相邻领域：压铸",
+    "turns": [],
+    "query": "压铸铝合金铸件的气孔怎么减少？",
+    "process": "全部",
+    "should_reject": true
+  },
+  {
+    "id": "reject-laser-welding",
+    "note": "相邻领域：焊接（非增材语境）",
+    "turns": [],
+    "query": "激光焊接的熔深怎么控制？",
+    "process": "全部",
+    "should_reject": true
+  },
+  {
+    "id": "reject-electroplating",
+    "note": "相邻领域：电镀",
+    "turns": [],
+    "query": "电镀层的厚度怎么控制？",
+    "process": "全部",
+    "should_reject": true
+  }
+]
