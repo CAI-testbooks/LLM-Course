@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-27",
+  "scope": "isolated existing project answer.call_model and OllamaClient, real frozen Open500 prose, deterministic long-context extraction; no end-to-end retrieval or scientific publication",
+  "model": {
+    "model": "qwen3.5:9b",
+    "model_revision": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "ollama_version": "0.40.26"
+  },
+  "model_metadata_context_limit": 262144,
+  "snapshot_id": "62f7ddceebb552e8df8213264df6c726279c8f1678d0bf75da5a7488aa9c1e88",
+  "chunks_sha256": "2075b5b58bf64e2b44d6bf1a93bf29813a698a77acb6cca89e48ac15f1e87fe7",
+  "tokenizer": {
+    "mode": "tokenizer",
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+  },
+  "request_budget": 2,
+  "attempted": 2,
+  "cases": [
+    {
+      "case": "ctx32768",
+      "status": "passed",
+      "context": 32768,
+      "context_reported": [
+        32768
+      ],
+      "local_framed_tokens": 31081,
+      "server_input_tokens": 31081,
+      "server_output_tokens": 196,
+      "source_chunk_count": 59,
+      "source_paper_count": 21,
+      "schema_tokens": 178,
+      "checkpoint_positions_approx": {
+        "A": 132,
+        "B": 7672,
+        "C": 15555,
+        "D": 23265,
+        "E": 30025
+      },
+      "science_position_approx": 30051,
+      "checkpoint_score": 5,
+      "science_score": 6,
+      "checkpoint_results": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true
+      },
+      "science_field_results": {
+        "p": true,
+        "epsilon": true,
+        "delta": true,
+        "ell": true,
+        "version_id": true,
+        "physical_page": true
+      },
+      "done_reason": "stop",
+      "local_vs_server_token_delta": 0,
+      "completed_in_seconds": 82.05928410000342,
+      "model_total_seconds": 81.9968457,
+      "model_load_seconds": 44.1416896,
+      "prompt_eval_seconds": 33.094661999,
+      "decode_seconds": 4.647963,
+      "full_gpu_model_observed": true,
+      "peak_gpu_memory_mib": 9776,
+      "minimum_system_available_mib": 16846.76171875,
+      "sample_count": 78,
+      "frozen_input_sha256": "4a8e265f8a308fd959e3c225c617cf3d1bacc6b3aae046d36e524e223fb3f1e2",
+      "wire_request_sha256": "01cb8f96395b91ca93bf267beff709557d3f71f67f7ce80a003419c8bab0127a",
+      "wire_response_sha256": "9dc32885c16dd4994f0c22a937ee266ceca665fd42b9b7a648a3dbe028e3eea3"
+    },
+    {
+      "case": "ctx40960",
+      "status": "passed",
+      "context": 40960,
+      "context_reported": [
+        40960
+      ],
+      "local_framed_tokens": 35175,
+      "server_input_tokens": 35175,
+      "server_output_tokens": 196,
+      "source_chunk_count": 67,
+      "source_paper_count": 23,
+      "schema_tokens": 178,
+      "checkpoint_positions_approx": {
+        "A": 132,
+        "B": 8730,
+        "C": 17447,
+        "D": 26511,
+        "E": 34110
+      },
+      "science_position_approx": 34134,
+      "checkpoint_score": 5,
+      "science_score": 6,
+      "checkpoint_results": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": true
+      },
+      "science_field_results": {
+        "p": true,
+        "epsilon": true,
+        "delta": true,
+        "ell": true,
+        "version_id": true,
+        "physical_page": true
+      },
+      "done_reason": "stop",
+      "local_vs_server_token_delta": 0,
+      "completed_in_seconds": 18.470282599999337,
+      "model_total_seconds": 18.4096361,
+      "model_load_seconds": 4.3488353,
+      "prompt_eval_seconds": 10.616035,
+      "decode_seconds": 3.299584,
+      "full_gpu_model_observed": true,
+      "peak_gpu_memory_mib": 10072,
+      "minimum_system_available_mib": 16975.953125,
+      "sample_count": 17,
+      "frozen_input_sha256": "08fcdb7767ef31a4ab20f252e2740df2cc2b8fc59de07f1d6475ea0640dc3644",
+      "wire_request_sha256": "c13df58631359a0325e86a7f27c3f3f7ebd1d971d4d8ee1631a9779c7ea56762",
+      "wire_response_sha256": "01495cf3c0b760ac69d8fb08f5584a428b579c1bbc797b78ec66da5cd8ac0067"
+    }
+  ],
+  "science_source": {
+    "version_id": "2501.19228v2",
+    "physical_page": 7,
+    "values": {
+      "p": 0.1,
+      "epsilon": 0.05,
+      "delta": 0.05,
+      "ell": 8000
+    }
+  },
+  "integrity": {
+    "original_source_and_profile_unchanged": true,
+    "frozen_chunks_unchanged": true,
+    "frozen_inputs_unchanged": true
+  },
+  "production_context": {
+    "base_web_cli": 4096,
+    "scientific_rag": 8192
+  },
+  "distinct_assessment": "40,960 model client context and >32,768 actual input passed; Web/CLI long-context full RAG workflow remains untested."
+}

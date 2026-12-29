@@ -1,0 +1,423 @@
+{
+  "display_names": {
+    "course_groups": {
+      "A": "直接问答",
+      "B": "普通 RAG",
+      "C": "混合检索",
+      "D": "科研核验"
+    },
+    "blind_review_groups": {
+      "M1": "分段原文",
+      "M2": "连续原文",
+      "M3": "预选理想证据"
+    }
+  },
+  "retrieval_reference_counts": {
+    "candidate_pool": [
+      3,
+      9,
+      9
+    ],
+    "top5": [
+      3,
+      5,
+      8
+    ],
+    "registry_4096": [
+      2,
+      2,
+      3
+    ],
+    "mrr_at5": [
+      0.1704,
+      0.337,
+      0.5407
+    ],
+    "registry_8192_BC": [
+      5,
+      8
+    ],
+    "reference_count": 9
+  },
+  "four_group_engineering": {
+    "A": {
+      "states": {
+        "refused": 91,
+        "answer": 9
+      },
+      "timing": {
+        "samples": 100,
+        "seconds_sum": 242.46,
+        "seconds_median": 1.414,
+        "seconds_p95": 2.427
+      },
+      "usage": {
+        "requests_reserved": 100,
+        "returned": 100,
+        "request_states": {
+          "returned": 100
+        },
+        "reported_input_tokens": 19673,
+        "reported_output_tokens": 8256,
+        "missing_token_counters": 0,
+        "accounted_tokens": 27929,
+        "sum_http_seconds": 240.803
+      }
+    },
+    "B": {
+      "states": {
+        "answer": 82,
+        "refused": 13,
+        "error": 5
+      },
+      "timing": {
+        "samples": 100,
+        "seconds_sum": 585.596,
+        "seconds_median": 4.891,
+        "seconds_p95": 11.626
+      },
+      "usage": {
+        "requests_reserved": 100,
+        "returned": 100,
+        "request_states": {
+          "returned": 100
+        },
+        "reported_input_tokens": 404960,
+        "reported_output_tokens": 16106,
+        "missing_token_counters": 0,
+        "accounted_tokens": 421066,
+        "sum_http_seconds": 363.764
+      }
+    },
+    "C": {
+      "states": {
+        "answer": 82,
+        "refused": 10,
+        "error": 8
+      },
+      "timing": {
+        "samples": 100,
+        "seconds_sum": 687.094,
+        "seconds_median": 6.101,
+        "seconds_p95": 11.882
+      },
+      "usage": {
+        "requests_reserved": 100,
+        "returned": 100,
+        "request_states": {
+          "returned": 100
+        },
+        "reported_input_tokens": 411893,
+        "reported_output_tokens": 17154,
+        "missing_token_counters": 0,
+        "accounted_tokens": 429047,
+        "sum_http_seconds": 381.598
+      }
+    },
+    "D": {
+      "states": {
+        "answer": 29,
+        "error": 21,
+        "refused": 36,
+        "pending_subset_verification": 4,
+        "needs_review": 2,
+        "needs_parameters": 8
+      },
+      "timing": {
+        "samples": 100,
+        "seconds_sum": 1085.863,
+        "seconds_median": 11.363,
+        "seconds_p95": 17.816
+      },
+      "usage": {
+        "requests_reserved": 246,
+        "returned": 246,
+        "request_states": {
+          "returned": 246
+        },
+        "reported_input_tokens": 499720,
+        "reported_output_tokens": 27937,
+        "missing_token_counters": 0,
+        "accounted_tokens": 527657,
+        "sum_http_seconds": 607.405
+      }
+    }
+  },
+  "m1_m3_blind_metrics": {
+    "candidate": {
+      "M1": {
+        "citation_labels": {
+          "direct": 11,
+          "partial": 29,
+          "unsupported": 8
+        },
+        "citation_support": {
+          "denominator": 48,
+          "numerator": 11,
+          "rate": 0.22916666666666666
+        },
+        "complete_conditions": {
+          "denominator": 12,
+          "numerator": 3,
+          "rate": 0.25
+        },
+        "condition_labels": {
+          "complete": 3,
+          "partial": 9
+        },
+        "correctness_counts": {
+          "correct": 3,
+          "incorrect": 1,
+          "partly_correct": 8
+        },
+        "fully_correct_per_judged": {
+          "denominator": 12,
+          "numerator": 3,
+          "rate": 0.25
+        },
+        "fully_correct_per_scheduled": {
+          "denominator": 12,
+          "numerator": 3,
+          "rate": 0.25
+        },
+        "states": {
+          "candidate": 12
+        }
+      },
+      "M2": {
+        "citation_labels": {
+          "direct": 24,
+          "partial": 15,
+          "unsupported": 1
+        },
+        "citation_support": {
+          "denominator": 40,
+          "numerator": 24,
+          "rate": 0.6
+        },
+        "complete_conditions": {
+          "denominator": 12,
+          "numerator": 6,
+          "rate": 0.5
+        },
+        "condition_labels": {
+          "complete": 6,
+          "partial": 6
+        },
+        "correctness_counts": {
+          "correct": 8,
+          "partly_correct": 4
+        },
+        "fully_correct_per_judged": {
+          "denominator": 12,
+          "numerator": 8,
+          "rate": 0.6666666666666666
+        },
+        "fully_correct_per_scheduled": {
+          "denominator": 12,
+          "numerator": 8,
+          "rate": 0.6666666666666666
+        },
+        "states": {
+          "candidate": 12
+        }
+      },
+      "M3": {
+        "citation_labels": {
+          "direct": 16,
+          "partial": 3
+        },
+        "citation_support": {
+          "denominator": 19,
+          "numerator": 16,
+          "rate": 0.8421052631578947
+        },
+        "complete_conditions": {
+          "denominator": 12,
+          "numerator": 7,
+          "rate": 0.5833333333333334
+        },
+        "condition_labels": {
+          "complete": 7,
+          "missing": 1,
+          "partial": 4
+        },
+        "correctness_counts": {
+          "correct": 8,
+          "not_applicable": 1,
+          "partly_correct": 3
+        },
+        "fully_correct_per_judged": {
+          "denominator": 11,
+          "numerator": 8,
+          "rate": 0.7272727272727273
+        },
+        "fully_correct_per_scheduled": {
+          "denominator": 12,
+          "numerator": 8,
+          "rate": 0.6666666666666666
+        },
+        "states": {
+          "candidate": 11,
+          "empty_or_unparsed": 1
+        }
+      }
+    },
+    "delivery": {
+      "M1": {
+        "citation_labels": {
+          "direct": 3,
+          "partial": 3,
+          "unsupported": 1
+        },
+        "citation_support": {
+          "denominator": 7,
+          "numerator": 3,
+          "rate": 0.42857142857142855
+        },
+        "complete_conditions": {
+          "denominator": 12,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "condition_labels": {
+          "missing": 9,
+          "partial": 3
+        },
+        "correctness_counts": {
+          "correct": 1,
+          "not_applicable": 9,
+          "partly_correct": 2
+        },
+        "fully_correct_per_judged": {
+          "denominator": 3,
+          "numerator": 1,
+          "rate": 0.3333333333333333
+        },
+        "fully_correct_per_scheduled": {
+          "denominator": 12,
+          "numerator": 1,
+          "rate": 0.08333333333333333
+        },
+        "states": {
+          "answer": 3,
+          "error": 6,
+          "refused": 3
+        }
+      },
+      "M2": {
+        "citation_labels": {
+          "direct": 2,
+          "partial": 5
+        },
+        "citation_support": {
+          "denominator": 7,
+          "numerator": 2,
+          "rate": 0.2857142857142857
+        },
+        "complete_conditions": {
+          "denominator": 12,
+          "numerator": 1,
+          "rate": 0.08333333333333333
+        },
+        "condition_labels": {
+          "complete": 1,
+          "missing": 8,
+          "partial": 3
+        },
+        "correctness_counts": {
+          "correct": 1,
+          "not_applicable": 8,
+          "partly_correct": 3
+        },
+        "fully_correct_per_judged": {
+          "denominator": 4,
+          "numerator": 1,
+          "rate": 0.25
+        },
+        "fully_correct_per_scheduled": {
+          "denominator": 12,
+          "numerator": 1,
+          "rate": 0.08333333333333333
+        },
+        "states": {
+          "answer": 4,
+          "error": 3,
+          "refused": 5
+        }
+      },
+      "M3": {
+        "citation_labels": {
+          "direct": 3
+        },
+        "citation_support": {
+          "denominator": 3,
+          "numerator": 3,
+          "rate": 1.0
+        },
+        "complete_conditions": {
+          "denominator": 12,
+          "numerator": 2,
+          "rate": 0.16666666666666666
+        },
+        "condition_labels": {
+          "complete": 2,
+          "missing": 9,
+          "partial": 1
+        },
+        "correctness_counts": {
+          "correct": 2,
+          "not_applicable": 9,
+          "partly_correct": 1
+        },
+        "fully_correct_per_judged": {
+          "denominator": 3,
+          "numerator": 2,
+          "rate": 0.6666666666666666
+        },
+        "fully_correct_per_scheduled": {
+          "denominator": 12,
+          "numerator": 2,
+          "rate": 0.16666666666666666
+        },
+        "states": {
+          "answer": 3,
+          "error": 4,
+          "refused": 5
+        }
+      }
+    }
+  },
+  "strict_coordinate_citation_f1": {
+    "M1": {
+      "tp": 2,
+      "predicted_spans": 7,
+      "reference_spans": 22,
+      "precision": 0.2857142857142857,
+      "recall": 0.09090909090909091,
+      "f1": 0.13793103448275862
+    },
+    "M2": {
+      "tp": 2,
+      "predicted_spans": 96,
+      "reference_spans": 22,
+      "precision": 0.020833333333333332,
+      "recall": 0.09090909090909091,
+      "f1": 0.03389830508474576
+    },
+    "M3": {
+      "tp": 3,
+      "predicted_spans": 3,
+      "reference_spans": 22,
+      "precision": 1.0,
+      "recall": 0.13636363636363635,
+      "f1": 0.24
+    }
+  },
+  "sources_sha256": {
+    "review4-four-group\\COURSE_400_DELIVERY\\ENGINEERING_METRICS.json": "8e4464be61bd04790244663494fb95b6cb865e5740e08957891687ec9f23da28",
+    "v060-model-ceiling-m1-m3\\blind-review\\UNBLINDED_PAIRED_RESULTS.json": "05c89443d16cc5f1f3f85940b188f665658fa86c1ba576e3fffab720286d2254",
+    "v060-model-ceiling-m1-m3/SHA256SUMS.json": "ed561e056f8132cfe72b236096f6b4907c7b5368d9c9c0994f22b573c95cd914"
+  },
+  "reference_f1_definition": "micro one-to-one full containment of single cited source interval; same version, PDF SHA-256, physical page; references are frozen M3 Oracle source intervals. Location proxy, not semantic citation F1."
+}
