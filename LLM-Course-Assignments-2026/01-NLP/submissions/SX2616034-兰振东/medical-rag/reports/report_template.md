@@ -2,6 +2,8 @@
 
 **学号：SX2616034　姓名：兰振东　方向：01-NLP**
 
+**组员：BF2616002 鲍家坤**
+
 实验日期：2026-11-29。报告由 `scripts/compile_report.py` 从实际回执生成；图表由 `scripts/plot_results.py` 生成。
 
 ## 1. 项目概述
