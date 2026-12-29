@@ -12,6 +12,7 @@
 | 报告版本 | 最终版（2026-12-29） |
 | 独立代码仓库 | <https://github.com/Pennyjpge/Robust-CLIP-Inference> |
 | 同项目 07 版最终报告 | <https://github.com/Pennyjpge/LLM-Course/blob/main/LLM-Course-Assignments-2026/07-Al-Safety/submissions/BX2516502-何惠婷-07-AI-Safety.md> |
+| 课程提交 PR | <https://github.com/CAI-testbooks/LLM-Course/pull/251> |
 
 > 本报告是同一项目的 08-Other 自由选题版本。它保留从 E02（$K=4$ 多起点 + 文本锚点 margin）到 E06（$K=3$ 视图共识 + 一致性门控）的完整演进，并补充选题理由、相关工作对比、贡献与创新点。同项目的 07 版最终报告以 E06 为主，08 版以 E02→E06 的完整过程为主。
 
