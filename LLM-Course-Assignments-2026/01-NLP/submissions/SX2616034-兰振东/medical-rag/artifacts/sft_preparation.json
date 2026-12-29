@@ -1,0 +1,8 @@
+{
+  "source": "official TRAIN subset only; held-out questions excluded",
+  "n_train": 1801,
+  "n_validation": 203,
+  "excluded_prescribing_patterns": 437,
+  "source_train_sha256": "409d5b19ce3b6f223ea5b83aefa5570e9f44186ca8219706c644cd9272c478b2",
+  "note": "Grounded answer-copy training with an explicit evidence context; not an executed fine-tuning result or a clinically reviewed dataset."
+}

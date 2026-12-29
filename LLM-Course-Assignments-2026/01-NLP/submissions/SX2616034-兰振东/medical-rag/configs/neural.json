@@ -1,0 +1,7 @@
+{
+  "name": "v2-bge-hybrid-guard",
+  "index_path": "indexes/bge",
+  "embedding": {"kind": "onnx", "model_path": "models/bge-small-zh", "dimension": 512, "batch_size": 32, "token_limit": 512},
+  "retrieval": {"mode": "hybrid", "candidate_k": 40, "top_k": 5, "rerank_lexical": true, "diversity_lambda": 0.8, "rewrite_history": true, "min_dense_score": 0.55, "min_lexical_coverage": 0.06},
+  "generation": {"backend": "extractive", "strict_citations": true, "max_context_tokens": 65536}
+}

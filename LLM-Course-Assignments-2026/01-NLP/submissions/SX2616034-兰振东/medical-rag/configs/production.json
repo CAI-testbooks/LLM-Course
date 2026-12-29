@@ -1,0 +1,7 @@
+{
+  "name": "bge-qwen-7b-64k",
+  "index_path": "indexes/bge",
+  "embedding": {"kind": "onnx", "model_path": "models/bge-small-zh", "dimension": 512, "batch_size": 32},
+  "retrieval": {"mode": "hybrid", "candidate_k": 80, "top_k": 12, "rewrite_history": true, "rerank_lexical": true, "diversity_lambda": 0.8, "min_dense_score": 0.55, "min_lexical_coverage": 0.06},
+  "generation": {"backend": "openai_compatible", "model": "Qwen/Qwen2.5-7B-Instruct", "base_url": "http://127.0.0.1:8080", "tokenizer_path": "Qwen/Qwen2.5-7B-Instruct", "max_context_tokens": 65536, "max_output_tokens": 512, "request_timeout": 900, "strict_citations": true}
+}

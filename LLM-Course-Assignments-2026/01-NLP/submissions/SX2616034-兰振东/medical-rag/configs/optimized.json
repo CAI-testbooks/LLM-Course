@@ -1,0 +1,7 @@
+{
+  "name": "v1-lsa-hybrid-guard",
+  "index_path": "indexes/lsa",
+  "embedding": {"kind": "lsa", "dimension": 128, "batch_size": 128},
+  "retrieval": {"mode": "hybrid", "candidate_k": 40, "top_k": 5, "rerank_lexical": true, "diversity_lambda": 0.8, "rewrite_history": true, "min_dense_score": 0.35, "min_lexical_coverage": 0.06, "abstention_enabled": true},
+  "generation": {"backend": "extractive", "prompt_version": "grounded_v2", "strict_citations": true, "max_context_tokens": 65536}
+}

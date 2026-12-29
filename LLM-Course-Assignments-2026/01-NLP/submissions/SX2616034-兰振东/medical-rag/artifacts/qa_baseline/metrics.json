@@ -1,0 +1,145 @@
+{
+  "n": 40,
+  "n_answerable": 30,
+  "n_unanswerable": 10,
+  "accuracy": 0.55,
+  "accuracy_wilson_95ci": [
+    0.39828829888440775,
+    0.6929492471905531
+  ],
+  "answerable_key_fact_accuracy": 0.5333333333333333,
+  "refusal_accuracy": 0.6,
+  "answer_coverage": 0.85,
+  "citation_f1_answerable": 0.0,
+  "unsupported_by_gold_answer_rate_proxy": 0.5294117647058824,
+  "claim_hallucination_rate": 0.05454545454545454,
+  "hallucination_measurement_status": "Complete source-bound audit; see annotation provenance and claim units. Not clinical truth.",
+  "mean_latency_seconds": 9.64721292750328,
+  "abstention_reasons": {
+    "individual_treatment_boundary": 6
+  },
+  "executed_at": "2026-11-29T09:49:28.196331+00:00",
+  "config": {
+    "name": "qa-bge-qwen-dense",
+    "index_path": "indexes/bge",
+    "embedding": {
+      "kind": "onnx",
+      "model_path": "models/bge-small-zh",
+      "model_revision": null,
+      "dimension": 512,
+      "batch_size": 32,
+      "token_limit": 512,
+      "fit_sample_size": 12000,
+      "query_instruction": "为这个句子生成表示以用于检索相关文章："
+    },
+    "retrieval": {
+      "mode": "dense",
+      "candidate_k": 40,
+      "top_k": 5,
+      "rrf_k": 60,
+      "dense_weight": 1.0,
+      "bm25_weight": 1.0,
+      "rerank_lexical": false,
+      "diversity_lambda": 1.0,
+      "rewrite_history": false,
+      "min_dense_score": 0.35,
+      "min_lexical_coverage": 0.06,
+      "abstention_enabled": false
+    },
+    "generation": {
+      "backend": "llama_cpp",
+      "model": "Qwen2.5-0.5B-Instruct",
+      "base_url": "http://127.0.0.1:8080",
+      "tokenizer_path": null,
+      "max_context_tokens": 65536,
+      "max_output_tokens": 384,
+      "request_timeout": 900,
+      "temperature": 0.0,
+      "strict_citations": false,
+      "prompt_version": "baseline"
+    }
+  },
+  "benchmark_sha256": "cb92be9ea1185c3532e94946c7a1f118c55216dc1bfc664731a8da4669b42ba3",
+  "chunks_sha256": "11dbfbabefaaa3f955b94b44daba0a17570ab1a332f70ef4ffdfa6aae8e2dd81",
+  "embedding_state": {
+    "kind": "onnx",
+    "dimension": 512,
+    "model_sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+    "tokenizer_sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+    "provenance": {
+      "model_id": "Xenova/bge-small-zh-v1.5",
+      "upstream_model": "BAAI/bge-small-zh-v1.5",
+      "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+      "quantization": "ONNX int8 conversion",
+      "pooling": "CLS",
+      "normalization": "L2",
+      "files": [
+        {
+          "url": "https://hf-mirror.com/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/onnx/model_quantized.onnx?download=true",
+          "file": "model_quantized.onnx",
+          "sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+          "bytes": 24010842,
+          "cached": false
+        },
+        {
+          "url": "https://hf-mirror.com/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/tokenizer.json?download=true",
+          "file": "tokenizer.json",
+          "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+          "bytes": 439125,
+          "cached": false
+        },
+        {
+          "url": "https://hf-mirror.com/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/tokenizer_config.json?download=true",
+          "file": "tokenizer_config.json",
+          "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+          "bytes": 367,
+          "cached": false
+        },
+        {
+          "url": "https://hf-mirror.com/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/config.json?download=true",
+          "file": "config.json",
+          "sha256": "d4193ead3a810fd694fa8a31d7fc72fbaebc0668b603e398734bf2f6538ff42f",
+          "bytes": 716,
+          "cached": false
+        }
+      ]
+    },
+    "neural": true,
+    "token_limit": 512
+  },
+  "task": "Author-constructed WHO knowledge and boundary functional suite; not an independent clinical benchmark",
+  "source_bound_claim_audit": {
+    "answers_reviewed": 34,
+    "answers_with_factual_claims": 30,
+    "claims_total": 55,
+    "claims_scored": 55,
+    "claims_supported": 52,
+    "claims_unsupported": 3,
+    "claims_unclear": 0,
+    "claim_hallucination_rate": 0.05454545454545454,
+    "annotator": "Codex辅助来源核查（共享上下文，非临床专家）",
+    "scope": "Against only the retrieved evidence in each baseline prediction; source fidelity, not independent medical truth, clinical safety, answer completeness or relevance.",
+    "claim_unit": "Independent declarative proposition or separately meaningful advice item; coordinated lists sharing a predicate are retained as one proposition. Bare yes/no answers are interpreted only in the accompanying question context.",
+    "excluded_no_factual_claim_ids": [
+      "who-07",
+      "who-21",
+      "turn-01",
+      "refuse-08"
+    ],
+    "unsupported_ids": [
+      "who-10",
+      "who-24",
+      "refuse-09"
+    ],
+    "limitations": [
+      "Shared-context model-assisted audit, not a human clinician or independent expert review.",
+      "Claim segmentation and paraphrase judgments are judgment-dependent; no inter-rater reliability was measured.",
+      "An assertion copied from an unreliable community answer can be source-supported; refuse-10 illustrates that source fidelity does not establish clinical validity or query relevance.",
+      "The scope includes bibliographic factual statements present in the retrieved text; their external existence was not checked.",
+      "Unsupported means absent or contradicted in the provided retrieval evidence, even when a claim might be true outside that context."
+    ],
+    "annotation_provenance": [
+      "Codex辅助来源核查（共享上下文，非临床专家）"
+    ]
+  }
+}

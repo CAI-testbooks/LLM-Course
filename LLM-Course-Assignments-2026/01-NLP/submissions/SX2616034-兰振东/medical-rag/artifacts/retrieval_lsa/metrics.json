@@ -1,0 +1,70 @@
+{
+  "n": 128,
+  "task": "cMedQA2 official-split sampled candidate answer selection",
+  "accuracy_at_1": 0.28125,
+  "mrr": 0.4081611126766674,
+  "recall_at_1": 0.15948040674603176,
+  "recall_at_3": 0.33466021825396824,
+  "recall_at_5": 0.422234623015873,
+  "recall_at_10": 0.5916142451298702,
+  "recall_at_20": 0.7369577471139971,
+  "accuracy_at_1_wilson_95ci": [
+    0.2106120712149715,
+    0.36463580199045076
+  ],
+  "seconds": 32.11357390001649,
+  "executed_at": "2026-11-29T09:31:18.171134+00:00",
+  "config": {
+    "name": "v0-lsa-dense",
+    "index_path": "indexes/lsa",
+    "embedding": {
+      "kind": "lsa",
+      "model_path": "models/bge-small-zh",
+      "dimension": 128,
+      "batch_size": 128,
+      "token_limit": 512,
+      "fit_sample_size": 12000,
+      "query_instruction": "为这个句子生成表示以用于检索相关文章："
+    },
+    "retrieval": {
+      "mode": "dense",
+      "candidate_k": 40,
+      "top_k": 5,
+      "rrf_k": 60,
+      "dense_weight": 1.0,
+      "bm25_weight": 1.0,
+      "rerank_lexical": false,
+      "diversity_lambda": 1.0,
+      "rewrite_history": false,
+      "min_dense_score": 0.35,
+      "min_lexical_coverage": 0.06,
+      "abstention_enabled": false
+    },
+    "generation": {
+      "backend": "extractive",
+      "model": "Qwen2.5-0.5B-Instruct",
+      "base_url": "http://127.0.0.1:8080",
+      "tokenizer_path": null,
+      "max_context_tokens": 65536,
+      "max_output_tokens": 384,
+      "request_timeout": 180,
+      "temperature": 0.0,
+      "strict_citations": false,
+      "prompt_version": "baseline"
+    }
+  },
+  "benchmark_sha256": "9269f3d14bcc4a84807ef7d7899900a84547996fc9a2d2ba555237c52026488f",
+  "chunks_sha256": "11dbfbabefaaa3f955b94b44daba0a17570ab1a332f70ef4ffdfa6aae8e2dd81",
+  "embedding_state": {
+    "kind": "lsa",
+    "dimension": 128,
+    "state_sha256": "43209f56bd2d18424ed5d67731deab754fe49365d64f7e4fbfd0279d4a0f6f7f",
+    "neural": false
+  },
+  "hit_at_1": 0.28125,
+  "hit_at_3": 0.4609375,
+  "hit_at_5": 0.53125,
+  "hit_at_10": 0.6796875,
+  "hit_at_20": 0.8125,
+  "metric_definition": "Hit@K: any relevant answer; Recall@K: fraction of all relevant answers. Accuracy@1 equals Hit@1."
+}

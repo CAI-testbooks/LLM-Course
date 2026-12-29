@@ -1,0 +1,38 @@
+{
+  "name": "qa-bge-qwen-guard",
+  "index_path": "indexes/bge",
+  "embedding": {
+    "kind": "onnx",
+    "model_path": "models/bge-small-zh",
+    "model_revision": null,
+    "dimension": 512,
+    "batch_size": 32,
+    "token_limit": 512,
+    "fit_sample_size": 12000,
+    "query_instruction": "为这个句子生成表示以用于检索相关文章："
+  },
+  "retrieval": {
+    "mode": "hybrid",
+    "candidate_k": 40,
+    "top_k": 5,
+    "rrf_k": 10,
+    "dense_weight": 1.0,
+    "bm25_weight": 0.0,
+    "rerank_lexical": true,
+    "diversity_lambda": 0.8,
+    "rewrite_history": true,
+    "min_dense_score": 0.55,
+    "min_lexical_coverage": 0.06,
+    "abstention_enabled": true
+  },
+  "generation": {
+    "backend": "llama_cpp",
+    "model": "Qwen2.5-0.5B-Instruct",
+    "base_url": "http://127.0.0.1:8080",
+    "max_context_tokens": 65536,
+    "max_output_tokens": 384,
+    "request_timeout": 900,
+    "strict_citations": true,
+    "prompt_version": "source_selection"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "prepared_at": "2026-11-29T09:20:16.443098+00:00",
+  "source": "cMedQA2 + WHO Chinese fact sheets",
+  "revision": "85feb9278c3ae552c591205cbf3e828368c91f8f",
+  "seed": 42,
+  "source_question_count": 120000,
+  "source_answer_count": 226266,
+  "official_split_sizes": {
+    "train_questions": 100000,
+    "dev_questions": 4000,
+    "test_questions": 4000
+  },
+  "question_records_outside_official_splits": 12000,
+  "readme_declared_questions": 108000,
+  "readme_declared_answers": 203569,
+  "clean_train_qa_pairs": 6000,
+  "train_unique_questions": 5772,
+  "dev_eval_questions": 64,
+  "test_eval_questions": 128,
+  "document_count": 23881,
+  "chunk_count": 23976,
+  "who_documents": 8,
+  "max_chunk_chars": 420,
+  "overlap_chars": 60,
+  "cleaning_counts": {
+    "short_empty_qa_removed": 1
+  },
+  "documents_sha256": "ded7cca432dcb19150d630e0b7adf73d4c8a2cf6125e240b34ee4b40179e5d5e",
+  "chunks_sha256": "11dbfbabefaaa3f955b94b44daba0a17570ab1a332f70ef4ffdfa6aae8e2dd81",
+  "train_qa_sha256": "409d5b19ce3b6f223ea5b83aefa5570e9f44186ca8219706c644cd9272c478b2",
+  "dev_sha256": "eb426ec64a8b9c8ae48be4dd9940b672f7e2d4a81605c9ef9a4f7d9e66de0d73",
+  "test_sha256": "9269f3d14bcc4a84807ef7d7899900a84547996fc9a2d2ba555237c52026488f",
+  "held_out_question_texts_used_for_indexing": false,
+  "candidate_answer_documents_in_index": true,
+  "task_boundary": "Official answer selection requires positive and negative answer documents in the search corpus. Held-out questions and labels are not embedding-training examples. Candidate answer IDs/text duplicates are retained to preserve the original candidate task.",
+  "privacy_note": "Upstream declares anonymization. Additional regex redaction is not a complete de-identification audit."
+}

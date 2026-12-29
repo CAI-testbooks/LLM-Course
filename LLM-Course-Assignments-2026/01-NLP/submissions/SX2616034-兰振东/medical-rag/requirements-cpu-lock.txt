@@ -1,0 +1,17 @@
+# Observed environment: Python 3.12.7, Windows 11
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.5.1
+requests==2.32.3
+fastapi==0.121.0
+uvicorn==0.38.0
+pydantic==2.13.5
+sqlite-vec==0.1.6
+joblib==1.4.2
+matplotlib==3.9.2
+tokenizers==0.21.4
+onnxruntime==1.20.1
+beautifulsoup4==4.12.3
+pytest==7.4.4
+httpx==0.28.1
+ruff==0.9.10

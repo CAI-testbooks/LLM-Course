@@ -1,0 +1,13 @@
+{
+  "answers_audited": 30,
+  "claims_total": 199,
+  "claims_supported": 199,
+  "claims_unsupported": 0,
+  "claims_unclear": 0,
+  "claim_hallucination_rate": 0.0,
+  "definition": "回答事实片段是否被给定检索证据支持；逐字引用可机械确认，不等于临床正确或安全。",
+  "claims_scored": 199,
+  "annotation_provenance": [
+    "确定性原文匹配核验（非临床评价）"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "executed_at": "2026-11-29T09:43:13.954254+00:00",
+  "split": "dev",
+  "test_used_for_selection": false,
+  "dev_sha256": "eb426ec64a8b9c8ae48be4dd9940b672f7e2d4a81605c9ef9a4f7d9e66de0d73",
+  "best": {
+    "bm25_weight": 0.0,
+    "rrf_k": 10,
+    "accuracy_at_1": 0.6875,
+    "mrr": 0.7709438738344988
+  },
+  "trials": [
+    {
+      "bm25_weight": 0.0,
+      "rrf_k": 10,
+      "accuracy_at_1": 0.6875,
+      "mrr": 0.7709438738344988
+    },
+    {
+      "bm25_weight": 0.0,
+      "rrf_k": 30,
+      "accuracy_at_1": 0.65625,
+      "mrr": 0.7497645583583084
+    },
+    {
+      "bm25_weight": 0.0,
+      "rrf_k": 60,
+      "accuracy_at_1": 0.640625,
+      "mrr": 0.7407607323232324
+    },
+    {
+      "bm25_weight": 0.5,
+      "rrf_k": 10,
+      "accuracy_at_1": 0.609375,
+      "mrr": 0.7163341503629987
+    },
+    {
+      "bm25_weight": 0.5,
+      "rrf_k": 30,
+      "accuracy_at_1": 0.546875,
+      "mrr": 0.6698667939347048
+    },
+    {
+      "bm25_weight": 0.5,
+      "rrf_k": 60,
+      "accuracy_at_1": 0.546875,
+      "mrr": 0.6555317717783491
+    },
+    {
+      "bm25_weight": 1.0,
+      "rrf_k": 10,
+      "accuracy_at_1": 0.578125,
+      "mrr": 0.6813236356270488
+    },
+    {
+      "bm25_weight": 1.0,
+      "rrf_k": 30,
+      "accuracy_at_1": 0.5625,
+      "mrr": 0.6587104702028865
+    },
+    {
+      "bm25_weight": 1.0,
+      "rrf_k": 60,
+      "accuracy_at_1": 0.5625,
+      "mrr": 0.6575929721798468
+    },
+    {
+      "bm25_weight": 2.0,
+      "rrf_k": 10,
+      "accuracy_at_1": 0.546875,
+      "mrr": 0.6480156025390752
+    },
+    {
+      "bm25_weight": 2.0,
+      "rrf_k": 30,
+      "accuracy_at_1": 0.546875,
+      "mrr": 0.6486441138791249
+    },
+    {
+      "bm25_weight": 2.0,
+      "rrf_k": 60,
+      "accuracy_at_1": 0.546875,
+      "mrr": 0.6485536914254212
+    },
+    {
+      "bm25_weight": 4.0,
+      "rrf_k": 10,
+      "accuracy_at_1": 0.515625,
+      "mrr": 0.6129049151388485
+    },
+    {
+      "bm25_weight": 4.0,
+      "rrf_k": 30,
+      "accuracy_at_1": 0.546875,
+      "mrr": 0.6376735450960561
+    },
+    {
+      "bm25_weight": 4.0,
+      "rrf_k": 60,
+      "accuracy_at_1": 0.53125,
+      "mrr": 0.6290549935087545
+    }
+  ]
+}

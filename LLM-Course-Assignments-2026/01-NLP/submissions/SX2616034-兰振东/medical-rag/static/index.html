@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>医据 · 中文医疗知识问答</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">医</span><div><strong>医据</strong><span>中文医疗知识问答</span></div></div>
+    <div class="top-actions"><span id="mode" class="mode-tag">连接中</span><button id="new-chat" class="quiet-button">＋ 新对话</button></div>
+  </header>
+  <main class="workspace">
+    <section class="conversation" aria-label="问答对话">
+      <div class="conversation-head"><span class="eyebrow">有据可查的医疗知识</span><span id="corpus-status" class="corpus-status">读取资料库…</span></div>
+      <div id="chat-log" class="chat-log" aria-live="polite">
+        <div id="welcome" class="welcome">
+          <div class="welcome-icon" aria-hidden="true">医</div>
+          <h1>从问题，找到依据。</h1>
+          <p>从可靠资料中理解健康与医疗知识。<br>支持连续追问，回答附有可打开的原文来源。</p>
+          <div class="suggestions">
+            <button data-question="高血压一定会有明显症状吗？"><span>常见慢性病</span><strong>高血压一定会有症状吗？</strong><span class="arrow">↗</span></button>
+            <button data-question="WHO对成年人的身体活动有哪些建议？"><span>健康生活方式</span><strong>成年人每周应该活动多久？</strong><span class="arrow">↗</span></button>
+            <button data-question="抗微生物药物耐药性是什么意思？"><span>医学基础知识</span><strong>什么是抗微生物药物耐药性？</strong><span class="arrow">↗</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="composer-area">
+        <div id="attachment" class="attachment" hidden><span id="attachment-name"></span><button id="remove-attachment" aria-label="移除补充材料">×</button></div>
+        <form id="chat-form" class="composer">
+          <label class="visually-hidden" for="question">输入医疗知识问题</label>
+          <textarea id="question" rows="2" maxlength="10000" placeholder="输入问题，或沿着上一轮继续追问…" required></textarea>
+          <div class="composer-bottom"><label class="attach-button" for="background-file">＋ 补充文本资料</label><input type="file" id="background-file" accept=".txt,.md,text/plain,text/markdown" hidden><span class="keyboard-hint">Shift + Enter 换行</span><button id="send" type="submit">发送 <span aria-hidden="true">↑</span></button></div>
+        </form>
+        <p class="scope-note">用于医疗知识学习，不提供个人诊断或处方。依据不足时会说明无法确定。</p>
+      </div>
+    </section>
+    <aside class="sources-panel" aria-label="引用来源">
+      <div class="sources-header"><div><span class="eyebrow">可解释的依据</span><h2>引用来源 <span id="source-count">0</span></h2></div><span class="source-symbol" aria-hidden="true">↗</span></div>
+      <p id="source-intro" class="source-intro">每条回答的依据，都会在这里展开。</p>
+      <div id="sources" class="sources"><div class="source-placeholder"><div aria-hidden="true">≡</div><strong>等待你的第一个问题</strong><p>原文摘录、来源类型与定位信息<br>会随回答一起显示。</p></div></div>
+      <div id="turn-meta" class="turn-meta" hidden></div>
+      <footer class="source-footer"><span class="status-dot"></span> 可追溯的资料来源 · 不确定时拒答</footer>
+    </aside>
+  </main>
+</body>
+</html>

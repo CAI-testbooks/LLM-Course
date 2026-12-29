@@ -1,0 +1,10 @@
+.git
+data/raw
+data/processed
+models
+indexes
+__pycache__
+*.egg-info
+logs
+work
+artifacts/*/predictions.jsonl

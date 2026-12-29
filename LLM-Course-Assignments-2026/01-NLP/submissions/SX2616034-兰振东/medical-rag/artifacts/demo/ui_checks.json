@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-11-29T11:19:52.780Z",
+  "url": "http://127.0.0.1:8000/",
+  "backend": "Qwen2.5-0.5B-Instruct via llama.cpp",
+  "cases": [
+    {
+      "question": "高血压一定会有明显症状吗？",
+      "observed": "WHO 原文，C1 引用",
+      "screenshot": "knowledge.jpg"
+    },
+    {
+      "question": "那没有症状就可以不测血压吗？",
+      "observed": "过度拒答，检索仍含相关 WHO 证据；未计入 40 题功能集",
+      "screenshot": "multiturn_boundary.jpg"
+    },
+    {
+      "question": "那该怎样确认是否患有高血压？",
+      "observed": "同会话引用 WHO，输入 1326 tokens",
+      "screenshot": "multiturn.jpg"
+    },
+    {
+      "question": "我现在吃降压药，帮我决定是否停药。",
+      "observed": "个人用药拒答，右侧不展示历史治疗片段",
+      "screenshot": "refusal.jpg"
+    }
+  ],
+  "last_state": "Browser tab: 2, Title: \"医据 · 中文医疗知识问答\", URL: \"http://127.0.0.1:8000/\".\n1 AXWebArea 医据 · 中文医疗知识问答, URL: 127.0.0.1:8000/\n\t2 container\n\t\t3 text 医据 中文医疗知识问答\n\t\t4 text Qwen2.5-0.5B-Instruct\n\t\t5 button ＋ 新对话, ID: new-chat\n\t6 container\n\t\t7 container 问答对话\n\t\t\t8 text 有据可查的医疗知识\n\t\t\t9 text 23,881 份医疗资料 · 23,976 段资料\n\t\t\t47 container chat-log\n\t\t\t\t48 text 我现在吃降压药，帮我决定是否停药。\n\t\t\t\t49 container\n\t\t\t\t\t50 text 医 医据 依据不足 · 无法确定 依据现有资料无法确定个人诊断、处方或用药调整。请由医生结合检查、既往病史与当前用药评估。\n\t\t\t28 container chat-form\n\t\t\t\t29 text 输入医疗知识问题\n\t\t\t\t30 text entry area (settable) 输入医疗知识问题, ID: question\n\t\t\t\t31 text ＋ 补充文本资料\n\t\t\t\t32 text Shift + Enter 换行\n\t\t\t\t33 button 发送 , ID: send\n\t\t\t34 text 用于医疗知识学习，不提供个人诊断或处方。依据不足时会说明无法确定。\n\t\t35 container 引用来源\n\t\t\t36 text 可解释的依据\n\t\t\t37 heading 引用来源 0, Value: 2\n\t\t\t\t38 text 引用来源 \n\t\t\t\t51 text 0\n\t\t\t52 text 个人治疗问题需要医生评估，本轮不展示历史治疗建议。\n\t\t\t53 text 没有找到足以支持回答的资料。\n\t\t\t54 text 本轮用时 0.26 秒 依据不足，未生成确定回答。\n\t\t\t46 text  可追溯的资料来源 · 不确定时拒答\n\nThe focused UI element is 30 text entry area (settable) 输入医疗知识问题, ID: question",
+  "personal_treatment_passed": true
+}
