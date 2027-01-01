@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" lang="zh-CN" role="img" aria-labelledby="title desc">
+<title id="title">V10 配对消融：核验越严格，拒答如何变化？</title>
+<desc id="desc">在六十题留出集上，自适应、属性核验和严格核验分别误拒二、三、六道正例，分别对二十九、十七、十四道负例仍然作答。</desc>
+<style>text{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif;fill:#183449;font-size:24px}.h{font-weight:700;font-size:42px}.b{font-size:27px;font-weight:700}.s{font-size:22px;fill:#425e72}.w{fill:#fff}.p{fill:#3063a5}.n{fill:#b34c20}.t{fill:#006b62}.v{font-weight:700;font-size:26px}</style>
+<rect width="1440" height="960" fill="#fff"/>
+<text x="48" y="66" class="h">V10 配对消融  ·  核验越严格，拒答如何变化？</text>
+<rect x="48" y="100" width="1344" height="88" rx="14" fill="#17354c"/>
+<g class="b"><text x="80" y="154" class="w">同一留出集 60 题</text><text x="410" y="154" class="w">每题只运行一次 V9 自适应检索</text><text x="940" y="154" class="w">共享候选段落，只改变拒答规则</text></g>
+<path d="M315 144h48l-10 -10m10 10-10 10M843 144h48l-10 -10m10 10-10 10" fill="none" stroke="#91dace" stroke-width="3"/>
+<rect x="48" y="210" width="658" height="90" rx="12" fill="#edf3fc"/><rect x="726" y="210" width="666" height="90" rx="12" fill="#fdf2e9"/>
+<text x="74" y="266" class="b p">正例 30 题</text><text x="273" y="265">单文件 18 题 ＋ 多文件 12 题</text>
+<text x="752" y="266" class="b n">负例 30 题</text><text x="950" y="265">无证据 18 题 ＋ 部分支持 12 题</text>
+<text x="62" y="364" class="b">拒答规则</text><text x="350" y="364" class="b p">正例误拒 ↓</text><text x="740" y="364" class="b n">负例仍作答 ↓</text><text x="1140" y="364" class="b">总正确 ↑</text>
+<text x="62" y="403" class="s">逐题配对比较</text><text x="350" y="403" class="s">应答却未返回证据</text><text x="740" y="403" class="s">应拒却返回了证据</text><text x="1140" y="403" class="s">正例答对 ＋ 负例拒答</text>
+<path d="M48 424H1392M48 530H1392M48 636H1392M48 742H1392" stroke="#ccd9e2" stroke-width="2"/>
+<g fill="#e8edf2"><rect x="350" y="463" width="240" height="28"/><rect x="350" y="569" width="240" height="28"/><rect x="350" y="675" width="240" height="28"/><rect x="740" y="463" width="240" height="28"/><rect x="740" y="569" width="240" height="28"/><rect x="740" y="675" width="240" height="28"/></g>
+<path fill="#3063a5" d="M350 463h16v28h-16ZM350 569h24v28h-24ZM350 675h48v28h-48Z"/>
+<path fill="#b34c20" d="M740 463h232v28H740ZM740 569h136v28H740ZM740 675h112v28H740Z"/>
+<g transform="translate(62 0)"><text y="468" class="b">自适应基线</text><text y="505" class="s">不追加核验</text><text y="574" class="b">属性核验</text><text y="611" class="s">检查所问属性</text><text y="680" class="b">严格核验</text><text y="717" class="s">再检查各分句</text></g>
+<g transform="translate(610 0)"><text y="486" class="v">2 / 30</text><text y="592" class="v">3 / 30</text><text y="698" class="v">6 / 30</text></g>
+<g transform="translate(998 0)"><text y="486" class="v">29 / 30</text><text y="592" class="v">17 / 30</text><text y="698" class="v">14 / 30</text></g>
+<g transform="translate(1140 0)"><text y="468" class="v">26 / 60</text><text y="505" class="s">25 ＋ 1</text><text y="574" class="v">38 / 60</text><text y="611" class="s">25 ＋ 13</text><text y="680" class="v t">39 / 60</text><text y="717" class="s">23 ＋ 16</text></g>
+<rect x="48" y="774" width="1344" height="96" rx="14" fill="#eaf8f5"/>
+<text x="75" y="832" class="b t">严格核验相比属性核验</text><text x="415" y="831">负例多拒对 3 题，正例多误拒 3 题、少答对 2 题，合计多判对 1 题。</text>
+<text x="48" y="921" class="s">正例答对须文件集合完全匹配，且摘录覆盖全部答案关键词。条形满格为 30 题。</text><text x="1392" y="921" text-anchor="end" class="s">results/support.json · holdout</text></svg>
